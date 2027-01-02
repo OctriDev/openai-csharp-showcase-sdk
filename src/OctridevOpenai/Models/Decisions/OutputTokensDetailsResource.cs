@@ -3,10 +3,8 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The <c>OutputTokensDetailsResource</c> object.</summary>
 public sealed record OutputTokensDetailsResource : SdkModel
 {
-    /// <summary>The <c>reasoning_tokens</c> field.</summary>
     [JsonPropertyName("reasoning_tokens")]
     public required long ReasoningTokens { get; init; }
 }

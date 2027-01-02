@@ -5,7 +5,8 @@ namespace OctridevOpenai;
 
 /// <summary>
 /// One of <see cref="AwsExternalStorageProviderParams"/>, <see cref="AzureExternalStorageProviderParams"/>,
-/// <see cref="GcpExternalStorageProviderParams"/>, or <see cref="OciExternalStorageProviderParams"/>.
+/// <see cref="GcpExternalStorageProviderParams"/>, <see cref="OciExternalStorageProviderParams"/>, or
+/// <see cref="CustomEndpointProviderParams"/>.
 /// </summary>
 [JsonConverter(typeof(CreateExternalStorageBodyProviderJsonConverter))]
 #pragma warning disable CA1040 // The interface groups the types the API may send here; they share no member.
@@ -30,6 +31,7 @@ internal sealed class CreateExternalStorageBodyProviderJsonConverter
             "azure" => json.Deserialize(SdkJsonContext.Default.AzureExternalStorageProviderParams),
             "gcp" => json.Deserialize(SdkJsonContext.Default.GcpExternalStorageProviderParams),
             "oci" => json.Deserialize(SdkJsonContext.Default.OciExternalStorageProviderParams),
+            "custom_endpoint" => json.Deserialize(SdkJsonContext.Default.CustomEndpointProviderParams),
             _ => new UnknownCreateExternalStorageBodyProvider(UnionReader.Unknown(json)),
         };
 }

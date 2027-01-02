@@ -3,22 +3,17 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The <c>ListBatchesResponse</c> object.</summary>
 public sealed record ListBatchesResponse : SdkModel
 {
-    /// <summary>The <c>data</c> field.</summary>
     [JsonPropertyName("data")]
     public required IReadOnlyList<Batch> Data { get; init; }
 
-    /// <summary>The <c>first_id</c> field.</summary>
     [JsonPropertyName("first_id")]
     public string? FirstId { get; init; }
 
-    /// <summary>The <c>last_id</c> field.</summary>
     [JsonPropertyName("last_id")]
     public string? LastId { get; init; }
 
-    /// <summary>The <c>has_more</c> field.</summary>
     [JsonPropertyName("has_more")]
     public required bool HasMore { get; init; }
 

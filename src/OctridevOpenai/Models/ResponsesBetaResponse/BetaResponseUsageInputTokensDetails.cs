@@ -16,4 +16,7 @@ public sealed record BetaResponseUsageInputTokensDetails : SdkModel
     /// <summary>The number of input tokens that were written to the cache.</summary>
     [JsonPropertyName("cache_write_tokens")]
     public required long CacheWriteTokens { get; init; }
+
+    [JsonPropertyName("cache_write_tokens_details")]
+    public BetaCacheWriteTokensDetails? CacheWriteTokensDetails { get; init; }
 }

@@ -6,7 +6,6 @@ namespace OctridevOpenai;
 /// <summary>Configuration for audio input and output.</summary>
 public sealed record RealtimeResponseCreateParamsAudio : SdkModel
 {
-    /// <summary>The <c>output</c> field.</summary>
     [JsonPropertyName("output")]
     public RealtimeResponseCreateParamsAudioOutput? Output { get; init; }
 }

@@ -3,7 +3,6 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The <c>WebhookEndpointBody</c> object.</summary>
 public sealed record WebhookEndpointBody : SdkModel
 {
     /// <summary>Creates the object from the fields its initializer sets.</summary>
@@ -37,13 +36,6 @@ public sealed record WebhookEndpointBody : SdkModel
     [JsonRequired]
     public required long CreatedAt { get; init; }
 
-    /// <summary>
-    /// The Unix timestamp of the last endpoint configuration or signing-secret change. Initialized at creation; tests
-    /// and unchanged updates do not advance it.
-    /// </summary>
-    [JsonPropertyName("updated_at")]
-    public long? UpdatedAt { get; init; }
-
     /// <summary>The human-readable name of the endpoint.</summary>
     [JsonPropertyName("name")]
     [JsonRequired]
@@ -59,8 +51,14 @@ public sealed record WebhookEndpointBody : SdkModel
     [JsonRequired]
     public required IReadOnlyList<string> EventTypes { get; init; }
 
-    /// <summary>The <c>signing_secret_hint</c> field.</summary>
     [JsonPropertyName("signing_secret_hint")]
     [JsonIgnore(Condition = JsonIgnoreCondition.Never)]
     public required string? SigningSecretHint { get; init; }
+
+    /// <summary>
+    /// The Unix timestamp of the last endpoint configuration or signing-secret change. Initialized at creation; tests
+    /// and unchanged updates do not advance it.
+    /// </summary>
+    [JsonPropertyName("updated_at")]
+    public long? UpdatedAt { get; init; }
 }

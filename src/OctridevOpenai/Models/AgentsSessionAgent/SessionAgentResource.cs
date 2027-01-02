@@ -72,4 +72,12 @@ public sealed record SessionAgentResource : SdkModel
     [JsonPropertyName("multi_agent")]
     [JsonRequired]
     public required MultiAgentConfigResource MultiAgent { get; init; }
+
+    /// <summary>The effective context compaction settings.</summary>
+    [JsonPropertyName("compaction")]
+    public CompactionResource? Compaction { get; init; }
+
+    /// <summary>The effective experimental settings for the agent.</summary>
+    [JsonPropertyName("experimental")]
+    public ExperimentalConfigResource? Experimental { get; init; }
 }

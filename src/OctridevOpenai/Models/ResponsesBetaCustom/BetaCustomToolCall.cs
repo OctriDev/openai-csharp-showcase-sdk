@@ -4,7 +4,13 @@
 namespace OctridevOpenai;
 
 /// <summary>A call to a custom tool created by the model.</summary>
-public sealed record BetaCustomToolCall : SdkModel, IBetaItem, IBetaOutputItem, IBetaItemField, IClearable
+public sealed record BetaCustomToolCall
+    : SdkModel,
+        IBetaItem,
+        IBetaOutputItem,
+        IBetaItemRequest,
+        IBetaItemField,
+        IClearable
 {
     /// <summary>The agent that produced this item.</summary>
     [JsonPropertyName("agent")]
@@ -23,7 +29,6 @@ public sealed record BetaCustomToolCall : SdkModel, IBetaItem, IBetaOutputItem, 
     [JsonPropertyName("call_id")]
     public required string CallId { get; init; }
 
-    /// <summary>The <c>caller</c> field.</summary>
     [JsonPropertyName("caller")]
     public IBetaToolCallCaller? Caller { get; init; }
 

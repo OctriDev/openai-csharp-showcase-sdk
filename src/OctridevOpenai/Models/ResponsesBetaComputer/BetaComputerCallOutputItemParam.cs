@@ -4,13 +4,11 @@
 namespace OctridevOpenai;
 
 /// <summary>The output of a computer tool call.</summary>
-public sealed record BetaComputerCallOutputItemParam : SdkModel, IBetaItem, IClearable
+public sealed record BetaComputerCallOutputItemParam : SdkModel, IBetaItem, IBetaItemRequest, IClearable
 {
-    /// <summary>The <c>agent</c> field.</summary>
     [JsonPropertyName("agent")]
     public BetaAgentTagParam? Agent { get; init; }
 
-    /// <summary>The <c>id</c> field.</summary>
     [JsonPropertyName("id")]
     public string? Id { get; init; }
 
@@ -31,7 +29,6 @@ public sealed record BetaComputerCallOutputItemParam : SdkModel, IBetaItem, ICle
     [JsonPropertyName("acknowledged_safety_checks")]
     public IReadOnlyList<BetaComputerCallSafetyCheckParam>? AcknowledgedSafetyChecks { get; init; }
 
-    /// <summary>The <c>status</c> field.</summary>
     [JsonPropertyName("status")]
     public BetaFunctionCallItemStatus? Status { get; init; }
 

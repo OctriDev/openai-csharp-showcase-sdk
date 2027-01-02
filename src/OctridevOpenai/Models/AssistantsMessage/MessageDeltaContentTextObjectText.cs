@@ -3,14 +3,12 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The <c>MessageDeltaContentTextObjectText</c> object.</summary>
 public sealed record MessageDeltaContentTextObjectText : SdkModel
 {
     /// <summary>The data that makes up the text.</summary>
     [JsonPropertyName("value")]
     public string? Value { get; init; }
 
-    /// <summary>The <c>annotations</c> field.</summary>
     [JsonPropertyName("annotations")]
     public IReadOnlyList<IMessageDeltaContentTextObjectTextAnnotationsItem>? Annotations { get; init; }
 }

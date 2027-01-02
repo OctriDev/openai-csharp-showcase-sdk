@@ -16,16 +16,12 @@ namespace OctridevOpenai;
 [JsonConverter(typeof(ChatCompletionRequestMessageContentPartImageImageUrlDetailJsonConverter))]
 public readonly record struct ChatCompletionRequestMessageContentPartImageImageUrlDetail(string Value)
 {
-    /// <summary>The value <c>auto</c>.</summary>
     public static ChatCompletionRequestMessageContentPartImageImageUrlDetail Auto { get; } = new("auto");
 
-    /// <summary>The value <c>low</c>.</summary>
     public static ChatCompletionRequestMessageContentPartImageImageUrlDetail Low { get; } = new("low");
 
-    /// <summary>The value <c>high</c>.</summary>
     public static ChatCompletionRequestMessageContentPartImageImageUrlDetail High { get; } = new("high");
 
-    /// <summary>The value <c>original</c>.</summary>
     public static ChatCompletionRequestMessageContentPartImageImageUrlDetail Original { get; } = new("original");
 
     /// <summary>

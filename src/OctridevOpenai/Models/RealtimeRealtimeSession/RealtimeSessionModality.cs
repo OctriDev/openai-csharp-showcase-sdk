@@ -12,10 +12,8 @@ namespace OctridevOpenai;
 [JsonConverter(typeof(RealtimeSessionModalityJsonConverter))]
 public readonly record struct RealtimeSessionModality(string Value)
 {
-    /// <summary>The value <c>text</c>.</summary>
     public static RealtimeSessionModality Text { get; } = new("text");
 
-    /// <summary>The value <c>audio</c>.</summary>
     public static RealtimeSessionModality Audio { get; } = new("audio");
 
     /// <summary>Converts a string to a <see cref="RealtimeSessionModality"/>.</summary>

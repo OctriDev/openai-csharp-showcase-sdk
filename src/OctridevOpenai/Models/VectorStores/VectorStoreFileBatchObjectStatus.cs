@@ -15,16 +15,12 @@ namespace OctridevOpenai;
 [JsonConverter(typeof(VectorStoreFileBatchObjectStatusJsonConverter))]
 public readonly record struct VectorStoreFileBatchObjectStatus(string Value)
 {
-    /// <summary>The value <c>in_progress</c>.</summary>
     public static VectorStoreFileBatchObjectStatus InProgress { get; } = new("in_progress");
 
-    /// <summary>The value <c>completed</c>.</summary>
     public static VectorStoreFileBatchObjectStatus Completed { get; } = new("completed");
 
-    /// <summary>The value <c>cancelled</c>.</summary>
     public static VectorStoreFileBatchObjectStatus Cancelled { get; } = new("cancelled");
 
-    /// <summary>The value <c>failed</c>.</summary>
     public static VectorStoreFileBatchObjectStatus Failed { get; } = new("failed");
 
     /// <summary>Converts a string to a <see cref="VectorStoreFileBatchObjectStatus"/>.</summary>

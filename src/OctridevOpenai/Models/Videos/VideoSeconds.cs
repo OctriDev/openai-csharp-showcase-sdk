@@ -12,13 +12,10 @@ namespace OctridevOpenai;
 [JsonConverter(typeof(VideoSecondsJsonConverter))]
 public readonly record struct VideoSeconds(string Value)
 {
-    /// <summary>The value <c>4</c>.</summary>
     public static VideoSeconds Value4 { get; } = new("4");
 
-    /// <summary>The value <c>8</c>.</summary>
     public static VideoSeconds Value8 { get; } = new("8");
 
-    /// <summary>The value <c>12</c>.</summary>
     public static VideoSeconds Value12 { get; } = new("12");
 
     /// <summary>Converts a string to a <see cref="VideoSeconds"/>.</summary>

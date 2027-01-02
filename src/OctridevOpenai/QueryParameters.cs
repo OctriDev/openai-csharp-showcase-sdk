@@ -65,6 +65,10 @@ public sealed class QueryParameters : IEnumerable<KeyValuePair<string, string>>
         {
             Append(name, json.ToJsonString());
         }
+        else if (style == ParameterStyle.JsonOrText)
+        {
+            Append(name, json is JsonValue ? ParameterFormatter.Text(json) : json.ToJsonString());
+        }
         else if (json is JsonObject fields && style is ParameterStyle.Nested or ParameterStyle.Repeated)
         {
             foreach (var field in ParameterFormatter.Fields(fields))

@@ -12,13 +12,10 @@ namespace OctridevOpenai;
 [JsonConverter(typeof(ReasoningSummaryParamJsonConverter))]
 public readonly record struct ReasoningSummaryParam(string Value)
 {
-    /// <summary>The value <c>concise</c>.</summary>
     public static ReasoningSummaryParam Concise { get; } = new("concise");
 
-    /// <summary>The value <c>detailed</c>.</summary>
     public static ReasoningSummaryParam Detailed { get; } = new("detailed");
 
-    /// <summary>The value <c>auto</c>.</summary>
     public static ReasoningSummaryParam Auto { get; } = new("auto");
 
     /// <summary>Converts a string to a <see cref="ReasoningSummaryParam"/>.</summary>

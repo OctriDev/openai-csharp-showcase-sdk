@@ -23,7 +23,6 @@ public sealed record ChatSessionHistory : SdkModel
     [JsonRequired]
     public required bool Enabled { get; init; }
 
-    /// <summary>The <c>recent_threads</c> field.</summary>
     [JsonPropertyName("recent_threads")]
     [JsonIgnore(Condition = JsonIgnoreCondition.Never)]
     public required long? RecentThreads { get; init; }

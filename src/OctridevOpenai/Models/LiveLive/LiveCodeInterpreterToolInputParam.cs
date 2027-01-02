@@ -3,9 +3,10 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The <c>LiveCodeInterpreterToolInputParam</c> object.</summary>
 public sealed record LiveCodeInterpreterToolInputParam
     : SdkModel,
+        ILiveResponsesDelegationSettingsInputParamToolsItemRequest,
+        ILiveResponsesDelegationSettingsUpdateInputParamToolsItemRequest,
         ILiveResponsesDelegationSettingsInputParamToolsItem,
         ILiveResponsesDelegationSettingsUpdateInputParamToolsItem
 {

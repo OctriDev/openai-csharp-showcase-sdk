@@ -3,13 +3,12 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The <c>CreateChatCompletionRequest</c> object.</summary>
 public sealed record CreateChatCompletionRequest : SdkModel, IClearable
 {
     /// <summary>
     /// <para>
     /// Set of 16 key-value pairs that can be attached to an object. This can be useful for storing additional
-    /// information about the object in a structured format, and querying for objects via API or the dashboard.
+    /// information about the object in a structured format.
     /// </para>
     /// <para>
     /// Keys are strings with a maximum length of 64 characters. Values are strings with a maximum length of 512
@@ -27,11 +26,9 @@ public sealed record CreateChatCompletionRequest : SdkModel, IClearable
     [JsonPropertyName("top_logprobs")]
     public long? TopLogprobs { get; init; }
 
-    /// <summary>The <c>temperature</c> field.</summary>
     [JsonPropertyName("temperature")]
     public double? Temperature { get; init; }
 
-    /// <summary>The <c>top_p</c> field.</summary>
     [JsonPropertyName("top_p")]
     public double? TopP { get; init; }
 
@@ -47,15 +44,12 @@ public sealed record CreateChatCompletionRequest : SdkModel, IClearable
     [JsonPropertyName("user")]
     public string? User { get; init; }
 
-    /// <summary>The <c>safety_identifier</c> field.</summary>
     [JsonPropertyName("safety_identifier")]
     public string? SafetyIdentifier { get; init; }
 
-    /// <summary>The <c>prompt_cache_key</c> field.</summary>
     [JsonPropertyName("prompt_cache_key")]
     public string? PromptCacheKey { get; init; }
 
-    /// <summary>The <c>prompt_cache_retention</c> field.</summary>
     [Obsolete("The API has deprecated this.")]
     [JsonPropertyName("prompt_cache_retention")]
     public ModelResponsePropertiesPromptCacheRetention? PromptCacheRetention { get; init; }
@@ -65,8 +59,8 @@ public sealed record CreateChatCompletionRequest : SdkModel, IClearable
     /// chooses one implicit cache breakpoint. You can add explicit breakpoints to content blocks with
     /// <c>prompt_cache_breakpoint</c>. Each request can write up to four breakpoints. For cache matching, OpenAI
     /// considers up to the latest 80 breakpoints in the conversation, without a content-block lookback limit. Set
-    /// <c>mode</c> to <c>explicit</c> to disable the implicit breakpoint. The <c>ttl</c> defaults to <c>30m</c>,
-    /// which is currently the only supported value. See the
+    /// <c>mode</c> to <c>explicit</c> to disable the implicit breakpoint. The <c>ttl</c> defaults to <c>30m</c>.
+    /// Supported lifetimes depend on the API. See the
     /// <see href="https://developers.openai.com/api/docs/guides/prompt-caching">prompt caching guide</see> for
     /// current details.
     /// </summary>
@@ -84,15 +78,20 @@ public sealed record CreateChatCompletionRequest : SdkModel, IClearable
     public required IReadOnlyList<IChatCompletionRequestMessage> Messages { get; init; }
 
     /// <summary>
-    /// Model ID used to generate the response, like <c>gpt-6-astra</c> or <c>o3</c>. OpenAI offers a wide range of
-    /// models with different capabilities, performance characteristics, and price points. Refer to the
+    /// <para>
+    /// Model ID used to generate the response, like <c>gpt-6.3-astra</c>. OpenAI offers a wide range of models with
+    /// different capabilities, performance characteristics, and price points. Refer to the
     /// <see href="https://developers.openai.com/api/docs/models">model guide</see> to browse and compare available
     /// models.
+    /// </para>
+    /// <para>
+    /// For <see href="https://developers.openai.com/api/docs/guides/audio">audio input or output</see>, use
+    /// <c>gpt-audio-1.5</c> with Chat Completions.
+    /// </para>
     /// </summary>
     [JsonPropertyName("model")]
     public required string Model { get; init; }
 
-    /// <summary>The <c>service_tier</c> field.</summary>
     [JsonPropertyName("service_tier")]
     public ServiceTier? ServiceTier { get; init; }
 
@@ -103,7 +102,7 @@ public sealed record CreateChatCompletionRequest : SdkModel, IClearable
     /// </para>
     /// <para><c>["text"]</c></para>
     /// <para>
-    /// The <c>gpt-4o-audio-preview</c> model can also be used to
+    /// The <c>gpt-audio-1.5</c> model can also be used to
     /// <see href="https://developers.openai.com/api/docs/guides/audio">generate audio</see>. To request that this
     /// model generate both text and audio responses, you can use:
     /// </para>
@@ -112,11 +111,9 @@ public sealed record CreateChatCompletionRequest : SdkModel, IClearable
     [JsonPropertyName("modalities")]
     public IReadOnlyList<ResponseModality>? Modalities { get; init; }
 
-    /// <summary>The <c>verbosity</c> field.</summary>
     [JsonPropertyName("verbosity")]
     public Verbosity? Verbosity { get; init; }
 
-    /// <summary>The <c>reasoning_effort</c> field.</summary>
     [JsonPropertyName("reasoning_effort")]
     public ReasoningEffort? ReasoningEffort { get; init; }
 
@@ -172,16 +169,22 @@ public sealed record CreateChatCompletionRequest : SdkModel, IClearable
 
     /// <summary>
     /// <para>
-    /// Whether or not to store the output of this chat completion request for use in our
+    /// Whether to store this chat completion for later retrieval,
     /// <see href="https://developers.openai.com/api/docs/guides/supervised-fine-tuning#distilling-from-a-larger-model">model
-    /// distillation</see> or <see href="https://developers.openai.com/api/docs/guides/evals">evals</see> products.
+    /// distillation</see>, or <see href="https://developers.openai.com/api/docs/guides/evals">evals</see>.
+    /// </para>
+    /// <para>
+    /// If you omit <c>store</c>, the API uses your project's
+    /// <see href="https://developers.openai.com/api/docs/guides/your-data#v1chatcompletions">API call logging
+    /// setting</see>. New organizations start with Enabled per call, so omitting <c>store</c> has the same effect as
+    /// setting it to <c>false</c>. If logging is enabled by default for your project, omitting <c>store</c> has the
+    /// same effect as setting it to <c>true</c>. Set <c>store</c> to <c>false</c> to opt out for this request.
     /// </para>
     /// <para>Supports text and image inputs. Note: image inputs over 8MB will be dropped.</para>
     /// </summary>
     [JsonPropertyName("store")]
     public bool? Store { get; init; }
 
-    /// <summary>The <c>moderation</c> field.</summary>
     [JsonPropertyName("moderation")]
     public ModerationParam? Moderation { get; init; }
 
@@ -199,7 +202,10 @@ public sealed record CreateChatCompletionRequest : SdkModel, IClearable
     internal bool? Stream { get; init; }
 
     /// <summary>
-    /// <para>Not supported with latest reasoning models <c>o3</c> and <c>o4-mini</c>.</para>
+    /// <para>
+    /// Omit <c>stop</c> for models that do not support stop sequences, including <c>gpt-6.3-astra</c> and
+    /// <c>gpt-6-luna</c>.
+    /// </para>
     /// <para>
     /// Up to 4 sequences where the API will stop generating further tokens. The returned text will not contain the
     /// stop sequence.
@@ -235,8 +241,10 @@ public sealed record CreateChatCompletionRequest : SdkModel, IClearable
     /// for text generated via API.
     /// </para>
     /// <para>
-    /// This value is now deprecated in favor of <c>max_completion_tokens</c>, and is not compatible with
-    /// <see href="https://developers.openai.com/api/docs/guides/reasoning">o-series models</see>.
+    /// <c>max_tokens</c> is deprecated. <see href="https://developers.openai.com/api/docs/guides/reasoning">O-series
+    /// models</see> and some other reasoning models reject it. To set a limit, remove <c>max_tokens</c> and set
+    /// <c>max_completion_tokens</c> to a positive integer. The limit includes both visible output and reasoning
+    /// tokens.
     /// </para>
     /// </summary>
     [Obsolete("The API has deprecated this.")]
@@ -244,8 +252,9 @@ public sealed record CreateChatCompletionRequest : SdkModel, IClearable
     public long? MaxTokens { get; init; }
 
     /// <summary>
-    /// How many chat completion choices to generate for each input message. Note that you will be charged based on
-    /// the number of generated tokens across all of the choices. Keep <c>n</c> as <c>1</c> to minimize costs.
+    /// How many chat completion choices to generate for each input message. Omit <c>n</c> to generate one choice.
+    /// Newer models reject an explicit <c>n</c>, even <c>n=1</c>. When requesting multiple choices, you are billed
+    /// for generated tokens across all choices.
     /// </summary>
     [JsonPropertyName("n")]
     public long? N { get; init; }

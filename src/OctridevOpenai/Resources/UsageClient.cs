@@ -3,7 +3,6 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The <c>usage</c> operations of the API.</summary>
 /// <remarks>Reached through <see cref="OpenAiClient"/>, and safe to share between threads.</remarks>
 public class UsageClient
 {
@@ -21,9 +20,9 @@ public class UsageClient
     }
 
     /// <summary>
-    /// Retrieves cost data for the organization over a specified time range. Set <c>start_time</c> and optionally use
-    /// project, API key, line item, or grouping filters to narrow the results; use the returned cursor to fetch
-    /// additional pages.
+    /// Lists organization costs in time buckets for a requested Unix-time range. Use <c>start_time</c> and optionally
+    /// <c>end_time</c> to set the range, then use the available filters and grouping fields to scope or break down
+    /// the costs. Pass the response's <c>next_page</c> value as <c>page</c> to retrieve the next page.
     /// </summary>
     /// <remarks>Get costs details for the organization.</remarks>
     /// <param name="request">The parameters of the call.</param>
@@ -31,7 +30,7 @@ public class UsageClient
     /// <param name="cancellationToken">Cancels the call.</param>
     /// <returns>Costs data retrieved successfully.</returns>
     /// <exception cref="SdkException">The call failed.</exception>
-    public virtual Task<UsageResponse> CostsAsync(
+    public virtual Task<PublicOrganizationCostsResource> CostsAsync(
         UsageCostsRequest request,
         RequestOptions? options = null,
         CancellationToken cancellationToken = default)
@@ -50,6 +49,8 @@ public class UsageClient
                     { "api_key_ids", request.ApiKeyIds },
                     { "line_items", request.LineItems },
                     { "group_by", request.GroupBy },
+                    { "model_families", request.ModelFamilies, SdkJsonContext.Default.UsageCostsModelFamilies, ParameterStyle.Repeated },
+                    { "api_source", request.ApiSource },
                     { "limit", request.Limit },
                     { "page", request.Page },
                 },
@@ -60,15 +61,15 @@ public class UsageClient
                     { SdkJsonContext.Default.PermissionErrorResponse, "403" },
                 },
             },
-            SdkJsonContext.Default.UsageResponse,
+            SdkJsonContext.Default.PublicOrganizationCostsResource,
             options,
             cancellationToken);
     }
 
     /// <summary>
-    /// Retrieves cost data for the organization over a specified time range. Set <c>start_time</c> and optionally use
-    /// project, API key, line item, or grouping filters to narrow the results; use the returned cursor to fetch
-    /// additional pages.
+    /// Lists organization costs in time buckets for a requested Unix-time range. Use <c>start_time</c> and optionally
+    /// <c>end_time</c> to set the range, then use the available filters and grouping fields to scope or break down
+    /// the costs. Pass the response's <c>next_page</c> value as <c>page</c> to retrieve the next page.
     /// </summary>
     /// <remarks>
     /// Follows every page, asking for the next one only when the items before it were read. Stop reading to stop
@@ -79,16 +80,16 @@ public class UsageClient
     /// <param name="cancellationToken">Cancels the call.</param>
     /// <returns>The items of every page, in order.</returns>
     /// <exception cref="SdkException">The call failed.</exception>
-    public virtual IAsyncEnumerable<UsageTimeBucket> CostsAutoPagingAsync(
+    public virtual IAsyncEnumerable<PublicOrganizationCostBucketModel> CostsAutoPagingAsync(
         UsageCostsRequest request,
         RequestOptions? options = null,
         CancellationToken cancellationToken = default) =>
         Paginator.ItemsAsync(CostsPagesAsync(request, options, cancellationToken), cancellationToken);
 
     /// <summary>
-    /// Retrieves cost data for the organization over a specified time range. Set <c>start_time</c> and optionally use
-    /// project, API key, line item, or grouping filters to narrow the results; use the returned cursor to fetch
-    /// additional pages.
+    /// Lists organization costs in time buckets for a requested Unix-time range. Use <c>start_time</c> and optionally
+    /// <c>end_time</c> to set the range, then use the available filters and grouping fields to scope or break down
+    /// the costs. Pass the response's <c>next_page</c> value as <c>page</c> to retrieve the next page.
     /// </summary>
     /// <remarks>
     /// Follows every page, asking for the next one only when the one before it was read. Stop reading to stop asking.
@@ -98,7 +99,7 @@ public class UsageClient
     /// <param name="cancellationToken">Cancels the call.</param>
     /// <returns>The pages, in order.</returns>
     /// <exception cref="SdkException">The call failed.</exception>
-    public virtual IAsyncEnumerable<SdkPage<UsageResponse, UsageTimeBucket>> CostsPagesAsync(
+    public virtual IAsyncEnumerable<SdkPage<PublicOrganizationCostsResource, PublicOrganizationCostBucketModel>> CostsPagesAsync(
         UsageCostsRequest request,
         RequestOptions? options = null,
         CancellationToken cancellationToken = default)
@@ -387,6 +388,7 @@ public class UsageClient
                     { "api_key_ids", request.ApiKeyIds },
                     { "models", request.Models },
                     { "batch", request.Batch },
+                    { "api_source", request.ApiSource },
                     { "group_by", request.GroupBy },
                     { "limit", request.Limit },
                     { "page", request.Page },
@@ -612,9 +614,9 @@ public class UsageClient
     }
 
     /// <summary>
-    /// Lists image usage for the organization in time buckets. Use <c>start_time</c> to set the inclusive start of
-    /// the range, and filter by sources, image sizes, projects, users, API keys, or models as needed. Use the
-    /// <c>next_page</c> value to retrieve the next page of results.
+    /// Lists image usage for an organization in time buckets. Use <c>start_time</c> and <c>end_time</c> to set the
+    /// query range, and apply source, size, project, user, API key, or model filters as needed. Use the
+    /// <c>next_page</c> value to retrieve another page when <c>has_more</c> is true.
     /// </summary>
     /// <remarks>Get images usage details for the organization.</remarks>
     /// <param name="request">The parameters of the call.</param>
@@ -660,9 +662,9 @@ public class UsageClient
     }
 
     /// <summary>
-    /// Lists image usage for the organization in time buckets. Use <c>start_time</c> to set the inclusive start of
-    /// the range, and filter by sources, image sizes, projects, users, API keys, or models as needed. Use the
-    /// <c>next_page</c> value to retrieve the next page of results.
+    /// Lists image usage for an organization in time buckets. Use <c>start_time</c> and <c>end_time</c> to set the
+    /// query range, and apply source, size, project, user, API key, or model filters as needed. Use the
+    /// <c>next_page</c> value to retrieve another page when <c>has_more</c> is true.
     /// </summary>
     /// <remarks>
     /// Follows every page, asking for the next one only when the items before it were read. Stop reading to stop
@@ -680,9 +682,9 @@ public class UsageClient
         Paginator.ItemsAsync(ImagesPagesAsync(request, options, cancellationToken), cancellationToken);
 
     /// <summary>
-    /// Lists image usage for the organization in time buckets. Use <c>start_time</c> to set the inclusive start of
-    /// the range, and filter by sources, image sizes, projects, users, API keys, or models as needed. Use the
-    /// <c>next_page</c> value to retrieve the next page of results.
+    /// Lists image usage for an organization in time buckets. Use <c>start_time</c> and <c>end_time</c> to set the
+    /// query range, and apply source, size, project, user, API key, or model filters as needed. Use the
+    /// <c>next_page</c> value to retrieve another page when <c>has_more</c> is true.
     /// </summary>
     /// <remarks>
     /// Follows every page, asking for the next one only when the one before it was read. Stop reading to stop asking.

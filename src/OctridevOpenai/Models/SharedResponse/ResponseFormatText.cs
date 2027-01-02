@@ -7,8 +7,10 @@ namespace OctridevOpenai;
 public sealed record ResponseFormatText
     : SdkModel,
         ICreateChatCompletionRequestResponseFormat,
+        IResponseConfigurationUpdateTextFormat,
         ICreateEvalCompletionsRunDataSourceSamplingParamsResponseFormat,
-        ITextResponseFormatConfiguration
+        ITextResponseFormatConfiguration,
+        IResponseConfigurationUpdateItemParamTextFormat
 {
     /// <summary>The type of response format being defined. Always <c>text</c>.</summary>
     [JsonPropertyName("type")]

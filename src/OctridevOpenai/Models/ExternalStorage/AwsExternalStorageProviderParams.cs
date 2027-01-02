@@ -3,18 +3,15 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The <c>AwsExternalStorageProviderParams</c> object.</summary>
 public sealed record AwsExternalStorageProviderParams : SdkModel, ICreateExternalStorageBodyProvider
 {
     /// <summary>Always <c>aws</c>.</summary>
     [JsonPropertyName("type")]
     public string Type { get; } = "aws";
 
-    /// <summary>The <c>bucket</c> field.</summary>
     [JsonPropertyName("bucket")]
     public required string Bucket { get; init; }
 
-    /// <summary>The <c>role_arn</c> field.</summary>
     [JsonPropertyName("role_arn")]
     public required string RoleArn { get; init; }
 }

@@ -20,15 +20,12 @@ public sealed record MessageContentTextAnnotationsFileCitationObject
     [JsonPropertyName("text")]
     public required string Text { get; init; }
 
-    /// <summary>The <c>file_citation</c> field.</summary>
     [JsonPropertyName("file_citation")]
     public required MessageContentTextAnnotationsFileCitationObjectFileCitation FileCitation { get; init; }
 
-    /// <summary>The <c>start_index</c> field.</summary>
     [JsonPropertyName("start_index")]
     public required long StartIndex { get; init; }
 
-    /// <summary>The <c>end_index</c> field.</summary>
     [JsonPropertyName("end_index")]
     public required long EndIndex { get; init; }
 }

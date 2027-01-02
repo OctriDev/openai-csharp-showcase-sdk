@@ -3,7 +3,6 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The <c>EvalGraderPython</c> object.</summary>
 public sealed record EvalGraderPython : SdkModel, IEvalTestingCriteriaItem, ICreateEvalRequestTestingCriteriaItem
 {
     /// <summary>The object type, which is always <c>python</c>.</summary>

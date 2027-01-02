@@ -3,7 +3,6 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The <c>CreateModerationRequest</c> object.</summary>
 public sealed record CreateModerationRequest : SdkModel
 {
     /// <summary>
@@ -14,9 +13,9 @@ public sealed record CreateModerationRequest : SdkModel
     public required CreateModerationRequestInput Input { get; init; }
 
     /// <summary>
-    /// The content moderation model you would like to use. Learn more in
-    /// <see href="https://developers.openai.com/api/docs/guides/moderation">the moderation guide</see>, and learn
-    /// about available models <see href="https://developers.openai.com/api/docs/guides/moderation">here</see>.
+    /// Use <c>omni-moderation-latest</c> for
+    /// <see href="https://developers.openai.com/api/docs/guides/moderation">text and image moderation</see>. Approved
+    /// organizations can use <c>omni-moderation-csam-latest</c> with a single <c>image_url</c> input.
     /// </summary>
     [JsonPropertyName("model")]
     public string? Model { get; init; }

@@ -12,10 +12,8 @@ namespace OctridevOpenai;
 [JsonConverter(typeof(BetaGrammarSyntax1JsonConverter))]
 public readonly record struct BetaGrammarSyntax1(string Value)
 {
-    /// <summary>The value <c>lark</c>.</summary>
     public static BetaGrammarSyntax1 Lark { get; } = new("lark");
 
-    /// <summary>The value <c>regex</c>.</summary>
     public static BetaGrammarSyntax1 Regex { get; } = new("regex");
 
     /// <summary>Converts a string to a <see cref="BetaGrammarSyntax1"/>.</summary>

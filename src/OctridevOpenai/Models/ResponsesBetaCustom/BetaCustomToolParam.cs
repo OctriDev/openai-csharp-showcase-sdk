@@ -10,9 +10,14 @@ namespace OctridevOpenai;
 public sealed record BetaCustomToolParam
     : SdkModel,
         IBetaNamespaceToolParamToolsItem,
-        IBetaTool,
+        IBetaToolRequest,
         IBetaToolSearchOutputNamespaceToolParamToolsItem,
         IBetaToolSearchOutputTool,
+        IBetaReplayTool,
+        IBetaConfigurationToolDefinition,
+        IBetaTool,
+        IBetaToolSearchOutputToolRequest,
+        IBetaResponseContextTool,
         IClearable
 {
     /// <summary>The type of the custom tool. Always <c>custom</c>.</summary>

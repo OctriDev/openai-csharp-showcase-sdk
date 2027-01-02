@@ -6,7 +6,6 @@ namespace OctridevOpenai;
 /// <summary>The parameters of <see cref="AdminApiKeysClient.CreateAsync"/>.</summary>
 public sealed record CreateAdminApiKeysRequest
 {
-    /// <summary>The <c>name</c> field.</summary>
     [JsonPropertyName("name")]
     public required string Name { get; init; }
 

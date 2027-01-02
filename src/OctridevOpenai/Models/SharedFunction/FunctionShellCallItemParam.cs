@@ -4,9 +4,8 @@
 namespace OctridevOpenai;
 
 /// <summary>A tool representing a request to execute one or more shell commands.</summary>
-public sealed record FunctionShellCallItemParam : SdkModel, IItem, IClearable
+public sealed record FunctionShellCallItemParam : SdkModel, IConversationInputItem, IItem, IItemRequest, IClearable
 {
-    /// <summary>The <c>id</c> field.</summary>
     [JsonPropertyName("id")]
     public string? Id { get; init; }
 
@@ -14,7 +13,6 @@ public sealed record FunctionShellCallItemParam : SdkModel, IItem, IClearable
     [JsonPropertyName("call_id")]
     public required string CallId { get; init; }
 
-    /// <summary>The <c>caller</c> field.</summary>
     [JsonPropertyName("caller")]
     public IToolCallCallerParam? Caller { get; init; }
 
@@ -27,7 +25,6 @@ public sealed record FunctionShellCallItemParam : SdkModel, IItem, IClearable
     [JsonPropertyName("action")]
     public required FunctionShellActionParam Action { get; init; }
 
-    /// <summary>The <c>status</c> field.</summary>
     [JsonPropertyName("status")]
     public FunctionShellCallItemStatus? Status { get; init; }
 

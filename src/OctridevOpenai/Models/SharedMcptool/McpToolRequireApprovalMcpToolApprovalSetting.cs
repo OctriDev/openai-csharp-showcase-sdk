@@ -15,10 +15,8 @@ namespace OctridevOpenai;
 [JsonConverter(typeof(McpToolRequireApprovalMcpToolApprovalSettingJsonConverter))]
 public readonly record struct McpToolRequireApprovalMcpToolApprovalSetting(string Value)
 {
-    /// <summary>The value <c>always</c>.</summary>
     public static McpToolRequireApprovalMcpToolApprovalSetting Always { get; } = new("always");
 
-    /// <summary>The value <c>never</c>.</summary>
     public static McpToolRequireApprovalMcpToolApprovalSetting Never { get; } = new("never");
 
     /// <summary>Converts a string to a <see cref="McpToolRequireApprovalMcpToolApprovalSetting"/>.</summary>

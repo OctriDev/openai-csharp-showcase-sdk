@@ -7,7 +7,6 @@ namespace OctridevOpenai;
 [JsonConverter(typeof(JsonStringEnumConverter<CreateVoiceFromConsentRequestType>))]
 public enum CreateVoiceFromConsentRequestType
 {
-    /// <summary>The value <c>audio_sample</c>.</summary>
     [JsonStringEnumMemberName("audio_sample")]
     AudioSample,
 }

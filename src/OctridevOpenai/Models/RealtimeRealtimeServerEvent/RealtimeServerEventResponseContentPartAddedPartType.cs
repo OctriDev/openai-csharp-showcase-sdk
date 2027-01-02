@@ -12,10 +12,8 @@ namespace OctridevOpenai;
 [JsonConverter(typeof(RealtimeServerEventResponseContentPartAddedPartTypeJsonConverter))]
 public readonly record struct RealtimeServerEventResponseContentPartAddedPartType(string Value)
 {
-    /// <summary>The value <c>audio</c>.</summary>
     public static RealtimeServerEventResponseContentPartAddedPartType Audio { get; } = new("audio");
 
-    /// <summary>The value <c>text</c>.</summary>
     public static RealtimeServerEventResponseContentPartAddedPartType Text { get; } = new("text");
 
     /// <summary>Converts a string to a <see cref="RealtimeServerEventResponseContentPartAddedPartType"/>.</summary>

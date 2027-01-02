@@ -26,7 +26,6 @@ public sealed record ErrorPayload : SdkModel
     [JsonRequired]
     public required string Type { get; init; }
 
-    /// <summary>The <c>code</c> field.</summary>
     [JsonPropertyName("code")]
     [JsonIgnore(Condition = JsonIgnoreCondition.Never)]
     public required string? Code { get; init; }
@@ -36,7 +35,6 @@ public sealed record ErrorPayload : SdkModel
     [JsonRequired]
     public required string Message { get; init; }
 
-    /// <summary>The <c>param</c> field.</summary>
     [JsonPropertyName("param")]
     [JsonIgnore(Condition = JsonIgnoreCondition.Never)]
     public required string? Param { get; init; }
@@ -45,7 +43,6 @@ public sealed record ErrorPayload : SdkModel
     [JsonPropertyName("headers")]
     public IReadOnlyDictionary<string, string>? Headers { get; init; }
 
-    /// <summary>The <c>misalignment</c> field.</summary>
     [JsonPropertyName("misalignment")]
     public MisalignmentErrorDetailsResource? Misalignment { get; init; }
 }

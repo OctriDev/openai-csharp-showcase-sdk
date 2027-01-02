@@ -15,22 +15,16 @@ namespace OctridevOpenai;
 [JsonConverter(typeof(BetaImageGenToolCallQualityJsonConverter))]
 public readonly record struct BetaImageGenToolCallQuality(string Value)
 {
-    /// <summary>The value <c>low</c>.</summary>
     public static BetaImageGenToolCallQuality Low { get; } = new("low");
 
-    /// <summary>The value <c>medium</c>.</summary>
     public static BetaImageGenToolCallQuality Medium { get; } = new("medium");
 
-    /// <summary>The value <c>high</c>.</summary>
     public static BetaImageGenToolCallQuality High { get; } = new("high");
 
-    /// <summary>The value <c>xhigh</c>.</summary>
     public static BetaImageGenToolCallQuality Xhigh { get; } = new("xhigh");
 
-    /// <summary>The value <c>max</c>.</summary>
     public static BetaImageGenToolCallQuality Max { get; } = new("max");
 
-    /// <summary>The value <c>auto</c>.</summary>
     public static BetaImageGenToolCallQuality Auto { get; } = new("auto");
 
     /// <summary>Converts a string to a <see cref="BetaImageGenToolCallQuality"/>.</summary>

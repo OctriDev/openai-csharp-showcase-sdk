@@ -3,7 +3,6 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The <c>CertificateCertificateDetails</c> object.</summary>
 public sealed record CertificateCertificateDetails : SdkModel
 {
     /// <summary>The Unix timestamp (in seconds) of when the certificate becomes valid.</summary>

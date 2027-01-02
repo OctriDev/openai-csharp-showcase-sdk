@@ -12,10 +12,8 @@ namespace OctridevOpenai;
 [JsonConverter(typeof(RankerVersionTypeJsonConverter))]
 public readonly record struct RankerVersionType(string Value)
 {
-    /// <summary>The value <c>auto</c>.</summary>
     public static RankerVersionType Auto { get; } = new("auto");
 
-    /// <summary>The value <c>default-2024-11-15</c>.</summary>
     public static RankerVersionType Default20241115 { get; } = new("default-2024-11-15");
 
     /// <summary>Converts a string to a <see cref="RankerVersionType"/>.</summary>

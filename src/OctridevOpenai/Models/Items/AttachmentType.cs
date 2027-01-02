@@ -12,10 +12,8 @@ namespace OctridevOpenai;
 [JsonConverter(typeof(AttachmentTypeJsonConverter))]
 public readonly record struct AttachmentType(string Value)
 {
-    /// <summary>The value <c>image</c>.</summary>
     public static AttachmentType Image { get; } = new("image");
 
-    /// <summary>The value <c>file</c>.</summary>
     public static AttachmentType File { get; } = new("file");
 
     /// <summary>Converts a string to a <see cref="AttachmentType"/>.</summary>

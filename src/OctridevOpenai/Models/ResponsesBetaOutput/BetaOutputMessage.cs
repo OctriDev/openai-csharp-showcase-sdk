@@ -4,7 +4,13 @@
 namespace OctridevOpenai;
 
 /// <summary>An output message from the model.</summary>
-public sealed record BetaOutputMessage : SdkModel, IBetaItem, IBetaOutputItem, IBetaItemResource, IClearable
+public sealed record BetaOutputMessage
+    : SdkModel,
+        IBetaItem,
+        IBetaOutputItem,
+        IBetaItemRequest,
+        IBetaItemResource,
+        IClearable
 {
     /// <summary>The agent that produced this item.</summary>
     [JsonPropertyName("agent")]
@@ -28,7 +34,6 @@ public sealed record BetaOutputMessage : SdkModel, IBetaItem, IBetaOutputItem, I
     [JsonPropertyName("content")]
     public required IReadOnlyList<IBetaOutputMessageContent> Content { get; init; }
 
-    /// <summary>The <c>phase</c> field.</summary>
     [JsonPropertyName("phase")]
     public BetaMessagePhase? Phase { get; init; }
 

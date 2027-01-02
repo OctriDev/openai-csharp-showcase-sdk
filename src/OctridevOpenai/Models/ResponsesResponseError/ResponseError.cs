@@ -22,7 +22,6 @@ public sealed record ResponseError : SdkModel
     [JsonPropertyName("message")]
     public required string Message { get; init; }
 
-    /// <summary>The <c>misalignment</c> field.</summary>
     [JsonPropertyName("misalignment")]
     public MisalignmentErrorDetailsResource? Misalignment { get; init; }
 }

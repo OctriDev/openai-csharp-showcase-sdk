@@ -10,13 +10,11 @@ public sealed record QuestionParamChoice : SdkModel, IQuestionParam
     [JsonPropertyName("type")]
     public string Type { get; } = "choice";
 
-    /// <summary>The <c>name</c> field.</summary>
     [JsonPropertyName("name")]
     public string? Name { get; init; }
 
-    /// <summary>The <c>instructions</c> field.</summary>
     [JsonPropertyName("instructions")]
-    public required string Instructions { get; init; }
+    public required QuestionParamChoiceInstructions Instructions { get; init; }
 
     /// <summary>Provide between 2 and 255 choices. Each choice must be unique.</summary>
     [JsonPropertyName("choices")]

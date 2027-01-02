@@ -3,7 +3,6 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The <c>realtime</c> operations of the API.</summary>
 /// <remarks>Reached through <see cref="OpenAiClient"/>, and safe to share between threads.</remarks>
 public class RealtimeClient
 {
@@ -21,8 +20,13 @@ public class RealtimeClient
     }
 
     /// <summary>
-    /// Create a new Realtime API call over WebRTC and receive the SDP answer needed to complete the peer connection.
+    /// Creates a Realtime API call over WebRTC and returns the SDP answer needed to complete the peer connection.
+    /// Provide an SDP offer in the <c>sdp</c> field and optionally include <c>session</c> configuration to apply
+    /// before creating the session.
     /// </summary>
+    /// <remarks>
+    /// Create a new Realtime API call over WebRTC and receive the SDP answer needed to complete the peer connection.
+    /// </remarks>
     /// <param name="request">The parameters of the call.</param>
     /// <param name="options">Settings for this call.</param>
     /// <param name="cancellationToken">Cancels the call.</param>
@@ -40,7 +44,7 @@ public class RealtimeClient
                 OperationId = "createRealtimeCall",
                 Body = RequestBody.Multipart(new MultipartFields
                 {
-                    { "sdp", request.Sdp },
+                    { "sdp", request.Sdp, "application/sdp" },
                     { "session", request.Session, SdkJsonContext.Default.RealtimeSessionCreateRequestGa, "application/json" },
                 }),
                 Accept = "application/sdp",
@@ -51,8 +55,13 @@ public class RealtimeClient
     }
 
     /// <summary>
-    /// Create a new Realtime API call over WebRTC and receive the SDP answer needed to complete the peer connection.
+    /// Creates a Realtime API call over WebRTC and returns the SDP answer needed to complete the peer connection.
+    /// Provide an SDP offer in the <c>sdp</c> field and optionally include <c>session</c> configuration to apply
+    /// before creating the session.
     /// </summary>
+    /// <remarks>
+    /// Create a new Realtime API call over WebRTC and receive the SDP answer needed to complete the peer connection.
+    /// </remarks>
     /// <param name="request">The parameters of the call.</param>
     /// <param name="options">Settings for this call.</param>
     /// <param name="cancellationToken">Cancels the call.</param>
@@ -77,10 +86,9 @@ public class RealtimeClient
     }
 
     /// <summary>
-    /// Accepts an incoming SIP call and configures the Realtime session that handles it. Set <c>type</c> to
-    /// <c>realtime</c> and configure session behavior through fields such as <c>model</c>, <c>audio</c>, and
-    /// <c>tools</c>; <c>output_modalities</c> supports text or audio, but not both. The caller is bridged to the
-    /// model after the session configuration is applied.
+    /// Accepts an incoming SIP call and configures the Realtime session that handles it. Use <c>call_id</c> from the
+    /// <c>realtime.call.incoming</c> webhook and provide the session configuration to apply before bridging the
+    /// caller to the model.
     /// </summary>
     /// <remarks>Accept an incoming SIP call and configure the realtime session that will handle it.</remarks>
     /// <param name="callId">
@@ -211,10 +219,13 @@ public class RealtimeClient
     /// tokens that can be passed to a client app, such as a web frontend or mobile client, which grants access to the
     /// Realtime API without leaking your main API key. You can configure a custom TTL for each client secret. You can
     /// also attach session configuration options to the client secret, which will be applied to any sessions created
-    /// using that client secret, but these can also be overridden by the client connection.
-    /// <see href="https://developers.openai.com/api/docs/guides/realtime-webrtc">Learn more about authentication with
-    /// client secrets over WebRTC</see>. Returns the created client secret and the effective session object. The
-    /// client secret is a string that looks like <c>ek_1234</c>.
+    /// using that client secret, but these can also be overridden by the client connection. To associate a safety
+    /// identifier with the client secret, send the optional <c>OpenAI-Safety-Identifier</c> header from your server.
+    /// Use a stable, privacy-preserving value of 128 characters or fewer. The Realtime API binds the identifier to
+    /// the ephemeral token, so the client doesn't need to send the header when it connects.
+    /// <see href="https://developers.openai.com/api/docs/guides/voice-webrtc?api=realtime#creating-an-ephemeral-token">Learn
+    /// more about using ephemeral tokens with WebRTC</see>. Returns the created client secret and the effective
+    /// session object. The client secret is a string that looks like <c>ek_1234</c>.
     /// </summary>
     /// <remarks>
     /// <para>Create a Realtime client secret with an associated session configuration.</para>
@@ -228,8 +239,13 @@ public class RealtimeClient
     /// created using that client secret, but these can also be overridden by the client connection.
     /// </para>
     /// <para>
-    /// <see href="https://developers.openai.com/api/docs/guides/realtime-webrtc">Learn more about authentication with
-    /// client secrets over WebRTC</see>.
+    /// To associate a safety identifier with the client secret, send the optional <c>OpenAI-Safety-Identifier</c>
+    /// header from your server. Use a stable, privacy-preserving value of 128 characters or fewer. The Realtime API
+    /// binds the identifier to the ephemeral token, so the client doesn't need to send the header when it connects.
+    /// </para>
+    /// <para>
+    /// <see href="https://developers.openai.com/api/docs/guides/voice-webrtc?api=realtime#creating-an-ephemeral-token">Learn
+    /// more about using ephemeral tokens with WebRTC</see>.
     /// </para>
     /// <para>
     /// Returns the created client secret and the effective session object. The client secret is a string that looks
@@ -260,15 +276,22 @@ public class RealtimeClient
     }
 
     /// <summary>
-    /// Creates a Realtime session and an ephemeral API key for authenticating client-side connections. Configure the
-    /// session with fields such as <c>modalities</c>, <c>instructions</c>, and <c>tools</c>; the key expires after
-    /// one minute. Use the returned <c>client_secret.value</c> in client environments instead of a standard API
-    /// token.
+    /// Creates an ephemeral API token and Realtime session configuration for authenticating browser clients.
+    /// Configure session settings such as <c>modalities</c>, <c>turn_detection</c>, and <c>tools</c>; set the session
+    /// type to <c>realtime</c> and the model to <c>gpt-realtime-2.1</c> for this legacy route. For new integrations,
+    /// use <c>POST /v1/realtime/client_secrets</c> instead.
     /// </summary>
     /// <remarks>
     /// <para>
-    /// Create an ephemeral API token for use in client-side applications with the Realtime API. Can be configured
-    /// with the same session parameters as the <c>session.update</c> client event.
+    /// For new integrations, use
+    /// <see href="https://developers.openai.com/api/docs/guides/realtime#beta-to-ga-migration">Realtime client
+    /// secrets</see> via <c>POST /v1/realtime/client_secrets</c>. Set <c>session.type</c> to <c>realtime</c> and
+    /// <c>session.model</c> to <c>gpt-realtime-2.1</c>.
+    /// </para>
+    /// <para>
+    /// This legacy route uses the older session format. Create an ephemeral API token for use in client-side
+    /// applications with the Realtime API. Can be configured with the same session parameters as the
+    /// <c>session.update</c> client event.
     /// </para>
     /// <para>
     /// It responds with a session object, plus a <c>client_secret</c> key which contains a usable ephemeral API token
@@ -301,16 +324,27 @@ public class RealtimeClient
     }
 
     /// <summary>
-    /// Create an ephemeral API token for use in client-side applications with the Realtime API specifically for
-    /// realtime transcriptions. Can be configured with the same session parameters as the
-    /// <c>transcription_session.update</c> client event. It responds with a session object, plus a
-    /// <c>client_secret</c> key which contains a usable ephemeral API token that can be used to authenticate browser
-    /// clients for the Realtime API. Returns the created Realtime transcription session object, plus an ephemeral
-    /// key.
+    /// For new integrations, use
+    /// <see href="https://developers.openai.com/api/docs/guides/realtime#beta-to-ga-migration">Realtime client
+    /// secrets</see> via <c>POST /v1/realtime/client_secrets</c>. Set <c>session.type</c> to <c>transcription</c> and
+    /// <c>session.audio.input.transcription.model</c> to <c>gpt-live-transcribe</c>. This legacy route uses the older
+    /// session format. The example uses WebSocket transcription after a committed turn. Create an ephemeral API token
+    /// for use in client-side applications with the Realtime API specifically for realtime transcriptions. Can be
+    /// configured with the same session parameters as the <c>transcription_session.update</c> client event. It
+    /// responds with a session object, plus a <c>client_secret</c> key which contains a usable ephemeral API token
+    /// that can be used to authenticate browser clients for the Realtime API. Returns the created Realtime
+    /// transcription session object, plus an ephemeral key.
     /// </summary>
     /// <remarks>
     /// <para>
-    /// Create an ephemeral API token for use in client-side applications with the Realtime API specifically for
+    /// For new integrations, use
+    /// <see href="https://developers.openai.com/api/docs/guides/realtime#beta-to-ga-migration">Realtime client
+    /// secrets</see> via <c>POST /v1/realtime/client_secrets</c>. Set <c>session.type</c> to <c>transcription</c> and
+    /// <c>session.audio.input.transcription.model</c> to <c>gpt-live-transcribe</c>.
+    /// </para>
+    /// <para>
+    /// This legacy route uses the older session format. The example uses WebSocket transcription after a committed
+    /// turn. Create an ephemeral API token for use in client-side applications with the Realtime API specifically for
     /// realtime transcriptions. Can be configured with the same session parameters as the
     /// <c>transcription_session.update</c> client event.
     /// </para>

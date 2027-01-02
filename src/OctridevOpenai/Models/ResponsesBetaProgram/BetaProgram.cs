@@ -3,7 +3,6 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The <c>BetaProgram</c> object.</summary>
 public sealed record BetaProgram : SdkModel, IBetaOutputItem, IBetaItemField, IBetaItemResource
 {
     /// <summary>The agent that produced this item.</summary>

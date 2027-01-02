@@ -3,7 +3,6 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The <c>PermissionErrorResponse</c> object.</summary>
 public sealed record PermissionErrorResponse : SdkModel
 {
     /// <summary>Details about the permission error.</summary>

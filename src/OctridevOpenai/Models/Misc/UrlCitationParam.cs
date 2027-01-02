@@ -3,7 +3,6 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The <c>UrlCitationParam</c> object.</summary>
 public sealed record UrlCitationParam : SdkModel
 {
     /// <summary>The citation type. Always <c>url_citation</c>.</summary>

@@ -3,10 +3,8 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The <c>CreateEvalResponsesRunDataSourceSamplingParams</c> object.</summary>
-public sealed record CreateEvalResponsesRunDataSourceSamplingParams : SdkModel, IClearable
+public sealed record CreateEvalResponsesRunDataSourceSamplingParams : SdkModel
 {
-    /// <summary>The <c>reasoning_effort</c> field.</summary>
     [JsonPropertyName("reasoning_effort")]
     public ReasoningEffort? ReasoningEffort { get; init; }
 
@@ -65,16 +63,4 @@ public sealed record CreateEvalResponsesRunDataSourceSamplingParams : SdkModel, 
     /// </summary>
     [JsonPropertyName("text")]
     public CreateEvalResponsesRunDataSourceSamplingParamsText? Text { get; init; }
-
-    /// <summary>
-    /// The fields to send as <c>null</c>, which clears them, such as <c>nameof(ReasoningEffort)</c>. Any other field
-    /// without a value is left out.
-    /// </summary>
-    [JsonIgnore]
-    public IReadOnlyCollection<string> Clear { get; init; } = [];
-
-    IReadOnlyList<ClearableField> IClearable.ClearableFields =>
-    [
-        new(nameof(ReasoningEffort), "reasoning_effort", ReasoningEffort),
-    ];
 }

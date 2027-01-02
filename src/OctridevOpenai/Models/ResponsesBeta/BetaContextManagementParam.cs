@@ -3,14 +3,12 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The <c>BetaContextManagementParam</c> object.</summary>
 public sealed record BetaContextManagementParam : SdkModel, IClearable
 {
     /// <summary>The context management entry type. Currently only 'compaction' is supported.</summary>
     [JsonPropertyName("type")]
     public required string Type { get; init; }
 
-    /// <summary>The <c>compact_threshold</c> field.</summary>
     [JsonPropertyName("compact_threshold")]
     public long? CompactThreshold { get; init; }
 

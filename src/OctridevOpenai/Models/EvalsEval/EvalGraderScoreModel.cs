@@ -3,7 +3,6 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The <c>EvalGraderScoreModel</c> object.</summary>
 public sealed record EvalGraderScoreModel : SdkModel, IEvalTestingCriteriaItem, ICreateEvalRequestTestingCriteriaItem
 {
     /// <summary>The object type, which is always <c>score_model</c>.</summary>

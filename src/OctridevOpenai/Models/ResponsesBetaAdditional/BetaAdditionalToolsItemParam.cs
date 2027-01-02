@@ -3,14 +3,11 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The <c>BetaAdditionalToolsItemParam</c> object.</summary>
-public sealed record BetaAdditionalToolsItemParam : SdkModel, IBetaItem, IClearable
+public sealed record BetaAdditionalToolsItemParam : SdkModel, IBetaItem, IBetaItemRequest, IClearable
 {
-    /// <summary>The <c>agent</c> field.</summary>
     [JsonPropertyName("agent")]
     public BetaAgentTagParam? Agent { get; init; }
 
-    /// <summary>The <c>id</c> field.</summary>
     [JsonPropertyName("id")]
     public string? Id { get; init; }
 
@@ -26,7 +23,7 @@ public sealed record BetaAdditionalToolsItemParam : SdkModel, IBetaItem, ICleara
 
     /// <summary>A list of additional tools made available at this item.</summary>
     [JsonPropertyName("tools")]
-    public required IReadOnlyList<IBetaTool> Tools { get; init; }
+    public required IReadOnlyList<IBetaReplayTool> Tools { get; init; }
 
     /// <summary>
     /// The fields to send as <c>null</c>, which clears them, such as <c>nameof(Agent)</c>. Any other field without a

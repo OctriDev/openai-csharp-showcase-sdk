@@ -12,16 +12,12 @@ namespace OctridevOpenai;
 [JsonConverter(typeof(UploadStatusJsonConverter))]
 public readonly record struct UploadStatus(string Value)
 {
-    /// <summary>The value <c>pending</c>.</summary>
     public static UploadStatus Pending { get; } = new("pending");
 
-    /// <summary>The value <c>completed</c>.</summary>
     public static UploadStatus Completed { get; } = new("completed");
 
-    /// <summary>The value <c>cancelled</c>.</summary>
     public static UploadStatus Cancelled { get; } = new("cancelled");
 
-    /// <summary>The value <c>expired</c>.</summary>
     public static UploadStatus Expired { get; } = new("expired");
 
     /// <summary>Converts a string to a <see cref="UploadStatus"/>.</summary>

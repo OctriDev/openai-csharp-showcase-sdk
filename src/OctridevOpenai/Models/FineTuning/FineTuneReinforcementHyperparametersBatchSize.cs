@@ -8,26 +8,22 @@ namespace OctridevOpenai;
 /// but with lower variance.
 /// </summary>
 /// <remarks>
-/// Read <see cref="SdkUnion.Value"/> with a type pattern: it is
-/// <see cref="FineTuneReinforcementHyperparametersBatchSizeAuto"/> or <c>long</c>, or a <see cref="JsonElement"/>
-/// when the API sends something else.
+/// Read <see cref="SdkUnion.Value"/> with a type pattern: it is <c>string</c> or <c>long</c>, or a
+/// <see cref="JsonElement"/> when the API sends something else.
 /// </remarks>
 [JsonConverter(typeof(FineTuneReinforcementHyperparametersBatchSizeJsonConverter))]
 public sealed class FineTuneReinforcementHyperparametersBatchSize : SdkUnion
 {
-    /// <summary>Holds a <c>FineTuneReinforcementHyperparametersBatchSizeAuto</c>.</summary>
-    public FineTuneReinforcementHyperparametersBatchSize(FineTuneReinforcementHyperparametersBatchSizeAuto value) =>
-        Value = value;
+    /// <summary>Holds a <c>string</c>.</summary>
+    public FineTuneReinforcementHyperparametersBatchSize(string value) => Value = value;
 
     /// <summary>Holds a <c>long</c>.</summary>
     public FineTuneReinforcementHyperparametersBatchSize(long value) => Value = value;
 
     internal FineTuneReinforcementHyperparametersBatchSize(JsonElement value) => Value = value;
 
-    /// <summary>Converts a <c>FineTuneReinforcementHyperparametersBatchSizeAuto</c>.</summary>
-    public static implicit operator FineTuneReinforcementHyperparametersBatchSize(
-        FineTuneReinforcementHyperparametersBatchSizeAuto value) =>
-        new(value);
+    /// <summary>Converts a <c>string</c>.</summary>
+    public static implicit operator FineTuneReinforcementHyperparametersBatchSize(string value) => new(value);
 
     /// <summary>Converts a <c>long</c>.</summary>
     public static implicit operator FineTuneReinforcementHyperparametersBatchSize(long value) => new(value);
@@ -39,7 +35,7 @@ internal sealed class FineTuneReinforcementHyperparametersBatchSizeJsonConverter
     protected override FineTuneReinforcementHyperparametersBatchSize? Read(JsonElement json) =>
         Match(json) switch
         {
-            FineTuneReinforcementHyperparametersBatchSizeAuto item1 => new(item1),
+            string item1 => new(item1),
             long item2 => new(item2),
             _ => new(UnionReader.Unknown(json)),
         };
@@ -51,11 +47,8 @@ internal sealed class FineTuneReinforcementHyperparametersBatchSizeJsonConverter
     {
         switch (value.Value)
         {
-            case FineTuneReinforcementHyperparametersBatchSizeAuto item1:
-                JsonSerializer.Serialize(
-                    writer,
-                    item1,
-                    SdkJsonContext.Default.FineTuneReinforcementHyperparametersBatchSizeAuto);
+            case string item1:
+                JsonSerializer.Serialize(writer, item1, SdkJsonContext.Default.String);
                 break;
             case long item2:
                 JsonSerializer.Serialize(writer, item2, SdkJsonContext.Default.Int64);
@@ -69,9 +62,7 @@ internal sealed class FineTuneReinforcementHyperparametersBatchSizeJsonConverter
     private static object? Match(JsonElement json) =>
         json.ValueKind switch
         {
-            JsonValueKind.String => UnionReader.FirstMatch(
-                json,
-                SdkJsonContext.Default.FineTuneReinforcementHyperparametersBatchSizeAuto),
+            JsonValueKind.String => UnionReader.FirstMatch(json, SdkJsonContext.Default.String),
             JsonValueKind.Number => UnionReader.FirstMatch(json, SdkJsonContext.Default.Int64),
             _ => null,
         };

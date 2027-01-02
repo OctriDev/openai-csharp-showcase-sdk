@@ -3,7 +3,6 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The <c>UpdateVoiceConsentRequest</c> object.</summary>
 public sealed record UpdateVoiceConsentRequest : SdkModel
 {
     /// <summary>The updated label for this consent recording.</summary>

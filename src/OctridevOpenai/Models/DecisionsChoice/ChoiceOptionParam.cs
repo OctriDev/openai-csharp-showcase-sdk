@@ -3,14 +3,12 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The <c>ChoiceOptionParam</c> object.</summary>
 public sealed record ChoiceOptionParam : SdkModel
 {
     /// <summary>Choice values are typed: a string and a boolean with the same text are distinct.</summary>
     [JsonPropertyName("value")]
     public required ChoiceValueParam Value { get; init; }
 
-    /// <summary>The <c>description</c> field.</summary>
     [JsonPropertyName("description")]
     public string? Description { get; init; }
 }

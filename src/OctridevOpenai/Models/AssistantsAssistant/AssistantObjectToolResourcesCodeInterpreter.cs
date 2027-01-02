@@ -3,7 +3,6 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The <c>AssistantObjectToolResourcesCodeInterpreter</c> object.</summary>
 public sealed record AssistantObjectToolResourcesCodeInterpreter : SdkModel
 {
     /// <summary>

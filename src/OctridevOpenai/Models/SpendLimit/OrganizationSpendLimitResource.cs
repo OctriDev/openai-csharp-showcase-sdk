@@ -28,4 +28,8 @@ public sealed record OrganizationSpendLimitResource : SdkModel
     /// <summary>The current enforcement state of the hard spend limit.</summary>
     [JsonPropertyName("enforcement")]
     public required SpendLimitEnforcement Enforcement { get; init; }
+
+    /// <summary>Email notifications sent when the hard spend limit is reached.</summary>
+    [JsonPropertyName("notification_channel")]
+    public required EmailNotificationChannel NotificationChannel { get; init; }
 }

@@ -3,15 +3,40 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The <c>ListModelsResponse</c> object.</summary>
 public sealed record ListModelsResponse : SdkModel
 {
+    /// <summary>Creates the object from the fields its initializer sets.</summary>
+    public ListModelsResponse()
+    {
+    }
+
+    [JsonConstructor]
+    [System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
+    internal ListModelsResponse(string? firstId, string? lastId)
+    {
+        FirstId = firstId;
+        LastId = lastId;
+        Data = null!;
+    }
+
     /// <summary>Always <c>list</c>.</summary>
     [JsonPropertyName("object")]
     [JsonRequired]
     public string Object { get; init; } = "list";
 
-    /// <summary>The <c>data</c> field.</summary>
     [JsonPropertyName("data")]
+    [JsonRequired]
     public required IReadOnlyList<Model> Data { get; init; }
+
+    [JsonPropertyName("first_id")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.Never)]
+    public required string? FirstId { get; init; }
+
+    [JsonPropertyName("last_id")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.Never)]
+    public required string? LastId { get; init; }
+
+    [JsonPropertyName("has_more")]
+    [JsonRequired]
+    public required bool HasMore { get; init; }
 }

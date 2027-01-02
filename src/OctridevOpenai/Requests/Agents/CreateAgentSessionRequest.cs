@@ -6,9 +6,36 @@ namespace OctridevOpenai;
 /// <summary>The parameters of <see cref="AgentsClient.CreateSessionAsync"/>.</summary>
 public sealed record CreateAgentSessionRequest : IClearable
 {
+    /// <summary>
+    /// An execution environment or template for this session. Omit to use the agent's default environment. When
+    /// overriding that default inline with the same type, omitted or null fields keep their saved values. Each
+    /// supplied value replaces the whole field. Supply at most one of <c>environment</c> and
+    /// <c>agent.default_environment</c>.
+    /// </summary>
+    [JsonPropertyName("environment")]
+    public IEnvironmentParam? Environment { get; init; }
+
+    /// <summary>
+    /// Initial events may contain a set_outcome command, a message, or both in that order. Supply a message in either
+    /// input or events, never both.
+    /// </summary>
+    [JsonPropertyName("events")]
+    public IReadOnlyList<ISessionInputParam>? Events { get; init; }
+
+    /// <summary>
+    /// Inactivity timeout. Send null to disable expiration. If session expiration is unavailable, omit this field.
+    /// Even null is rejected.
+    /// </summary>
+    [JsonPropertyName("expires_after")]
+    public SessionExpirationParam? ExpiresAfter { get; init; }
+
+    /// <summary>Action review mode. Omit to use none.</summary>
+    [JsonPropertyName("review")]
+    public SessionReviewParam? Review { get; init; }
+
     /// <summary>Optional spending limit in USD cents. Omission or null creates an unlimited session.</summary>
     [JsonPropertyName("spend_control")]
-    public SessionSpendControlParam? SpendControl { get; init; }
+    public SessionBudgetControlParams? SpendControl { get; init; }
 
     /// <summary>
     /// Up to 16 string key-value pairs, with keys up to 64 and values up to 512 characters. Omission or null defaults
@@ -18,19 +45,18 @@ public sealed record CreateAgentSessionRequest : IClearable
     public IReadOnlyDictionary<string, string>? Metadata { get; init; }
 
     /// <summary>
-    /// Agent configuration. With <c>agent_id</c>, supplied fields override the saved agent for this session. Without
-    /// <c>agent_id</c>, <c>model</c> is required.
+    /// Pass an inline agent with a model, overrides alongside <c>agent_id</c>, or an edited agent returned by GET.
+    /// Changes apply only to this session.
     /// </summary>
     [JsonPropertyName("agent")]
-    public SessionAgentConfigParam? Agent { get; init; }
+    public BetaSessionAgentParam? Agent { get; init; }
 
-    /// <summary>The ID of a saved reusable agent. Omit <c>agent</c> to use its configuration unchanged.</summary>
+    /// <summary>
+    /// The ID of an agent saved in your project or published by OpenAI. Omit <c>agent</c> to use its settings
+    /// unchanged.
+    /// </summary>
     [JsonPropertyName("agent_id")]
     public string? AgentId { get; init; }
-
-    /// <summary>An inline execution environment or a reference to an environment template.</summary>
-    [JsonPropertyName("environment")]
-    public required IEnvironmentParam Environment { get; init; }
 
     /// <summary>The IDs of vaults made available to the session.</summary>
     [JsonPropertyName("vault_ids")]
@@ -44,24 +70,39 @@ public sealed record CreateAgentSessionRequest : IClearable
     [JsonPropertyName("input")]
     public CreateSessionInputParam? Input { get; init; }
 
+    /// <summary>Cyber access program for all turns in this session. Omit to use the model default.</summary>
+    [JsonPropertyName("access_programs")]
+    public AccessProgramsParam2? AccessPrograms { get; init; }
+
+    /// <summary>Default prompt cache lifetime for turns in this session. Omit to use the model default.</summary>
+    [JsonPropertyName("prompt_cache_options")]
+    public PromptCacheOptionsParam2? PromptCacheOptions { get; init; }
+
     /// <summary>Whether to stream session events as server-sent events. Defaults to <c>false</c>.</summary>
     [JsonPropertyName("stream")]
     [JsonInclude]
     internal bool? Stream { get; init; }
 
+    /// <summary>Options for the event stream. Only allowed when <c>stream</c> is <c>true</c>.</summary>
+    [JsonPropertyName("stream_options")]
+    public SessionStreamOptionsParam? StreamOptions { get; init; }
+
     /// <summary>
-    /// The fields to send as <c>null</c>, which clears them, such as <c>nameof(SpendControl)</c>. Any other field
-    /// without a value is left out.
+    /// The fields to send as <c>null</c>, which clears them, such as <c>nameof(Events)</c>. Any other field without a
+    /// value is left out.
     /// </summary>
     [JsonIgnore]
     public IReadOnlyCollection<string> Clear { get; init; } = [];
 
     IReadOnlyList<ClearableField> IClearable.ClearableFields =>
     [
+        new(nameof(Events), "events", Events),
+        new(nameof(ExpiresAfter), "expires_after", ExpiresAfter),
         new(nameof(SpendControl), "spend_control", SpendControl),
         new(nameof(Metadata), "metadata", Metadata),
         new(nameof(VaultIds), "vault_ids", VaultIds),
         new(nameof(Input), "input", Input),
+        new(nameof(PromptCacheOptions), "prompt_cache_options", PromptCacheOptions),
     ];
 
     [JsonInclude]
@@ -71,6 +112,7 @@ public sealed record CreateAgentSessionRequest : IClearable
 
     internal void Validate()
     {
+        Require.Items("events", Events, minimum: 0, maximum: 16384);
         Require.Length("agent_id", AgentId, minimum: 0, maximum: 64);
         Require.Items("vault_ids", VaultIds, minimum: 0, maximum: 16384);
     }

@@ -3,7 +3,6 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The <c>BetaLocalEnvironmentParam</c> object.</summary>
 public sealed record BetaLocalEnvironmentParam
     : SdkModel,
         IBetaFunctionShellToolParamEnvironment,

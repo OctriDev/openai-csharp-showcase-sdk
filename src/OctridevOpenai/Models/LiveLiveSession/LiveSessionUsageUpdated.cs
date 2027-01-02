@@ -4,8 +4,8 @@
 namespace OctridevOpenai;
 
 /// <summary>
-/// Reports cumulative Live audio usage and, when available, the most recent context-window usage. Delegated
-/// Responses token usage is reported separately in response.event events.
+/// Reports cumulative Live usage and, when available, the most recent context-window usage. Delegated Responses
+/// token usage is reported separately in response.event events.
 /// </summary>
 public sealed record LiveSessionUsageUpdated : SdkModel, ILiveServerEvent2, ILiveSidebandServerEvent
 {
@@ -22,7 +22,7 @@ public sealed record LiveSessionUsageUpdated : SdkModel, ILiveServerEvent2, ILiv
     [JsonRequired]
     public string Type { get; init; } = "session.usage.updated";
 
-    /// <summary>The cumulative Live audio usage so far.</summary>
+    /// <summary>The cumulative Live usage so far.</summary>
     [JsonPropertyName("usage")]
     public required LiveSessionUsage Usage { get; init; }
 

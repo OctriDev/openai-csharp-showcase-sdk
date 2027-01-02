@@ -20,7 +20,7 @@ public sealed record RealtimeConversationItemMessageSystem : SdkModel, IRealtime
     /// Identifier for the API object being returned - always <c>realtime.item</c>. Optional when creating a new item.
     /// </summary>
     [JsonPropertyName("object")]
-    public RealtimeConversationItemMessageSystemObject? Object { get; init; }
+    public string? Object { get; init; }
 
     /// <summary>The type of the item. Always <c>message</c>.</summary>
     [JsonPropertyName("type")]

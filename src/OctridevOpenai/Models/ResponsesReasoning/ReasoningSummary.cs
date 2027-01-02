@@ -8,10 +8,7 @@ namespace OctridevOpenai;
 /// A summary of the reasoning performed by the model. This can be useful for debugging and understanding the
 /// model's reasoning process. One of <c>auto</c>, <c>concise</c>, or <c>detailed</c>.
 /// </para>
-/// <para>
-/// <c>concise</c> is supported for <c>computer-use-preview</c> models and all reasoning models after
-/// <c>gpt-5</c>.
-/// </para>
+/// <para>Summary formats vary by model. Use <c>auto</c> to select the most detailed supported summary.</para>
 /// </summary>
 /// <remarks>
 /// The API may add values, so any string converts to this type and a value this version does not name is kept as
@@ -21,13 +18,10 @@ namespace OctridevOpenai;
 [JsonConverter(typeof(ReasoningSummaryJsonConverter))]
 public readonly record struct ReasoningSummary(string Value)
 {
-    /// <summary>The value <c>auto</c>.</summary>
     public static ReasoningSummary Auto { get; } = new("auto");
 
-    /// <summary>The value <c>concise</c>.</summary>
     public static ReasoningSummary Concise { get; } = new("concise");
 
-    /// <summary>The value <c>detailed</c>.</summary>
     public static ReasoningSummary Detailed { get; } = new("detailed");
 
     /// <summary>Converts a string to a <see cref="ReasoningSummary"/>.</summary>

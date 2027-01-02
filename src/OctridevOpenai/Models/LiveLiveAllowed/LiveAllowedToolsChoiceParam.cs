@@ -3,7 +3,6 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The <c>LiveAllowedToolsChoiceParam</c> object.</summary>
 public sealed record LiveAllowedToolsChoiceParam : SdkModel, IClearable
 {
     /// <summary>The tool choice type. Always <c>allowed_tools</c>.</summary>
@@ -14,7 +13,6 @@ public sealed record LiveAllowedToolsChoiceParam : SdkModel, IClearable
     [JsonPropertyName("tools")]
     public required IReadOnlyList<ILiveAllowedToolsChoiceParamToolsItem> Tools { get; init; }
 
-    /// <summary>The <c>mode</c> field.</summary>
     [JsonPropertyName("mode")]
     public LiveToolChoiceValueEnum? Mode { get; init; }
 

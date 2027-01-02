@@ -3,7 +3,6 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The <c>invites</c> operations of the API.</summary>
 /// <remarks>Reached through <see cref="OpenAiClient"/>, and safe to share between threads.</remarks>
 public class InvitesClient
 {
@@ -21,9 +20,8 @@ public class InvitesClient
     }
 
     /// <summary>
-    /// Lists organization invites and their status, role, and project access details. Use <c>limit</c> to control the
-    /// number of results and <c>after</c> to continue from an invite ID. The response includes <c>has_more</c> and
-    /// cursor IDs to help you paginate.
+    /// Lists invites in the organization. Use <c>after</c> to continue from an invite cursor and <c>limit</c> to
+    /// control the number of invites returned per request; archived invite status is represented in the results.
     /// </summary>
     /// <remarks>Returns a list of invites in the organization.</remarks>
     /// <param name="request">The parameters of the call.</param>
@@ -49,9 +47,8 @@ public class InvitesClient
     }
 
     /// <summary>
-    /// Lists organization invites and their status, role, and project access details. Use <c>limit</c> to control the
-    /// number of results and <c>after</c> to continue from an invite ID. The response includes <c>has_more</c> and
-    /// cursor IDs to help you paginate.
+    /// Lists invites in the organization. Use <c>after</c> to continue from an invite cursor and <c>limit</c> to
+    /// control the number of invites returned per request; archived invite status is represented in the results.
     /// </summary>
     /// <remarks>
     /// Follows every page, asking for the next one only when the items before it were read. Stop reading to stop
@@ -69,9 +66,8 @@ public class InvitesClient
         Paginator.ItemsAsync(ListPagesAsync(request, options, cancellationToken), cancellationToken);
 
     /// <summary>
-    /// Lists organization invites and their status, role, and project access details. Use <c>limit</c> to control the
-    /// number of results and <c>after</c> to continue from an invite ID. The response includes <c>has_more</c> and
-    /// cursor IDs to help you paginate.
+    /// Lists invites in the organization. Use <c>after</c> to continue from an invite cursor and <c>limit</c> to
+    /// control the number of invites returned per request; archived invite status is represented in the results.
     /// </summary>
     /// <remarks>
     /// Follows every page, asking for the next one only when the one before it was read. Stop reading to stop asking.
@@ -99,8 +95,23 @@ public class InvitesClient
 
     /// <summary>
     /// Create an invite for a user to the organization. The invite must be accepted by the user before they have
-    /// access to the organization.
+    /// access to the organization. Admin API keys currently cannot create invites with <c>role=owner</c>, even if the
+    /// key has all permissions and was created by an organization owner. To invite an organization owner, use the
+    /// <see href="https://platform.openai.com/settings/organization/team">Members page</see> while signed in as an
+    /// organization owner.
     /// </summary>
+    /// <remarks>
+    /// <para>
+    /// Create an invite for a user to the organization. The invite must be accepted by the user before they have
+    /// access to the organization.
+    /// </para>
+    /// <para>
+    /// Admin API keys currently cannot create invites with <c>role=owner</c>, even if the key has all permissions and
+    /// was created by an organization owner. To invite an organization owner, use the
+    /// <see href="https://platform.openai.com/settings/organization/team">Members page</see> while signed in as an
+    /// organization owner.
+    /// </para>
+    /// </remarks>
     /// <param name="request">The parameters of the call.</param>
     /// <param name="options">Settings for this call.</param>
     /// <param name="cancellationToken">Cancels the call.</param>
@@ -130,8 +141,8 @@ public class InvitesClient
     }
 
     /// <summary>
-    /// Retrieves an organization invite by its identifier. Use <c>invite_id</c> to select the invite whose email
-    /// address, role, status, and project access you need to inspect.
+    /// Retrieves an invite from the organization. Use <c>invite_id</c> to identify the invite whose recipient,
+    /// status, role, and project access details you need.
     /// </summary>
     /// <remarks>Retrieves an invite.</remarks>
     /// <param name="inviteId">The ID of the invite to retrieve.</param>

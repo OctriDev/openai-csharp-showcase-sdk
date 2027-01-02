@@ -4,29 +4,16 @@
 namespace OctridevOpenai;
 
 /// <summary>
-/// <para>Text, image, or file inputs to the model, used to generate a response.</para>
-/// <para>Learn more:</para>
-/// <list type="bullet">
-/// <item><description>
-/// <see href="https://developers.openai.com/api/docs/guides/text">Text inputs and outputs</see>
-/// </description></item>
-/// <item><description>
-/// <see href="https://developers.openai.com/api/docs/guides/images-vision">Image inputs</see>
-/// </description></item>
-/// <item><description>
-/// <see href="https://developers.openai.com/api/docs/guides/file-inputs">File inputs</see>
-/// </description></item>
-/// <item><description>
-/// <see href="https://developers.openai.com/api/docs/guides/conversation-state">Conversation state</see>
-/// </description></item>
-/// <item><description>
-/// <see href="https://developers.openai.com/api/docs/guides/function-calling">Function calling</see>
-/// </description></item>
-/// </list>
+/// Text, image, file, audio, or video inputs used to generate a response. You can include audio in user messages
+/// and in function and custom tool outputs. For each <c>input_audio</c> part, supply exactly one of
+/// <c>audio_url</c> (a base64 data URL) or <c>file_id</c> (an uploaded audio file). Remote audio URLs are not
+/// supported. For video, set the same <c>execution</c> on <c>video_read</c> and each new
+/// <c>input_video_reference</c>. Use <c>file_id</c> for server execution or <c>video_id</c> for client execution.
 /// </summary>
 /// <remarks>
-/// Read <see cref="SdkUnion.Value"/> with a type pattern: it is <c>string</c> or
-/// <c>IReadOnlyList&lt;InputItem&gt;</c>, or a <see cref="JsonElement"/> when the API sends something else.
+/// Read <see cref="SdkUnion.Value"/> with a type pattern: it is <c>string</c>,
+/// <c>IReadOnlyList&lt;InputItem&gt;</c>, or <c>IReadOnlyList&lt;ResponsesAudioInputItem&gt;</c>, or a
+/// <see cref="JsonElement"/> when the API sends something else.
 /// </remarks>
 [JsonConverter(typeof(InputParamJsonConverter))]
 public sealed class InputParam : SdkUnion
@@ -36,6 +23,9 @@ public sealed class InputParam : SdkUnion
 
     /// <summary>Holds a <c>IReadOnlyList&lt;InputItem&gt;</c>.</summary>
     public InputParam(IReadOnlyList<InputItem> value) => Value = value;
+
+    /// <summary>Holds a <c>IReadOnlyList&lt;ResponsesAudioInputItem&gt;</c>.</summary>
+    public InputParam(IReadOnlyList<ResponsesAudioInputItem> value) => Value = value;
 
     internal InputParam(JsonElement value) => Value = value;
 
@@ -47,6 +37,12 @@ public sealed class InputParam : SdkUnion
 
     /// <summary>Converts a <c>List&lt;InputItem&gt;</c>.</summary>
     public static implicit operator InputParam(List<InputItem> value) => new(value);
+
+    /// <summary>Converts a <c>ResponsesAudioInputItem[]</c>.</summary>
+    public static implicit operator InputParam(ResponsesAudioInputItem[] value) => new(value);
+
+    /// <summary>Converts a <c>List&lt;ResponsesAudioInputItem&gt;</c>.</summary>
+    public static implicit operator InputParam(List<ResponsesAudioInputItem> value) => new(value);
 }
 
 internal sealed class InputParamJsonConverter : UnionJsonConverter<InputParam>
@@ -56,6 +52,7 @@ internal sealed class InputParamJsonConverter : UnionJsonConverter<InputParam>
         {
             string item1 => new(item1),
             IReadOnlyList<InputItem> item2 => new(item2),
+            IReadOnlyList<ResponsesAudioInputItem> item3 => new(item3),
             _ => new(UnionReader.Unknown(json)),
         };
 
@@ -69,6 +66,9 @@ internal sealed class InputParamJsonConverter : UnionJsonConverter<InputParam>
             case IReadOnlyList<InputItem> item2:
                 JsonSerializer.Serialize(writer, item2, SdkJsonContext.Default.IReadOnlyListInputItem);
                 break;
+            case IReadOnlyList<ResponsesAudioInputItem> item3:
+                JsonSerializer.Serialize(writer, item3, SdkJsonContext.Default.IReadOnlyListResponsesAudioInputItem);
+                break;
             case JsonElement unknown:
                 unknown.WriteTo(writer);
                 break;
@@ -79,7 +79,10 @@ internal sealed class InputParamJsonConverter : UnionJsonConverter<InputParam>
         json.ValueKind switch
         {
             JsonValueKind.String => UnionReader.FirstMatch(json, SdkJsonContext.Default.String),
-            JsonValueKind.Array => UnionReader.FirstMatch(json, SdkJsonContext.Default.IReadOnlyListInputItem),
+            JsonValueKind.Array => UnionReader.FirstMatch(
+                json,
+                SdkJsonContext.Default.IReadOnlyListInputItem,
+                SdkJsonContext.Default.IReadOnlyListResponsesAudioInputItem),
             _ => null,
         };
 }

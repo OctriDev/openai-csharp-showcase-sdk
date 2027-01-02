@@ -10,15 +10,12 @@ public sealed record QuestionParamScore : SdkModel, IQuestionParam
     [JsonPropertyName("type")]
     public string Type { get; } = "score";
 
-    /// <summary>The <c>name</c> field.</summary>
     [JsonPropertyName("name")]
     public string? Name { get; init; }
 
-    /// <summary>The <c>instructions</c> field.</summary>
     [JsonPropertyName("instructions")]
-    public required string Instructions { get; init; }
+    public required QuestionParamScoreInstructions Instructions { get; init; }
 
-    /// <summary>The <c>levels</c> field.</summary>
     [JsonPropertyName("levels")]
     public required IReadOnlyList<ScoreLevelParam> Levels { get; init; }
 }

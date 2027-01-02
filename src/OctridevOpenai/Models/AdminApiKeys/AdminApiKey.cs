@@ -45,16 +45,13 @@ public sealed record AdminApiKey : SdkModel
     [JsonRequired]
     public required long CreatedAt { get; init; }
 
-    /// <summary>The <c>expires_at</c> field.</summary>
     [JsonPropertyName("expires_at")]
     [JsonIgnore(Condition = JsonIgnoreCondition.Never)]
     public required long? ExpiresAt { get; init; }
 
-    /// <summary>The <c>last_used_at</c> field.</summary>
     [JsonPropertyName("last_used_at")]
     public long? LastUsedAt { get; init; }
 
-    /// <summary>The <c>owner</c> field.</summary>
     [JsonPropertyName("owner")]
     [JsonRequired]
     public required AdminApiKeyOwner Owner { get; init; }

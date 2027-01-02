@@ -34,7 +34,6 @@ public sealed record VectorStoreFileBatchObject : SdkModel
     [JsonPropertyName("status")]
     public required VectorStoreFileBatchObjectStatus Status { get; init; }
 
-    /// <summary>The <c>file_counts</c> field.</summary>
     [JsonPropertyName("file_counts")]
     public required VectorStoreFileBatchObjectFileCounts FileCounts { get; init; }
 }

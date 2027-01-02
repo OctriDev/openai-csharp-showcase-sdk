@@ -12,10 +12,8 @@ namespace OctridevOpenai;
 [JsonConverter(typeof(SafetyCaseNoticeTypeJsonConverter))]
 public readonly record struct SafetyCaseNoticeType(string Value)
 {
-    /// <summary>The value <c>warning</c>.</summary>
     public static SafetyCaseNoticeType Warning { get; } = new("warning");
 
-    /// <summary>The value <c>deactivation</c>.</summary>
     public static SafetyCaseNoticeType Deactivation { get; } = new("deactivation");
 
     /// <summary>Converts a string to a <see cref="SafetyCaseNoticeType"/>.</summary>

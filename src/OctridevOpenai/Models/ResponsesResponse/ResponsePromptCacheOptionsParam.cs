@@ -8,19 +8,19 @@ namespace OctridevOpenai;
 /// chooses one implicit cache breakpoint. You can add explicit breakpoints to content blocks with
 /// <c>prompt_cache_breakpoint</c>. Each request can write up to four breakpoints. For cache matching, OpenAI
 /// considers up to the latest 80 breakpoints in the conversation, without a content-block lookback limit. Set
-/// <c>mode</c> to <c>explicit</c> to disable the implicit breakpoint. The <c>ttl</c> defaults to <c>30m</c>,
-/// which is currently the only supported value. See the
+/// <c>mode</c> to <c>explicit</c> to disable the implicit breakpoint. The <c>ttl</c> defaults to <c>30m</c>.
+/// Supported lifetimes depend on the API. See the
 /// <see href="https://developers.openai.com/api/docs/guides/prompt-caching">prompt caching guide</see> for
 /// current details.
 /// </summary>
 public sealed record ResponsePromptCacheOptionsParam : SdkModel, IClearable
 {
     /// <summary>
-    /// The minimum lifetime applied to every implicit and explicit cache breakpoint written by the request. Defaults
-    /// to <c>30m</c>, which is currently the only supported value. The backend may retain cache entries for longer.
+    /// The minimum lifetime applied to every implicit and explicit cache breakpoint written by the request. Supported
+    /// values are <c>30m</c> (the default) and <c>12h</c>. The backend may retain cache entries for longer.
     /// </summary>
     [JsonPropertyName("ttl")]
-    public PromptCacheTtlEnum? Ttl { get; init; }
+    public ResponsePromptCacheOptionsParamTtl? Ttl { get; init; }
 
     /// <summary>
     /// Controls whether OpenAI automatically creates an implicit cache breakpoint. Defaults to <c>implicit</c>. With
@@ -39,7 +39,6 @@ public sealed record ResponsePromptCacheOptionsParam : SdkModel, IClearable
     [JsonPropertyName("prewarm")]
     public bool? Prewarm { get; init; }
 
-    /// <summary>The <c>comparison_response_id</c> field.</summary>
     [JsonPropertyName("comparison_response_id")]
     public string? ComparisonResponseId { get; init; }
 

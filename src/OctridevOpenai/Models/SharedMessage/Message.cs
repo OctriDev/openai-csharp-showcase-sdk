@@ -33,7 +33,6 @@ public sealed record Message : SdkModel, IConversationItem, IItemField
     [JsonPropertyName("content")]
     public required IReadOnlyList<IMessageContentItem> Content { get; init; }
 
-    /// <summary>The <c>phase</c> field.</summary>
     [JsonPropertyName("phase")]
     public MessagePhase2? Phase { get; init; }
 }

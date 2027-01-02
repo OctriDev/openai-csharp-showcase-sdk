@@ -3,10 +3,8 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The <c>BetaProgramItemParam</c> object.</summary>
 public sealed record BetaProgramItemParam : SdkModel, IClearable
 {
-    /// <summary>The <c>agent</c> field.</summary>
     [JsonPropertyName("agent")]
     public BetaAgentTagParam? Agent { get; init; }
 

@@ -12,19 +12,14 @@ namespace OctridevOpenai;
 [JsonConverter(typeof(ServiceTierEnumJsonConverter))]
 public readonly record struct ServiceTierEnum(string Value)
 {
-    /// <summary>The value <c>auto</c>.</summary>
     public static ServiceTierEnum Auto { get; } = new("auto");
 
-    /// <summary>The value <c>default</c>.</summary>
     public static ServiceTierEnum Default { get; } = new("default");
 
-    /// <summary>The value <c>fast</c>.</summary>
     public static ServiceTierEnum Fast { get; } = new("fast");
 
-    /// <summary>The value <c>flex</c>.</summary>
     public static ServiceTierEnum Flex { get; } = new("flex");
 
-    /// <summary>The value <c>priority</c>.</summary>
     public static ServiceTierEnum Priority { get; } = new("priority");
 
     /// <summary>Converts a string to a <see cref="ServiceTierEnum"/>.</summary>

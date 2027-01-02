@@ -12,10 +12,8 @@ namespace OctridevOpenai;
 [JsonConverter(typeof(CreateImageRequestModerationJsonConverter))]
 public readonly record struct CreateImageRequestModeration(string Value)
 {
-    /// <summary>The value <c>low</c>.</summary>
     public static CreateImageRequestModeration Low { get; } = new("low");
 
-    /// <summary>The value <c>auto</c>.</summary>
     public static CreateImageRequestModeration Auto { get; } = new("auto");
 
     /// <summary>Converts a string to a <see cref="CreateImageRequestModeration"/>.</summary>

@@ -6,6 +6,9 @@ namespace OctridevOpenai;
 /// <summary>The reasoning configuration applied by this update.</summary>
 public sealed record BetaResponseConfigurationUpdateReasoning : SdkModel
 {
+    [JsonPropertyName("experimental")]
+    public BetaExperimentalReasoning? Experimental { get; init; }
+
     /// <summary>
     /// The reasoning effort used for subsequent responses until another configuration update replaces it.
     /// </summary>

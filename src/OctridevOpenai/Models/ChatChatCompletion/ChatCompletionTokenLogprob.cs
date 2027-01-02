@@ -3,7 +3,6 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The <c>ChatCompletionTokenLogprob</c> object.</summary>
 public sealed record ChatCompletionTokenLogprob : SdkModel
 {
     /// <summary>Creates the object from the fields its initializer sets.</summary>

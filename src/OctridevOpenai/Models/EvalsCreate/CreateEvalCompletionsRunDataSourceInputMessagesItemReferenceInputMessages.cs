@@ -3,9 +3,6 @@
 
 namespace OctridevOpenai;
 
-/// <summary>
-/// The <c>CreateEvalCompletionsRunDataSourceInputMessagesItemReferenceInputMessages</c> object.
-/// </summary>
 public sealed record CreateEvalCompletionsRunDataSourceInputMessagesItemReferenceInputMessages
     : SdkModel,
         ICreateEvalCompletionsRunDataSourceInputMessages

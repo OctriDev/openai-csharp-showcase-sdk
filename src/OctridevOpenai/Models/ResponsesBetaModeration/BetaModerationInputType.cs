@@ -12,10 +12,8 @@ namespace OctridevOpenai;
 [JsonConverter(typeof(BetaModerationInputTypeJsonConverter))]
 public readonly record struct BetaModerationInputType(string Value)
 {
-    /// <summary>The value <c>text</c>.</summary>
     public static BetaModerationInputType Text { get; } = new("text");
 
-    /// <summary>The value <c>image</c>.</summary>
     public static BetaModerationInputType Image { get; } = new("image");
 
     /// <summary>Converts a string to a <see cref="BetaModerationInputType"/>.</summary>

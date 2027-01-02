@@ -3,7 +3,6 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The <c>ExternalStorageResponse</c> object.</summary>
 public sealed record ExternalStorageResponse : SdkModel
 {
     /// <summary>Always <c>organization.external_storage</c>.</summary>
@@ -11,27 +10,21 @@ public sealed record ExternalStorageResponse : SdkModel
     [JsonRequired]
     public string Object { get; init; } = "organization.external_storage";
 
-    /// <summary>The <c>id</c> field.</summary>
     [JsonPropertyName("id")]
     public required string Id { get; init; }
 
-    /// <summary>The <c>project_id</c> field.</summary>
     [JsonPropertyName("project_id")]
     public required string ProjectId { get; init; }
 
-    /// <summary>The <c>provider</c> field.</summary>
     [JsonPropertyName("provider")]
     public required IExternalStorageResponseProvider Provider { get; init; }
 
-    /// <summary>The <c>geography</c> field.</summary>
     [JsonPropertyName("geography")]
     public required string Geography { get; init; }
 
-    /// <summary>The <c>status</c> field.</summary>
     [JsonPropertyName("status")]
     public required ExternalStorageStatus Status { get; init; }
 
-    /// <summary>The <c>created_at</c> field.</summary>
     [JsonPropertyName("created_at")]
     public required long CreatedAt { get; init; }
 }

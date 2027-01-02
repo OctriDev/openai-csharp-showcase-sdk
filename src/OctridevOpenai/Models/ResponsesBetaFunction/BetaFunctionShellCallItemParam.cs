@@ -4,13 +4,11 @@
 namespace OctridevOpenai;
 
 /// <summary>A tool representing a request to execute one or more shell commands.</summary>
-public sealed record BetaFunctionShellCallItemParam : SdkModel, IBetaItem, IClearable
+public sealed record BetaFunctionShellCallItemParam : SdkModel, IBetaItem, IBetaItemRequest, IClearable
 {
-    /// <summary>The <c>agent</c> field.</summary>
     [JsonPropertyName("agent")]
     public BetaAgentTagParam? Agent { get; init; }
 
-    /// <summary>The <c>id</c> field.</summary>
     [JsonPropertyName("id")]
     public string? Id { get; init; }
 
@@ -18,7 +16,6 @@ public sealed record BetaFunctionShellCallItemParam : SdkModel, IBetaItem, IClea
     [JsonPropertyName("call_id")]
     public required string CallId { get; init; }
 
-    /// <summary>The <c>caller</c> field.</summary>
     [JsonPropertyName("caller")]
     public IBetaToolCallCallerParam? Caller { get; init; }
 
@@ -31,7 +28,6 @@ public sealed record BetaFunctionShellCallItemParam : SdkModel, IBetaItem, IClea
     [JsonPropertyName("action")]
     public required BetaFunctionShellActionParam Action { get; init; }
 
-    /// <summary>The <c>status</c> field.</summary>
     [JsonPropertyName("status")]
     public BetaFunctionShellCallItemStatus? Status { get; init; }
 

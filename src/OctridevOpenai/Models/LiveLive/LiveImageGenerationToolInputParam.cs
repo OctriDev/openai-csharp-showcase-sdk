@@ -3,9 +3,10 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The <c>LiveImageGenerationToolInputParam</c> object.</summary>
 public sealed record LiveImageGenerationToolInputParam
     : SdkModel,
+        ILiveResponsesDelegationSettingsInputParamToolsItemRequest,
+        ILiveResponsesDelegationSettingsUpdateInputParamToolsItemRequest,
         ILiveResponsesDelegationSettingsInputParamToolsItem,
         ILiveResponsesDelegationSettingsUpdateInputParamToolsItem
 {

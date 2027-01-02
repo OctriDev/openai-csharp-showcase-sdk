@@ -3,14 +3,11 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The <c>EvalJsonlFileContentSourceContent</c> object.</summary>
 public sealed record EvalJsonlFileContentSourceContent : SdkModel
 {
-    /// <summary>The <c>item</c> field.</summary>
     [JsonPropertyName("item")]
     public required IReadOnlyDictionary<string, JsonNode?> Item { get; init; }
 
-    /// <summary>The <c>sample</c> field.</summary>
     [JsonPropertyName("sample")]
     public IReadOnlyDictionary<string, JsonNode?>? Sample { get; init; }
 }

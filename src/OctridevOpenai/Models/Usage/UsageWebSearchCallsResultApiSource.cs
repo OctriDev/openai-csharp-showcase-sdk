@@ -12,10 +12,8 @@ namespace OctridevOpenai;
 [JsonConverter(typeof(UsageWebSearchCallsResultApiSourceJsonConverter))]
 public readonly record struct UsageWebSearchCallsResultApiSource(string Value)
 {
-    /// <summary>The value <c>agents_api</c>.</summary>
     public static UsageWebSearchCallsResultApiSource AgentsApi { get; } = new("agents_api");
 
-    /// <summary>The value <c>unlabeled</c>.</summary>
     public static UsageWebSearchCallsResultApiSource Unlabeled { get; } = new("unlabeled");
 
     /// <summary>Converts a string to a <see cref="UsageWebSearchCallsResultApiSource"/>.</summary>

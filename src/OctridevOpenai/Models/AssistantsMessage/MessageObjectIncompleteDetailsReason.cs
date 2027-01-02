@@ -12,19 +12,14 @@ namespace OctridevOpenai;
 [JsonConverter(typeof(MessageObjectIncompleteDetailsReasonJsonConverter))]
 public readonly record struct MessageObjectIncompleteDetailsReason(string Value)
 {
-    /// <summary>The value <c>content_filter</c>.</summary>
     public static MessageObjectIncompleteDetailsReason ContentFilter { get; } = new("content_filter");
 
-    /// <summary>The value <c>max_tokens</c>.</summary>
     public static MessageObjectIncompleteDetailsReason MaxTokens { get; } = new("max_tokens");
 
-    /// <summary>The value <c>run_cancelled</c>.</summary>
     public static MessageObjectIncompleteDetailsReason RunCancelled { get; } = new("run_cancelled");
 
-    /// <summary>The value <c>run_expired</c>.</summary>
     public static MessageObjectIncompleteDetailsReason RunExpired { get; } = new("run_expired");
 
-    /// <summary>The value <c>run_failed</c>.</summary>
     public static MessageObjectIncompleteDetailsReason RunFailed { get; } = new("run_failed");
 
     /// <summary>Converts a string to a <see cref="MessageObjectIncompleteDetailsReason"/>.</summary>

@@ -3,12 +3,11 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The <c>RunStepDetailsToolCallsFileSearchResultObjectContent</c> object.</summary>
 public sealed record RunStepDetailsToolCallsFileSearchResultObjectContent : SdkModel
 {
     /// <summary>The type of the content.</summary>
     [JsonPropertyName("type")]
-    public RunStepDetailsToolCallsFileSearchResultObjectContentType? Type { get; init; }
+    public string? Type { get; init; }
 
     /// <summary>The text content of the file.</summary>
     [JsonPropertyName("text")]

@@ -10,11 +10,9 @@ namespace OctridevOpenai;
 /// </summary>
 public sealed record AssistantObjectToolResources : SdkModel
 {
-    /// <summary>The <c>code_interpreter</c> field.</summary>
     [JsonPropertyName("code_interpreter")]
     public AssistantObjectToolResourcesCodeInterpreter? CodeInterpreter { get; init; }
 
-    /// <summary>The <c>file_search</c> field.</summary>
     [JsonPropertyName("file_search")]
     public AssistantObjectToolResourcesFileSearch? FileSearch { get; init; }
 }

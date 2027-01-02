@@ -12,10 +12,8 @@ namespace OctridevOpenai;
 [JsonConverter(typeof(MessagePhaseParamJsonConverter))]
 public readonly record struct MessagePhaseParam(string Value)
 {
-    /// <summary>The value <c>commentary</c>.</summary>
     public static MessagePhaseParam Commentary { get; } = new("commentary");
 
-    /// <summary>The value <c>final_answer</c>.</summary>
     public static MessagePhaseParam FinalAnswer { get; } = new("final_answer");
 
     /// <summary>Converts a string to a <see cref="MessagePhaseParam"/>.</summary>

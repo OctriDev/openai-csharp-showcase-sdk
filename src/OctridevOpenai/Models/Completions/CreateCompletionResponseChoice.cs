@@ -3,7 +3,6 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The <c>CreateCompletionResponseChoice</c> object.</summary>
 public sealed record CreateCompletionResponseChoice : SdkModel
 {
     /// <summary>Creates the object from the fields its initializer sets.</summary>
@@ -32,17 +31,14 @@ public sealed record CreateCompletionResponseChoice : SdkModel
     [JsonIgnore(Condition = JsonIgnoreCondition.Never)]
     public required CreateCompletionResponseChoiceFinishReason? FinishReason { get; init; }
 
-    /// <summary>The <c>index</c> field.</summary>
     [JsonPropertyName("index")]
     [JsonRequired]
     public required long Index { get; init; }
 
-    /// <summary>The <c>logprobs</c> field.</summary>
     [JsonPropertyName("logprobs")]
     [JsonIgnore(Condition = JsonIgnoreCondition.Never)]
     public required CreateCompletionResponseChoiceLogprobs? Logprobs { get; init; }
 
-    /// <summary>The <c>text</c> field.</summary>
     [JsonPropertyName("text")]
     [JsonRequired]
     public required string Text { get; init; }

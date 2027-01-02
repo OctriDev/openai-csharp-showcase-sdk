@@ -3,7 +3,6 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The <c>VectorStoreSearchResultContentObject</c> object.</summary>
 public sealed record VectorStoreSearchResultContentObject : SdkModel
 {
     /// <summary>The type of content.</summary>

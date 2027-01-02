@@ -14,16 +14,12 @@ namespace OctridevOpenai;
 [JsonConverter(typeof(RealtimeConversationItemWithReferenceContentTypeJsonConverter))]
 public readonly record struct RealtimeConversationItemWithReferenceContentType(string Value)
 {
-    /// <summary>The value <c>input_audio</c>.</summary>
     public static RealtimeConversationItemWithReferenceContentType InputAudio { get; } = new("input_audio");
 
-    /// <summary>The value <c>input_text</c>.</summary>
     public static RealtimeConversationItemWithReferenceContentType InputText { get; } = new("input_text");
 
-    /// <summary>The value <c>item_reference</c>.</summary>
     public static RealtimeConversationItemWithReferenceContentType ItemReference { get; } = new("item_reference");
 
-    /// <summary>The value <c>text</c>.</summary>
     public static RealtimeConversationItemWithReferenceContentType Text { get; } = new("text");
 
     /// <summary>Converts a string to a <see cref="RealtimeConversationItemWithReferenceContentType"/>.</summary>

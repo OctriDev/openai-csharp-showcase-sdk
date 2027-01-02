@@ -3,7 +3,6 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The <c>OrganizationCertificateDeactivationResponse</c> object.</summary>
 public sealed record OrganizationCertificateDeactivationResponse : SdkModel
 {
     /// <summary>The organization certificate deactivation result type.</summary>
@@ -11,7 +10,6 @@ public sealed record OrganizationCertificateDeactivationResponse : SdkModel
     [JsonRequired]
     public string Object { get; init; } = "organization.certificate.deactivation";
 
-    /// <summary>The <c>data</c> field.</summary>
     [JsonPropertyName("data")]
     public required IReadOnlyList<OrganizationCertificate> Data { get; init; }
 }

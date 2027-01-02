@@ -15,7 +15,6 @@ namespace OctridevOpenai;
 [JsonConverter(typeof(ResponseReasoningSummaryPartDoneEventStatusJsonConverter))]
 public readonly record struct ResponseReasoningSummaryPartDoneEventStatus(string Value)
 {
-    /// <summary>The value <c>incomplete</c>.</summary>
     public static ResponseReasoningSummaryPartDoneEventStatus Incomplete { get; } = new("incomplete");
 
     /// <summary>Converts a string to a <see cref="ResponseReasoningSummaryPartDoneEventStatus"/>.</summary>

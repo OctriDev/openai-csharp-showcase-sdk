@@ -3,7 +3,6 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The <c>ContainerReferenceParam</c> object.</summary>
 public sealed record ContainerReferenceParam
     : SdkModel,
         IFunctionShellToolParamEnvironment,

@@ -14,13 +14,10 @@ namespace OctridevOpenai;
 [JsonConverter(typeof(MessageObjectStatusJsonConverter))]
 public readonly record struct MessageObjectStatus(string Value)
 {
-    /// <summary>The value <c>in_progress</c>.</summary>
     public static MessageObjectStatus InProgress { get; } = new("in_progress");
 
-    /// <summary>The value <c>incomplete</c>.</summary>
     public static MessageObjectStatus Incomplete { get; } = new("incomplete");
 
-    /// <summary>The value <c>completed</c>.</summary>
     public static MessageObjectStatus Completed { get; } = new("completed");
 
     /// <summary>Converts a string to a <see cref="MessageObjectStatus"/>.</summary>

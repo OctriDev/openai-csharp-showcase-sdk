@@ -12,10 +12,8 @@ namespace OctridevOpenai;
 [JsonConverter(typeof(CustomToolChatCompletionsCustomFormatGrammarFormatGrammarSyntaxJsonConverter))]
 public readonly record struct CustomToolChatCompletionsCustomFormatGrammarFormatGrammarSyntax(string Value)
 {
-    /// <summary>The value <c>lark</c>.</summary>
     public static CustomToolChatCompletionsCustomFormatGrammarFormatGrammarSyntax Lark { get; } = new("lark");
 
-    /// <summary>The value <c>regex</c>.</summary>
     public static CustomToolChatCompletionsCustomFormatGrammarFormatGrammarSyntax Regex { get; } = new("regex");
 
     /// <summary>

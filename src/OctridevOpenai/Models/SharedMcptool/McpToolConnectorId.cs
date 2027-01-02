@@ -33,28 +33,20 @@ namespace OctridevOpenai;
 [JsonConverter(typeof(McpToolConnectorIdJsonConverter))]
 public readonly record struct McpToolConnectorId(string Value)
 {
-    /// <summary>The value <c>connector_dropbox</c>.</summary>
     public static McpToolConnectorId ConnectorDropbox { get; } = new("connector_dropbox");
 
-    /// <summary>The value <c>connector_gmail</c>.</summary>
     public static McpToolConnectorId ConnectorGmail { get; } = new("connector_gmail");
 
-    /// <summary>The value <c>connector_googlecalendar</c>.</summary>
     public static McpToolConnectorId ConnectorGooglecalendar { get; } = new("connector_googlecalendar");
 
-    /// <summary>The value <c>connector_googledrive</c>.</summary>
     public static McpToolConnectorId ConnectorGoogledrive { get; } = new("connector_googledrive");
 
-    /// <summary>The value <c>connector_microsoftteams</c>.</summary>
     public static McpToolConnectorId ConnectorMicrosoftteams { get; } = new("connector_microsoftteams");
 
-    /// <summary>The value <c>connector_outlookcalendar</c>.</summary>
     public static McpToolConnectorId ConnectorOutlookcalendar { get; } = new("connector_outlookcalendar");
 
-    /// <summary>The value <c>connector_outlookemail</c>.</summary>
     public static McpToolConnectorId ConnectorOutlookemail { get; } = new("connector_outlookemail");
 
-    /// <summary>The value <c>connector_sharepoint</c>.</summary>
     public static McpToolConnectorId ConnectorSharepoint { get; } = new("connector_sharepoint");
 
     /// <summary>Converts a string to a <see cref="McpToolConnectorId"/>.</summary>

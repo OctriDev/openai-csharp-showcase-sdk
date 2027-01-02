@@ -8,6 +8,7 @@ public sealed record BetaMcpApprovalRequest
     : SdkModel,
         IBetaItem,
         IBetaOutputItem,
+        IBetaItemRequest,
         IBetaItemField,
         IBetaItemResource,
         IClearable

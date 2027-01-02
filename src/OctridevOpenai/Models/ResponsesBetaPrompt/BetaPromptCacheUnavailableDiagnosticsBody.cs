@@ -3,7 +3,6 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The <c>BetaPromptCacheUnavailableDiagnosticsBody</c> object.</summary>
 public sealed record BetaPromptCacheUnavailableDiagnosticsBody : SdkModel, IBetaPromptCacheDiagnostics
 {
     /// <summary>Always <c>unavailable</c>.</summary>

@@ -3,7 +3,6 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The <c>EvalGraderTextSimilarity</c> object.</summary>
 public sealed record EvalGraderTextSimilarity
     : SdkModel,
         IEvalTestingCriteriaItem,

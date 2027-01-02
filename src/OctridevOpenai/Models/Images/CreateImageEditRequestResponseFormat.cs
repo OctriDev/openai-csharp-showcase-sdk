@@ -15,10 +15,8 @@ namespace OctridevOpenai;
 [JsonConverter(typeof(CreateImageEditRequestResponseFormatJsonConverter))]
 public readonly record struct CreateImageEditRequestResponseFormat(string Value)
 {
-    /// <summary>The value <c>url</c>.</summary>
     public static CreateImageEditRequestResponseFormat Url { get; } = new("url");
 
-    /// <summary>The value <c>b64_json</c>.</summary>
     public static CreateImageEditRequestResponseFormat B64Json { get; } = new("b64_json");
 
     /// <summary>Converts a string to a <see cref="CreateImageEditRequestResponseFormat"/>.</summary>

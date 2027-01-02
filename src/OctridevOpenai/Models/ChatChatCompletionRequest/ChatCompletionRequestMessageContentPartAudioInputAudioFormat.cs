@@ -12,10 +12,8 @@ namespace OctridevOpenai;
 [JsonConverter(typeof(ChatCompletionRequestMessageContentPartAudioInputAudioFormatJsonConverter))]
 public readonly record struct ChatCompletionRequestMessageContentPartAudioInputAudioFormat(string Value)
 {
-    /// <summary>The value <c>wav</c>.</summary>
     public static ChatCompletionRequestMessageContentPartAudioInputAudioFormat Wav { get; } = new("wav");
 
-    /// <summary>The value <c>mp3</c>.</summary>
     public static ChatCompletionRequestMessageContentPartAudioInputAudioFormat Mp3 { get; } = new("mp3");
 
     /// <summary>

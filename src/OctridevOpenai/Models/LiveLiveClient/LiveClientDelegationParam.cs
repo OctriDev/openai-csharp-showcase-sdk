@@ -8,11 +8,22 @@ namespace OctridevOpenai;
 /// </summary>
 public sealed record LiveClientDelegationParam
     : SdkModel,
-        IDelegation,
+        IDelegationRequest,
         ILiveSessionCreateParamsDelegation,
         ILiveSessionUpdateParamsDelegation,
+        IDelegation,
         ILiveSessionResourceParamDelegation
 {
+    /// <summary>
+    /// Milliseconds to wait before requesting an automatic spoken acknowledgement for a delegation. The model may
+    /// still speak before this delay. Any commentary or thinking appended to the session cancels all pending
+    /// acknowledgements, including those for other delegations. Defaults to 400 for Decisions sessions and 0 (request
+    /// immediately) for other sessions. Omission in a session update preserves the current value. Updates apply to
+    /// subsequent delegations.
+    /// </summary>
+    [JsonPropertyName("acknowledgement_delay_ms")]
+    public long? AcknowledgementDelayMs { get; init; }
+
     /// <summary>The delegation owner. Always <c>client</c> for tasks handled by your application.</summary>
     [JsonPropertyName("type")]
     public string Type { get; } = "client";

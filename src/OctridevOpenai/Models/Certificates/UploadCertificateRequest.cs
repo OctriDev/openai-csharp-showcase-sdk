@@ -3,7 +3,6 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The <c>UploadCertificateRequest</c> object.</summary>
 public sealed record UploadCertificateRequest : SdkModel
 {
     /// <summary>An optional name for the certificate</summary>

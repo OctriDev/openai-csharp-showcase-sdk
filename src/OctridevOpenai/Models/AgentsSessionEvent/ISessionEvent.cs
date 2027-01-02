@@ -5,7 +5,15 @@ namespace OctridevOpenai;
 
 /// <summary>An event emitted by a Managed Agents session.</summary>
 /// <remarks>
-/// Implemented by <see cref="SessionEventError"/>, <see cref="SessionEventAgentSessionEnvironmentReady"/>,
+/// Implemented by <see cref="SessionEventAgentSessionOutcomeSet"/>,
+/// <see cref="SessionEventAgentSessionOutcomeCleared"/>,
+/// <see cref="SessionEventAgentSessionOutcomeEvaluationStarted"/>,
+/// <see cref="SessionEventAgentSessionOutcomeEvaluationHeartbeat"/>,
+/// <see cref="SessionEventAgentSessionOutcomeEvaluationCompleted"/>,
+/// <see cref="SessionEventAgentSessionOutcomeEvaluationFailed"/>,
+/// <see cref="SessionEventAgentSessionOutcomeEvaluationInterrupted"/>, <see cref="SessionEventError"/>,
+/// <see cref="SessionEventAgentSessionBudgetConsumedPercentage"/>,
+/// <see cref="SessionEventAgentSessionEnvironmentReady"/>,
 /// <see cref="SessionEventAgentSessionEnvironmentSuspended"/>,
 /// <see cref="SessionEventAgentSessionEnvironmentExpired"/>,
 /// <see cref="SessionEventAgentSessionEnvironmentReset"/>,
@@ -13,7 +21,8 @@ namespace OctridevOpenai;
 /// <see cref="SessionEventAgentSessionCreated"/>, <see cref="SessionEventAgentSessionTurnCreated"/>,
 /// <see cref="SessionEventAgentSessionTurnInProgress"/>, <see cref="SessionEventAgentSessionTurnCompleted"/>,
 /// <see cref="SessionEventAgentSessionTurnFailed"/>, <see cref="SessionEventAgentSessionTurnCancelled"/>,
-/// <see cref="SessionEventAgentSessionTurnItemAdded"/>, <see cref="SessionEventAgentSessionIdle"/>,
+/// <see cref="SessionEventAgentSessionTurnItemAdded"/>, <see cref="SessionEventAgentSessionExpired"/>,
+/// <see cref="SessionEventAgentSessionIdle"/>, <see cref="SessionEventAgentSessionBudgetReached"/>,
 /// <see cref="SessionEventAgentSessionInProgress"/>, <see cref="SessionEventAgentSessionRequiresAction"/>,
 /// <see cref="SessionEventAgentSessionFailed"/>, <see cref="SessionEventAgentSessionEnvironmentPending"/>,
 /// <see cref="SessionEventAgentSessionEnvironmentConnected"/>,
@@ -44,9 +53,28 @@ internal sealed class SessionEventJsonConverter : UnionJsonConverter<ISessionEve
     protected override ISessionEvent? Read(JsonElement json) =>
         UnionReader.Tag(json, "type") switch
         {
+            "agent.session.outcome.set" => json.Deserialize(SdkJsonContext.Default.SessionEventAgentSessionOutcomeSet),
+            "agent.session.outcome.cleared" => json.Deserialize(
+                SdkJsonContext.Default.SessionEventAgentSessionOutcomeCleared),
+            "agent.session.outcome.evaluation.started" => json.Deserialize(
+                SdkJsonContext.Default.SessionEventAgentSessionOutcomeEvaluationStarted),
+            "agent.session.outcome.evaluation.heartbeat" => json.Deserialize(
+                SdkJsonContext.Default.SessionEventAgentSessionOutcomeEvaluationHeartbeat),
+            "agent.session.outcome.evaluation.completed" => json.Deserialize(
+                SdkJsonContext.Default.SessionEventAgentSessionOutcomeEvaluationCompleted),
+            "agent.session.outcome.evaluation.failed" => json.Deserialize(
+                SdkJsonContext.Default.SessionEventAgentSessionOutcomeEvaluationFailed),
+            "agent.session.outcome.evaluation.interrupted" => json.Deserialize(
+                SdkJsonContext.Default.SessionEventAgentSessionOutcomeEvaluationInterrupted),
+            "agent.session.turn.reasoning_summary_text.delta" => json.Deserialize(
+                SdkJsonContext.Default.SessionEventAgentSessionTurnReasoningSummaryTextDelta),
+            "agent.session.turn.reasoning_summary_part.done" => json.Deserialize(
+                SdkJsonContext.Default.SessionEventAgentSessionTurnReasoningSummaryPartDone),
             "agent.session.turn.reasoning_summary_text.done" => json.Deserialize(
                 SdkJsonContext.Default.SessionEventAgentSessionTurnReasoningSummaryTextDone),
             "error" => json.Deserialize(SdkJsonContext.Default.SessionEventError),
+            "agent.session.budget_consumed_percentage" => json.Deserialize(
+                SdkJsonContext.Default.SessionEventAgentSessionBudgetConsumedPercentage),
             "agent.session.environment.ready" => json.Deserialize(
                 SdkJsonContext.Default.SessionEventAgentSessionEnvironmentReady),
             "agent.session.environment.suspended" => json.Deserialize(
@@ -69,7 +97,10 @@ internal sealed class SessionEventJsonConverter : UnionJsonConverter<ISessionEve
                 SdkJsonContext.Default.SessionEventAgentSessionTurnCancelled),
             "agent.session.turn.item.added" => json.Deserialize(
                 SdkJsonContext.Default.SessionEventAgentSessionTurnItemAdded),
+            "agent.session.expired" => json.Deserialize(SdkJsonContext.Default.SessionEventAgentSessionExpired),
             "agent.session.idle" => json.Deserialize(SdkJsonContext.Default.SessionEventAgentSessionIdle),
+            "agent.session.budget_reached" => json.Deserialize(
+                SdkJsonContext.Default.SessionEventAgentSessionBudgetReached),
             "agent.session.in_progress" => json.Deserialize(SdkJsonContext.Default.SessionEventAgentSessionInProgress),
             "agent.session.requires_action" => json.Deserialize(
                 SdkJsonContext.Default.SessionEventAgentSessionRequiresAction),
@@ -100,10 +131,6 @@ internal sealed class SessionEventJsonConverter : UnionJsonConverter<ISessionEve
                 SdkJsonContext.Default.SessionEventAgentSessionTurnOutputTextDone),
             "agent.session.turn.reasoning_summary_part.added" => json.Deserialize(
                 SdkJsonContext.Default.SessionEventAgentSessionTurnReasoningSummaryPartAdded),
-            "agent.session.turn.reasoning_summary_part.done" => json.Deserialize(
-                SdkJsonContext.Default.SessionEventAgentSessionTurnReasoningSummaryPartDone),
-            "agent.session.turn.reasoning_summary_text.delta" => json.Deserialize(
-                SdkJsonContext.Default.SessionEventAgentSessionTurnReasoningSummaryTextDelta),
             _ => new UnknownSessionEvent(UnionReader.Unknown(json)),
         };
 }

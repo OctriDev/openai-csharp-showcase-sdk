@@ -10,6 +10,8 @@ namespace OctridevOpenai;
 public sealed record InputImageContentParamAutoParam
     : SdkModel,
         IFunctionCallOutputItemParamOutputItem,
+        IResponsesFunctionCallOutputItemParamOutputItem,
+        IResponsesCustomToolCallOutputItemParamOutputItem,
         IUserMessageItemParamContentItem,
         IClearable
 {
@@ -18,19 +20,15 @@ public sealed record InputImageContentParamAutoParam
     [JsonRequired]
     public string Type { get; init; } = "input_image";
 
-    /// <summary>The <c>image_url</c> field.</summary>
     [JsonPropertyName("image_url")]
     public string? ImageUrl { get; init; }
 
-    /// <summary>The <c>file_id</c> field.</summary>
     [JsonPropertyName("file_id")]
     public string? FileId { get; init; }
 
-    /// <summary>The <c>detail</c> field.</summary>
     [JsonPropertyName("detail")]
     public DetailEnum? Detail { get; init; }
 
-    /// <summary>The <c>prompt_cache_breakpoint</c> field.</summary>
     [JsonPropertyName("prompt_cache_breakpoint")]
     public PromptCacheBreakpointParam? PromptCacheBreakpoint { get; init; }
 

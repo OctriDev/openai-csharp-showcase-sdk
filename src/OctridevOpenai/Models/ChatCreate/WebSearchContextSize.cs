@@ -15,13 +15,10 @@ namespace OctridevOpenai;
 [JsonConverter(typeof(WebSearchContextSizeJsonConverter))]
 public readonly record struct WebSearchContextSize(string Value)
 {
-    /// <summary>The value <c>low</c>.</summary>
     public static WebSearchContextSize Low { get; } = new("low");
 
-    /// <summary>The value <c>medium</c>.</summary>
     public static WebSearchContextSize Medium { get; } = new("medium");
 
-    /// <summary>The value <c>high</c>.</summary>
     public static WebSearchContextSize High { get; } = new("high");
 
     /// <summary>Converts a string to a <see cref="WebSearchContextSize"/>.</summary>

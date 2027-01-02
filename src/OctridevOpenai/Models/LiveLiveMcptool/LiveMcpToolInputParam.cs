@@ -3,7 +3,6 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The <c>LiveMcpToolInputParam</c> object.</summary>
 public sealed record LiveMcpToolInputParam
     : SdkModel,
         ILiveResponsesDelegationSettingsInputParamToolsItem,
@@ -11,5 +10,35 @@ public sealed record LiveMcpToolInputParam
 {
     /// <summary>Always <c>mcp</c>.</summary>
     [JsonPropertyName("type")]
-    public string Type { get; } = "mcp";
+    [JsonRequired]
+    public string Type { get; init; } = "mcp";
+
+    /// <summary>A label used to identify the MCP server.</summary>
+    [JsonPropertyName("server_label")]
+    public string? ServerLabel { get; init; }
+
+    [JsonPropertyName("server_url")]
+    public string? ServerUrl { get; init; }
+
+    [JsonPropertyName("server_description")]
+    public string? ServerDescription { get; init; }
+
+    [JsonPropertyName("allowed_tools")]
+    public LiveMcpToolInputParamAllowedTools? AllowedTools { get; init; }
+
+    [JsonPropertyName("require_approval")]
+    public LiveMcpToolInputParamRequireApproval? RequireApproval { get; init; }
+
+    [JsonPropertyName("connector_id")]
+    public string? ConnectorId { get; init; }
+
+    [JsonPropertyName("tunnel_id")]
+    public string? TunnelId { get; init; }
+
+    /// <summary>The tool invocation context(s).</summary>
+    [JsonPropertyName("allowed_callers")]
+    public IReadOnlyList<LiveCallableToolAllowedCaller>? AllowedCallers { get; init; }
+
+    [JsonPropertyName("defer_loading")]
+    public bool? DeferLoading { get; init; }
 }

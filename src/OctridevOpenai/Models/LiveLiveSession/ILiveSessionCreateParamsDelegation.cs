@@ -9,7 +9,7 @@ namespace OctridevOpenai;
 /// </summary>
 /// <remarks>
 /// Implemented by <see cref="LiveClientDelegationParam"/>, <see cref="LiveResponsesDelegationParam"/>, or
-/// <see cref="LiveDecisionsDelegationParam2"/>.
+/// <see cref="LiveDecisionsDelegationParam"/>.
 /// </remarks>
 [JsonConverter(typeof(LiveSessionCreateParamsDelegationJsonConverter))]
 #pragma warning disable CA1040 // The interface groups the types the API may send here; they share no member.
@@ -32,7 +32,7 @@ internal sealed class LiveSessionCreateParamsDelegationJsonConverter
         {
             "client" => json.Deserialize(SdkJsonContext.Default.LiveClientDelegationParam),
             "responses" => json.Deserialize(SdkJsonContext.Default.LiveResponsesDelegationParam),
-            "decisions" => json.Deserialize(SdkJsonContext.Default.LiveDecisionsDelegationParam2),
+            "decisions" => json.Deserialize(SdkJsonContext.Default.LiveDecisionsDelegationParam),
             _ => new UnknownLiveSessionCreateParamsDelegation(UnionReader.Unknown(json)),
         };
 }

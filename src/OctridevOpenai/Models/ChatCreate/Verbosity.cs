@@ -16,13 +16,10 @@ namespace OctridevOpenai;
 [JsonConverter(typeof(VerbosityJsonConverter))]
 public readonly record struct Verbosity(string Value)
 {
-    /// <summary>The value <c>low</c>.</summary>
     public static Verbosity Low { get; } = new("low");
 
-    /// <summary>The value <c>medium</c>.</summary>
     public static Verbosity Medium { get; } = new("medium");
 
-    /// <summary>The value <c>high</c>.</summary>
     public static Verbosity High { get; } = new("high");
 
     /// <summary>Converts a string to a <see cref="Verbosity"/>.</summary>

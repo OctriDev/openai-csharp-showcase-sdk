@@ -12,10 +12,8 @@ namespace OctridevOpenai;
 [JsonConverter(typeof(BetaModerationModeJsonConverter))]
 public readonly record struct BetaModerationMode(string Value)
 {
-    /// <summary>The value <c>score</c>.</summary>
     public static BetaModerationMode Score { get; } = new("score");
 
-    /// <summary>The value <c>block</c>.</summary>
     public static BetaModerationMode Block { get; } = new("block");
 
     /// <summary>Converts a string to a <see cref="BetaModerationMode"/>.</summary>

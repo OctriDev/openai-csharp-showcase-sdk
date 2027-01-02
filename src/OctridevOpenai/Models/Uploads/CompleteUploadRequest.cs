@@ -3,7 +3,6 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The <c>CompleteUploadRequest</c> object.</summary>
 public sealed record CompleteUploadRequest : SdkModel
 {
     /// <summary>The ordered list of Part IDs.</summary>

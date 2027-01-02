@@ -3,9 +3,6 @@
 
 namespace OctridevOpenai;
 
-/// <summary>
-/// The <c>ComputerUseApprovalResponseKindResourceBrowserAuthenticationSubmitResource</c> object.
-/// </summary>
 public sealed record ComputerUseApprovalResponseKindResourceBrowserAuthenticationSubmitResource
     : SdkModel,
         IComputerUseApprovalResponseKindResource

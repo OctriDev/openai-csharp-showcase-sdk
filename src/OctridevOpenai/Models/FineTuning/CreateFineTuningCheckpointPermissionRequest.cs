@@ -3,7 +3,6 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The <c>CreateFineTuningCheckpointPermissionRequest</c> object.</summary>
 public sealed record CreateFineTuningCheckpointPermissionRequest : SdkModel
 {
     /// <summary>The project identifiers to grant access to.</summary>

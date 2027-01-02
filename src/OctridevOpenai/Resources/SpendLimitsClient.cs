@@ -3,7 +3,6 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The <c>spendLimits</c> operations of the API.</summary>
 /// <remarks>Reached through <see cref="OpenAiClient"/>, and safe to share between threads.</remarks>
 public class SpendLimitsClient
 {
@@ -21,8 +20,8 @@ public class SpendLimitsClient
     }
 
     /// <summary>
-    /// Retrieves the hard spend limit configured for the organization. Use this operation to check the limit amount,
-    /// currency, evaluation interval, and enforcement state.
+    /// Retrieves the organization's hard spend limit. Use this operation to inspect the configured threshold,
+    /// currency, evaluation interval, enforcement state, and notification settings.
     /// </summary>
     /// <remarks>Get the organization's hard spend limit.</remarks>
     /// <param name="options">Settings for this call.</param>
@@ -49,7 +48,13 @@ public class SpendLimitsClient
             cancellationToken);
     }
 
-    /// <summary>Create or replace the organization's hard spend limit.</summary>
+    /// <summary>
+    /// Creates or replaces the organization's hard spend limit. Supply <c>threshold_amount</c>, <c>currency</c>, and
+    /// <c>interval</c>; <c>notification_channel</c> can be omitted to retain its current settings or set to null to
+    /// reset to owner-only notifications. The response contains the configured limit and its enforcement and
+    /// notification settings.
+    /// </summary>
+    /// <remarks>Create or replace the organization's hard spend limit.</remarks>
     /// <param name="request">The parameters of the call.</param>
     /// <param name="options">Settings for this call.</param>
     /// <param name="cancellationToken">Cancels the call.</param>
@@ -80,8 +85,8 @@ public class SpendLimitsClient
     }
 
     /// <summary>
-    /// Deletes the hard spend limit configured for the organization. Use this operation when the organization should
-    /// no longer enforce its configured spending threshold. The response confirms whether the limit was deleted.
+    /// Deletes the organization's hard spend limit. Use this operation when you want to remove the organization-level
+    /// spending threshold. The response confirms whether the limit was deleted.
     /// </summary>
     /// <remarks>Delete the organization's hard spend limit.</remarks>
     /// <param name="options">Settings for this call.</param>
@@ -109,8 +114,8 @@ public class SpendLimitsClient
     }
 
     /// <summary>
-    /// Retrieves the hard spend limit configured for a project. Use <c>project_id</c> to identify the project whose
-    /// limit and enforcement state you want to inspect.
+    /// Retrieves the hard spend limit configured for a project. Use the project identifier to inspect its threshold,
+    /// currency, evaluation interval, enforcement state, and notification settings.
     /// </summary>
     /// <remarks>Get a project's hard spend limit.</remarks>
     /// <param name="projectId">The ID of the project whose hard spend limit is being managed.</param>
@@ -143,8 +148,8 @@ public class SpendLimitsClient
     }
 
     /// <summary>
-    /// Deletes a project's hard spend limit. Use <c>project_id</c> to identify the project whose configured spending
-    /// threshold you want to remove. The response confirms whether the limit was deleted.
+    /// Deletes a project's hard spend limit. Use <c>project_id</c> to identify the project whose spending threshold
+    /// you want to remove. The response confirms whether the limit was deleted.
     /// </summary>
     /// <remarks>Delete a project's hard spend limit.</remarks>
     /// <param name="projectId">The ID of the project whose hard spend limit is being managed.</param>
@@ -177,9 +182,9 @@ public class SpendLimitsClient
     }
 
     /// <summary>
-    /// Creates or replaces a project's hard spend limit. Supply <c>threshold_amount</c>, <c>currency</c>, and
-    /// <c>interval</c> to set the spending threshold and the period used to evaluate it. The response includes the
-    /// resulting limit and its enforcement state.
+    /// Creates or replaces a project's hard spend limit. Provide <c>threshold_amount</c>, <c>currency</c>, and
+    /// <c>interval</c>; you can also configure notification settings or leave them unchanged. The response contains
+    /// the resulting spend limit configuration.
     /// </summary>
     /// <remarks>Create or replace a project's hard spend limit.</remarks>
     /// <param name="projectId">The ID of the project whose hard spend limit is being managed.</param>

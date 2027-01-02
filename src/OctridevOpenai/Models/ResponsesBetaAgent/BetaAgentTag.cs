@@ -3,7 +3,6 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The <c>BetaAgentTag</c> object.</summary>
 public sealed record BetaAgentTag : SdkModel
 {
     /// <summary>The canonical name of the agent that produced this item.</summary>

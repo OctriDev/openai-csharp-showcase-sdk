@@ -24,7 +24,6 @@ public sealed record WebhookSafetyAlertCreated : SdkModel
     [JsonRequired]
     public string Type { get; init; } = "safety.alert.created";
 
-    /// <summary>The <c>data</c> field.</summary>
     [JsonPropertyName("data")]
     public required WebhookSafetyAlertCreatedData Data { get; init; }
 }

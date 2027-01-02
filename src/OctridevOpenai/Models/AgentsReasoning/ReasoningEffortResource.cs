@@ -3,7 +3,10 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The amount of reasoning effort used by an agent.</summary>
+/// <summary>
+/// The amount of reasoning effort used by an agent. <c>persistent</c> indicates persistent reasoning in a V2
+/// session.
+/// </summary>
 /// <remarks>
 /// The API may add values, so any string converts to this type and a value this version does not name is kept as
 /// received.
@@ -12,26 +15,21 @@ namespace OctridevOpenai;
 [JsonConverter(typeof(ReasoningEffortResourceJsonConverter))]
 public readonly record struct ReasoningEffortResource(string Value)
 {
-    /// <summary>The value <c>none</c>.</summary>
     public static ReasoningEffortResource None { get; } = new("none");
 
-    /// <summary>The value <c>minimal</c>.</summary>
     public static ReasoningEffortResource Minimal { get; } = new("minimal");
 
-    /// <summary>The value <c>low</c>.</summary>
     public static ReasoningEffortResource Low { get; } = new("low");
 
-    /// <summary>The value <c>medium</c>.</summary>
     public static ReasoningEffortResource Medium { get; } = new("medium");
 
-    /// <summary>The value <c>high</c>.</summary>
     public static ReasoningEffortResource High { get; } = new("high");
 
-    /// <summary>The value <c>xhigh</c>.</summary>
     public static ReasoningEffortResource Xhigh { get; } = new("xhigh");
 
-    /// <summary>The value <c>max</c>.</summary>
     public static ReasoningEffortResource Max { get; } = new("max");
+
+    public static ReasoningEffortResource Persistent { get; } = new("persistent");
 
     /// <summary>Converts a string to a <see cref="ReasoningEffortResource"/>.</summary>
     public static implicit operator ReasoningEffortResource(string value) => new(value);

@@ -3,7 +3,6 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The <c>RealtimeMcpProtocolError</c> object.</summary>
 public sealed record RealtimeMcpProtocolError : SdkModel, IRealtimeMcpToolCallError
 {
     /// <summary>Always <c>protocol_error</c>.</summary>
@@ -11,11 +10,9 @@ public sealed record RealtimeMcpProtocolError : SdkModel, IRealtimeMcpToolCallEr
     [JsonRequired]
     public string Type { get; init; } = "protocol_error";
 
-    /// <summary>The <c>code</c> field.</summary>
     [JsonPropertyName("code")]
     public required long Code { get; init; }
 
-    /// <summary>The <c>message</c> field.</summary>
     [JsonPropertyName("message")]
     public required string Message { get; init; }
 }

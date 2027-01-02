@@ -12,7 +12,6 @@ namespace OctridevOpenai;
 [JsonConverter(typeof(ContainerResourceExpiresAfterAnchorJsonConverter))]
 public readonly record struct ContainerResourceExpiresAfterAnchor(string Value)
 {
-    /// <summary>The value <c>last_active_at</c>.</summary>
     public static ContainerResourceExpiresAfterAnchor LastActiveAt { get; } = new("last_active_at");
 
     /// <summary>Converts a string to a <see cref="ContainerResourceExpiresAfterAnchor"/>.</summary>

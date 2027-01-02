@@ -14,13 +14,10 @@ namespace OctridevOpenai;
 [JsonConverter(typeof(CreateImageVariationRequestSizeJsonConverter))]
 public readonly record struct CreateImageVariationRequestSize(string Value)
 {
-    /// <summary>The value <c>256x256</c>.</summary>
     public static CreateImageVariationRequestSize Value256x256 { get; } = new("256x256");
 
-    /// <summary>The value <c>512x512</c>.</summary>
     public static CreateImageVariationRequestSize Value512x512 { get; } = new("512x512");
 
-    /// <summary>The value <c>1024x1024</c>.</summary>
     public static CreateImageVariationRequestSize Value1024x1024 { get; } = new("1024x1024");
 
     /// <summary>Converts a string to a <see cref="CreateImageVariationRequestSize"/>.</summary>

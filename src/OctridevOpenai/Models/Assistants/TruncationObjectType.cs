@@ -16,10 +16,8 @@ namespace OctridevOpenai;
 [JsonConverter(typeof(TruncationObjectTypeJsonConverter))]
 public readonly record struct TruncationObjectType(string Value)
 {
-    /// <summary>The value <c>auto</c>.</summary>
     public static TruncationObjectType Auto { get; } = new("auto");
 
-    /// <summary>The value <c>last_messages</c>.</summary>
     public static TruncationObjectType LastMessages { get; } = new("last_messages");
 
     /// <summary>Converts a string to a <see cref="TruncationObjectType"/>.</summary>

@@ -3,7 +3,6 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The <c>MessageDeltaContentImageUrlObjectImageUrl</c> object.</summary>
 public sealed record MessageDeltaContentImageUrlObjectImageUrl : SdkModel
 {
     /// <summary>The URL of the image, must be a supported image types: jpeg, jpg, png, gif, webp.</summary>

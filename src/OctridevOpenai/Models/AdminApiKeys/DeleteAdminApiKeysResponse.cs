@@ -3,10 +3,8 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The <c>DeleteAdminApiKeysResponse</c> object.</summary>
 public sealed record DeleteAdminApiKeysResponse : SdkModel
 {
-    /// <summary>The <c>id</c> field.</summary>
     [JsonPropertyName("id")]
     public required string Id { get; init; }
 
@@ -15,7 +13,6 @@ public sealed record DeleteAdminApiKeysResponse : SdkModel
     [JsonRequired]
     public string Object { get; init; } = "organization.admin_api_key.deleted";
 
-    /// <summary>The <c>deleted</c> field.</summary>
     [JsonPropertyName("deleted")]
     public required bool Deleted { get; init; }
 }

@@ -3,7 +3,6 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The <c>ConversationResource</c> object.</summary>
 public sealed record ConversationResource : SdkModel
 {
     /// <summary>The unique ID of the conversation.</summary>

@@ -3,7 +3,6 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The <c>hostedTools</c> operations of the API.</summary>
 /// <remarks>Reached through <see cref="OpenAiClient"/>, and safe to share between threads.</remarks>
 public class HostedToolsClient
 {
@@ -21,8 +20,9 @@ public class HostedToolsClient
     }
 
     /// <summary>
-    /// Retrieves the hosted tool permission settings for a project. Use <c>project_id</c> to identify the project
-    /// whose permissions you want to inspect. The response includes an enabled state for each hosted tool.
+    /// Retrieves the hosted tool permission settings for a project. Use the project identifier to inspect whether
+    /// each supported hosted tool is enabled. The response includes settings for code interpreter, file search, image
+    /// generation, MCP, and web search.
     /// </summary>
     /// <remarks>Returns hosted tool permissions for a project.</remarks>
     /// <param name="projectId">The ID of the project.</param>
@@ -50,9 +50,9 @@ public class HostedToolsClient
     }
 
     /// <summary>
-    /// Updates the hosted tool permissions for a project. Supply settings for the tools you want to change using
-    /// <c>file_search</c>, <c>web_search</c>, <c>image_generation</c>, <c>mcp</c>, or <c>code_interpreter</c>. The
-    /// response returns the project's resulting permission states.
+    /// Updates one or more hosted tool permission settings for a project. Include only the tools whose permissions
+    /// you want to change, with an <c>enabled</c> value for each supplied tool. The response returns the project’s
+    /// hosted tool permission settings.
     /// </summary>
     /// <remarks>Updates hosted tool permissions for a project.</remarks>
     /// <param name="projectId">The ID of the project.</param>

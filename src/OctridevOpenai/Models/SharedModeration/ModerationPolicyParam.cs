@@ -6,11 +6,9 @@ namespace OctridevOpenai;
 /// <summary>The policy to apply to moderated response input and output.</summary>
 public sealed record ModerationPolicyParam : SdkModel, IClearable
 {
-    /// <summary>The <c>input</c> field.</summary>
     [JsonPropertyName("input")]
     public ModerationConfigParam? Input { get; init; }
 
-    /// <summary>The <c>output</c> field.</summary>
     [JsonPropertyName("output")]
     public ModerationConfigParam? Output { get; init; }
 

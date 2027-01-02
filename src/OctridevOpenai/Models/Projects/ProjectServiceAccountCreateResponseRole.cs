@@ -15,10 +15,8 @@ namespace OctridevOpenai;
 [JsonConverter(typeof(ProjectServiceAccountCreateResponseRoleJsonConverter))]
 public readonly record struct ProjectServiceAccountCreateResponseRole(string Value)
 {
-    /// <summary>The value <c>member</c>.</summary>
     public static ProjectServiceAccountCreateResponseRole Member { get; } = new("member");
 
-    /// <summary>The value <c>none</c>.</summary>
     public static ProjectServiceAccountCreateResponseRole None { get; } = new("none");
 
     /// <summary>Converts a string to a <see cref="ProjectServiceAccountCreateResponseRole"/>.</summary>

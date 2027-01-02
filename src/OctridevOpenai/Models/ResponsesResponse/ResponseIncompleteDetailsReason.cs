@@ -16,17 +16,15 @@ namespace OctridevOpenai;
 [JsonConverter(typeof(ResponseIncompleteDetailsReasonJsonConverter))]
 public readonly record struct ResponseIncompleteDetailsReason(string Value)
 {
-    /// <summary>The value <c>max_output_tokens</c>.</summary>
     public static ResponseIncompleteDetailsReason MaxOutputTokens { get; } = new("max_output_tokens");
 
-    /// <summary>The value <c>max_messages</c>.</summary>
     public static ResponseIncompleteDetailsReason MaxMessages { get; } = new("max_messages");
 
-    /// <summary>The value <c>content_filter</c>.</summary>
     public static ResponseIncompleteDetailsReason ContentFilter { get; } = new("content_filter");
 
-    /// <summary>The value <c>steered</c>.</summary>
     public static ResponseIncompleteDetailsReason Steered { get; } = new("steered");
+
+    public static ResponseIncompleteDetailsReason ReasoningDeadlineExceeded { get; } = new("reasoning_deadline_exceeded");
 
     /// <summary>Converts a string to a <see cref="ResponseIncompleteDetailsReason"/>.</summary>
     public static implicit operator ResponseIncompleteDetailsReason(string value) => new(value);

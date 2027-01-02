@@ -20,7 +20,7 @@ public sealed record WebhookEvalRunFailed : SdkModel
 
     /// <summary>The object of the event. Always <c>event</c>.</summary>
     [JsonPropertyName("object")]
-    public WebhookEvalRunFailedObject? Object { get; init; }
+    public string? Object { get; init; }
 
     /// <summary>The type of the event. Always <c>eval.run.failed</c>.</summary>
     [JsonPropertyName("type")]

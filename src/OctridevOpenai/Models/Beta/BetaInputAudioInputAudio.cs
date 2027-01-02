@@ -3,7 +3,6 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The <c>BetaInputAudioInputAudio</c> object.</summary>
 public sealed record BetaInputAudioInputAudio : SdkModel
 {
     /// <summary>Base64-encoded audio data.</summary>

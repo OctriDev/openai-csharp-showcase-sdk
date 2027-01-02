@@ -23,7 +23,6 @@ public sealed record RealtimeMcpApprovalResponse : SdkModel, IRealtimeConversati
     [JsonPropertyName("approve")]
     public required bool Approve { get; init; }
 
-    /// <summary>The <c>reason</c> field.</summary>
     [JsonPropertyName("reason")]
     public string? Reason { get; init; }
 }

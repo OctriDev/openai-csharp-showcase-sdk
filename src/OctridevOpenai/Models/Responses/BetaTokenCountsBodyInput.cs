@@ -3,10 +3,11 @@
 
 namespace OctridevOpenai;
 
-/// <summary>Holds <c>string</c> or <c>IReadOnlyList&lt;BetaInputItem&gt;</c>.</summary>
+/// <summary>Holds <c>string</c> or <c>IReadOnlyList&lt;BetaTokenCountsBodyInputItem&gt;</c>.</summary>
 /// <remarks>
 /// Read <see cref="SdkUnion.Value"/> with a type pattern: it is <c>string</c> or
-/// <c>IReadOnlyList&lt;BetaInputItem&gt;</c>, or a <see cref="JsonElement"/> when the API sends something else.
+/// <c>IReadOnlyList&lt;BetaTokenCountsBodyInputItem&gt;</c>, or a <see cref="JsonElement"/> when the API sends
+/// something else.
 /// </remarks>
 [JsonConverter(typeof(BetaTokenCountsBodyInputJsonConverter))]
 public sealed class BetaTokenCountsBodyInput : SdkUnion
@@ -14,19 +15,19 @@ public sealed class BetaTokenCountsBodyInput : SdkUnion
     /// <summary>Holds a <c>string</c>.</summary>
     public BetaTokenCountsBodyInput(string value) => Value = value;
 
-    /// <summary>Holds a <c>IReadOnlyList&lt;BetaInputItem&gt;</c>.</summary>
-    public BetaTokenCountsBodyInput(IReadOnlyList<BetaInputItem> value) => Value = value;
+    /// <summary>Holds a <c>IReadOnlyList&lt;BetaTokenCountsBodyInputItem&gt;</c>.</summary>
+    public BetaTokenCountsBodyInput(IReadOnlyList<BetaTokenCountsBodyInputItem> value) => Value = value;
 
     internal BetaTokenCountsBodyInput(JsonElement value) => Value = value;
 
     /// <summary>Converts a <c>string</c>.</summary>
     public static implicit operator BetaTokenCountsBodyInput(string value) => new(value);
 
-    /// <summary>Converts a <c>BetaInputItem[]</c>.</summary>
-    public static implicit operator BetaTokenCountsBodyInput(BetaInputItem[] value) => new(value);
+    /// <summary>Converts a <c>BetaTokenCountsBodyInputItem[]</c>.</summary>
+    public static implicit operator BetaTokenCountsBodyInput(BetaTokenCountsBodyInputItem[] value) => new(value);
 
-    /// <summary>Converts a <c>List&lt;BetaInputItem&gt;</c>.</summary>
-    public static implicit operator BetaTokenCountsBodyInput(List<BetaInputItem> value) => new(value);
+    /// <summary>Converts a <c>List&lt;BetaTokenCountsBodyInputItem&gt;</c>.</summary>
+    public static implicit operator BetaTokenCountsBodyInput(List<BetaTokenCountsBodyInputItem> value) => new(value);
 }
 
 internal sealed class BetaTokenCountsBodyInputJsonConverter : UnionJsonConverter<BetaTokenCountsBodyInput>
@@ -35,7 +36,7 @@ internal sealed class BetaTokenCountsBodyInputJsonConverter : UnionJsonConverter
         Match(json) switch
         {
             string item1 => new(item1),
-            IReadOnlyList<BetaInputItem> item2 => new(item2),
+            IReadOnlyList<BetaTokenCountsBodyInputItem> item2 => new(item2),
             _ => new(UnionReader.Unknown(json)),
         };
 
@@ -46,8 +47,11 @@ internal sealed class BetaTokenCountsBodyInputJsonConverter : UnionJsonConverter
             case string item1:
                 JsonSerializer.Serialize(writer, item1, SdkJsonContext.Default.String);
                 break;
-            case IReadOnlyList<BetaInputItem> item2:
-                JsonSerializer.Serialize(writer, item2, SdkJsonContext.Default.IReadOnlyListBetaInputItem);
+            case IReadOnlyList<BetaTokenCountsBodyInputItem> item2:
+                JsonSerializer.Serialize(
+                    writer,
+                    item2,
+                    SdkJsonContext.Default.IReadOnlyListBetaTokenCountsBodyInputItem);
                 break;
             case JsonElement unknown:
                 unknown.WriteTo(writer);
@@ -59,7 +63,9 @@ internal sealed class BetaTokenCountsBodyInputJsonConverter : UnionJsonConverter
         json.ValueKind switch
         {
             JsonValueKind.String => UnionReader.FirstMatch(json, SdkJsonContext.Default.String),
-            JsonValueKind.Array => UnionReader.FirstMatch(json, SdkJsonContext.Default.IReadOnlyListBetaInputItem),
+            JsonValueKind.Array => UnionReader.FirstMatch(
+                json,
+                SdkJsonContext.Default.IReadOnlyListBetaTokenCountsBodyInputItem),
             _ => null,
         };
 }

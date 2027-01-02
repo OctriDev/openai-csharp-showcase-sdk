@@ -12,13 +12,10 @@ namespace OctridevOpenai;
 [JsonConverter(typeof(RealtimeConversationItemMessageUserContentTypeJsonConverter))]
 public readonly record struct RealtimeConversationItemMessageUserContentType(string Value)
 {
-    /// <summary>The value <c>input_text</c>.</summary>
     public static RealtimeConversationItemMessageUserContentType InputText { get; } = new("input_text");
 
-    /// <summary>The value <c>input_audio</c>.</summary>
     public static RealtimeConversationItemMessageUserContentType InputAudio { get; } = new("input_audio");
 
-    /// <summary>The value <c>input_image</c>.</summary>
     public static RealtimeConversationItemMessageUserContentType InputImage { get; } = new("input_image");
 
     /// <summary>Converts a string to a <see cref="RealtimeConversationItemMessageUserContentType"/>.</summary>

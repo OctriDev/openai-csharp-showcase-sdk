@@ -12,10 +12,8 @@ namespace OctridevOpenai;
 [JsonConverter(typeof(TaskTypeJsonConverter))]
 public readonly record struct TaskType(string Value)
 {
-    /// <summary>The value <c>custom</c>.</summary>
     public static TaskType Custom { get; } = new("custom");
 
-    /// <summary>The value <c>thought</c>.</summary>
     public static TaskType Thought { get; } = new("thought");
 
     /// <summary>Converts a string to a <see cref="TaskType"/>.</summary>

@@ -19,7 +19,6 @@ public sealed record OutputTextContent : SdkModel, IOutputMessageContent, IMessa
     [JsonPropertyName("annotations")]
     public required IReadOnlyList<IAnnotation> Annotations { get; init; }
 
-    /// <summary>The <c>logprobs</c> field.</summary>
     [JsonPropertyName("logprobs")]
     public required IReadOnlyList<LogProb> Logprobs { get; init; }
 }

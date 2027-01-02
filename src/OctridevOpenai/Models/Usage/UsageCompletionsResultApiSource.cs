@@ -12,10 +12,8 @@ namespace OctridevOpenai;
 [JsonConverter(typeof(UsageCompletionsResultApiSourceJsonConverter))]
 public readonly record struct UsageCompletionsResultApiSource(string Value)
 {
-    /// <summary>The value <c>agents_api</c>.</summary>
     public static UsageCompletionsResultApiSource AgentsApi { get; } = new("agents_api");
 
-    /// <summary>The value <c>unlabeled</c>.</summary>
     public static UsageCompletionsResultApiSource Unlabeled { get; } = new("unlabeled");
 
     /// <summary>Converts a string to a <see cref="UsageCompletionsResultApiSource"/>.</summary>

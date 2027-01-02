@@ -3,7 +3,6 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The <c>ContainerNetworkPolicyDisabledParam</c> object.</summary>
 public sealed record ContainerNetworkPolicyDisabledParam
     : SdkModel,
         ICreateContainerBodyNetworkPolicy,

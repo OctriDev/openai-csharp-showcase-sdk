@@ -6,6 +6,10 @@ namespace OctridevOpenai;
 /// <summary>The parameters of <see cref="AgentsClient.UpdateAsync"/>.</summary>
 public sealed record UpdateAgentRequest : IClearable
 {
+    /// <summary>Experimental settings to merge by key. Omitted settings keep their current values.</summary>
+    [JsonPropertyName("experimental")]
+    public ExperimentalConfigOverridesParam? Experimental { get; init; }
+
     /// <summary>The model to use for the agent. The requested model name is preserved.</summary>
     [JsonPropertyName("model")]
     public string? Model { get; init; }
@@ -34,6 +38,19 @@ public sealed record UpdateAgentRequest : IClearable
     /// <summary>Configuration for creating and coordinating subagents.</summary>
     [JsonPropertyName("multi_agent")]
     public MultiAgentConfigCurrentParam? MultiAgent { get; init; }
+
+    /// <summary>Context compaction settings.</summary>
+    [JsonPropertyName("compaction")]
+    public CompactionParam? Compaction { get; init; }
+
+    /// <summary>
+    /// Change the default environment for future sessions. Omit to keep it or pass null to remove it. With the same
+    /// environment type, omitted or null fields keep their saved values. Each supplied value replaces the whole
+    /// field. Supplying <c>env</c> replaces even the variables hidden by GET. Changing the type replaces the whole
+    /// environment.
+    /// </summary>
+    [JsonPropertyName("default_environment")]
+    public IAgentEnvironmentParam? DefaultEnvironment { get; init; }
 
     /// <summary>
     /// Replaces all metadata. Omit to leave unchanged, or pass null or {} to clear it. Up to 16 string key-value
@@ -67,6 +84,8 @@ public sealed record UpdateAgentRequest : IClearable
         new(nameof(ServiceTier), "service_tier", ServiceTier),
         new(nameof(Instructions), "instructions", Instructions),
         new(nameof(MultiAgent), "multi_agent", MultiAgent),
+        new(nameof(Compaction), "compaction", Compaction),
+        new(nameof(DefaultEnvironment), "default_environment", DefaultEnvironment),
         new(nameof(Metadata), "metadata", Metadata),
         new(nameof(Name), "name", Name),
         new(nameof(Tools), "tools", Tools),

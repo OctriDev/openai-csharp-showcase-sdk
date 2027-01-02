@@ -6,9 +6,8 @@ namespace OctridevOpenai;
 /// <summary>
 /// The endpoint to be used for all requests in the batch. Currently <c>/v1/responses</c>,
 /// <c>/v1/chat/completions</c>, <c>/v1/embeddings</c>, <c>/v1/completions</c>, <c>/v1/moderations</c>,
-/// <c>/v1/images/generations</c>, <c>/v1/images/edits</c>, and <c>/v1/videos</c> are supported. Note that
-/// <c>/v1/embeddings</c> batches are also restricted to a maximum of 50,000 embedding inputs across all requests
-/// in the batch.
+/// <c>/v1/images/generations</c>, and <c>/v1/images/edits</c> are supported. Note that <c>/v1/embeddings</c>
+/// batches are also restricted to a maximum of 50,000 embedding inputs across all requests in the batch.
 /// </summary>
 /// <remarks>
 /// The API may add values, so any string converts to this type and a value this version does not name is kept as
@@ -18,28 +17,20 @@ namespace OctridevOpenai;
 [JsonConverter(typeof(CreateBatchRequestEndpointJsonConverter))]
 public readonly record struct CreateBatchRequestEndpoint(string Value)
 {
-    /// <summary>The value <c>/v1/responses</c>.</summary>
     public static CreateBatchRequestEndpoint V1Responses { get; } = new("/v1/responses");
 
-    /// <summary>The value <c>/v1/chat/completions</c>.</summary>
     public static CreateBatchRequestEndpoint V1ChatCompletions { get; } = new("/v1/chat/completions");
 
-    /// <summary>The value <c>/v1/embeddings</c>.</summary>
     public static CreateBatchRequestEndpoint V1Embeddings { get; } = new("/v1/embeddings");
 
-    /// <summary>The value <c>/v1/completions</c>.</summary>
     public static CreateBatchRequestEndpoint V1Completions { get; } = new("/v1/completions");
 
-    /// <summary>The value <c>/v1/moderations</c>.</summary>
     public static CreateBatchRequestEndpoint V1Moderations { get; } = new("/v1/moderations");
 
-    /// <summary>The value <c>/v1/images/generations</c>.</summary>
     public static CreateBatchRequestEndpoint V1ImagesGenerations { get; } = new("/v1/images/generations");
 
-    /// <summary>The value <c>/v1/images/edits</c>.</summary>
     public static CreateBatchRequestEndpoint V1ImagesEdits { get; } = new("/v1/images/edits");
 
-    /// <summary>The value <c>/v1/videos</c>.</summary>
     public static CreateBatchRequestEndpoint V1Videos { get; } = new("/v1/videos");
 
     /// <summary>Converts a string to a <see cref="CreateBatchRequestEndpoint"/>.</summary>

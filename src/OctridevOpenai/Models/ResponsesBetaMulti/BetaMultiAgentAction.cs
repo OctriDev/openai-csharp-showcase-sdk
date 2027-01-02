@@ -12,22 +12,16 @@ namespace OctridevOpenai;
 [JsonConverter(typeof(BetaMultiAgentActionJsonConverter))]
 public readonly record struct BetaMultiAgentAction(string Value)
 {
-    /// <summary>The value <c>spawn_agent</c>.</summary>
     public static BetaMultiAgentAction SpawnAgent { get; } = new("spawn_agent");
 
-    /// <summary>The value <c>interrupt_agent</c>.</summary>
     public static BetaMultiAgentAction InterruptAgent { get; } = new("interrupt_agent");
 
-    /// <summary>The value <c>list_agents</c>.</summary>
     public static BetaMultiAgentAction ListAgents { get; } = new("list_agents");
 
-    /// <summary>The value <c>send_message</c>.</summary>
     public static BetaMultiAgentAction SendMessage { get; } = new("send_message");
 
-    /// <summary>The value <c>followup_task</c>.</summary>
     public static BetaMultiAgentAction FollowupTask { get; } = new("followup_task");
 
-    /// <summary>The value <c>wait_agent</c>.</summary>
     public static BetaMultiAgentAction WaitAgent { get; } = new("wait_agent");
 
     /// <summary>Converts a string to a <see cref="BetaMultiAgentAction"/>.</summary>

@@ -12,7 +12,6 @@ namespace OctridevOpenai;
 [JsonConverter(typeof(UsageCostsBucketWidthJsonConverter))]
 public readonly record struct UsageCostsBucketWidth(string Value)
 {
-    /// <summary>The value <c>1d</c>.</summary>
     public static UsageCostsBucketWidth Value1d { get; } = new("1d");
 
     /// <summary>Converts a string to a <see cref="UsageCostsBucketWidth"/>.</summary>

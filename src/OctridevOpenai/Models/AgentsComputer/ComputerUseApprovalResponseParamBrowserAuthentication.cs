@@ -3,7 +3,6 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The <c>ComputerUseApprovalResponseParamBrowserAuthentication</c> object.</summary>
 public sealed record ComputerUseApprovalResponseParamBrowserAuthentication
     : SdkModel,
         IComputerUseApprovalResponseParam,
@@ -13,9 +12,8 @@ public sealed record ComputerUseApprovalResponseParamBrowserAuthentication
     [JsonPropertyName("type")]
     public string Type { get; } = "browser_authentication";
 
-    /// <summary>The <c>action</c> field.</summary>
     [JsonPropertyName("action")]
-    public ComputerUseApprovalResponseParamBrowserAuthenticationSubmitParamAction? Action { get; init; }
+    public string? Action { get; init; }
 
     /// <summary>
     /// Values for up to six active fields in the required action. The submitted field-value mapping and selected

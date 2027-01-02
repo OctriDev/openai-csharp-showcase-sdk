@@ -3,7 +3,6 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The <c>C2PaProvenanceResult</c> object.</summary>
 public sealed record C2PaProvenanceResult : SdkModel, IProvenanceResourceResultsItem
 {
     /// <summary>Creates the object from the fields its initializer sets.</summary>
@@ -41,17 +40,14 @@ public sealed record C2PaProvenanceResult : SdkModel, IProvenanceResourceResults
     [JsonRequired]
     public required C2PaValidationStateApi ValidationState { get; init; }
 
-    /// <summary>The <c>issuer</c> field.</summary>
     [JsonPropertyName("issuer")]
     [JsonIgnore(Condition = JsonIgnoreCondition.Never)]
     public required string? Issuer { get; init; }
 
-    /// <summary>The <c>model</c> field.</summary>
     [JsonPropertyName("model")]
     [JsonIgnore(Condition = JsonIgnoreCondition.Never)]
     public required string? Model { get; init; }
 
-    /// <summary>The <c>generated_at</c> field.</summary>
     [JsonPropertyName("generated_at")]
     [JsonIgnore(Condition = JsonIgnoreCondition.Never)]
     public required string? GeneratedAt { get; init; }

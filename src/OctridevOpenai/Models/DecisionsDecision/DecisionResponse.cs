@@ -3,7 +3,6 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The <c>DecisionResponse</c> object.</summary>
 public sealed record DecisionResponse : SdkModel
 {
     /// <summary>The model used.</summary>

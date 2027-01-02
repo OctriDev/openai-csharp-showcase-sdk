@@ -7,7 +7,16 @@ namespace OctridevOpenai;
 /// A tool that searches for relevant content from uploaded files. Learn more about the
 /// <see href="https://developers.openai.com/api/docs/guides/tools-file-search">file search tool</see>.
 /// </summary>
-public sealed record BetaFileSearchTool : SdkModel, IBetaTool, IBetaToolSearchOutputTool, IClearable
+public sealed record BetaFileSearchTool
+    : SdkModel,
+        IBetaToolRequest,
+        IBetaToolSearchOutputTool,
+        IBetaReplayTool,
+        IBetaConfigurationToolDefinition,
+        IBetaTool,
+        IBetaToolSearchOutputToolRequest,
+        IBetaResponseContextTool,
+        IClearable
 {
     /// <summary>The type of the file search tool. Always <c>file_search</c>.</summary>
     [JsonPropertyName("type")]
@@ -26,7 +35,6 @@ public sealed record BetaFileSearchTool : SdkModel, IBetaTool, IBetaToolSearchOu
     [JsonPropertyName("ranking_options")]
     public BetaRankingOptions? RankingOptions { get; init; }
 
-    /// <summary>The <c>filters</c> field.</summary>
     [JsonPropertyName("filters")]
     public IBetaFilters? Filters { get; init; }
 

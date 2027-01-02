@@ -12,17 +12,13 @@ namespace OctridevOpenai;
 [JsonConverter(typeof(SafetyAlertErrorTypeJsonConverter))]
 public readonly record struct SafetyAlertErrorType(string Value)
 {
-    /// <summary>The value <c>potentially_unintended_data_transfer</c>.</summary>
     public static SafetyAlertErrorType PotentiallyUnintendedDataTransfer { get; } = new("potentially_unintended_data_transfer");
 
-    /// <summary>The value <c>potentially_unintended_data_access</c>.</summary>
     public static SafetyAlertErrorType PotentiallyUnintendedDataAccess { get; } = new("potentially_unintended_data_access");
 
-    /// <summary>The value <c>potentially_unintended_destructive_activity</c>.</summary>
     public static SafetyAlertErrorType PotentiallyUnintendedDestructiveActivity { get; } = new(
         "potentially_unintended_destructive_activity");
 
-    /// <summary>The value <c>other</c>.</summary>
     public static SafetyAlertErrorType Other { get; } = new("other");
 
     /// <summary>Converts a string to a <see cref="SafetyAlertErrorType"/>.</summary>

@@ -24,7 +24,6 @@ public sealed record WebhookSafetyDeactivationIssued : SdkModel
     [JsonRequired]
     public string Type { get; init; } = "safety.deactivation_issued";
 
-    /// <summary>The <c>data</c> field.</summary>
     [JsonPropertyName("data")]
     public required WebhookSafetyDeactivationIssuedData Data { get; init; }
 }

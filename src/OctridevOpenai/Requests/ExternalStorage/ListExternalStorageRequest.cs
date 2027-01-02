@@ -6,16 +6,13 @@ namespace OctridevOpenai;
 /// <summary>The parameters of <see cref="ExternalStorageClient.ListAsync"/>.</summary>
 public sealed record ListExternalStorageRequest
 {
-    /// <summary>The <c>project_id</c> field.</summary>
     public string? ProjectId { get; init; }
 
     /// <summary>Return external storage configurations after this ID.</summary>
     public string? After { get; init; }
 
-    /// <summary>The <c>order</c> field.</summary>
     public ExternalStorageOrder? Order { get; init; }
 
-    /// <summary>The <c>limit</c> field.</summary>
     public long? Limit { get; init; }
 
     internal void Validate()

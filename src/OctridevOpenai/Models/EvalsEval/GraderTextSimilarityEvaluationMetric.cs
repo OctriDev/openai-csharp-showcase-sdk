@@ -16,37 +16,26 @@ namespace OctridevOpenai;
 [JsonConverter(typeof(GraderTextSimilarityEvaluationMetricJsonConverter))]
 public readonly record struct GraderTextSimilarityEvaluationMetric(string Value)
 {
-    /// <summary>The value <c>cosine</c>.</summary>
     public static GraderTextSimilarityEvaluationMetric Cosine { get; } = new("cosine");
 
-    /// <summary>The value <c>fuzzy_match</c>.</summary>
     public static GraderTextSimilarityEvaluationMetric FuzzyMatch { get; } = new("fuzzy_match");
 
-    /// <summary>The value <c>bleu</c>.</summary>
     public static GraderTextSimilarityEvaluationMetric Bleu { get; } = new("bleu");
 
-    /// <summary>The value <c>gleu</c>.</summary>
     public static GraderTextSimilarityEvaluationMetric Gleu { get; } = new("gleu");
 
-    /// <summary>The value <c>meteor</c>.</summary>
     public static GraderTextSimilarityEvaluationMetric Meteor { get; } = new("meteor");
 
-    /// <summary>The value <c>rouge_1</c>.</summary>
     public static GraderTextSimilarityEvaluationMetric Rouge1 { get; } = new("rouge_1");
 
-    /// <summary>The value <c>rouge_2</c>.</summary>
     public static GraderTextSimilarityEvaluationMetric Rouge2 { get; } = new("rouge_2");
 
-    /// <summary>The value <c>rouge_3</c>.</summary>
     public static GraderTextSimilarityEvaluationMetric Rouge3 { get; } = new("rouge_3");
 
-    /// <summary>The value <c>rouge_4</c>.</summary>
     public static GraderTextSimilarityEvaluationMetric Rouge4 { get; } = new("rouge_4");
 
-    /// <summary>The value <c>rouge_5</c>.</summary>
     public static GraderTextSimilarityEvaluationMetric Rouge5 { get; } = new("rouge_5");
 
-    /// <summary>The value <c>rouge_l</c>.</summary>
     public static GraderTextSimilarityEvaluationMetric RougeL { get; } = new("rouge_l");
 
     /// <summary>Converts a string to a <see cref="GraderTextSimilarityEvaluationMetric"/>.</summary>

@@ -3,7 +3,11 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The <c>RealtimeSessionCreateRequestGaAudioInput</c> object.</summary>
+/// <summary>
+/// Leave turn detection at its default for automatic replies. The example uses manual turns for live
+/// transcription. Send <c>input_audio_buffer.commit</c> after each turn, then <c>response.create</c> to trigger a
+/// reply.
+/// </summary>
 public sealed record RealtimeSessionCreateRequestGaAudioInput : SdkModel, IClearable
 {
     /// <summary>The format of the input audio.</summary>
@@ -11,29 +15,27 @@ public sealed record RealtimeSessionCreateRequestGaAudioInput : SdkModel, IClear
     public IRealtimeAudioFormats? Format { get; init; }
 
     /// <summary>
-    /// Configuration for input audio transcription, defaults to off and can be set to <c>null</c> to turn off once
-    /// on. Input audio transcription is not native to the model, since the model consumes audio directly.
-    /// Transcription runs asynchronously through
-    /// <see href="https://developers.openai.com/api/reference/resources/audio/subresources/transcriptions/methods/create">the
-    /// /audio/transcriptions endpoint</see> and should be treated as guidance of input audio content rather than
-    /// precisely what the model heard. The client can optionally set the language and prompt for transcription, these
-    /// offer additional guidance to the transcription service.
+    /// Optional input transcription runs separately from the voice model. The transcript may differ from what the
+    /// model heard. Set this field to <c>null</c> to turn transcription off. See
+    /// <see href="https://developers.openai.com/api/docs/guides/realtime-transcription">Realtime transcription</see>
+    /// for model and language options.
     /// </summary>
     [JsonPropertyName("transcription")]
     public AudioTranscription? Transcription { get; init; }
 
     /// <summary>
-    /// Configuration for input audio noise reduction. This can be set to <c>null</c> to turn off. Noise reduction
-    /// filters audio added to the input audio buffer before it is sent to VAD and the model. Filtering the audio can
-    /// improve VAD and turn detection accuracy (reducing false positives) and model performance by improving
-    /// perception of the input audio.
+    /// When you supply a <c>noise_reduction</c> object, you must set <c>type</c> to <c>near_field</c> or
+    /// <c>far_field</c>. Set <c>noise_reduction</c> to <c>null</c> to turn off input audio noise reduction. Noise
+    /// reduction filters audio added to the input audio buffer before it is sent to VAD and the model. Filtering the
+    /// audio can improve VAD and turn detection accuracy (reducing false positives) and model performance by
+    /// improving perception of the input audio.
     /// </summary>
     [JsonPropertyName("noise_reduction")]
     public RealtimeSessionCreateRequestGaAudioInputNoiseReduction? NoiseReduction { get; init; }
 
     /// <summary>
     /// <para>
-    /// Configuration for turn detection, ether Server VAD or Semantic VAD. This can be set to <c>null</c> to turn
+    /// Configuration for turn detection, either Server VAD or Semantic VAD. This can be set to <c>null</c> to turn
     /// off, in which case the client must manually trigger model response.
     /// </para>
     /// <para>
@@ -48,15 +50,15 @@ public sealed record RealtimeSessionCreateRequestGaAudioInput : SdkModel, IClear
     /// higher latency.
     /// </para>
     /// <para>
-    /// For <c>gpt-realtime-whisper</c> transcription sessions, turn detection must be set to <c>null</c>; VAD is not
-    /// supported.
+    /// For <c>gpt-live-transcribe</c> or <c>gpt-realtime-whisper</c> transcription sessions, turn detection must be
+    /// set to <c>null</c>. These models do not support VAD.
     /// </para>
     /// </summary>
     [JsonPropertyName("turn_detection")]
     public IRealtimeTurnDetection? TurnDetection { get; init; }
 
     /// <summary>
-    /// The fields to send as <c>null</c>, which clears them, such as <c>nameof(TurnDetection)</c>. Any other field
+    /// The fields to send as <c>null</c>, which clears them, such as <c>nameof(NoiseReduction)</c>. Any other field
     /// without a value is left out.
     /// </summary>
     [JsonIgnore]
@@ -64,6 +66,7 @@ public sealed record RealtimeSessionCreateRequestGaAudioInput : SdkModel, IClear
 
     IReadOnlyList<ClearableField> IClearable.ClearableFields =>
     [
+        new(nameof(NoiseReduction), "noise_reduction", NoiseReduction),
         new(nameof(TurnDetection), "turn_detection", TurnDetection),
     ];
 }

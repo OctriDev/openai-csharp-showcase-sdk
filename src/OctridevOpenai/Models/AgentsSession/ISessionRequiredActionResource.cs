@@ -5,7 +5,8 @@ namespace OctridevOpenai;
 
 /// <summary>An action that must be completed before a session can continue.</summary>
 /// <remarks>
-/// Implemented by <see cref="SessionRequiredActionResourceComputerUseApprovalRequest"/>,
+/// Implemented by <see cref="SessionRequiredActionResourceMcpApprovalRequest"/>,
+/// <see cref="SessionRequiredActionResourceComputerUseApprovalRequest"/>,
 /// <see cref="SessionRequiredActionResourceFunctionCall"/>, or
 /// <see cref="SessionRequiredActionResourceEnvironmentConnection"/>.
 /// </remarks>
@@ -27,6 +28,8 @@ internal sealed class SessionRequiredActionResourceJsonConverter : UnionJsonConv
     protected override ISessionRequiredActionResource? Read(JsonElement json) =>
         UnionReader.Tag(json, "type") switch
         {
+            "mcp_approval_request" => json.Deserialize(
+                SdkJsonContext.Default.SessionRequiredActionResourceMcpApprovalRequest),
             "computer_use_approval_request" => json.Deserialize(
                 SdkJsonContext.Default.SessionRequiredActionResourceComputerUseApprovalRequest),
             "function_call" => json.Deserialize(SdkJsonContext.Default.SessionRequiredActionResourceFunctionCall),

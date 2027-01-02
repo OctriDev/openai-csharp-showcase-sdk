@@ -10,11 +10,9 @@ public sealed record BetaFunctionShellActionParam : SdkModel, IClearable
     [JsonPropertyName("commands")]
     public required IReadOnlyList<string> Commands { get; init; }
 
-    /// <summary>The <c>timeout_ms</c> field.</summary>
     [JsonPropertyName("timeout_ms")]
     public long? TimeoutMs { get; init; }
 
-    /// <summary>The <c>max_output_length</c> field.</summary>
     [JsonPropertyName("max_output_length")]
     public long? MaxOutputLength { get; init; }
 

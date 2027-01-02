@@ -3,7 +3,6 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The <c>RealtimeFunctionTool</c> object.</summary>
 public sealed record RealtimeFunctionTool
     : SdkModel,
         IRealtimeSessionCreateRequestGaToolsItem,
@@ -12,7 +11,7 @@ public sealed record RealtimeFunctionTool
 {
     /// <summary>The type of the tool, i.e. <c>function</c>.</summary>
     [JsonPropertyName("type")]
-    public RealtimeFunctionToolType? Type { get; init; }
+    public string? Type { get; init; }
 
     /// <summary>The name of the function.</summary>
     [JsonPropertyName("name")]

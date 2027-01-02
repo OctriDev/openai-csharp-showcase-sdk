@@ -8,7 +8,9 @@ namespace OctridevOpenai;
 /// <list type="bullet">
 /// <item><description>
 /// <c>auto</c>: If the input to this Response exceeds the model's context window size, the model will truncate
-/// the response to fit the context window by dropping items from the beginning of the conversation.
+/// the response to fit the context window by dropping items from the beginning of the conversation. On some
+/// models, trimming can begin earlier because the API subtracts the model's maximum output allowance from its
+/// input limit, even if you set a lower <c>max_output_tokens</c>.
 /// </description></item>
 /// <item><description>
 /// <c>disabled</c> (default): If the input size will exceed the context window size for a model, the request will
@@ -24,10 +26,8 @@ namespace OctridevOpenai;
 [JsonConverter(typeof(ResponseTruncationJsonConverter))]
 public readonly record struct ResponseTruncation(string Value)
 {
-    /// <summary>The value <c>auto</c>.</summary>
     public static ResponseTruncation Auto { get; } = new("auto");
 
-    /// <summary>The value <c>disabled</c>.</summary>
     public static ResponseTruncation Disabled { get; } = new("disabled");
 
     /// <summary>Converts a string to a <see cref="ResponseTruncation"/>.</summary>

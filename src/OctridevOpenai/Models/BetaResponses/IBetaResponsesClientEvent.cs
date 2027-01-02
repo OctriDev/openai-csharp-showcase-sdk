@@ -5,8 +5,10 @@ namespace OctridevOpenai;
 
 /// <summary>Client events accepted by the Responses WebSocket server.</summary>
 /// <remarks>
-/// Implemented by <see cref="BetaResponsesClientEventResponseCreate"/>, <see cref="BetaResponseSteerEvent"/>, or
-/// <see cref="BetaResponseInjectEvent"/>.
+/// Implemented by <see cref="BetaResponsesClientEventResponseCreate"/>, <see cref="BetaResponseSteerEvent"/>,
+/// <see cref="BetaResponseInjectEvent"/>, <see cref="BetaResponseContentPartBufferCreateEvent"/>,
+/// <see cref="BetaResponseContentPartBufferAppendEvent"/>, or
+/// <see cref="BetaResponseContentPartBufferDeleteEvent"/>.
 /// </remarks>
 [JsonConverter(typeof(BetaResponsesClientEventJsonConverter))]
 #pragma warning disable CA1040 // The interface groups the types the API may send here; they share no member.
@@ -25,6 +27,12 @@ internal sealed class BetaResponsesClientEventJsonConverter : UnionJsonConverter
             "response.create" => json.Deserialize(SdkJsonContext.Default.BetaResponsesClientEventResponseCreate),
             "response.steer" => json.Deserialize(SdkJsonContext.Default.BetaResponseSteerEvent),
             "response.inject" => json.Deserialize(SdkJsonContext.Default.BetaResponseInjectEvent),
+            "content_part_buffer.create" => json.Deserialize(
+                SdkJsonContext.Default.BetaResponseContentPartBufferCreateEvent),
+            "content_part_buffer.append" => json.Deserialize(
+                SdkJsonContext.Default.BetaResponseContentPartBufferAppendEvent),
+            "content_part_buffer.delete" => json.Deserialize(
+                SdkJsonContext.Default.BetaResponseContentPartBufferDeleteEvent),
             _ => new UnknownBetaResponsesClientEvent(UnionReader.Unknown(json)),
         };
 }

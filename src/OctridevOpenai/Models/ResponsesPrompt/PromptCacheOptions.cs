@@ -10,14 +10,12 @@ public sealed record PromptCacheOptions : SdkModel
 {
     /// <summary>The minimum lifetime applied to each cache breakpoint.</summary>
     [JsonPropertyName("ttl")]
-    [JsonRequired]
-    public string Ttl { get; init; } = "30m";
+    public required PromptCacheOptionsTtl Ttl { get; init; }
 
     /// <summary>Whether implicit prompt-cache breakpoints were enabled.</summary>
     [JsonPropertyName("mode")]
     public required PromptCacheModeEnum Mode { get; init; }
 
-    /// <summary>The <c>comparison_response_id</c> field.</summary>
     [JsonPropertyName("comparison_response_id")]
     public string? ComparisonResponseId { get; init; }
 }

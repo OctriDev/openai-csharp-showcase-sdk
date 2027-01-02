@@ -7,10 +7,10 @@ namespace OctridevOpenai;
 /// <remarks>
 /// Implemented by <see cref="FunctionTool"/>, <see cref="FileSearchTool"/>, <see cref="ComputerTool"/>,
 /// <see cref="ComputerUsePreviewTool"/>, <see cref="WebSearchTool"/>, <see cref="McpTool"/>,
-/// <see cref="CodeInterpreterTool"/>, <see cref="ProgrammaticToolCallingParam"/>, <see cref="ImageGenTool"/>,
-/// <see cref="LocalShellToolParam"/>, <see cref="FunctionShellToolParam"/>, <see cref="CustomToolParam"/>,
-/// <see cref="NamespaceToolParam"/>, <see cref="ToolSearchToolParam"/>, <see cref="WebSearchPreviewTool"/>, or
-/// <see cref="ApplyPatchToolParam"/>.
+/// <see cref="CodeInterpreterTool"/>, <see cref="ClockToolParam"/>, <see cref="ProgrammaticToolCallingParam"/>,
+/// <see cref="ImageGenTool"/>, <see cref="FunctionShellToolParam"/>, <see cref="CustomToolParam"/>,
+/// <see cref="NamespaceToolParam"/>, <see cref="ToolSearchToolParam"/>, <see cref="WebSearchPreviewTool"/>,
+/// <see cref="ApplyPatchToolParam"/>, or <see cref="ResponseVideoReadTool"/>.
 /// </remarks>
 [JsonConverter(typeof(ToolJsonConverter))]
 #pragma warning disable CA1040 // The interface groups the types the API may send here; they share no member.
@@ -33,9 +33,9 @@ internal sealed class ToolJsonConverter : UnionJsonConverter<ITool>
             "web_search" or "web_search_2025_08_26" => json.Deserialize(SdkJsonContext.Default.WebSearchTool),
             "mcp" => json.Deserialize(SdkJsonContext.Default.McpTool),
             "code_interpreter" => json.Deserialize(SdkJsonContext.Default.CodeInterpreterTool),
+            "clock" => json.Deserialize(SdkJsonContext.Default.ClockToolParam),
             "programmatic_tool_calling" => json.Deserialize(SdkJsonContext.Default.ProgrammaticToolCallingParam),
             "image_generation" => json.Deserialize(SdkJsonContext.Default.ImageGenTool),
-            "local_shell" => json.Deserialize(SdkJsonContext.Default.LocalShellToolParam),
             "shell" => json.Deserialize(SdkJsonContext.Default.FunctionShellToolParam),
             "custom" => json.Deserialize(SdkJsonContext.Default.CustomToolParam),
             "namespace" => json.Deserialize(SdkJsonContext.Default.NamespaceToolParam),
@@ -43,6 +43,7 @@ internal sealed class ToolJsonConverter : UnionJsonConverter<ITool>
             "web_search_preview"
                 or "web_search_preview_2025_03_11" => json.Deserialize(SdkJsonContext.Default.WebSearchPreviewTool),
             "apply_patch" => json.Deserialize(SdkJsonContext.Default.ApplyPatchToolParam),
+            "video_read" => json.Deserialize(SdkJsonContext.Default.ResponseVideoReadTool),
             _ => new UnknownTool(UnionReader.Unknown(json)),
         };
 }

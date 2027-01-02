@@ -11,7 +11,6 @@ public sealed record BetaContainerReferenceResource : SdkModel, IBetaFunctionShe
     [JsonRequired]
     public string Type { get; init; } = "container_reference";
 
-    /// <summary>The <c>container_id</c> field.</summary>
     [JsonPropertyName("container_id")]
     public required string ContainerId { get; init; }
 }

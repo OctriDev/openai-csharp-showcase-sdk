@@ -24,9 +24,9 @@ public class EmbeddingsClient
     }
 
     /// <summary>
-    /// Creates embedding vectors for the supplied text or token input. Provide <c>model</c> and <c>input</c>, and use
-    /// <c>encoding_format</c> or <c>dimensions</c> to control the returned vectors when the selected model supports
-    /// those options.
+    /// Creates an embedding vector representing input text or token IDs. Supply <c>model</c> and <c>input</c>, and
+    /// optionally set the output dimensions, encoding format, or end-user identifier. The response includes the
+    /// generated embeddings and token usage.
     /// </summary>
     /// <remarks>Creates an embedding vector representing the input text.</remarks>
     /// <param name="request">The parameters of the call.</param>

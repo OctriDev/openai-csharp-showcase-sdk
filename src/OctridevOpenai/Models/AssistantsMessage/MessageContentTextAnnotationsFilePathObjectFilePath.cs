@@ -3,7 +3,6 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The <c>MessageContentTextAnnotationsFilePathObjectFilePath</c> object.</summary>
 public sealed record MessageContentTextAnnotationsFilePathObjectFilePath : SdkModel
 {
     /// <summary>The ID of the file that was generated.</summary>

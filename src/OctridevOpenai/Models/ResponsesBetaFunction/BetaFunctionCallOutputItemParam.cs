@@ -4,17 +4,19 @@
 namespace OctridevOpenai;
 
 /// <summary>The output of a function tool call.</summary>
-public sealed record BetaFunctionCallOutputItemParam : SdkModel, IBetaItem, IBetaResponseSteerInputItem, IClearable
+public sealed record BetaFunctionCallOutputItemParam
+    : SdkModel,
+        IBetaItem,
+        IBetaItemRequest,
+        IBetaResponseSteerInputItem,
+        IClearable
 {
-    /// <summary>The <c>agent</c> field.</summary>
     [JsonPropertyName("agent")]
     public BetaAgentTagParam? Agent { get; init; }
 
-    /// <summary>The <c>id</c> field.</summary>
     [JsonPropertyName("id")]
     public string? Id { get; init; }
 
-    /// <summary>The <c>call_id</c> field.</summary>
     [JsonPropertyName("call_id")]
     public string? CallId { get; init; }
 
@@ -27,19 +29,15 @@ public sealed record BetaFunctionCallOutputItemParam : SdkModel, IBetaItem, IBet
     [JsonPropertyName("output")]
     public required BetaFunctionCallOutputItemParamOutput Output { get; init; }
 
-    /// <summary>The <c>name</c> field.</summary>
     [JsonPropertyName("name")]
     public string? Name { get; init; }
 
-    /// <summary>The <c>namespace</c> field.</summary>
     [JsonPropertyName("namespace")]
     public string? Namespace { get; init; }
 
-    /// <summary>The <c>caller</c> field.</summary>
     [JsonPropertyName("caller")]
     public IBetaToolCallCallerParam? Caller { get; init; }
 
-    /// <summary>The <c>status</c> field.</summary>
     [JsonPropertyName("status")]
     public BetaFunctionCallItemStatus? Status { get; init; }
 

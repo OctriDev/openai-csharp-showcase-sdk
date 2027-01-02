@@ -12,7 +12,6 @@ namespace OctridevOpenai;
 [JsonConverter(typeof(ProvenanceCheckObjectJsonConverter))]
 public readonly record struct ProvenanceCheckObject(string Value)
 {
-    /// <summary>The value <c>content_provenance_check</c>.</summary>
     public static ProvenanceCheckObject ContentProvenanceCheck { get; } = new("content_provenance_check");
 
     /// <summary>Converts a string to a <see cref="ProvenanceCheckObject"/>.</summary>

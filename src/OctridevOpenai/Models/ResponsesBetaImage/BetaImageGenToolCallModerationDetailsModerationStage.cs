@@ -12,13 +12,10 @@ namespace OctridevOpenai;
 [JsonConverter(typeof(BetaImageGenToolCallModerationDetailsModerationStageJsonConverter))]
 public readonly record struct BetaImageGenToolCallModerationDetailsModerationStage(string Value)
 {
-    /// <summary>The value <c>input</c>.</summary>
     public static BetaImageGenToolCallModerationDetailsModerationStage Input { get; } = new("input");
 
-    /// <summary>The value <c>output</c>.</summary>
     public static BetaImageGenToolCallModerationDetailsModerationStage Output { get; } = new("output");
 
-    /// <summary>The value <c>unknown</c>.</summary>
     public static BetaImageGenToolCallModerationDetailsModerationStage Unknown { get; } = new("unknown");
 
     /// <summary>Converts a string to a <see cref="BetaImageGenToolCallModerationDetailsModerationStage"/>.</summary>

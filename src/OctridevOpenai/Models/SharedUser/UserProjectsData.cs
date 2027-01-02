@@ -3,18 +3,14 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The <c>UserProjectsData</c> object.</summary>
 public sealed record UserProjectsData : SdkModel
 {
-    /// <summary>The <c>id</c> field.</summary>
     [JsonPropertyName("id")]
     public string? Id { get; init; }
 
-    /// <summary>The <c>name</c> field.</summary>
     [JsonPropertyName("name")]
     public string? Name { get; init; }
 
-    /// <summary>The <c>role</c> field.</summary>
     [JsonPropertyName("role")]
     public string? Role { get; init; }
 }

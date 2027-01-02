@@ -98,22 +98,18 @@ public sealed record RunStepObject : SdkModel
     [JsonIgnore(Condition = JsonIgnoreCondition.Never)]
     public required RunStepObjectLastError? LastError { get; init; }
 
-    /// <summary>The <c>expired_at</c> field.</summary>
     [JsonPropertyName("expired_at")]
     [JsonIgnore(Condition = JsonIgnoreCondition.Never)]
     public required long? ExpiredAt { get; init; }
 
-    /// <summary>The <c>cancelled_at</c> field.</summary>
     [JsonPropertyName("cancelled_at")]
     [JsonIgnore(Condition = JsonIgnoreCondition.Never)]
     public required long? CancelledAt { get; init; }
 
-    /// <summary>The <c>failed_at</c> field.</summary>
     [JsonPropertyName("failed_at")]
     [JsonIgnore(Condition = JsonIgnoreCondition.Never)]
     public required long? FailedAt { get; init; }
 
-    /// <summary>The <c>completed_at</c> field.</summary>
     [JsonPropertyName("completed_at")]
     [JsonIgnore(Condition = JsonIgnoreCondition.Never)]
     public required long? CompletedAt { get; init; }
@@ -121,7 +117,7 @@ public sealed record RunStepObject : SdkModel
     /// <summary>
     /// <para>
     /// Set of 16 key-value pairs that can be attached to an object. This can be useful for storing additional
-    /// information about the object in a structured format, and querying for objects via API or the dashboard.
+    /// information about the object in a structured format.
     /// </para>
     /// <para>
     /// Keys are strings with a maximum length of 64 characters. Values are strings with a maximum length of 512

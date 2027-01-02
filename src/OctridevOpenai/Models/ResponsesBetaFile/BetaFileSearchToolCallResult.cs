@@ -3,7 +3,6 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The <c>BetaFileSearchToolCallResult</c> object.</summary>
 public sealed record BetaFileSearchToolCallResult : SdkModel, IClearable
 {
     /// <summary>The unique ID of the file.</summary>

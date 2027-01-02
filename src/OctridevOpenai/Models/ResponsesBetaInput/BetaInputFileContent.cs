@@ -10,6 +10,7 @@ public sealed record BetaInputFileContent
         IBetaFunctionAndCustomToolCallOutput,
         IBetaAgentMessageContentItem,
         IBetaMessageContentItem,
+        IBetaReturnedInputContent,
         IClearable
 {
     /// <summary>The type of the input item. Always <c>input_file</c>.</summary>
@@ -17,7 +18,6 @@ public sealed record BetaInputFileContent
     [JsonRequired]
     public string Type { get; init; } = "input_file";
 
-    /// <summary>The <c>file_id</c> field.</summary>
     [JsonPropertyName("file_id")]
     public string? FileId { get; init; }
 
@@ -30,8 +30,8 @@ public sealed record BetaInputFileContent
     public string? FileData { get; init; }
 
     /// <summary>
-    /// Marks the exact end of a reusable prompt prefix. The breakpoint inherits its TTL from the request's
-    /// <c>prompt_cache_options.ttl</c>; the boundary is not rounded to a token block.
+    /// Marks the exact end of a reusable prompt prefix. When <c>ttl</c> is omitted, the breakpoint inherits the
+    /// request's <c>prompt_cache_options.ttl</c>; the boundary is not rounded to a token block.
     /// </summary>
     [JsonPropertyName("prompt_cache_breakpoint")]
     public BetaPromptCacheBreakpointConfig? PromptCacheBreakpoint { get; init; }

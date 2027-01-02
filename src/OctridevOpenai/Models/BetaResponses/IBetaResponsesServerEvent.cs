@@ -65,7 +65,10 @@ namespace OctridevOpenai;
 /// <see cref="BetaResponsesServerEventBetaResponseCustomToolCallInputWsDone"/>,
 /// <see cref="BetaResponseWsError"/>, <see cref="BetaResponseSteerAcceptedEvent"/>,
 /// <see cref="BetaResponseSteerPendingEvent"/>, <see cref="BetaResponseSteerFailedEvent"/>,
-/// <see cref="BetaResponseInjectCreatedEvent"/>, or <see cref="BetaResponseInjectFailedEvent"/>.
+/// <see cref="BetaResponseInjectCreatedEvent"/>, <see cref="BetaResponseInjectFailedEvent"/>,
+/// <see cref="BetaResponseContentPartBufferCreatedEvent"/>,
+/// <see cref="BetaResponseContentPartBufferAppendedEvent"/>, or
+/// <see cref="BetaResponseContentPartBufferDeletedEvent"/>.
 /// </remarks>
 [JsonConverter(typeof(BetaResponsesServerEventJsonConverter))]
 #pragma warning disable CA1040 // The interface groups the types the API may send here; they share no member.
@@ -87,6 +90,12 @@ internal sealed class BetaResponsesServerEventJsonConverter : UnionJsonConverter
             "response.steer.failed" => json.Deserialize(SdkJsonContext.Default.BetaResponseSteerFailedEvent),
             "response.inject.created" => json.Deserialize(SdkJsonContext.Default.BetaResponseInjectCreatedEvent),
             "response.inject.failed" => json.Deserialize(SdkJsonContext.Default.BetaResponseInjectFailedEvent),
+            "content_part_buffer.created" => json.Deserialize(
+                SdkJsonContext.Default.BetaResponseContentPartBufferCreatedEvent),
+            "content_part_buffer.appended" => json.Deserialize(
+                SdkJsonContext.Default.BetaResponseContentPartBufferAppendedEvent),
+            "content_part_buffer.deleted" => json.Deserialize(
+                SdkJsonContext.Default.BetaResponseContentPartBufferDeletedEvent),
             "response.audio.delta" => json.Deserialize(
                 SdkJsonContext.Default.BetaResponsesServerEventBetaResponseAudioWsDelta),
             "response.audio.done" => json.Deserialize(

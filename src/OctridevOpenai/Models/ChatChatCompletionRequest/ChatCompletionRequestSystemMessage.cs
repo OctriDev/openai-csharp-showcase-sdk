@@ -4,8 +4,8 @@
 namespace OctridevOpenai;
 
 /// <summary>
-/// Developer-provided instructions that the model should follow, regardless of messages sent by the user. With o1
-/// models and newer, use <c>developer</c> messages for this purpose instead.
+/// Developer-provided instructions that the model should follow, regardless of messages sent by the user. Use
+/// <c>developer</c> messages for instructions on current reasoning models.
 /// </summary>
 public sealed record ChatCompletionRequestSystemMessage : SdkModel, IChatCompletionRequestMessage
 {

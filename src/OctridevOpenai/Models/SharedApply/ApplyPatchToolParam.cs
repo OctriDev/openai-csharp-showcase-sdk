@@ -4,7 +4,16 @@
 namespace OctridevOpenai;
 
 /// <summary>Allows the assistant to create, delete, or update files using unified diffs.</summary>
-public sealed record ApplyPatchToolParam : SdkModel, IToolSearchOutputTool, ITool, IClearable
+public sealed record ApplyPatchToolParam
+    : SdkModel,
+        IToolSearchOutputToolRequest,
+        IReplayTool,
+        IConfigurationToolDefinition,
+        ITool,
+        IToolRequest,
+        IToolSearchOutputTool,
+        IResponseContextTool,
+        IClearable
 {
     /// <summary>The type of the tool. Always <c>apply_patch</c>.</summary>
     [JsonPropertyName("type")]

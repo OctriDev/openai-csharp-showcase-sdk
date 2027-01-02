@@ -12,73 +12,56 @@ namespace OctridevOpenai;
 [JsonConverter(typeof(SessionTurnErrorCodeResourceJsonConverter))]
 public readonly record struct SessionTurnErrorCodeResource(string Value)
 {
-    /// <summary>The value <c>context_length_exceeded</c>.</summary>
     public static SessionTurnErrorCodeResource ContextLengthExceeded { get; } = new("context_length_exceeded");
 
-    /// <summary>The value <c>session_budget_exceeded</c>.</summary>
+    public static SessionTurnErrorCodeResource MaxOutputTokens { get; } = new("max_output_tokens");
+
     public static SessionTurnErrorCodeResource SessionBudgetExceeded { get; } = new("session_budget_exceeded");
 
-    /// <summary>The value <c>usage_limit_exceeded</c>.</summary>
     public static SessionTurnErrorCodeResource UsageLimitExceeded { get; } = new("usage_limit_exceeded");
 
-    /// <summary>The value <c>project_spend_limit_exceeded</c>.</summary>
+    public static SessionTurnErrorCodeResource ApiKeySpendLimitExceeded { get; } = new("api_key_spend_limit_exceeded");
+
     public static SessionTurnErrorCodeResource ProjectSpendLimitExceeded { get; } = new("project_spend_limit_exceeded");
 
-    /// <summary>The value <c>organization_spend_limit_exceeded</c>.</summary>
     public static SessionTurnErrorCodeResource OrganizationSpendLimitExceeded { get; } = new("organization_spend_limit_exceeded");
 
-    /// <summary>The value <c>organization_usage_limit_exceeded</c>.</summary>
     public static SessionTurnErrorCodeResource OrganizationUsageLimitExceeded { get; } = new("organization_usage_limit_exceeded");
 
-    /// <summary>The value <c>billing_not_active</c>.</summary>
     public static SessionTurnErrorCodeResource BillingNotActive { get; } = new("billing_not_active");
 
-    /// <summary>The value <c>credit_balance_exhausted</c>.</summary>
     public static SessionTurnErrorCodeResource CreditBalanceExhausted { get; } = new("credit_balance_exhausted");
 
-    /// <summary>The value <c>rate_limit_exceeded</c>.</summary>
     public static SessionTurnErrorCodeResource RateLimitExceeded { get; } = new("rate_limit_exceeded");
 
-    /// <summary>The value <c>flex_unavailable</c>.</summary>
     public static SessionTurnErrorCodeResource FlexUnavailable { get; } = new("flex_unavailable");
 
-    /// <summary>The value <c>server_overloaded</c>.</summary>
     public static SessionTurnErrorCodeResource ServerOverloaded { get; } = new("server_overloaded");
 
-    /// <summary>The value <c>cyber_policy</c>.</summary>
     public static SessionTurnErrorCodeResource CyberPolicy { get; } = new("cyber_policy");
 
-    /// <summary>The value <c>misalignment_policy_violation</c>.</summary>
     public static SessionTurnErrorCodeResource MisalignmentPolicyViolation { get; } = new("misalignment_policy_violation");
 
-    /// <summary>The value <c>connection_failed</c>.</summary>
+    public static SessionTurnErrorCodeResource AudioInputUnavailable { get; } = new("audio_input_unavailable");
+
     public static SessionTurnErrorCodeResource ConnectionFailed { get; } = new("connection_failed");
 
-    /// <summary>The value <c>server_error</c>.</summary>
     public static SessionTurnErrorCodeResource ServerError { get; } = new("server_error");
 
-    /// <summary>The value <c>authentication_error</c>.</summary>
     public static SessionTurnErrorCodeResource AuthenticationError { get; } = new("authentication_error");
 
-    /// <summary>The value <c>invalid_request</c>.</summary>
     public static SessionTurnErrorCodeResource InvalidRequest { get; } = new("invalid_request");
 
-    /// <summary>The value <c>resource_not_found</c>.</summary>
     public static SessionTurnErrorCodeResource ResourceNotFound { get; } = new("resource_not_found");
 
-    /// <summary>The value <c>sandbox_error</c>.</summary>
     public static SessionTurnErrorCodeResource SandboxError { get; } = new("sandbox_error");
 
-    /// <summary>The value <c>executor_version_incompatible</c>.</summary>
     public static SessionTurnErrorCodeResource ExecutorVersionIncompatible { get; } = new("executor_version_incompatible");
 
-    /// <summary>The value <c>active_turn_not_steerable</c>.</summary>
     public static SessionTurnErrorCodeResource ActiveTurnNotSteerable { get; } = new("active_turn_not_steerable");
 
-    /// <summary>The value <c>request_timeout</c>.</summary>
     public static SessionTurnErrorCodeResource RequestTimeout { get; } = new("request_timeout");
 
-    /// <summary>The value <c>internal_error</c>.</summary>
     public static SessionTurnErrorCodeResource InternalError { get; } = new("internal_error");
 
     /// <summary>Converts a string to a <see cref="SessionTurnErrorCodeResource"/>.</summary>

@@ -3,10 +3,8 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The <c>CreateTranslationResponseJson</c> object.</summary>
-public sealed record CreateTranslationResponseJson : SdkModel, ICreateTranslationResponse
+public sealed record CreateTranslationResponseJson : SdkModel
 {
-    /// <summary>The <c>text</c> field.</summary>
     [JsonPropertyName("text")]
     public required string Text { get; init; }
 }

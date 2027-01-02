@@ -3,7 +3,6 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The <c>LiveSpecificImageGenParam</c> object.</summary>
 public sealed record LiveSpecificImageGenParam : SdkModel, ILiveAllowedToolsChoiceParamToolsItem
 {
     /// <summary>The tool to call. Always <c>image_generation</c>.</summary>

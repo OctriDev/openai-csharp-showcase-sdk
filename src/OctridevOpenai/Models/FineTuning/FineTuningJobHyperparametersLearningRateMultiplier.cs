@@ -7,27 +7,22 @@ namespace OctridevOpenai;
 /// Scaling factor for the learning rate. A smaller learning rate may be useful to avoid overfitting.
 /// </summary>
 /// <remarks>
-/// Read <see cref="SdkUnion.Value"/> with a type pattern: it is
-/// <see cref="FineTuningJobHyperparametersLearningRateMultiplierAuto"/> or <c>double</c>, or a
+/// Read <see cref="SdkUnion.Value"/> with a type pattern: it is <c>string</c> or <c>double</c>, or a
 /// <see cref="JsonElement"/> when the API sends something else.
 /// </remarks>
 [JsonConverter(typeof(FineTuningJobHyperparametersLearningRateMultiplierJsonConverter))]
 public sealed class FineTuningJobHyperparametersLearningRateMultiplier : SdkUnion
 {
-    /// <summary>Holds a <c>FineTuningJobHyperparametersLearningRateMultiplierAuto</c>.</summary>
-    public FineTuningJobHyperparametersLearningRateMultiplier(
-        FineTuningJobHyperparametersLearningRateMultiplierAuto value) =>
-        Value = value;
+    /// <summary>Holds a <c>string</c>.</summary>
+    public FineTuningJobHyperparametersLearningRateMultiplier(string value) => Value = value;
 
     /// <summary>Holds a <c>double</c>.</summary>
     public FineTuningJobHyperparametersLearningRateMultiplier(double value) => Value = value;
 
     internal FineTuningJobHyperparametersLearningRateMultiplier(JsonElement value) => Value = value;
 
-    /// <summary>Converts a <c>FineTuningJobHyperparametersLearningRateMultiplierAuto</c>.</summary>
-    public static implicit operator FineTuningJobHyperparametersLearningRateMultiplier(
-        FineTuningJobHyperparametersLearningRateMultiplierAuto value) =>
-        new(value);
+    /// <summary>Converts a <c>string</c>.</summary>
+    public static implicit operator FineTuningJobHyperparametersLearningRateMultiplier(string value) => new(value);
 
     /// <summary>Converts a <c>double</c>.</summary>
     public static implicit operator FineTuningJobHyperparametersLearningRateMultiplier(double value) => new(value);
@@ -39,7 +34,7 @@ internal sealed class FineTuningJobHyperparametersLearningRateMultiplierJsonConv
     protected override FineTuningJobHyperparametersLearningRateMultiplier? Read(JsonElement json) =>
         Match(json) switch
         {
-            FineTuningJobHyperparametersLearningRateMultiplierAuto item1 => new(item1),
+            string item1 => new(item1),
             double item2 => new(item2),
             _ => new(UnionReader.Unknown(json)),
         };
@@ -51,11 +46,8 @@ internal sealed class FineTuningJobHyperparametersLearningRateMultiplierJsonConv
     {
         switch (value.Value)
         {
-            case FineTuningJobHyperparametersLearningRateMultiplierAuto item1:
-                JsonSerializer.Serialize(
-                    writer,
-                    item1,
-                    SdkJsonContext.Default.FineTuningJobHyperparametersLearningRateMultiplierAuto);
+            case string item1:
+                JsonSerializer.Serialize(writer, item1, SdkJsonContext.Default.String);
                 break;
             case double item2:
                 JsonSerializer.Serialize(writer, item2, SdkJsonContext.Default.Double);
@@ -69,9 +61,7 @@ internal sealed class FineTuningJobHyperparametersLearningRateMultiplierJsonConv
     private static object? Match(JsonElement json) =>
         json.ValueKind switch
         {
-            JsonValueKind.String => UnionReader.FirstMatch(
-                json,
-                SdkJsonContext.Default.FineTuningJobHyperparametersLearningRateMultiplierAuto),
+            JsonValueKind.String => UnionReader.FirstMatch(json, SdkJsonContext.Default.String),
             JsonValueKind.Number => UnionReader.FirstMatch(json, SdkJsonContext.Default.Double),
             _ => null,
         };

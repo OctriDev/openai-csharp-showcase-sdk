@@ -3,7 +3,6 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The <c>DeletedWebhookEndpointResource</c> object.</summary>
 public sealed record DeletedWebhookEndpointResource : SdkModel
 {
     /// <summary>The ID of the deleted webhook endpoint.</summary>

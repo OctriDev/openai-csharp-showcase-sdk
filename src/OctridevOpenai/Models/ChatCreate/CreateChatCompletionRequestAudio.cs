@@ -13,7 +13,8 @@ public sealed record CreateChatCompletionRequestAudio : SdkModel
     /// The voice the model uses to respond. Supported built-in voices are <c>alloy</c>, <c>ash</c>, <c>ballad</c>,
     /// <c>coral</c>, <c>echo</c>, <c>fable</c>, <c>nova</c>, <c>onyx</c>, <c>sage</c>, <c>shimmer</c>, <c>marin</c>,
     /// and <c>cedar</c>. You may also provide a custom voice object with an <c>id</c>, for example <c>{ "id":
-    /// "voice_1234" }</c>. Custom voices must be created from audio samples.
+    /// "voice_1234" }</c>. Custom voices must be created from audio samples. Voices created from text prompts are
+    /// supported only in Live.
     /// </summary>
     [JsonPropertyName("voice")]
     public required VoiceIdsOrCustomVoice Voice { get; init; }

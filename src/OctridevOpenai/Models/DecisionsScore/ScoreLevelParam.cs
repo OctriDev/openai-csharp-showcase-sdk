@@ -3,14 +3,11 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The <c>ScoreLevelParam</c> object.</summary>
 public sealed record ScoreLevelParam : SdkModel
 {
-    /// <summary>The <c>label</c> field.</summary>
     [JsonPropertyName("label")]
     public required string Label { get; init; }
 
-    /// <summary>The <c>description</c> field.</summary>
     [JsonPropertyName("description")]
     public string? Description { get; init; }
 }

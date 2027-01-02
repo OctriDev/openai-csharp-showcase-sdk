@@ -3,7 +3,6 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The <c>VectorStoreObjectFileCounts</c> object.</summary>
 public sealed record VectorStoreObjectFileCounts : SdkModel
 {
     /// <summary>The number of files that are currently being processed.</summary>

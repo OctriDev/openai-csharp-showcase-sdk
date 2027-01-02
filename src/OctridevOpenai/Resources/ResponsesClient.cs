@@ -21,10 +21,9 @@ public class ResponsesClient
     }
 
     /// <summary>
-    /// Creates a model response from text, image, or file input and can produce text or JSON output. Provide
-    /// <c>input</c> and <c>model</c>, and configure <c>tools</c> and <c>tool_choice</c> when you want the model to
-    /// use custom code or built-in tools. Set <c>background</c> to run the response asynchronously or <c>stream</c>
-    /// to receive generated events as they are produced.
+    /// Creates a model response from text, image, or other supported inputs. Configure the request body to control
+    /// the model, instructions, output format, and tools, or provide inputs for the model to process. A response can
+    /// be returned as a JSON object or as server-sent events when streaming is used.
     /// </summary>
     /// <remarks>
     /// Creates a model response. Provide <see href="https://developers.openai.com/api/docs/guides/text">text</see> or
@@ -62,10 +61,9 @@ public class ResponsesClient
     }
 
     /// <summary>
-    /// Creates a model response from text, image, or file input and can produce text or JSON output. Provide
-    /// <c>input</c> and <c>model</c>, and configure <c>tools</c> and <c>tool_choice</c> when you want the model to
-    /// use custom code or built-in tools. Set <c>background</c> to run the response asynchronously or <c>stream</c>
-    /// to receive generated events as they are produced.
+    /// Creates a model response from text, image, or other supported inputs. Configure the request body to control
+    /// the model, instructions, output format, and tools, or provide inputs for the model to process. A response can
+    /// be returned as a JSON object or as server-sent events when streaming is used.
     /// </summary>
     /// <remarks>
     /// <para>
@@ -102,15 +100,15 @@ public class ResponsesClient
                 Accept = "text/event-stream",
                 ErrorTypes = new ErrorTypes { { SdkJsonContext.Default.ErrorResponse, "400", "404", "429", "503" } },
             },
-            EventStream.Events(SdkJsonContext.Default.IResponseStreamEvent),
+            EventStream.EventsOrError(SdkJsonContext.Default.IResponseStreamEvent),
             options,
             cancellationToken);
     }
 
     /// <summary>
-    /// Retrieves a model response by its identifier. Use <c>include</c> to request additional response data, or set
-    /// <c>stream</c> to receive server-sent events. When streaming, use <c>starting_after</c> to resume from an event
-    /// sequence number.
+    /// Retrieves a model response by its identifier. Use <c>include</c> to request additional response fields, or set
+    /// <c>stream</c> to receive the response data as server-sent events. You can use <c>starting_after</c> to resume
+    /// event streaming from a sequence number.
     /// </summary>
     /// <remarks>Retrieves a model response with the given ID.</remarks>
     /// <param name="responseId">The ID of the response to retrieve.</param>
@@ -145,9 +143,9 @@ public class ResponsesClient
     }
 
     /// <summary>
-    /// Retrieves a model response by its identifier. Use <c>include</c> to request additional response data, or set
-    /// <c>stream</c> to receive server-sent events. When streaming, use <c>starting_after</c> to resume from an event
-    /// sequence number.
+    /// Retrieves a model response by its identifier. Use <c>include</c> to request additional response fields, or set
+    /// <c>stream</c> to receive the response data as server-sent events. You can use <c>starting_after</c> to resume
+    /// event streaming from a sequence number.
     /// </summary>
     /// <remarks>
     /// <para>Retrieves a model response with the given ID.</para>
@@ -180,14 +178,14 @@ public class ResponsesClient
                 Accept = "text/event-stream",
                 ErrorTypes = new ErrorTypes { { SdkJsonContext.Default.ErrorResponse, "404", "429" } },
             },
-            EventStream.Events(SdkJsonContext.Default.IResponseStreamEvent),
+            EventStream.EventsOrError(SdkJsonContext.Default.IResponseStreamEvent),
             options,
             cancellationToken);
     }
 
     /// <summary>
-    /// Deletes a model response by its identifier. Use this operation when you no longer need to retain the response.
-    /// The successful result confirms deletion and includes the response identifier.
+    /// Deletes a model response by its identifier. Use this operation to remove a response you no longer need;
+    /// provide the response identifier in the path. The result confirms deletion and identifies the deleted response.
     /// </summary>
     /// <remarks>Deletes a model response with the given ID.</remarks>
     /// <param name="responseId">The ID of the response to delete.</param>
@@ -213,9 +211,9 @@ public class ResponsesClient
     }
 
     /// <summary>
-    /// Cancels a model response that is running in the background. Use this operation when you need to stop
-    /// background generation before it completes. Only responses created with <c>background</c> set to <c>true</c>
-    /// can be cancelled.
+    /// Cancels a model response that is running in the background. Use this operation only for responses created with
+    /// the <c>background</c> parameter set to <c>true</c>. The response object returned includes the response's
+    /// current state after the cancellation request.
     /// </summary>
     /// <remarks>
     /// Cancels a model response with the given ID. Only responses created with the <c>background</c> parameter set to
@@ -245,9 +243,9 @@ public class ResponsesClient
     }
 
     /// <summary>
-    /// Lists the input items used to generate a model response. Use <c>limit</c> to set the page size and
-    /// <c>order</c> to choose the item order. Use <c>after</c> with an item identifier to continue through the
-    /// results; check <c>has_more</c> to determine whether additional items are available.
+    /// Lists the input items used to generate a model response. Use <c>after</c> to continue from an item in a
+    /// previous result and <c>order</c> to choose ascending or descending order. The response includes item
+    /// identifiers and a <c>has_more</c> flag to indicate whether additional items are available.
     /// </summary>
     /// <remarks>Returns a list of input items for a given response.</remarks>
     /// <param name="responseId">The ID of the response to retrieve input items for.</param>
@@ -282,9 +280,9 @@ public class ResponsesClient
     }
 
     /// <summary>
-    /// Lists the input items used to generate a model response. Use <c>limit</c> to set the page size and
-    /// <c>order</c> to choose the item order. Use <c>after</c> with an item identifier to continue through the
-    /// results; check <c>has_more</c> to determine whether additional items are available.
+    /// Lists the input items used to generate a model response. Use <c>after</c> to continue from an item in a
+    /// previous result and <c>order</c> to choose ascending or descending order. The response includes item
+    /// identifiers and a <c>has_more</c> flag to indicate whether additional items are available.
     /// </summary>
     /// <remarks>
     /// Follows every page, asking for the next one only when the items before it were read. Stop reading to stop
@@ -306,9 +304,9 @@ public class ResponsesClient
             cancellationToken);
 
     /// <summary>
-    /// Lists the input items used to generate a model response. Use <c>limit</c> to set the page size and
-    /// <c>order</c> to choose the item order. Use <c>after</c> with an item identifier to continue through the
-    /// results; check <c>has_more</c> to determine whether additional items are available.
+    /// Lists the input items used to generate a model response. Use <c>after</c> to continue from an item in a
+    /// previous result and <c>order</c> to choose ascending or descending order. The response includes item
+    /// identifiers and a <c>has_more</c> flag to indicate whether additional items are available.
     /// </summary>
     /// <remarks>
     /// Follows every page, asking for the next one only when the one before it was read. Stop reading to stop asking.
@@ -338,9 +336,8 @@ public class ResponsesClient
     }
 
     /// <summary>
-    /// Counts the input tokens for a response request. Provide the model and any input or conversation context to
-    /// count, and use <c>input_tokens</c> in the result to inspect the count. Do not combine
-    /// <c>previous_response_id</c> with <c>conversation</c>.
+    /// Counts the input tokens for a Responses request without generating a response. Supply the request fields you
+    /// want included in the count, such as <c>input</c>, <c>instructions</c>, <c>model</c>, and any <c>tools</c>.
     /// </summary>
     /// <remarks>
     /// <para>Returns input token counts of the request.</para>
@@ -373,9 +370,8 @@ public class ResponsesClient
     }
 
     /// <summary>
-    /// Compacts conversation input and returns a compacted response object with output items and token usage. Provide
-    /// the required <c>model</c> and any input or conversation context to compact. Do not combine
-    /// <c>previous_response_id</c> with <c>conversation</c>.
+    /// Compacts conversation input into a compacted response object. Provide the required <c>model</c> and the input
+    /// or previous response context to compact long-running conversations.
     /// </summary>
     /// <remarks>
     /// <para>Compact a conversation. Returns a compacted response object.</para>
@@ -412,9 +408,9 @@ public class ResponsesClient
     }
 
     /// <summary>
-    /// Creates a model response from text, image, or file input, with optional tools and output configuration. Use
-    /// <c>input</c>, <c>model</c>, and <c>tools</c> to control what the model processes and how it generates the
-    /// response. Set <c>background</c> to true if you need to cancel the response later.
+    /// Creates a model response from text, image, file, audio, or video input, and can produce text or JSON output.
+    /// Supply <c>input</c> and configure <c>model</c>, <c>instructions</c>, or <c>tools</c> as needed to guide
+    /// generation and tool use. The response includes an identifier and output items.
     /// </summary>
     /// <remarks>
     /// Creates a model response. Provide <see href="https://developers.openai.com/api/docs/guides/text">text</see> or
@@ -457,9 +453,9 @@ public class ResponsesClient
     }
 
     /// <summary>
-    /// Creates a model response from text, image, or file input, with optional tools and output configuration. Use
-    /// <c>input</c>, <c>model</c>, and <c>tools</c> to control what the model processes and how it generates the
-    /// response. Set <c>background</c> to true if you need to cancel the response later.
+    /// Creates a model response from text, image, file, audio, or video input, and can produce text or JSON output.
+    /// Supply <c>input</c> and configure <c>model</c>, <c>instructions</c>, or <c>tools</c> as needed to guide
+    /// generation and tool use. The response includes an identifier and output items.
     /// </summary>
     /// <remarks>
     /// <para>
@@ -501,15 +497,15 @@ public class ResponsesClient
                     { SdkJsonContext.Default.ErrorResponse, "429", "503" },
                 },
             },
-            EventStream.Events(SdkJsonContext.Default.IBetaResponseStreamEvent),
+            EventStream.EventsOrError(SdkJsonContext.Default.IBetaResponseStreamEvent),
             options,
             cancellationToken);
     }
 
     /// <summary>
-    /// Retrieves a model response by its identifier. Use <c>include</c> to request additional response data, or set
-    /// <c>stream</c> to receive response events as server-sent events. Use <c>starting_after</c> to begin streaming
-    /// after a particular event sequence number.
+    /// Retrieves a model response by its response ID. Use <c>include</c> to request additional supported output data,
+    /// or set <c>stream</c> to receive response events as server-sent events. The response can include the full
+    /// response object or a stream of events.
     /// </summary>
     /// <remarks>Retrieves a model response with the given ID.</remarks>
     /// <param name="responseId">The ID of the response to retrieve.</param>
@@ -549,9 +545,9 @@ public class ResponsesClient
     }
 
     /// <summary>
-    /// Retrieves a model response by its identifier. Use <c>include</c> to request additional response data, or set
-    /// <c>stream</c> to receive response events as server-sent events. Use <c>starting_after</c> to begin streaming
-    /// after a particular event sequence number.
+    /// Retrieves a model response by its response ID. Use <c>include</c> to request additional supported output data,
+    /// or set <c>stream</c> to receive response events as server-sent events. The response can include the full
+    /// response object or a stream of events.
     /// </summary>
     /// <remarks>
     /// <para>Retrieves a model response with the given ID.</para>
@@ -589,14 +585,15 @@ public class ResponsesClient
                     { SdkJsonContext.Default.ErrorResponse, "429" },
                 },
             },
-            EventStream.Events(SdkJsonContext.Default.IBetaResponseStreamEvent),
+            EventStream.EventsOrError(SdkJsonContext.Default.IBetaResponseStreamEvent),
             options,
             cancellationToken);
     }
 
     /// <summary>
-    /// Deletes a model response by its identifier. Use this operation when you no longer need the response to remain
-    /// available. The response identifies the deleted object and indicates that deletion occurred.
+    /// Deletes a model response identified by its response ID. Use <c>response_id</c> to select the response to
+    /// delete and send the beta header only when you need to enable its supported feature. The result confirms
+    /// deletion and identifies the deleted response.
     /// </summary>
     /// <remarks>Deletes a model response with the given ID.</remarks>
     /// <param name="responseId">The ID of the response to delete.</param>
@@ -629,9 +626,8 @@ public class ResponsesClient
     }
 
     /// <summary>
-    /// Cancels a background model response by its identifier. Use this operation only for responses created with
-    /// <c>background</c> set to true; responses created without background processing cannot be cancelled. The
-    /// response includes the model response object and its current status.
+    /// Cancels a model response identified by its response ID. Use this operation only for responses created with
+    /// <c>background</c> set to true. The result contains the response object after the cancellation request.
     /// </summary>
     /// <remarks>
     /// Cancels a model response with the given ID. Only responses created with the <c>background</c> parameter set to
@@ -670,9 +666,9 @@ public class ResponsesClient
     }
 
     /// <summary>
-    /// Compacts a conversation and returns a compacted response object. Provide the required <c>model</c> and
-    /// conversation content through <c>input</c> or <c>previous_response_id</c> to produce a compacted
-    /// representation. Use the result to manage the context window in a long-running conversation.
+    /// Compacts a conversation and returns a compacted response object. Provide the required <c>model</c> and, when
+    /// needed, conversation input, instructions, or tool settings to control the compaction request. Use the
+    /// compacted output and token usage to manage long-running conversation context.
     /// </summary>
     /// <remarks>
     /// <para>Compact a conversation. Returns a compacted response object.</para>
@@ -714,9 +710,9 @@ public class ResponsesClient
     }
 
     /// <summary>
-    /// Lists the input items used to generate a model response. Use <c>limit</c> to control the number of returned
-    /// items and <c>order</c> to choose their sequence. Pass <c>after</c> with an item ID from a previous page to
-    /// continue through the list.
+    /// Lists the input items used to generate a model response. Use <c>response_id</c> to select the response, and
+    /// use <c>after</c>, <c>limit</c>, and <c>order</c> to paginate and arrange the items. The list response includes
+    /// item data and pagination identifiers.
     /// </summary>
     /// <remarks>Returns a list of input items for a given response.</remarks>
     /// <param name="responseId">The ID of the response to retrieve input items for.</param>
@@ -758,9 +754,9 @@ public class ResponsesClient
     }
 
     /// <summary>
-    /// Lists the input items used to generate a model response. Use <c>limit</c> to control the number of returned
-    /// items and <c>order</c> to choose their sequence. Pass <c>after</c> with an item ID from a previous page to
-    /// continue through the list.
+    /// Lists the input items used to generate a model response. Use <c>response_id</c> to select the response, and
+    /// use <c>after</c>, <c>limit</c>, and <c>order</c> to paginate and arrange the items. The list response includes
+    /// item data and pagination identifiers.
     /// </summary>
     /// <remarks>
     /// Follows every page, asking for the next one only when the items before it were read. Stop reading to stop
@@ -782,9 +778,9 @@ public class ResponsesClient
             cancellationToken);
 
     /// <summary>
-    /// Lists the input items used to generate a model response. Use <c>limit</c> to control the number of returned
-    /// items and <c>order</c> to choose their sequence. Pass <c>after</c> with an item ID from a previous page to
-    /// continue through the list.
+    /// Lists the input items used to generate a model response. Use <c>response_id</c> to select the response, and
+    /// use <c>after</c>, <c>limit</c>, and <c>order</c> to paginate and arrange the items. The list response includes
+    /// item data and pagination identifiers.
     /// </summary>
     /// <remarks>
     /// Follows every page, asking for the next one only when the one before it was read. Stop reading to stop asking.
@@ -814,9 +810,9 @@ public class ResponsesClient
     }
 
     /// <summary>
-    /// Counts the input tokens for a prospective model request. Supply the model and any input, tool, text,
-    /// reasoning, or conversation settings whose token contribution you want counted. Use the returned count to
-    /// assess the request's input size before generating a response.
+    /// Counts the input tokens for a Responses request without generating a response. Supply the request
+    /// configuration you plan to use, including the <c>model</c> and any relevant input, tools, or conversation
+    /// context. The result contains the input token count.
     /// </summary>
     /// <remarks>
     /// <para>Returns input token counts of the request.</para>

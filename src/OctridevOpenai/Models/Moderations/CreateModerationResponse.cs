@@ -4,7 +4,7 @@
 namespace OctridevOpenai;
 
 /// <summary>Represents if a given text input is potentially harmful.</summary>
-public sealed record CreateModerationResponse : SdkModel
+public sealed record CreateModerationResponse : SdkModel, ICreateModerationResponseValue
 {
     /// <summary>The unique identifier for the moderation request.</summary>
     [JsonPropertyName("id")]

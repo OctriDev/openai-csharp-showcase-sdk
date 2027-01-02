@@ -3,7 +3,6 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The <c>skills</c> operations of the API.</summary>
 /// <remarks>Reached through <see cref="OpenAiClient"/>, and safe to share between threads.</remarks>
 public class SkillsClient
 {
@@ -21,9 +20,8 @@ public class SkillsClient
     }
 
     /// <summary>
-    /// Creates a new skill from uploaded files or a ZIP archive. Include <c>files</c> with the skill contents, either
-    /// as a directory upload or a single ZIP file. The response includes the created skill and its version
-    /// identifiers.
+    /// Creates a skill by uploading its files as a directory or a single ZIP archive. Include <c>files</c> as a
+    /// multipart upload or in the JSON request body; directory uploads can contain up to 500 files.
     /// </summary>
     /// <remarks>Create a new skill.</remarks>
     /// <param name="request">The parameters of the call.</param>
@@ -40,11 +38,14 @@ public class SkillsClient
             new SdkRequest(HttpMethod.Post, "/skills")
             {
                 OperationId = "CreateSkill",
-                Body = request is null ? null : request.ContentType switch
-                {
-                    "multipart/form-data" => RequestBody.Multipart(new MultipartFields { { "files", request.Files } }),
-                    _ => RequestBody.Json(request, SdkJsonContext.Default.CreateSkillRequest),
-                },
+                Body = request is null
+                    ? null
+                    : (request.ContentType ?? (request.Files is { Count: > 0 } ? "multipart/form-data" : null)) switch
+                    {
+                        "multipart/form-data" => RequestBody.Multipart(
+                            new MultipartFields { { "files", request.Files } }),
+                        _ => RequestBody.Json(request, SdkJsonContext.Default.CreateSkillRequest),
+                    },
                 ErrorTypes = new ErrorTypes { { SdkJsonContext.Default.ErrorResponse, "400", "429", "500" } },
             },
             SdkJsonContext.Default.SkillResource,
@@ -53,8 +54,8 @@ public class SkillsClient
     }
 
     /// <summary>
-    /// Lists skills available in the current project. Use <c>limit</c> to control the number of results, <c>order</c>
-    /// to sort them, and <c>after</c> to continue from a previous result.
+    /// Lists skills available to the current project. Use <c>after</c> to continue from a skill in a previous page
+    /// and <c>limit</c> and <c>order</c> to control the results.
     /// </summary>
     /// <remarks>List all skills for the current project.</remarks>
     /// <param name="request">The parameters of the call.</param>
@@ -86,8 +87,8 @@ public class SkillsClient
     }
 
     /// <summary>
-    /// Lists skills available in the current project. Use <c>limit</c> to control the number of results, <c>order</c>
-    /// to sort them, and <c>after</c> to continue from a previous result.
+    /// Lists skills available to the current project. Use <c>after</c> to continue from a skill in a previous page
+    /// and <c>limit</c> and <c>order</c> to control the results.
     /// </summary>
     /// <remarks>
     /// Follows every page, asking for the next one only when the items before it were read. Stop reading to stop
@@ -105,8 +106,8 @@ public class SkillsClient
         Paginator.ItemsAsync(ListPagesAsync(request, options, cancellationToken), cancellationToken);
 
     /// <summary>
-    /// Lists skills available in the current project. Use <c>limit</c> to control the number of results, <c>order</c>
-    /// to sort them, and <c>after</c> to continue from a previous result.
+    /// Lists skills available to the current project. Use <c>after</c> to continue from a skill in a previous page
+    /// and <c>limit</c> and <c>order</c> to control the results.
     /// </summary>
     /// <remarks>
     /// Follows every page, asking for the next one only when the one before it was read. Stop reading to stop asking.
@@ -134,8 +135,7 @@ public class SkillsClient
     }
 
     /// <summary>
-    /// Deletes a skill by its identifier. Use <c>skill_id</c> to select the skill to remove. The response confirms
-    /// whether the skill was deleted and includes its identifier.
+    /// Deletes a skill using its identifier. Use <c>skill_id</c> to specify the skill to remove from the project.
     /// </summary>
     /// <remarks>Delete a skill by its ID.</remarks>
     /// <param name="skillId">The identifier of the skill to delete.</param>
@@ -161,7 +161,8 @@ public class SkillsClient
     }
 
     /// <summary>
-    /// Retrieves a skill by its identifier. Use <c>skill_id</c> to select the skill whose details you need.
+    /// Retrieves a skill by its identifier. Use <c>skill_id</c> to select the skill whose details you want to
+    /// inspect.
     /// </summary>
     /// <remarks>Get a skill by its ID.</remarks>
     /// <param name="skillId">The identifier of the skill to retrieve.</param>
@@ -188,7 +189,7 @@ public class SkillsClient
 
     /// <summary>
     /// Updates the default version pointer for a skill. Provide <c>default_version</c> to select the version that
-    /// should be the skill's default. The response contains the updated skill details.
+    /// should be used as the skill's default.
     /// </summary>
     /// <remarks>Update the default version pointer for a skill.</remarks>
     /// <param name="skillId">The identifier of the skill.</param>
@@ -219,8 +220,7 @@ public class SkillsClient
     }
 
     /// <summary>
-    /// Retrieves the ZIP bundle for a skill. Use <c>skill_id</c> to select the skill whose files you want to
-    /// download.
+    /// Downloads a skill as a ZIP bundle. Use <c>skill_id</c> to identify the skill whose files you want to retrieve.
     /// </summary>
     /// <remarks>Download a skill zip bundle by its ID.</remarks>
     /// <param name="skillId">The identifier of the skill to download.</param>
@@ -246,9 +246,8 @@ public class SkillsClient
     }
 
     /// <summary>
-    /// Creates a new immutable version of a skill from uploaded files or a ZIP archive. Include <c>files</c> with the
-    /// version contents and optionally set <c>default</c> to make the new version the default. The response contains
-    /// the created version details.
+    /// Creates a new immutable version of a skill by uploading its files as a directory or a ZIP archive. Include
+    /// <c>files</c> and optionally set <c>default</c> to make the new version the skill's default.
     /// </summary>
     /// <remarks>Create a new immutable skill version.</remarks>
     /// <param name="skillId">The identifier of the skill to version.</param>
@@ -268,12 +267,14 @@ public class SkillsClient
             new SdkRequest(HttpMethod.Post, $"/skills/{PathSegment.Encode("skill_id", skillId)}/versions")
             {
                 OperationId = "CreateSkillVersion",
-                Body = request is null ? null : request.ContentType switch
-                {
-                    "multipart/form-data" => RequestBody.Multipart(
-                        new MultipartFields { { "files", request.Files }, { "default", request.Default } }),
-                    _ => RequestBody.Json(request, SdkJsonContext.Default.CreateSkillVersionRequest),
-                },
+                Body = request is null
+                    ? null
+                    : (request.ContentType ?? (request.Files is { Count: > 0 } ? "multipart/form-data" : null)) switch
+                    {
+                        "multipart/form-data" => RequestBody.Multipart(
+                            new MultipartFields { { "files", request.Files }, { "default", request.Default } }),
+                        _ => RequestBody.Json(request, SdkJsonContext.Default.CreateSkillVersionRequest),
+                    },
                 ErrorTypes = new ErrorTypes { { SdkJsonContext.Default.ErrorResponse, "400", "404", "429", "500" } },
             },
             SdkJsonContext.Default.SkillVersionResource,
@@ -282,8 +283,8 @@ public class SkillsClient
     }
 
     /// <summary>
-    /// Lists versions for a skill. Use <c>after</c> to continue from a skill version ID, <c>limit</c> to control the
-    /// number of results, and <c>order</c> to sort by version number.
+    /// Lists versions created for a skill. Use <c>after</c> to continue from a version in a previous page, and use
+    /// <c>limit</c> and <c>order</c> to control the results.
     /// </summary>
     /// <remarks>List skill versions for a skill.</remarks>
     /// <param name="skillId">The identifier of the skill.</param>
@@ -318,8 +319,8 @@ public class SkillsClient
     }
 
     /// <summary>
-    /// Lists versions for a skill. Use <c>after</c> to continue from a skill version ID, <c>limit</c> to control the
-    /// number of results, and <c>order</c> to sort by version number.
+    /// Lists versions created for a skill. Use <c>after</c> to continue from a version in a previous page, and use
+    /// <c>limit</c> and <c>order</c> to control the results.
     /// </summary>
     /// <remarks>
     /// Follows every page, asking for the next one only when the items before it were read. Stop reading to stop
@@ -339,8 +340,8 @@ public class SkillsClient
         Paginator.ItemsAsync(ListVersionsPagesAsync(skillId, request, options, cancellationToken), cancellationToken);
 
     /// <summary>
-    /// Lists versions for a skill. Use <c>after</c> to continue from a skill version ID, <c>limit</c> to control the
-    /// number of results, and <c>order</c> to sort by version number.
+    /// Lists versions created for a skill. Use <c>after</c> to continue from a version in a previous page, and use
+    /// <c>limit</c> and <c>order</c> to control the results.
     /// </summary>
     /// <remarks>
     /// Follows every page, asking for the next one only when the one before it was read. Stop reading to stop asking.
@@ -371,8 +372,8 @@ public class SkillsClient
     }
 
     /// <summary>
-    /// Retrieves a specific version of a skill. Provide <c>skill_id</c> to identify the skill and <c>version</c> to
-    /// select the version to retrieve.
+    /// Retrieves a specific version of a skill, including its name, description, and creation time. Use
+    /// <c>skill_id</c> and <c>version</c> to select the skill version to inspect.
     /// </summary>
     /// <remarks>Get a specific skill version.</remarks>
     /// <param name="skillId">The identifier of the skill.</param>
@@ -403,8 +404,8 @@ public class SkillsClient
     }
 
     /// <summary>
-    /// Deletes a version of a skill. Use <c>skill_id</c> and <c>version</c> to select the version to remove. You
-    /// cannot delete the default version while other versions remain.
+    /// Deletes a specific version of a skill. Use <c>skill_id</c> and <c>version</c> to select the version; the
+    /// default version cannot be deleted while other versions remain.
     /// </summary>
     /// <remarks>Delete a skill version.</remarks>
     /// <param name="skillId">The identifier of the skill.</param>
@@ -435,8 +436,8 @@ public class SkillsClient
     }
 
     /// <summary>
-    /// Retrieves the ZIP bundle for a specific skill version. Use <c>skill_id</c> and <c>version</c> to identify the
-    /// skill and version whose content you need. The response provides the bundle as a downloadable binary file.
+    /// Downloads the ZIP bundle for a specific skill version. Use <c>skill_id</c> and <c>version</c> to select the
+    /// bundle; the response provides the version content as a downloadable archive.
     /// </summary>
     /// <remarks>Download a skill version zip bundle.</remarks>
     /// <param name="skillId">The identifier of the skill.</param>

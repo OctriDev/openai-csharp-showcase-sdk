@@ -3,7 +3,6 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The <c>BetaToolSearchCall</c> object.</summary>
 public sealed record BetaToolSearchCall : SdkModel, IBetaOutputItem, IBetaItemField, IBetaItemResource
 {
     /// <summary>Creates the object from the fields its initializer sets.</summary>
@@ -34,7 +33,6 @@ public sealed record BetaToolSearchCall : SdkModel, IBetaOutputItem, IBetaItemFi
     [JsonRequired]
     public required string Id { get; init; }
 
-    /// <summary>The <c>call_id</c> field.</summary>
     [JsonPropertyName("call_id")]
     [JsonIgnore(Condition = JsonIgnoreCondition.Never)]
     public required string? CallId { get; init; }

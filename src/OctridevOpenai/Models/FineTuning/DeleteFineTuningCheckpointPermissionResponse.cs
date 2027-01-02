@@ -3,7 +3,6 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The <c>DeleteFineTuningCheckpointPermissionResponse</c> object.</summary>
 public sealed record DeleteFineTuningCheckpointPermissionResponse : SdkModel
 {
     /// <summary>The ID of the fine-tuned model checkpoint permission that was deleted.</summary>

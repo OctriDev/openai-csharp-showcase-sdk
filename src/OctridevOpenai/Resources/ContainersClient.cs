@@ -3,7 +3,6 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The <c>containers</c> operations of the API.</summary>
 /// <remarks>Reached through <see cref="OpenAiClient"/>, and safe to share between threads.</remarks>
 public class ContainersClient
 {
@@ -21,9 +20,9 @@ public class ContainersClient
     }
 
     /// <summary>
-    /// Lists containers available to the authenticated user. Filter the results by <c>name</c> and use <c>after</c>
-    /// to continue from a container ID returned in a previous page. Results are ordered by creation time, descending
-    /// by default.
+    /// Lists containers, with optional filtering by name and sorting by creation time. Use <c>after</c> to continue
+    /// from a container ID and <c>limit</c> to control the page size. The response includes pagination cursors and
+    /// indicates whether more containers are available.
     /// </summary>
     /// <remarks>List Containers</remarks>
     /// <param name="request">The parameters of the call.</param>
@@ -55,9 +54,9 @@ public class ContainersClient
     }
 
     /// <summary>
-    /// Lists containers available to the authenticated user. Filter the results by <c>name</c> and use <c>after</c>
-    /// to continue from a container ID returned in a previous page. Results are ordered by creation time, descending
-    /// by default.
+    /// Lists containers, with optional filtering by name and sorting by creation time. Use <c>after</c> to continue
+    /// from a container ID and <c>limit</c> to control the page size. The response includes pagination cursors and
+    /// indicates whether more containers are available.
     /// </summary>
     /// <remarks>
     /// Follows every page, asking for the next one only when the items before it were read. Stop reading to stop
@@ -75,9 +74,9 @@ public class ContainersClient
         Paginator.ItemsAsync(ListPagesAsync(request, options, cancellationToken), cancellationToken);
 
     /// <summary>
-    /// Lists containers available to the authenticated user. Filter the results by <c>name</c> and use <c>after</c>
-    /// to continue from a container ID returned in a previous page. Results are ordered by creation time, descending
-    /// by default.
+    /// Lists containers, with optional filtering by name and sorting by creation time. Use <c>after</c> to continue
+    /// from a container ID and <c>limit</c> to control the page size. The response includes pagination cursors and
+    /// indicates whether more containers are available.
     /// </summary>
     /// <remarks>
     /// Follows every page, asking for the next one only when the one before it was read. Stop reading to stop asking.
@@ -104,9 +103,9 @@ public class ContainersClient
     }
 
     /// <summary>
-    /// Creates a container with the specified name and optional configuration. Use <c>file_ids</c> to copy files into
-    /// the container and configure expiration, memory, network access, or skills as needed. The memory limit defaults
-    /// to <c>1g</c> when omitted.
+    /// Creates a container with the supplied name and optional configuration. Set <c>memory_limit</c>,
+    /// <c>expires_after</c>, <c>network_policy</c>, or attach files and skills as needed. The response contains the
+    /// new container's identifier, status, and configuration.
     /// </summary>
     /// <remarks>Create Container</remarks>
     /// <param name="request">The parameters of the call.</param>
@@ -134,11 +133,10 @@ public class ContainersClient
     }
 
     /// <summary>
-    /// Retrieves a container by its unique identifier. Use this operation to inspect the container's status and
-    /// configuration, including its expiration, memory limit, and network policy.
+    /// Retrieves a container by its identifier. Use <c>container_id</c> to select the container whose details you
+    /// need. The response includes its name, status, timestamps, and configured settings.
     /// </summary>
     /// <remarks>Retrieve Container</remarks>
-    /// <param name="containerId">The <c>container_id</c> in the path.</param>
     /// <param name="options">Settings for this call.</param>
     /// <param name="cancellationToken">Cancels the call.</param>
     /// <returns>The <see cref="ContainerResource"/>.</returns>
@@ -161,8 +159,8 @@ public class ContainersClient
     }
 
     /// <summary>
-    /// Deletes a container by its unique identifier. Use this operation when the container is no longer needed; the
-    /// response confirms whether the container was deleted.
+    /// Deletes a container by its identifier. Use <c>container_id</c> to select the container to remove. The response
+    /// confirms deletion and includes the container ID.
     /// </summary>
     /// <remarks>Delete Container</remarks>
     /// <param name="containerId">The ID of the container to delete.</param>
@@ -188,9 +186,8 @@ public class ContainersClient
     }
 
     /// <summary>
-    /// Creates a file in a container from raw multipart file content or a file ID supplied in a JSON request. Choose
-    /// the request format based on whether you are uploading file content or referencing a file, and use
-    /// <c>container_id</c> to identify the destination container.
+    /// Creates a file in a container using raw file content or a file ID. Send the raw file as multipart form data,
+    /// or send a JSON request with <c>file_id</c>. A successful response returns the created container file object.
     /// </summary>
     /// <remarks>
     /// <para>Create a Container File</para>
@@ -198,7 +195,6 @@ public class ContainersClient
     /// You can send either a multipart/form-data request with the raw file content, or a JSON request with a file ID.
     /// </para>
     /// </remarks>
-    /// <param name="containerId">The <c>container_id</c> in the path.</param>
     /// <param name="request">The parameters of the call.</param>
     /// <param name="options">Settings for this call.</param>
     /// <param name="cancellationToken">Cancels the call.</param>
@@ -216,7 +212,7 @@ public class ContainersClient
             new SdkRequest(HttpMethod.Post, $"/containers/{PathSegment.Encode("container_id", containerId)}/files")
             {
                 OperationId = "CreateContainerFile",
-                Body = request.ContentType switch
+                Body = (request.ContentType ?? (request.File is not null ? "multipart/form-data" : null)) switch
                 {
                     "multipart/form-data" => RequestBody.Multipart(
                         new MultipartFields { { "file_id", request.FileId }, { "file", request.File } }),
@@ -230,12 +226,11 @@ public class ContainersClient
     }
 
     /// <summary>
-    /// Lists files associated with a container. Use <c>after</c> to continue from a file ID returned in a previous
-    /// page, and <c>limit</c> and <c>order</c> to control the result page. The container must exist and must not have
-    /// expired.
+    /// Lists files stored in a container. Use <c>limit</c> to control the number of results and <c>order</c> to sort
+    /// by creation time. Use <c>after</c> with the ID of the last file from the previous response to retrieve the
+    /// next page.
     /// </summary>
     /// <remarks>List Container files</remarks>
-    /// <param name="containerId">The <c>container_id</c> in the path.</param>
     /// <param name="request">The parameters of the call.</param>
     /// <param name="options">Settings for this call.</param>
     /// <param name="cancellationToken">Cancels the call.</param>
@@ -266,15 +261,14 @@ public class ContainersClient
     }
 
     /// <summary>
-    /// Lists files associated with a container. Use <c>after</c> to continue from a file ID returned in a previous
-    /// page, and <c>limit</c> and <c>order</c> to control the result page. The container must exist and must not have
-    /// expired.
+    /// Lists files stored in a container. Use <c>limit</c> to control the number of results and <c>order</c> to sort
+    /// by creation time. Use <c>after</c> with the ID of the last file from the previous response to retrieve the
+    /// next page.
     /// </summary>
     /// <remarks>
     /// Follows every page, asking for the next one only when the items before it were read. Stop reading to stop
     /// asking.
     /// </remarks>
-    /// <param name="containerId">The <c>container_id</c> in the path.</param>
     /// <param name="request">The parameters of the call.</param>
     /// <param name="options">Settings for this call.</param>
     /// <param name="cancellationToken">Cancels the call.</param>
@@ -288,14 +282,13 @@ public class ContainersClient
         Paginator.ItemsAsync(ListFilesPagesAsync(containerId, request, options, cancellationToken), cancellationToken);
 
     /// <summary>
-    /// Lists files associated with a container. Use <c>after</c> to continue from a file ID returned in a previous
-    /// page, and <c>limit</c> and <c>order</c> to control the result page. The container must exist and must not have
-    /// expired.
+    /// Lists files stored in a container. Use <c>limit</c> to control the number of results and <c>order</c> to sort
+    /// by creation time. Use <c>after</c> with the ID of the last file from the previous response to retrieve the
+    /// next page.
     /// </summary>
     /// <remarks>
     /// Follows every page, asking for the next one only when the one before it was read. Stop reading to stop asking.
     /// </remarks>
-    /// <param name="containerId">The <c>container_id</c> in the path.</param>
     /// <param name="request">The parameters of the call.</param>
     /// <param name="options">Settings for this call.</param>
     /// <param name="cancellationToken">Cancels the call.</param>
@@ -320,12 +313,10 @@ public class ContainersClient
     }
 
     /// <summary>
-    /// Retrieves a file's metadata from a container. Use <c>container_id</c> and <c>file_id</c> to identify the
-    /// container and file whose details you need.
+    /// Retrieves metadata for a file in a container. Use <c>container_id</c> and <c>file_id</c> to identify the file.
+    /// The response includes the file's size, path, source, and creation timestamp.
     /// </summary>
     /// <remarks>Retrieve Container File</remarks>
-    /// <param name="containerId">The <c>container_id</c> in the path.</param>
-    /// <param name="fileId">The <c>file_id</c> in the path.</param>
     /// <param name="options">Settings for this call.</param>
     /// <param name="cancellationToken">Cancels the call.</param>
     /// <returns>The <see cref="ContainerFileResource"/>.</returns>
@@ -353,11 +344,10 @@ public class ContainersClient
     }
 
     /// <summary>
-    /// Deletes a file from a container. Use <c>container_id</c> and <c>file_id</c> to identify the file to remove.
+    /// Deletes a file from a container. Use <c>container_id</c> and <c>file_id</c> to identify the container-file
+    /// pair to remove. The response confirms whether the file was deleted.
     /// </summary>
     /// <remarks>Delete Container File</remarks>
-    /// <param name="containerId">The <c>container_id</c> in the path.</param>
-    /// <param name="fileId">The <c>file_id</c> in the path.</param>
     /// <param name="options">Settings for this call.</param>
     /// <param name="cancellationToken">Cancels the call.</param>
     /// <returns>The <see cref="DeleteContainerFileResponse"/>.</returns>
@@ -385,12 +375,10 @@ public class ContainersClient
     }
 
     /// <summary>
-    /// Retrieves the raw content of a file in a container. Use <c>container_id</c> and <c>file_id</c> to identify the
-    /// file whose content you want to download.
+    /// Retrieves the raw content of a file stored in a container. Use <c>container_id</c> and <c>file_id</c> to
+    /// identify the file whose contents you need. The response contains the file data as binary content.
     /// </summary>
     /// <remarks>Retrieve Container File Content</remarks>
-    /// <param name="containerId">The <c>container_id</c> in the path.</param>
-    /// <param name="fileId">The <c>file_id</c> in the path.</param>
     /// <param name="options">Settings for this call.</param>
     /// <param name="cancellationToken">Cancels the call.</param>
     /// <returns>The body. Dispose the stream when you have read it.</returns>

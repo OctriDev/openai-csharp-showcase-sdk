@@ -3,7 +3,6 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The <c>groups</c> operations of the API.</summary>
 /// <remarks>Reached through <see cref="OpenAiClient"/>, and safe to share between threads.</remarks>
 public class GroupsClient
 {
@@ -21,8 +20,9 @@ public class GroupsClient
     }
 
     /// <summary>
-    /// Lists groups in the organization, with controls for page size, cursor position, and sort order. Use
-    /// <c>after</c> with a group ID from the previous page to continue through the results.
+    /// Lists groups in the organization, with cursor-based pagination and configurable sorting. Use <c>limit</c> to
+    /// set the page size and <c>order</c> to sort groups in ascending or descending order. Pass the last group's ID
+    /// as <c>after</c> to fetch the next page.
     /// </summary>
     /// <remarks>Lists all groups in the organization.</remarks>
     /// <param name="request">The parameters of the call.</param>
@@ -54,8 +54,9 @@ public class GroupsClient
     }
 
     /// <summary>
-    /// Lists groups in the organization, with controls for page size, cursor position, and sort order. Use
-    /// <c>after</c> with a group ID from the previous page to continue through the results.
+    /// Lists groups in the organization, with cursor-based pagination and configurable sorting. Use <c>limit</c> to
+    /// set the page size and <c>order</c> to sort groups in ascending or descending order. Pass the last group's ID
+    /// as <c>after</c> to fetch the next page.
     /// </summary>
     /// <remarks>
     /// Follows every page, asking for the next one only when the items before it were read. Stop reading to stop
@@ -73,8 +74,9 @@ public class GroupsClient
         Paginator.ItemsAsync(ListPagesAsync(request, options, cancellationToken), cancellationToken);
 
     /// <summary>
-    /// Lists groups in the organization, with controls for page size, cursor position, and sort order. Use
-    /// <c>after</c> with a group ID from the previous page to continue through the results.
+    /// Lists groups in the organization, with cursor-based pagination and configurable sorting. Use <c>limit</c> to
+    /// set the page size and <c>order</c> to sort groups in ascending or descending order. Pass the last group's ID
+    /// as <c>after</c> to fetch the next page.
     /// </summary>
     /// <remarks>
     /// Follows every page, asking for the next one only when the one before it was read. Stop reading to stop asking.
@@ -102,8 +104,8 @@ public class GroupsClient
     }
 
     /// <summary>
-    /// Creates a new group in the organization. Provide a human-readable <c>name</c> between 1 and 255 characters;
-    /// the response includes the group's generated ID and management details.
+    /// Creates a new group in the organization. Supply <c>name</c> as the group's human-readable display name, using
+    /// between 1 and 255 characters. The response returns the created group with its identifier and creation details.
     /// </summary>
     /// <remarks>Creates a new group in the organization.</remarks>
     /// <param name="request">The parameters of the call.</param>
@@ -136,8 +138,8 @@ public class GroupsClient
     }
 
     /// <summary>
-    /// Retrieves a group from the organization by its ID. Use <c>group_id</c> to identify the group whose name,
-    /// creation time, management status, and type you need.
+    /// Retrieves details about a group in the organization. Use <c>group_id</c> to identify the group whose details
+    /// you need, including its name, type, creation time, and SCIM management status.
     /// </summary>
     /// <remarks>Retrieves a group.</remarks>
     /// <param name="groupId">The ID of the group to retrieve.</param>
@@ -168,9 +170,8 @@ public class GroupsClient
     }
 
     /// <summary>
-    /// Updates a group's display name in the organization. Supply <c>name</c> as a string between 1 and 255
-    /// characters. The response includes the group's identifier, updated name, creation timestamp, and SCIM
-    /// management status.
+    /// Updates a group’s display name in the organization. Supply <c>name</c> as the new name; it must contain 1 to
+    /// 255 characters. A 200 response returns the updated group details.
     /// </summary>
     /// <remarks>Updates a group's information.</remarks>
     /// <param name="groupId">The ID of the group to update.</param>
@@ -206,8 +207,8 @@ public class GroupsClient
     }
 
     /// <summary>
-    /// Deletes a group from the organization. Use the group's identifier to select which group to remove. The
-    /// response confirms the deleted group by its identifier and deletion status.
+    /// Deletes a group from the organization. Use <c>group_id</c> to identify the group to remove. A 200 response
+    /// confirms deletion and returns the deleted group’s identifier.
     /// </summary>
     /// <remarks>Deletes a group from the organization.</remarks>
     /// <param name="groupId">The ID of the group to delete.</param>

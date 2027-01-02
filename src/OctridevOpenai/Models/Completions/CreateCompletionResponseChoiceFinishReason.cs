@@ -12,13 +12,10 @@ namespace OctridevOpenai;
 [JsonConverter(typeof(CreateCompletionResponseChoiceFinishReasonJsonConverter))]
 public readonly record struct CreateCompletionResponseChoiceFinishReason(string Value)
 {
-    /// <summary>The value <c>stop</c>.</summary>
     public static CreateCompletionResponseChoiceFinishReason Stop { get; } = new("stop");
 
-    /// <summary>The value <c>length</c>.</summary>
     public static CreateCompletionResponseChoiceFinishReason Length { get; } = new("length");
 
-    /// <summary>The value <c>content_filter</c>.</summary>
     public static CreateCompletionResponseChoiceFinishReason ContentFilter { get; } = new("content_filter");
 
     /// <summary>Converts a string to a <see cref="CreateCompletionResponseChoiceFinishReason"/>.</summary>

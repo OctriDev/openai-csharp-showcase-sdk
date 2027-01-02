@@ -14,10 +14,8 @@ namespace OctridevOpenai;
 [JsonConverter(typeof(CreateModerationResponseResultCategoryAppliedInputTypesSelfHarmIntentJsonConverter))]
 public readonly record struct CreateModerationResponseResultCategoryAppliedInputTypesSelfHarmIntent(string Value)
 {
-    /// <summary>The value <c>text</c>.</summary>
     public static CreateModerationResponseResultCategoryAppliedInputTypesSelfHarmIntent Text { get; } = new("text");
 
-    /// <summary>The value <c>image</c>.</summary>
     public static CreateModerationResponseResultCategoryAppliedInputTypesSelfHarmIntent Image { get; } = new("image");
 
     /// <summary>

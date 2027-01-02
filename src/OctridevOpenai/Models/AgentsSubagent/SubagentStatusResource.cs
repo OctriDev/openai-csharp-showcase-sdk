@@ -12,10 +12,8 @@ namespace OctridevOpenai;
 [JsonConverter(typeof(SubagentStatusResourceJsonConverter))]
 public readonly record struct SubagentStatusResource(string Value)
 {
-    /// <summary>The value <c>active</c>.</summary>
     public static SubagentStatusResource Active { get; } = new("active");
 
-    /// <summary>The value <c>closed</c>.</summary>
     public static SubagentStatusResource Closed { get; } = new("closed");
 
     /// <summary>Converts a string to a <see cref="SubagentStatusResource"/>.</summary>

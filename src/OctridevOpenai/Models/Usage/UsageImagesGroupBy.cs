@@ -12,22 +12,16 @@ namespace OctridevOpenai;
 [JsonConverter(typeof(UsageImagesGroupByJsonConverter))]
 public readonly record struct UsageImagesGroupBy(string Value)
 {
-    /// <summary>The value <c>project_id</c>.</summary>
     public static UsageImagesGroupBy ProjectId { get; } = new("project_id");
 
-    /// <summary>The value <c>user_id</c>.</summary>
     public static UsageImagesGroupBy UserId { get; } = new("user_id");
 
-    /// <summary>The value <c>api_key_id</c>.</summary>
     public static UsageImagesGroupBy ApiKeyId { get; } = new("api_key_id");
 
-    /// <summary>The value <c>model</c>.</summary>
     public static UsageImagesGroupBy Model { get; } = new("model");
 
-    /// <summary>The value <c>size</c>.</summary>
     public static UsageImagesGroupBy Size { get; } = new("size");
 
-    /// <summary>The value <c>source</c>.</summary>
     public static UsageImagesGroupBy Source { get; } = new("source");
 
     /// <summary>Converts a string to a <see cref="UsageImagesGroupBy"/>.</summary>

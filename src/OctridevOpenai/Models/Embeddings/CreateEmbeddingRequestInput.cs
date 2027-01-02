@@ -4,12 +4,18 @@
 namespace OctridevOpenai;
 
 /// <summary>
-/// Input text to embed, encoded as a string or array of tokens. To embed multiple inputs in a single request,
-/// pass an array of strings or array of token arrays. The input must not exceed the max input tokens for the
-/// model (8192 tokens for all embedding models), cannot be an empty string, and any array must be 2048 dimensions
-/// or less. <see href="https://cookbook.openai.com/examples/how_to_count_tokens_with_tiktoken">Example Python
-/// code</see> for counting tokens. In addition to the per-input token limit, all embedding models enforce a
-/// maximum of 300,000 tokens summed across all inputs in a single request.
+/// <para>
+/// To <see href="https://developers.openai.com/api/docs/guides/embeddings#how-to-get-embeddings">embed one
+/// input</see>, send a nonempty string or a nonempty array of token IDs. For a batch, send 1 to 2,048 inputs.
+/// Send strings and token arrays in separate batches. If you split a batch, keep a list of the original input
+/// positions for each request. Use the result's <c>index</c> to look up the original position in that request's
+/// list.
+/// </para>
+/// <para>
+/// Limit each input to 8,192 tokens and the sum across all inputs to 300,000 tokens per request. See
+/// <see href="https://cookbook.openai.com/examples/how_to_count_tokens_with_tiktoken">how to count tokens in
+/// Python</see>.
+/// </para>
 /// </summary>
 /// <remarks>
 /// Read <see cref="SdkUnion.Value"/> with a type pattern: it is <c>string</c>,

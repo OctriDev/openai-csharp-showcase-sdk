@@ -12,10 +12,8 @@ namespace OctridevOpenai;
 [JsonConverter(typeof(BetaProgramOutputItemStatusJsonConverter))]
 public readonly record struct BetaProgramOutputItemStatus(string Value)
 {
-    /// <summary>The value <c>completed</c>.</summary>
     public static BetaProgramOutputItemStatus Completed { get; } = new("completed");
 
-    /// <summary>The value <c>incomplete</c>.</summary>
     public static BetaProgramOutputItemStatus Incomplete { get; } = new("incomplete");
 
     /// <summary>Converts a string to a <see cref="BetaProgramOutputItemStatus"/>.</summary>

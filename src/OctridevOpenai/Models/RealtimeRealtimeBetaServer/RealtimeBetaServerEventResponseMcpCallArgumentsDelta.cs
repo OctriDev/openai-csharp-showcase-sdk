@@ -31,7 +31,6 @@ public sealed record RealtimeBetaServerEventResponseMcpCallArgumentsDelta : SdkM
     [JsonPropertyName("delta")]
     public required string Delta { get; init; }
 
-    /// <summary>The <c>obfuscation</c> field.</summary>
     [JsonPropertyName("obfuscation")]
     public string? Obfuscation { get; init; }
 }

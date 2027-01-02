@@ -12,13 +12,10 @@ namespace OctridevOpenai;
 [JsonConverter(typeof(BrowserOriginAccessDecisionParamJsonConverter))]
 public readonly record struct BrowserOriginAccessDecisionParam(string Value)
 {
-    /// <summary>The value <c>approve</c>.</summary>
     public static BrowserOriginAccessDecisionParam Approve { get; } = new("approve");
 
-    /// <summary>The value <c>deny</c>.</summary>
     public static BrowserOriginAccessDecisionParam Deny { get; } = new("deny");
 
-    /// <summary>The value <c>cancel</c>.</summary>
     public static BrowserOriginAccessDecisionParam Cancel { get; } = new("cancel");
 
     /// <summary>Converts a string to a <see cref="BrowserOriginAccessDecisionParam"/>.</summary>

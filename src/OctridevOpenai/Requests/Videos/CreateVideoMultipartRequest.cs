@@ -14,7 +14,6 @@ public sealed record CreateVideoMultipartRequest
     /// <summary>Text prompt that describes the video to generate.</summary>
     public required string Prompt { get; init; }
 
-    /// <summary>The <c>input_reference</c> field.</summary>
     public CreateVideoMultipartBodyInputReference? InputReference { get; init; }
 
     /// <summary>Clip duration in seconds (allowed values: 4, 8, 12). Defaults to 4 seconds.</summary>

@@ -3,7 +3,6 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The <c>ProgramOutput</c> object.</summary>
 public sealed record ProgramOutput : SdkModel, IConversationItem, IOutputItem, IItemResource, IItemField
 {
     /// <summary>The type of the item. Always <c>program_output</c>.</summary>

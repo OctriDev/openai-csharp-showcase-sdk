@@ -3,7 +3,6 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The <c>projects</c> operations of the API.</summary>
 /// <remarks>Reached through <see cref="OpenAiClient"/>, and safe to share between threads.</remarks>
 public class ProjectsClient
 {
@@ -21,9 +20,8 @@ public class ProjectsClient
     }
 
     /// <summary>
-    /// Lists projects in the organization. Use <c>include_archived</c> to include archived projects and <c>limit</c>
-    /// and <c>after</c> to control and continue through the results. The response includes a <c>has_more</c> flag and
-    /// cursor IDs for pagination.
+    /// Lists projects in the organization. Use <c>after</c> to paginate through results, <c>limit</c> to set the page
+    /// size, and <c>include_archived</c> to include archived projects.
     /// </summary>
     /// <remarks>Returns a list of projects.</remarks>
     /// <param name="request">The parameters of the call.</param>
@@ -54,9 +52,8 @@ public class ProjectsClient
     }
 
     /// <summary>
-    /// Lists projects in the organization. Use <c>include_archived</c> to include archived projects and <c>limit</c>
-    /// and <c>after</c> to control and continue through the results. The response includes a <c>has_more</c> flag and
-    /// cursor IDs for pagination.
+    /// Lists projects in the organization. Use <c>after</c> to paginate through results, <c>limit</c> to set the page
+    /// size, and <c>include_archived</c> to include archived projects.
     /// </summary>
     /// <remarks>
     /// Follows every page, asking for the next one only when the items before it were read. Stop reading to stop
@@ -74,9 +71,8 @@ public class ProjectsClient
         Paginator.ItemsAsync(ListPagesAsync(request, options, cancellationToken), cancellationToken);
 
     /// <summary>
-    /// Lists projects in the organization. Use <c>include_archived</c> to include archived projects and <c>limit</c>
-    /// and <c>after</c> to control and continue through the results. The response includes a <c>has_more</c> flag and
-    /// cursor IDs for pagination.
+    /// Lists projects in the organization. Use <c>after</c> to paginate through results, <c>limit</c> to set the page
+    /// size, and <c>include_archived</c> to include archived projects.
     /// </summary>
     /// <remarks>
     /// Follows every page, asking for the next one only when the one before it was read. Stop reading to stop asking.
@@ -134,8 +130,8 @@ public class ProjectsClient
     }
 
     /// <summary>
-    /// Retrieves a project in the organization by its identifier. Use <c>project_id</c> to select the project whose
-    /// name, status, and residency configuration you need to inspect.
+    /// Retrieves a project in the organization. Use <c>project_id</c> to identify the project whose configuration and
+    /// status you need.
     /// </summary>
     /// <remarks>Retrieves a project.</remarks>
     /// <param name="projectId">The ID of the project.</param>
@@ -166,10 +162,8 @@ public class ProjectsClient
     }
 
     /// <summary>
-    /// Updates a project in the organization. Supply any of <c>name</c>, <c>external_key_id</c>, or <c>geography</c>
-    /// to change the corresponding project value; omitted fields are not specified for update. The <c>geography</c>
-    /// field is retained for backward compatibility, while data residency is configured with <c>residency</c> when
-    /// creating a project.
+    /// Updates a project in the organization. Supply the fields you want to change; omit <c>access_programs</c> to
+    /// keep its current settings, and update <c>external_key_id</c> in a separate request.
     /// </summary>
     /// <remarks>Modifies a project in the organization.</remarks>
     /// <param name="projectId">The ID of the project.</param>
@@ -199,11 +193,26 @@ public class ProjectsClient
     }
 
     /// <summary>
-    /// Lists API keys in an organization project. Use <c>owner_project_access</c> to filter keys by their owner's
-    /// effective project access, and <c>limit</c> and <c>after</c> to control and continue through the results. The
-    /// response includes redacted key values, owner details, and a <c>has_more</c> flag for pagination.
+    /// Returns a list of API keys in the project. Use <c>status</c> to list active, inactive, or all retained keys.
+    /// Inactive keys include expired, disabled, and revoked keys. Omitting <c>status</c> preserves the existing
+    /// results and ordering, which can include expired keys. Status-filtered lists may take time to reflect changes,
+    /// including revocations. Keep filters unchanged between pages; each page is a separate read. To check a known
+    /// key's current retained metadata, use the retrieve endpoint with <c>include_disabled=true</c>. Keys whose owner
+    /// or redacted value is no longer retained are omitted.
     /// </summary>
-    /// <remarks>Returns a list of API keys in the project.</remarks>
+    /// <remarks>
+    /// <para>
+    /// Returns a list of API keys in the project. Use <c>status</c> to list active, inactive, or all retained keys.
+    /// Inactive keys include expired, disabled, and revoked keys. Omitting <c>status</c> preserves the existing
+    /// results and ordering, which can include expired keys.
+    /// </para>
+    /// <para>
+    /// Status-filtered lists may take time to reflect changes, including revocations. Keep filters unchanged between
+    /// pages; each page is a separate read. To check a known key's current retained metadata, use the retrieve
+    /// endpoint with <c>include_disabled=true</c>. Keys whose owner or redacted value is no longer retained are
+    /// omitted.
+    /// </para>
+    /// </remarks>
     /// <param name="projectId">The ID of the project.</param>
     /// <param name="request">The parameters of the call.</param>
     /// <param name="options">Settings for this call.</param>
@@ -228,6 +237,7 @@ public class ProjectsClient
                     { "limit", request?.Limit },
                     { "after", request?.After },
                     { "owner_project_access", request?.OwnerProjectAccess },
+                    { "status", request?.Status },
                 },
                 Security = [[SecurityScheme.AdminApiKeyAuth]],
             },
@@ -237,9 +247,12 @@ public class ProjectsClient
     }
 
     /// <summary>
-    /// Lists API keys in an organization project. Use <c>owner_project_access</c> to filter keys by their owner's
-    /// effective project access, and <c>limit</c> and <c>after</c> to control and continue through the results. The
-    /// response includes redacted key values, owner details, and a <c>has_more</c> flag for pagination.
+    /// Returns a list of API keys in the project. Use <c>status</c> to list active, inactive, or all retained keys.
+    /// Inactive keys include expired, disabled, and revoked keys. Omitting <c>status</c> preserves the existing
+    /// results and ordering, which can include expired keys. Status-filtered lists may take time to reflect changes,
+    /// including revocations. Keep filters unchanged between pages; each page is a separate read. To check a known
+    /// key's current retained metadata, use the retrieve endpoint with <c>include_disabled=true</c>. Keys whose owner
+    /// or redacted value is no longer retained are omitted.
     /// </summary>
     /// <remarks>
     /// Follows every page, asking for the next one only when the items before it were read. Stop reading to stop
@@ -259,9 +272,12 @@ public class ProjectsClient
         Paginator.ItemsAsync(ListApiKeysPagesAsync(projectId, request, options, cancellationToken), cancellationToken);
 
     /// <summary>
-    /// Lists API keys in an organization project. Use <c>owner_project_access</c> to filter keys by their owner's
-    /// effective project access, and <c>limit</c> and <c>after</c> to control and continue through the results. The
-    /// response includes redacted key values, owner details, and a <c>has_more</c> flag for pagination.
+    /// Returns a list of API keys in the project. Use <c>status</c> to list active, inactive, or all retained keys.
+    /// Inactive keys include expired, disabled, and revoked keys. Omitting <c>status</c> preserves the existing
+    /// results and ordering, which can include expired keys. Status-filtered lists may take time to reflect changes,
+    /// including revocations. Keep filters unchanged between pages; each page is a separate read. To check a known
+    /// key's current retained metadata, use the retrieve endpoint with <c>include_disabled=true</c>. Keys whose owner
+    /// or redacted value is no longer retained are omitted.
     /// </summary>
     /// <remarks>
     /// Follows every page, asking for the next one only when the one before it was read. Stop reading to stop asking.
@@ -291,12 +307,23 @@ public class ProjectsClient
     }
 
     /// <summary>
-    /// Retrieves an API key in an organization project by its identifier. Use <c>project_id</c> and <c>api_key_id</c>
-    /// to select the project and key whose redacted value, owner access, and usage timestamps you need to inspect.
+    /// Retrieves an API key's current retained metadata in the project. Set <c>include_disabled=true</c> to retrieve
+    /// disabled or revoked keys, or active keys whose owners have lost project access. Revoked keys return <c>status:
+    /// "inactive"</c>. Without this option, existing not-found responses are preserved. Keys whose owner or redacted
+    /// value is no longer retained return <c>404</c> even when <c>include_disabled=true</c>.
     /// </summary>
-    /// <remarks>Retrieves an API key in the project.</remarks>
+    /// <remarks>
+    /// <para>Retrieves an API key's current retained metadata in the project.</para>
+    /// <para>
+    /// Set <c>include_disabled=true</c> to retrieve disabled or revoked keys, or active keys whose owners have lost
+    /// project access. Revoked keys return <c>status: "inactive"</c>. Without this option, existing not-found
+    /// responses are preserved. Keys whose owner or redacted value is no longer retained return <c>404</c> even when
+    /// <c>include_disabled=true</c>.
+    /// </para>
+    /// </remarks>
     /// <param name="projectId">The ID of the project.</param>
     /// <param name="apiKeyId">The ID of the API key.</param>
+    /// <param name="request">The parameters of the call.</param>
     /// <param name="options">Settings for this call.</param>
     /// <param name="cancellationToken">Cancels the call.</param>
     /// <returns>Project API key retrieved successfully.</returns>
@@ -304,6 +331,7 @@ public class ProjectsClient
     public virtual Task<ProjectApiKey> RetrieveApiKeyAsync(
         string projectId,
         string apiKeyId,
+        RetrieveProjectApiKeyRequest? request = null,
         RequestOptions? options = null,
         CancellationToken cancellationToken = default)
     {
@@ -316,6 +344,7 @@ public class ProjectsClient
                     + $"/{PathSegment.Encode("api_key_id", apiKeyId)}")
             {
                 OperationId = "retrieveProjectApiKey",
+                Query = new QueryParameters { { "include_disabled", request?.IncludeDisabled } },
                 Security = [[SecurityScheme.AdminApiKeyAuth]],
             },
             SdkJsonContext.Default.ProjectApiKey,
@@ -324,12 +353,17 @@ public class ProjectsClient
     }
 
     /// <summary>
-    /// Deletes an API key from the project. Returns confirmation of the key deletion, or an error if the key belonged
-    /// to a service account.
+    /// Deletes an API key from the project, including keys owned by service accounts. Requires permission to write
+    /// project API keys. Deleting a service-account key does not delete the service account or its other keys.
+    /// Returns confirmation of the key deletion.
     /// </summary>
     /// <remarks>
-    /// <para>Deletes an API key from the project.</para>
-    /// <para>Returns confirmation of the key deletion, or an error if the key belonged to a service account.</para>
+    /// <para>Deletes an API key from the project, including keys owned by service accounts.</para>
+    /// <para>
+    /// Requires permission to write project API keys. Deleting a service-account key does not delete the service
+    /// account or its other keys.
+    /// </para>
+    /// <para>Returns confirmation of the key deletion.</para>
     /// </remarks>
     /// <param name="projectId">The ID of the project.</param>
     /// <param name="apiKeyId">The ID of the API key.</param>
@@ -360,26 +394,19 @@ public class ProjectsClient
     }
 
     /// <summary>
-    /// Updates the scopes and/or expiration of an existing API key in the project, including a service-account-owned
-    /// key. Requires permission to write project API keys. Provide at least one of <c>scopes</c> or
-    /// <c>expires_in_seconds</c>. Omitted fields stay unchanged; neither field accepts <c>null</c>. Both changes are
-    /// saved together. <c>scopes</c> replaces the key's scope restrictions using the same scope identifiers as the
-    /// dashboard. An empty array means All permissions, subject to the owner's effective access; it does not mean no
-    /// access. Use <c>["api.all.read"]</c> for read-only access or specific scopes such as <c>["api.files.read"]</c>
-    /// for restricted access. This does not change user or service-account roles or grant admin permissions. Scope
-    /// changes follow the same authentication-cache propagation as dashboard edits. Provide <c>expires_in_seconds</c>
-    /// to set the expiration relative to this request. The value must satisfy the organization's and project's expiry
-    /// policies. Expired keys cannot be updated. Retrying resets the expiration relative to the new request. The
-    /// response contains only the redacted key, not its secret.
+    /// Updates the scopes, expiration, or monthly hard spend limit of a project API key, including keys owned by
+    /// service accounts. Provide at least one of <c>scopes</c>, <c>expires_in_seconds</c>, or <c>spend_limit</c>;
+    /// omitted fields remain unchanged, and setting <c>spend_limit</c> to <c>null</c> removes the limit. The response
+    /// includes a redacted key value, not the key secret.
     /// </summary>
     /// <remarks>
     /// <para>
-    /// Updates the scopes and/or expiration of an existing API key in the project, including a service-account-owned
-    /// key. Requires permission to write project API keys.
+    /// Updates the scopes, expiration, or monthly hard spend limit of an existing project API key, including keys
+    /// owned by service accounts. Requires permission to write project API keys.
     /// </para>
     /// <para>
-    /// Provide at least one of <c>scopes</c> or <c>expires_in_seconds</c>. Omitted fields stay unchanged; neither
-    /// field accepts <c>null</c>. Both changes are saved together.
+    /// Provide at least one of <c>scopes</c>, <c>expires_in_seconds</c>, or <c>spend_limit</c>. Omitted fields stay
+    /// unchanged. Set <c>spend_limit</c> to <c>null</c> to remove the limit.
     /// </para>
     /// <para>
     /// <c>scopes</c> replaces the key's scope restrictions using the same scope identifiers as the dashboard. An
@@ -453,8 +480,8 @@ public class ProjectsClient
     }
 
     /// <summary>
-    /// Retrieves the model permission policy for a project. Use <c>project_id</c> to identify the project whose model
-    /// access policy you want to inspect. The response includes the policy mode and the model IDs it applies to.
+    /// Retrieves a project’s model permission policy. Use the returned <c>mode</c> and <c>model_ids</c> to inspect
+    /// whether the policy allows or denies the listed models.
     /// </summary>
     /// <remarks>Returns model permissions for a project.</remarks>
     /// <param name="projectId">The ID of the project.</param>
@@ -482,7 +509,7 @@ public class ProjectsClient
     }
 
     /// <summary>
-    /// Updates a project's model permission policy. Provide <c>mode</c> and <c>model_ids</c> to specify whether the
+    /// Updates a project’s model permission policy. Supply <c>mode</c> and <c>model_ids</c> to define whether the
     /// listed models are allowed or denied. The response returns the updated policy.
     /// </summary>
     /// <remarks>Updates model permissions for a project.</remarks>
@@ -515,8 +542,8 @@ public class ProjectsClient
     }
 
     /// <summary>
-    /// Deletes the model permission policy for a project. Use <c>project_id</c> to identify the project whose policy
-    /// you want to remove. The response confirms whether the permissions were deleted.
+    /// Deletes the model permission settings for a project. Use this operation to remove the project’s model
+    /// allowlist or denylist policy. The response confirms whether the settings were deleted.
     /// </summary>
     /// <remarks>Deletes model permissions for a project.</remarks>
     /// <param name="projectId">The ID of the project.</param>
@@ -544,9 +571,9 @@ public class ProjectsClient
     }
 
     /// <summary>
-    /// Lists the rate limits configured for a project, with each result describing limits for a model. Use
-    /// <c>limit</c> to set the number of results and <c>after</c> or <c>before</c> to navigate the list using
-    /// cursors.
+    /// Lists rate limits configured for the models in a project. Use <c>limit</c>, <c>after</c>, and <c>before</c> to
+    /// control how many results are returned and to navigate the list. Results include pagination metadata and the
+    /// rate limit settings for each model.
     /// </summary>
     /// <remarks>Returns the rate limits per model for a project.</remarks>
     /// <param name="projectId">The ID of the project.</param>
@@ -587,9 +614,9 @@ public class ProjectsClient
     }
 
     /// <summary>
-    /// Lists the rate limits configured for a project, with each result describing limits for a model. Use
-    /// <c>limit</c> to set the number of results and <c>after</c> or <c>before</c> to navigate the list using
-    /// cursors.
+    /// Lists rate limits configured for the models in a project. Use <c>limit</c>, <c>after</c>, and <c>before</c> to
+    /// control how many results are returned and to navigate the list. Results include pagination metadata and the
+    /// rate limit settings for each model.
     /// </summary>
     /// <remarks>
     /// Follows every page, asking for the next one only when the items before it were read. Stop reading to stop
@@ -611,9 +638,9 @@ public class ProjectsClient
             cancellationToken);
 
     /// <summary>
-    /// Lists the rate limits configured for a project, with each result describing limits for a model. Use
-    /// <c>limit</c> to set the number of results and <c>after</c> or <c>before</c> to navigate the list using
-    /// cursors.
+    /// Lists rate limits configured for the models in a project. Use <c>limit</c>, <c>after</c>, and <c>before</c> to
+    /// control how many results are returned and to navigate the list. Results include pagination metadata and the
+    /// rate limit settings for each model.
     /// </summary>
     /// <remarks>
     /// Follows every page, asking for the next one only when the one before it was read. Stop reading to stop asking.
@@ -643,8 +670,8 @@ public class ProjectsClient
     }
 
     /// <summary>
-    /// Updates a rate limit configuration for a project. Use <c>project_id</c> and <c>rate_limit_id</c> to identify
-    /// the project and rate limit, then provide the limit values to change. The response returns the updated rate
+    /// Updates the configured limits for a model in a project. Supply the limit fields you want to change; fields for
+    /// audio, images, or batch input tokens apply only to relevant models. The response returns the updated rate
     /// limit configuration.
     /// </summary>
     /// <remarks>Updates a project rate limit.</remarks>
@@ -762,9 +789,10 @@ public class ProjectsClient
     }
 
     /// <summary>
-    /// Creates a service account in a project and, by default, returns an unredacted API key for it. Supply a
-    /// <c>name</c>; set <c>create_service_account_only</c> to create the account without default roles or an API key,
-    /// and use <c>expires_in_seconds</c> to configure the initial key's lifetime.
+    /// Creates a service account in the specified project, optionally with default project membership and an initial
+    /// API key. Supply <c>name</c>; set <c>create_service_account_only</c> to true to create the account without
+    /// default roles or an API key. The response includes the service account details and an API key value when one
+    /// is created.
     /// </summary>
     /// <remarks>
     /// Creates a new service account in the project. By default, this also returns an unredacted API key for the
@@ -799,8 +827,8 @@ public class ProjectsClient
     }
 
     /// <summary>
-    /// Retrieves a service account in a project. Use the project and service account identifiers to inspect the
-    /// account's name, role, and creation timestamp.
+    /// Retrieves a service account from a project. Use the project and service account identifiers to select the
+    /// account whose role, name, and creation details you need.
     /// </summary>
     /// <remarks>Retrieves a service account in the project.</remarks>
     /// <param name="projectId">The ID of the project.</param>
@@ -832,8 +860,8 @@ public class ProjectsClient
     }
 
     /// <summary>
-    /// Updates a service account in a project. Supply <c>name</c> or <c>role</c> to change the corresponding account
-    /// property; the role must be <c>member</c> or <c>owner</c>.
+    /// Updates a service account in a project. Send <c>name</c>, <c>role</c>, or both to change the account;
+    /// <c>role</c> accepts <c>member</c> or <c>owner</c>. The response contains the updated service account details.
     /// </summary>
     /// <remarks>Updates a service account in the project.</remarks>
     /// <param name="projectId">The ID of the project.</param>
@@ -908,8 +936,9 @@ public class ProjectsClient
     }
 
     /// <summary>
-    /// Lists users in a project using cursor-based pagination. Set <c>limit</c> to control the number of results and
-    /// pass an <c>after</c> cursor from a previous response to continue through the list.
+    /// Lists users associated with a project. Use <c>limit</c> to control the page size and <c>after</c> to continue
+    /// from a user ID returned by a previous page. Results include pagination cursors and indicate whether more users
+    /// are available.
     /// </summary>
     /// <remarks>Returns a list of users in the project.</remarks>
     /// <param name="projectId">The ID of the project.</param>
@@ -940,8 +969,9 @@ public class ProjectsClient
     }
 
     /// <summary>
-    /// Lists users in a project using cursor-based pagination. Set <c>limit</c> to control the number of results and
-    /// pass an <c>after</c> cursor from a previous response to continue through the list.
+    /// Lists users associated with a project. Use <c>limit</c> to control the page size and <c>after</c> to continue
+    /// from a user ID returned by a previous page. Results include pagination cursors and indicate whether more users
+    /// are available.
     /// </summary>
     /// <remarks>
     /// Follows every page, asking for the next one only when the items before it were read. Stop reading to stop
@@ -961,8 +991,9 @@ public class ProjectsClient
         Paginator.ItemsAsync(ListUsersPagesAsync(projectId, request, options, cancellationToken), cancellationToken);
 
     /// <summary>
-    /// Lists users in a project using cursor-based pagination. Set <c>limit</c> to control the number of results and
-    /// pass an <c>after</c> cursor from a previous response to continue through the list.
+    /// Lists users associated with a project. Use <c>limit</c> to control the page size and <c>after</c> to continue
+    /// from a user ID returned by a previous page. Results include pagination cursors and indicate whether more users
+    /// are available.
     /// </summary>
     /// <remarks>
     /// Follows every page, asking for the next one only when the one before it was read. Stop reading to stop asking.
@@ -1028,8 +1059,9 @@ public class ProjectsClient
     }
 
     /// <summary>
-    /// Retrieves a user's membership details for a project. Use <c>project_id</c> and <c>user_id</c> to identify the
-    /// project and user, and review the returned role and membership timestamp.
+    /// Retrieves a user's membership details for a project. Supply both <c>project_id</c> and <c>user_id</c> to
+    /// identify the project user. The response includes the user's role and the timestamp when the user was added to
+    /// the project.
     /// </summary>
     /// <remarks>Retrieves a user in the project.</remarks>
     /// <param name="projectId">The ID of the project.</param>
@@ -1061,8 +1093,8 @@ public class ProjectsClient
     }
 
     /// <summary>
-    /// Updates a user's role in a project. Use <c>project_id</c> and <c>user_id</c> to identify the project
-    /// membership, and set <c>role</c> to <c>owner</c> or <c>member</c> when changing the role.
+    /// Updates a user's role in a project. Supply the project and user IDs, and include <c>role</c> in the request
+    /// body to set the user's project role. The accepted role values are <c>owner</c> and <c>member</c>.
     /// </summary>
     /// <remarks>Modifies a user's role in the project.</remarks>
     /// <param name="projectId">The ID of the project.</param>
@@ -1137,9 +1169,9 @@ public class ProjectsClient
     }
 
     /// <summary>
-    /// Creates an API key for a service account in a project. Use <c>name</c> and <c>scopes</c> to set the key's
-    /// label and scopes, and <c>expires_in_seconds</c> to configure its lifetime. The response includes the
-    /// unredacted key value and its identifier.
+    /// Creates an API key for a service account in a project. Use the optional body fields to name the key, set its
+    /// expiration, assign scopes, or configure a monthly hard spend limit. The response includes the unredacted key
+    /// value alongside its identifier and creation time.
     /// </summary>
     /// <remarks>Creates an API key for a service account in the project.</remarks>
     /// <param name="projectId">The ID of the project.</param>
@@ -1169,11 +1201,6 @@ public class ProjectsClient
                     ? null
                     : RequestBody.Json(request, SdkJsonContext.Default.CreateProjectsServiceAccountApiKeyRequest),
                 Security = [[SecurityScheme.AdminApiKeyAuth]],
-                ErrorTypes = new ErrorTypes
-                {
-                    { SdkJsonContext.Default.ErrorResponse, "400", "404", "409", "429" },
-                    { SdkJsonContext.Default.PermissionErrorResponse, "403" },
-                },
             },
             SdkJsonContext.Default.ServiceAccountApiKeyBody,
             options,

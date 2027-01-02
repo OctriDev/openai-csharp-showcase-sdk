@@ -40,7 +40,6 @@ public sealed record BetaFunctionShellCall : SdkModel, IBetaOutputItem, IBetaIte
     [JsonRequired]
     public required string CallId { get; init; }
 
-    /// <summary>The <c>caller</c> field.</summary>
     [JsonPropertyName("caller")]
     public IBetaToolCallCaller? Caller { get; init; }
 
@@ -56,7 +55,6 @@ public sealed record BetaFunctionShellCall : SdkModel, IBetaOutputItem, IBetaIte
     [JsonRequired]
     public required BetaFunctionShellCallStatus Status { get; init; }
 
-    /// <summary>The <c>environment</c> field.</summary>
     [JsonPropertyName("environment")]
     [JsonIgnore(Condition = JsonIgnoreCondition.Never)]
     public required IBetaFunctionShellCallEnvironment? Environment { get; init; }

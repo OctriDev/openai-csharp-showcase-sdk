@@ -18,6 +18,13 @@ public sealed record ListAgentSessionsRequest
     /// <summary>Only return sessions whose root agent has this ID. Omit to return sessions for all agents.</summary>
     public string? AgentId { get; init; }
 
+    /// <summary>
+    /// Exact string matches supplied as <c>metadata[key]=value</c>. All supplied pairs must match. Up to 16 pairs,
+    /// with keys from 1 to 64 characters and values up to 512 characters. New sessions and metadata updates may take
+    /// time to appear in filtered results.
+    /// </summary>
+    public IReadOnlyDictionary<string, string>? Metadata { get; init; }
+
     internal void Validate()
     {
         Require.Range("limit", Limit, minimum: 1, maximum: 100);

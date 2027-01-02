@@ -5,10 +5,15 @@ namespace OctridevOpenai;
 
 /// <summary>
 /// Agent configuration for a session. Omitted fields inherit from <c>agent_id</c> when supplied. Supplied objects
-/// and arrays replace the whole field; null resets nullable fields.
+/// and arrays replace the whole field, except experimental settings, which merge by key. Null resets nullable
+/// fields.
 /// </summary>
 public sealed record SessionAgentConfigParam : SdkModel, IClearable
 {
+    /// <summary>Experimental settings to merge by key. Omitted settings keep their current values.</summary>
+    [JsonPropertyName("experimental")]
+    public ExperimentalConfigOverridesParam? Experimental { get; init; }
+
     /// <summary>The model to use for the agent. The requested model name is preserved.</summary>
     [JsonPropertyName("model")]
     public string? Model { get; init; }
@@ -38,9 +43,13 @@ public sealed record SessionAgentConfigParam : SdkModel, IClearable
     [JsonPropertyName("multi_agent")]
     public MultiAgentConfigCurrentParam? MultiAgent { get; init; }
 
+    /// <summary>Context compaction settings.</summary>
+    [JsonPropertyName("compaction")]
+    public CompactionParam? Compaction { get; init; }
+
     /// <summary>
     /// Tools available to the agent. Omit to inherit, or pass null to clear them. The resolved tool list must fit
-    /// within 3 MiB (3,145,728 bytes) of compact UTF-8 JSON.
+    /// within 8 MiB (8,388,608 bytes) of compact UTF-8 JSON.
     /// </summary>
     [JsonPropertyName("tools")]
     public IReadOnlyList<IAgentToolConfigParam>? Tools { get; init; }
@@ -59,6 +68,7 @@ public sealed record SessionAgentConfigParam : SdkModel, IClearable
         new(nameof(ServiceTier), "service_tier", ServiceTier),
         new(nameof(Instructions), "instructions", Instructions),
         new(nameof(MultiAgent), "multi_agent", MultiAgent),
+        new(nameof(Compaction), "compaction", Compaction),
         new(nameof(Tools), "tools", Tools),
     ];
 }

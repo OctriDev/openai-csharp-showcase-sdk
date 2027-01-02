@@ -6,6 +6,13 @@ namespace OctridevOpenai;
 /// <summary>The parameters of <see cref="ProjectsClient.ModifyAsync"/>.</summary>
 public sealed record ModifyProjectRequest : IClearable
 {
+    /// <summary>
+    /// Access settings for an existing project. Omit this field to keep the current settings. Send changes to
+    /// <c>external_key_id</c> in a separate request.
+    /// </summary>
+    [JsonPropertyName("access_programs")]
+    public UpdateProjectAccessProgramsParam? AccessPrograms { get; init; }
+
     /// <summary>The updated name of the project, this name appears in reports.</summary>
     [JsonPropertyName("name")]
     public string? Name { get; init; }

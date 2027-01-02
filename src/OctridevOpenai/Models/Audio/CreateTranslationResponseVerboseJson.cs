@@ -3,8 +3,7 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The <c>CreateTranslationResponseVerboseJson</c> object.</summary>
-public sealed record CreateTranslationResponseVerboseJson : SdkModel, ICreateTranslationResponse
+public sealed record CreateTranslationResponseVerboseJson : SdkModel
 {
     /// <summary>The language of the output translation (always <c>english</c>).</summary>
     [JsonPropertyName("language")]

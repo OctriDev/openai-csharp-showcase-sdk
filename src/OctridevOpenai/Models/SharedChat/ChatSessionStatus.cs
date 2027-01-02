@@ -12,13 +12,10 @@ namespace OctridevOpenai;
 [JsonConverter(typeof(ChatSessionStatusJsonConverter))]
 public readonly record struct ChatSessionStatus(string Value)
 {
-    /// <summary>The value <c>active</c>.</summary>
     public static ChatSessionStatus Active { get; } = new("active");
 
-    /// <summary>The value <c>expired</c>.</summary>
     public static ChatSessionStatus Expired { get; } = new("expired");
 
-    /// <summary>The value <c>cancelled</c>.</summary>
     public static ChatSessionStatus Cancelled { get; } = new("cancelled");
 
     /// <summary>Converts a string to a <see cref="ChatSessionStatus"/>.</summary>

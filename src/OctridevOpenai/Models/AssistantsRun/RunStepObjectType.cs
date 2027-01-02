@@ -12,10 +12,8 @@ namespace OctridevOpenai;
 [JsonConverter(typeof(RunStepObjectTypeJsonConverter))]
 public readonly record struct RunStepObjectType(string Value)
 {
-    /// <summary>The value <c>message_creation</c>.</summary>
     public static RunStepObjectType MessageCreation { get; } = new("message_creation");
 
-    /// <summary>The value <c>tool_calls</c>.</summary>
     public static RunStepObjectType ToolCalls { get; } = new("tool_calls");
 
     /// <summary>Converts a string to a <see cref="RunStepObjectType"/>.</summary>

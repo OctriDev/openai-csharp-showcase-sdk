@@ -12,10 +12,8 @@ namespace OctridevOpenai;
 [JsonConverter(typeof(ListAdminApiKeysOrderJsonConverter))]
 public readonly record struct ListAdminApiKeysOrder(string Value)
 {
-    /// <summary>The value <c>asc</c>.</summary>
     public static ListAdminApiKeysOrder Asc { get; } = new("asc");
 
-    /// <summary>The value <c>desc</c>.</summary>
     public static ListAdminApiKeysOrder Desc { get; } = new("desc");
 
     /// <summary>Converts a string to a <see cref="ListAdminApiKeysOrder"/>.</summary>

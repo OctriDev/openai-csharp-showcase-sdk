@@ -8,6 +8,7 @@ public sealed record BetaCodeInterpreterToolCall
     : SdkModel,
         IBetaItem,
         IBetaOutputItem,
+        IBetaItemRequest,
         IBetaItemField,
         IBetaItemResource,
         IClearable
@@ -54,7 +55,6 @@ public sealed record BetaCodeInterpreterToolCall
     [JsonRequired]
     public required string ContainerId { get; init; }
 
-    /// <summary>The <c>code</c> field.</summary>
     [JsonPropertyName("code")]
     [JsonIgnore(Condition = JsonIgnoreCondition.Never)]
     public required string? Code { get; init; }

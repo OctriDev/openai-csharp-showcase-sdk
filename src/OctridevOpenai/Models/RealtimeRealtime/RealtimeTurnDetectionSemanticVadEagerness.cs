@@ -17,16 +17,12 @@ namespace OctridevOpenai;
 [JsonConverter(typeof(RealtimeTurnDetectionSemanticVadEagernessJsonConverter))]
 public readonly record struct RealtimeTurnDetectionSemanticVadEagerness(string Value)
 {
-    /// <summary>The value <c>low</c>.</summary>
     public static RealtimeTurnDetectionSemanticVadEagerness Low { get; } = new("low");
 
-    /// <summary>The value <c>medium</c>.</summary>
     public static RealtimeTurnDetectionSemanticVadEagerness Medium { get; } = new("medium");
 
-    /// <summary>The value <c>high</c>.</summary>
     public static RealtimeTurnDetectionSemanticVadEagerness High { get; } = new("high");
 
-    /// <summary>The value <c>auto</c>.</summary>
     public static RealtimeTurnDetectionSemanticVadEagerness Auto { get; } = new("auto");
 
     /// <summary>Converts a string to a <see cref="RealtimeTurnDetectionSemanticVadEagerness"/>.</summary>

@@ -3,7 +3,6 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The <c>agents</c> operations of the API.</summary>
 /// <remarks>Reached through <see cref="OpenAiClient"/>, and safe to share between threads.</remarks>
 public class AgentsClient
 {
@@ -18,6 +17,445 @@ public class AgentsClient
     protected AgentsClient()
     {
         _pipeline = null!;
+    }
+
+    /// <summary>
+    /// Creates and saves a scheduled or one-time automation without invoking it immediately. Choose <c>type</c> as
+    /// <c>periodic</c> or <c>once</c> and provide the corresponding schedule fields; a periodic automation uses
+    /// <c>expression</c> and <c>timezone</c>, while a one-time automation uses <c>run_at</c>.
+    /// </summary>
+    /// <remarks>Saves an active automation without invoking it immediately.</remarks>
+    /// <param name="request">The parameters of the call.</param>
+    /// <param name="options">Settings for this call.</param>
+    /// <param name="cancellationToken">Cancels the call.</param>
+    /// <returns>The created automation.</returns>
+    /// <exception cref="SdkException">The call failed.</exception>
+    public virtual Task<IAutomationResource> CreateAutomationAsync(
+        CreateAgentAutomationRequest request,
+        RequestOptions? options = null,
+        CancellationToken cancellationToken = default)
+    {
+        Require.NotNull(request, nameof(request));
+        return _pipeline.SendAsync(
+            new SdkRequest(HttpMethod.Post, "/agents/automations")
+            {
+                OperationId = "createAgentAutomation",
+                Body = RequestBody.Json(request.Body, SdkJsonContext.Default.ICreateAutomationParams),
+                ErrorTypes = new ErrorTypes
+                {
+                    { SdkJsonContext.Default.ErrorResponse2, "400", "401", "403", "404", "409", "429", "500", "503" },
+                },
+            },
+            SdkJsonContext.Default.IAutomationResource,
+            options,
+            cancellationToken);
+    }
+
+    /// <summary>Lists project-owned automations, optionally filtered by target session.</summary>
+    /// <param name="request">The parameters of the call.</param>
+    /// <param name="options">Settings for this call.</param>
+    /// <param name="cancellationToken">Cancels the call.</param>
+    /// <returns>The automations.</returns>
+    /// <exception cref="SdkException">The call failed.</exception>
+    public virtual Task<ListAgentAutomationsResponse> ListAutomationsAsync(
+        ListAgentAutomationsRequest? request = null,
+        RequestOptions? options = null,
+        CancellationToken cancellationToken = default)
+    {
+        request?.Validate();
+        return _pipeline.SendAsync(
+            new SdkRequest(HttpMethod.Get, "/agents/automations")
+            {
+                OperationId = "listAgentAutomations",
+                Query = new QueryParameters
+                {
+                    { "limit", request?.Limit },
+                    { "order", request?.Order },
+                    { "after", request?.After },
+                    { "session_id", request?.SessionId },
+                },
+                ErrorTypes = new ErrorTypes
+                {
+                    { SdkJsonContext.Default.ErrorResponse2, "400", "401", "403", "404", "409", "429", "500", "501", "503" },
+                },
+            },
+            SdkJsonContext.Default.ListAgentAutomationsResponse,
+            options,
+            cancellationToken);
+    }
+
+    /// <summary>Lists project-owned automations, optionally filtered by target session.</summary>
+    /// <remarks>
+    /// Follows every page, asking for the next one only when the items before it were read. Stop reading to stop
+    /// asking.
+    /// </remarks>
+    /// <param name="request">The parameters of the call.</param>
+    /// <param name="options">Settings for this call.</param>
+    /// <param name="cancellationToken">Cancels the call.</param>
+    /// <returns>The items of every page, in order.</returns>
+    /// <exception cref="SdkException">The call failed.</exception>
+    public virtual IAsyncEnumerable<IAutomationResource> ListAutomationsAutoPagingAsync(
+        ListAgentAutomationsRequest? request = null,
+        RequestOptions? options = null,
+        CancellationToken cancellationToken = default) =>
+        Paginator.ItemsAsync(ListAutomationsPagesAsync(request, options, cancellationToken), cancellationToken);
+
+    /// <summary>Lists project-owned automations, optionally filtered by target session.</summary>
+    /// <remarks>
+    /// Follows every page, asking for the next one only when the one before it was read. Stop reading to stop asking.
+    /// </remarks>
+    /// <param name="request">The parameters of the call.</param>
+    /// <param name="options">Settings for this call.</param>
+    /// <param name="cancellationToken">Cancels the call.</param>
+    /// <returns>The pages, in order.</returns>
+    /// <exception cref="SdkException">The call failed.</exception>
+    public virtual IAsyncEnumerable<SdkPage<ListAgentAutomationsResponse, IAutomationResource>> ListAutomationsPagesAsync(
+        ListAgentAutomationsRequest? request = null,
+        RequestOptions? options = null,
+        CancellationToken cancellationToken = default)
+    {
+        request?.Validate();
+        return Paginator.PagesAsync(
+            request ?? new ListAgentAutomationsRequest(),
+            (current, token) => ListAutomationsAsync(current, options, token),
+            page => page.Data,
+            current => current.After,
+            (current, page) => page.HasMore && page.LastId is { Length: > 0 } cursor
+                ? current with { After = cursor }
+                : null,
+            cancellationToken);
+    }
+
+    /// <summary>
+    /// Retrieves a saved automation and its schedule for the project. Use <c>automation_id</c> to select the
+    /// automation whose configuration and current status you need.
+    /// </summary>
+    /// <remarks>Retrieves a project-owned automation.</remarks>
+    /// <param name="options">Settings for this call.</param>
+    /// <param name="cancellationToken">Cancels the call.</param>
+    /// <returns>The <see cref="IAutomationResource"/>.</returns>
+    /// <exception cref="SdkException">The call failed.</exception>
+    public virtual Task<IAutomationResource> GetAutomationAsync(
+        string automationId,
+        RequestOptions? options = null,
+        CancellationToken cancellationToken = default)
+    {
+        Require.NotNull(automationId, nameof(automationId));
+        Require.Length("automation_id", automationId, minimum: 0, maximum: 1048576);
+        return _pipeline.SendAsync(
+            new SdkRequest(HttpMethod.Get, $"/agents/automations/{PathSegment.Encode("automation_id", automationId)}")
+            {
+                OperationId = "getAgentAutomation",
+                ErrorTypes = new ErrorTypes
+                {
+                    { SdkJsonContext.Default.ErrorResponse2, "400", "401", "403", "404", "409", "429", "500", "503" },
+                },
+            },
+            SdkJsonContext.Default.IAutomationResource,
+            options,
+            cancellationToken);
+    }
+
+    /// <summary>
+    /// Updates the supplied configuration fields on a saved automation. Use <c>automation_id</c> to select the
+    /// automation; timing fields must match its stored type, and supplied <c>target</c> or <c>metadata</c> values
+    /// replace the entire corresponding field.
+    /// </summary>
+    /// <remarks>Updates supplied fields; target and metadata replace the whole field.</remarks>
+    /// <param name="request">The parameters of the call.</param>
+    /// <param name="options">Settings for this call.</param>
+    /// <param name="cancellationToken">Cancels the call.</param>
+    /// <returns>The <see cref="IAutomationResource"/>.</returns>
+    /// <exception cref="SdkException">The call failed.</exception>
+    public virtual Task<IAutomationResource> UpdateAutomationAsync(
+        string automationId,
+        UpdateAgentAutomationRequest request,
+        RequestOptions? options = null,
+        CancellationToken cancellationToken = default)
+    {
+        Require.NotNull(automationId, nameof(automationId));
+        Require.NotNull(request, nameof(request));
+        Require.Length("automation_id", automationId, minimum: 0, maximum: 1048576);
+        request.Validate();
+        return _pipeline.SendAsync(
+            new SdkRequest(HttpMethod.Post, $"/agents/automations/{PathSegment.Encode("automation_id", automationId)}")
+            {
+                OperationId = "updateAgentAutomation",
+                Body = RequestBody.Json(request, SdkJsonContext.Default.UpdateAgentAutomationRequest),
+                ErrorTypes = new ErrorTypes
+                {
+                    { SdkJsonContext.Default.ErrorResponse2, "400", "401", "403", "404", "409", "429", "500", "503" },
+                },
+            },
+            SdkJsonContext.Default.IAutomationResource,
+            options,
+            cancellationToken);
+    }
+
+    /// <summary>
+    /// Deletes a saved automation and prevents its future invocations without deleting the target session. Use
+    /// <c>automation_id</c> to identify the automation to remove; this does not stop a session that is already
+    /// active.
+    /// </summary>
+    /// <remarks>Deletes the automation and prevents future invocations without deleting its target session.</remarks>
+    /// <param name="options">Settings for this call.</param>
+    /// <param name="cancellationToken">Cancels the call.</param>
+    /// <returns>The <see cref="DeletedAutomationResource"/>.</returns>
+    /// <exception cref="SdkException">The call failed.</exception>
+    public virtual Task<DeletedAutomationResource> DeleteAutomationAsync(
+        string automationId,
+        RequestOptions? options = null,
+        CancellationToken cancellationToken = default)
+    {
+        Require.NotNull(automationId, nameof(automationId));
+        Require.Length("automation_id", automationId, minimum: 0, maximum: 1048576);
+        return _pipeline.SendAsync(
+            new SdkRequest(
+                HttpMethod.Delete,
+                $"/agents/automations/{PathSegment.Encode("automation_id", automationId)}")
+            {
+                OperationId = "deleteAgentAutomation",
+                ErrorTypes = new ErrorTypes
+                {
+                    { SdkJsonContext.Default.ErrorResponse2, "400", "401", "403", "404", "409", "429", "500", "503" },
+                },
+            },
+            SdkJsonContext.Default.DeletedAutomationResource,
+            options,
+            cancellationToken);
+    }
+
+    /// <summary>
+    /// Pauses future scheduled delivery for an automation without stopping a session that is already active. Use
+    /// <c>automation_id</c> to select the automation whose scheduled invocations you want to pause.
+    /// </summary>
+    /// <remarks>Pauses future scheduled delivery without stopping an active session.</remarks>
+    /// <param name="options">Settings for this call.</param>
+    /// <param name="cancellationToken">Cancels the call.</param>
+    /// <returns>The <see cref="IAutomationResource"/>.</returns>
+    /// <exception cref="SdkException">The call failed.</exception>
+    public virtual Task<IAutomationResource> PauseAutomationAsync(
+        string automationId,
+        RequestOptions? options = null,
+        CancellationToken cancellationToken = default)
+    {
+        Require.NotNull(automationId, nameof(automationId));
+        Require.Length("automation_id", automationId, minimum: 0, maximum: 1048576);
+        return _pipeline.SendAsync(
+            new SdkRequest(
+                HttpMethod.Post,
+                $"/agents/automations/{PathSegment.Encode("automation_id", automationId)}/pause")
+            {
+                OperationId = "pauseAgentAutomation",
+                ErrorTypes = new ErrorTypes
+                {
+                    { SdkJsonContext.Default.ErrorResponse2, "400", "401", "403", "404", "409", "429", "500", "503" },
+                },
+            },
+            SdkJsonContext.Default.IAutomationResource,
+            options,
+            cancellationToken);
+    }
+
+    /// <summary>
+    /// Resumes scheduled delivery for a paused automation. Use <c>automation_id</c> to choose the automation; a
+    /// one-time automation with no pending invocation must have a future <c>run_at</c> value to resume.
+    /// </summary>
+    /// <remarks>
+    /// Resumes scheduled delivery; one-time automations without a pending invocation require a future run_at.
+    /// </remarks>
+    /// <param name="options">Settings for this call.</param>
+    /// <param name="cancellationToken">Cancels the call.</param>
+    /// <returns>The <see cref="IAutomationResource"/>.</returns>
+    /// <exception cref="SdkException">The call failed.</exception>
+    public virtual Task<IAutomationResource> ResumeAutomationAsync(
+        string automationId,
+        RequestOptions? options = null,
+        CancellationToken cancellationToken = default)
+    {
+        Require.NotNull(automationId, nameof(automationId));
+        Require.Length("automation_id", automationId, minimum: 0, maximum: 1048576);
+        return _pipeline.SendAsync(
+            new SdkRequest(
+                HttpMethod.Post,
+                $"/agents/automations/{PathSegment.Encode("automation_id", automationId)}/resume")
+            {
+                OperationId = "resumeAgentAutomation",
+                ErrorTypes = new ErrorTypes
+                {
+                    { SdkJsonContext.Default.ErrorResponse2, "400", "401", "403", "404", "409", "429", "500", "503" },
+                },
+            },
+            SdkJsonContext.Default.IAutomationResource,
+            options,
+            cancellationToken);
+    }
+
+    /// <summary>
+    /// Triggers a manual invocation of a saved automation and queues its delivery without changing the saved
+    /// schedule. Use <c>automation_id</c> to select the automation; inspect the returned invocation record to follow
+    /// its delivery status.
+    /// </summary>
+    /// <remarks>Queues a manual delivery without changing the saved schedule.</remarks>
+    /// <param name="options">Settings for this call.</param>
+    /// <param name="cancellationToken">Cancels the call.</param>
+    /// <returns>The queued invocation.</returns>
+    /// <exception cref="SdkException">The call failed.</exception>
+    public virtual Task<AutomationInvocationResource> CreateAutomationInvocationAsync(
+        string automationId,
+        RequestOptions? options = null,
+        CancellationToken cancellationToken = default)
+    {
+        Require.NotNull(automationId, nameof(automationId));
+        Require.Length("automation_id", automationId, minimum: 0, maximum: 1048576);
+        return _pipeline.SendAsync(
+            new SdkRequest(
+                HttpMethod.Post,
+                $"/agents/automations/{PathSegment.Encode("automation_id", automationId)}/invocations")
+            {
+                OperationId = "createAgentAutomationInvocation",
+                ErrorTypes = new ErrorTypes
+                {
+                    { SdkJsonContext.Default.ErrorResponse2, "400", "401", "403", "404", "409", "429", "500", "503" },
+                },
+            },
+            SdkJsonContext.Default.AutomationInvocationResource,
+            options,
+            cancellationToken);
+    }
+
+    /// <summary>
+    /// Lists delivery records for a project-owned automation, including manual and scheduled invocation attempts. Use
+    /// <c>after</c> with a prior page's <c>last_id</c> to retrieve later records, and use <c>order</c> to choose the
+    /// sort direction.
+    /// </summary>
+    /// <remarks>Lists delivery records for a project-owned automation.</remarks>
+    /// <param name="request">The parameters of the call.</param>
+    /// <param name="options">Settings for this call.</param>
+    /// <param name="cancellationToken">Cancels the call.</param>
+    /// <returns>The invocation history.</returns>
+    /// <exception cref="SdkException">The call failed.</exception>
+    public virtual Task<ListAgentAutomationInvocationsResponse> ListAutomationInvocationsAsync(
+        string automationId,
+        ListAgentAutomationInvocationsRequest? request = null,
+        RequestOptions? options = null,
+        CancellationToken cancellationToken = default)
+    {
+        Require.NotNull(automationId, nameof(automationId));
+        Require.Length("automation_id", automationId, minimum: 0, maximum: 1048576);
+        request?.Validate();
+        return _pipeline.SendAsync(
+            new SdkRequest(
+                HttpMethod.Get,
+                $"/agents/automations/{PathSegment.Encode("automation_id", automationId)}/invocations")
+            {
+                OperationId = "listAgentAutomationInvocations",
+                Query = new QueryParameters
+                {
+                    { "limit", request?.Limit },
+                    { "order", request?.Order },
+                    { "after", request?.After },
+                },
+                ErrorTypes = new ErrorTypes
+                {
+                    { SdkJsonContext.Default.ErrorResponse2, "400", "401", "403", "404", "409", "429", "500", "501", "503" },
+                },
+            },
+            SdkJsonContext.Default.ListAgentAutomationInvocationsResponse,
+            options,
+            cancellationToken);
+    }
+
+    /// <summary>
+    /// Lists delivery records for a project-owned automation, including manual and scheduled invocation attempts. Use
+    /// <c>after</c> with a prior page's <c>last_id</c> to retrieve later records, and use <c>order</c> to choose the
+    /// sort direction.
+    /// </summary>
+    /// <remarks>
+    /// Follows every page, asking for the next one only when the items before it were read. Stop reading to stop
+    /// asking.
+    /// </remarks>
+    /// <param name="request">The parameters of the call.</param>
+    /// <param name="options">Settings for this call.</param>
+    /// <param name="cancellationToken">Cancels the call.</param>
+    /// <returns>The items of every page, in order.</returns>
+    /// <exception cref="SdkException">The call failed.</exception>
+    public virtual IAsyncEnumerable<AutomationInvocationResource> ListAutomationInvocationsAutoPagingAsync(
+        string automationId,
+        ListAgentAutomationInvocationsRequest? request = null,
+        RequestOptions? options = null,
+        CancellationToken cancellationToken = default) =>
+        Paginator.ItemsAsync(
+            ListAutomationInvocationsPagesAsync(automationId, request, options, cancellationToken),
+            cancellationToken);
+
+    /// <summary>
+    /// Lists delivery records for a project-owned automation, including manual and scheduled invocation attempts. Use
+    /// <c>after</c> with a prior page's <c>last_id</c> to retrieve later records, and use <c>order</c> to choose the
+    /// sort direction.
+    /// </summary>
+    /// <remarks>
+    /// Follows every page, asking for the next one only when the one before it was read. Stop reading to stop asking.
+    /// </remarks>
+    /// <param name="request">The parameters of the call.</param>
+    /// <param name="options">Settings for this call.</param>
+    /// <param name="cancellationToken">Cancels the call.</param>
+    /// <returns>The pages, in order.</returns>
+    /// <exception cref="SdkException">The call failed.</exception>
+    public virtual IAsyncEnumerable<SdkPage<ListAgentAutomationInvocationsResponse, AutomationInvocationResource>> ListAutomationInvocationsPagesAsync(
+        string automationId,
+        ListAgentAutomationInvocationsRequest? request = null,
+        RequestOptions? options = null,
+        CancellationToken cancellationToken = default)
+    {
+        Require.NotNull(automationId, nameof(automationId));
+        Require.Length("automation_id", automationId, minimum: 0, maximum: 1048576);
+        request?.Validate();
+        return Paginator.PagesAsync(
+            request ?? new ListAgentAutomationInvocationsRequest(),
+            (current, token) => ListAutomationInvocationsAsync(automationId, current, options, token),
+            page => page.Data,
+            current => current.After,
+            (current, page) => page.HasMore && page.LastId is { Length: > 0 } cursor
+                ? current with { After = cursor }
+                : null,
+            cancellationToken);
+    }
+
+    /// <summary>
+    /// Retrieves a delivery record for a project-owned automation. Supply <c>automation_id</c> and
+    /// <c>invocation_id</c> to identify the automation invocation whose delivery status and outcome you need.
+    /// </summary>
+    /// <remarks>Retrieves a delivery record for a project-owned automation.</remarks>
+    /// <param name="options">Settings for this call.</param>
+    /// <param name="cancellationToken">Cancels the call.</param>
+    /// <returns>The invocation.</returns>
+    /// <exception cref="SdkException">The call failed.</exception>
+    public virtual Task<AutomationInvocationResource> GetAutomationInvocationAsync(
+        string automationId,
+        string invocationId,
+        RequestOptions? options = null,
+        CancellationToken cancellationToken = default)
+    {
+        Require.NotNull(automationId, nameof(automationId));
+        Require.NotNull(invocationId, nameof(invocationId));
+        Require.Length("automation_id", automationId, minimum: 0, maximum: 1048576);
+        Require.Length("invocation_id", invocationId, minimum: 0, maximum: 1048576);
+        return _pipeline.SendAsync(
+            new SdkRequest(
+                HttpMethod.Get,
+                $"/agents/automations/{PathSegment.Encode("automation_id", automationId)}/invocations"
+                    + $"/{PathSegment.Encode("invocation_id", invocationId)}")
+            {
+                OperationId = "getAgentAutomationInvocation",
+                ErrorTypes = new ErrorTypes
+                {
+                    { SdkJsonContext.Default.ErrorResponse2, "400", "401", "403", "404", "409", "429", "500", "503" },
+                },
+            },
+            SdkJsonContext.Default.AutomationInvocationResource,
+            options,
+            cancellationToken);
     }
 
     /// <summary>
@@ -47,7 +485,7 @@ public class AgentsClient
                 },
                 ErrorTypes = new ErrorTypes
                 {
-                    { SdkJsonContext.Default.ErrorResponse2, "400", "401", "403", "404", "409", "500", "503" },
+                    { SdkJsonContext.Default.ErrorResponse2, "400", "401", "403", "404", "409", "429", "500", "503" },
                 },
             },
             SdkJsonContext.Default.AgentEnvironmentListResource,
@@ -158,7 +596,7 @@ public class AgentsClient
                 OperationId = "retrieveAgentEnvironment",
                 ErrorTypes = new ErrorTypes
                 {
-                    { SdkJsonContext.Default.ErrorResponse2, "400", "401", "403", "404", "409", "500", "503" },
+                    { SdkJsonContext.Default.ErrorResponse2, "400", "401", "403", "404", "409", "429", "500", "503" },
                 },
             },
             SdkJsonContext.Default.PublicEnvironmentResource,
@@ -202,7 +640,7 @@ public class AgentsClient
                 },
                 ErrorTypes = new ErrorTypes
                 {
-                    { SdkJsonContext.Default.ErrorResponse2, "400", "401", "403", "404", "409", "500", "503" },
+                    { SdkJsonContext.Default.ErrorResponse2, "400", "401", "403", "404", "409", "429", "500", "503" },
                 },
             },
             SdkJsonContext.Default.EnvironmentFileListResource,
@@ -211,22 +649,86 @@ public class AgentsClient
     }
 
     /// <summary>
-    /// Writes a file to a connected agent execution environment, using either inline base64 data or a file uploaded
-    /// through the Files API. Choose the <c>inline</c> or <c>file_id</c> body variant and provide the absolute
-    /// destination <c>path</c>; writing to an existing regular file at that path replaces it. Upload the file between
-    /// turns and wait for success before starting the next turn.
+    /// Lists live files on a connected execution environment with optional directory filtering and opaque cursor
+    /// pagination. See
+    /// <see href="https://developers.openai.com/api/docs/guides/agents-api/environments/files">environment
+    /// files</see>.
     /// </summary>
     /// <remarks>
-    /// Copies inline bytes or a Files API file into a connected execution environment, replacing an existing regular
-    /// file at the same path. Upload between turns and wait for success before starting the next turn. See
+    /// Follows every page, asking for the next one only when the items before it were read. Stop reading to stop
+    /// asking.
+    /// </remarks>
+    /// <param name="environmentId">The ID of the environment.</param>
+    /// <param name="request">The parameters of the call.</param>
+    /// <param name="options">Settings for this call.</param>
+    /// <param name="cancellationToken">Cancels the call.</param>
+    /// <returns>The items of every page, in order.</returns>
+    /// <exception cref="SdkException">The call failed.</exception>
+    public virtual IAsyncEnumerable<EnvironmentFileResource> ListEnvironmentFilesAutoPagingAsync(
+        string environmentId,
+        ListAgentEnvironmentFilesRequest? request = null,
+        RequestOptions? options = null,
+        CancellationToken cancellationToken = default) =>
+        Paginator.ItemsAsync(
+            ListEnvironmentFilesPagesAsync(environmentId, request, options, cancellationToken),
+            cancellationToken);
+
+    /// <summary>
+    /// Lists live files on a connected execution environment with optional directory filtering and opaque cursor
+    /// pagination. See
     /// <see href="https://developers.openai.com/api/docs/guides/agents-api/environments/files">environment
+    /// files</see>.
+    /// </summary>
+    /// <remarks>
+    /// Follows every page, asking for the next one only when the one before it was read. Stop reading to stop asking.
+    /// </remarks>
+    /// <param name="environmentId">The ID of the environment.</param>
+    /// <param name="request">The parameters of the call.</param>
+    /// <param name="options">Settings for this call.</param>
+    /// <param name="cancellationToken">Cancels the call.</param>
+    /// <returns>The pages, in order.</returns>
+    /// <exception cref="SdkException">The call failed.</exception>
+    public virtual IAsyncEnumerable<SdkPage<EnvironmentFileListResource, EnvironmentFileResource>> ListEnvironmentFilesPagesAsync(
+        string environmentId,
+        ListAgentEnvironmentFilesRequest? request = null,
+        RequestOptions? options = null,
+        CancellationToken cancellationToken = default)
+    {
+        Require.NotNull(environmentId, nameof(environmentId));
+        Require.Length("environment_id", environmentId, minimum: 0, maximum: 1048576);
+        request?.Validate();
+        return Paginator.PagesAsync(
+            request ?? new ListAgentEnvironmentFilesRequest(),
+            (current, token) => ListEnvironmentFilesAsync(environmentId, current, options, token),
+            page => page.Data,
+            current => current.Page,
+            (current, page) => page.HasMore && page.Next is { Length: > 0 } cursor
+                ? current with { Page = cursor }
+                : null,
+            cancellationToken);
+    }
+
+    /// <summary>
+    /// Creates a file in an agent environment from inline base64 data or a Files API file, replacing any regular file
+    /// already at the destination path. Supply either <c>type</c> <c>inline</c> with <c>data</c>, or <c>type</c>
+    /// <c>file_id</c> with <c>file_id</c>, and provide an absolute <c>path</c> inside <c>/workspace</c>. Upload
+    /// between turns and wait for uploads to succeed before sending input; the next turn waits for accepted files to
+    /// be installed, and an installation failure fails the session.
+    /// </summary>
+    /// <remarks>
+    /// Writes inline bytes or a Files API file, replacing an existing regular file at the same path. Uploading wakes
+    /// a suspended session-owned sandbox that supports restore. Early in that restore, uploads can return success
+    /// once their files are durably saved. Later uploads wait for the sandbox to connect. Upload between turns and
+    /// wait for all uploads to succeed before sending input. The next turn waits for all accepted files to be
+    /// installed. If installation fails after a successful upload, the session fails and its error identifies the
+    /// file. See <see href="https://developers.openai.com/api/docs/guides/agents-api/environments/files">environment
     /// files</see>.
     /// </remarks>
     /// <param name="environmentId">The ID of the environment.</param>
     /// <param name="request">The parameters of the call.</param>
     /// <param name="options">Settings for this call.</param>
     /// <param name="cancellationToken">Cancels the call.</param>
-    /// <returns>The written live environment file.</returns>
+    /// <returns>The file accepted for this environment.</returns>
     /// <exception cref="SdkException">The call failed.</exception>
     public virtual Task<EnvironmentFileResource> CreateEnvironmentFileAsync(
         string environmentId,
@@ -251,6 +753,734 @@ public class AgentsClient
                 },
             },
             SdkJsonContext.Default.EnvironmentFileResource,
+            options,
+            cancellationToken);
+    }
+
+    /// <summary>
+    /// Creates a history store. Use <c>name</c> to label the store and <c>metadata</c> to attach string key-value
+    /// pairs; both fields can be omitted. A successful response includes the store ID and creation time.
+    /// </summary>
+    /// <remarks>Create a history store.</remarks>
+    /// <param name="request">The parameters of the call.</param>
+    /// <param name="options">Settings for this call.</param>
+    /// <param name="cancellationToken">Cancels the call.</param>
+    /// <returns>The <see cref="HistoryStoreResource"/>.</returns>
+    /// <exception cref="SdkException">The call failed.</exception>
+    public virtual Task<HistoryStoreResource> CreateHistoryStoreAsync(
+        CreateHistoryStoreRequest request,
+        RequestOptions? options = null,
+        CancellationToken cancellationToken = default)
+    {
+        Require.NotNull(request, nameof(request));
+        request.Validate();
+        return _pipeline.SendAsync(
+            new SdkRequest(HttpMethod.Post, "/agents/history_stores")
+            {
+                OperationId = "createHistoryStore",
+                Body = RequestBody.Json(request, SdkJsonContext.Default.CreateHistoryStoreRequest),
+                ErrorTypes = new ErrorTypes
+                {
+                    { SdkJsonContext.Default.ErrorResponse2, "400", "401", "404", "409", "429", "500", "503" },
+                },
+            },
+            SdkJsonContext.Default.HistoryStoreResource,
+            options,
+            cancellationToken);
+    }
+
+    /// <summary>
+    /// Lists history stores, returning a page of results. Use <c>limit</c> to control the page size and <c>page</c>
+    /// to continue from the cursor returned for the previous page; pass that cursor even if the previous page was
+    /// empty.
+    /// </summary>
+    /// <remarks>List history stores.</remarks>
+    /// <param name="request">The parameters of the call.</param>
+    /// <param name="options">Settings for this call.</param>
+    /// <param name="cancellationToken">Cancels the call.</param>
+    /// <returns>The <see cref="HistoryStoreList"/>.</returns>
+    /// <exception cref="SdkException">The call failed.</exception>
+    public virtual Task<HistoryStoreList> ListHistoryStoresAsync(
+        ListHistoryStoresRequest? request = null,
+        RequestOptions? options = null,
+        CancellationToken cancellationToken = default)
+    {
+        request?.Validate();
+        return _pipeline.SendAsync(
+            new SdkRequest(HttpMethod.Get, "/agents/history_stores")
+            {
+                OperationId = "listHistoryStores",
+                Query = new QueryParameters { { "limit", request?.Limit }, { "page", request?.Page } },
+                ErrorTypes = new ErrorTypes
+                {
+                    { SdkJsonContext.Default.ErrorResponse2, "400", "401", "404", "409", "429", "500", "503" },
+                },
+            },
+            SdkJsonContext.Default.HistoryStoreList,
+            options,
+            cancellationToken);
+    }
+
+    /// <summary>
+    /// Lists history stores, returning a page of results. Use <c>limit</c> to control the page size and <c>page</c>
+    /// to continue from the cursor returned for the previous page; pass that cursor even if the previous page was
+    /// empty.
+    /// </summary>
+    /// <remarks>
+    /// Follows every page, asking for the next one only when the items before it were read. Stop reading to stop
+    /// asking.
+    /// </remarks>
+    /// <param name="request">The parameters of the call.</param>
+    /// <param name="options">Settings for this call.</param>
+    /// <param name="cancellationToken">Cancels the call.</param>
+    /// <returns>The items of every page, in order.</returns>
+    /// <exception cref="SdkException">The call failed.</exception>
+    public virtual IAsyncEnumerable<HistoryStoreResource> ListHistoryStoresAutoPagingAsync(
+        ListHistoryStoresRequest? request = null,
+        RequestOptions? options = null,
+        CancellationToken cancellationToken = default) =>
+        Paginator.ItemsAsync(ListHistoryStoresPagesAsync(request, options, cancellationToken), cancellationToken);
+
+    /// <summary>
+    /// Lists history stores, returning a page of results. Use <c>limit</c> to control the page size and <c>page</c>
+    /// to continue from the cursor returned for the previous page; pass that cursor even if the previous page was
+    /// empty.
+    /// </summary>
+    /// <remarks>
+    /// Follows every page, asking for the next one only when the one before it was read. Stop reading to stop asking.
+    /// </remarks>
+    /// <param name="request">The parameters of the call.</param>
+    /// <param name="options">Settings for this call.</param>
+    /// <param name="cancellationToken">Cancels the call.</param>
+    /// <returns>The pages, in order.</returns>
+    /// <exception cref="SdkException">The call failed.</exception>
+    public virtual IAsyncEnumerable<SdkPage<HistoryStoreList, HistoryStoreResource>> ListHistoryStoresPagesAsync(
+        ListHistoryStoresRequest? request = null,
+        RequestOptions? options = null,
+        CancellationToken cancellationToken = default)
+    {
+        request?.Validate();
+        return Paginator.PagesAsync(
+            request ?? new ListHistoryStoresRequest(),
+            (current, token) => ListHistoryStoresAsync(current, options, token),
+            page => page.Data,
+            current => current.Page,
+            (current, page) => page.HasMore && page.Next is { Length: > 0 } cursor
+                ? current with { Page = cursor }
+                : null,
+            cancellationToken);
+    }
+
+    /// <summary>
+    /// Retrieves a history store by its identifier. Use <c>store_id</c> to select the store; the response includes
+    /// its creation time, name, and metadata.
+    /// </summary>
+    /// <remarks>Retrieve a history store.</remarks>
+    /// <param name="options">Settings for this call.</param>
+    /// <param name="cancellationToken">Cancels the call.</param>
+    /// <returns>The <see cref="HistoryStoreResource"/>.</returns>
+    /// <exception cref="SdkException">The call failed.</exception>
+    public virtual Task<HistoryStoreResource> RetrieveHistoryStoreAsync(
+        string storeId,
+        RequestOptions? options = null,
+        CancellationToken cancellationToken = default)
+    {
+        Require.NotNull(storeId, nameof(storeId));
+        Require.Length("store_id", storeId, minimum: 0, maximum: 1048576);
+        return _pipeline.SendAsync(
+            new SdkRequest(HttpMethod.Get, $"/agents/history_stores/{PathSegment.Encode("store_id", storeId)}")
+            {
+                OperationId = "retrieveHistoryStore",
+                ErrorTypes = new ErrorTypes
+                {
+                    { SdkJsonContext.Default.ErrorResponse2, "400", "401", "404", "409", "429", "500", "503" },
+                },
+            },
+            SdkJsonContext.Default.HistoryStoreResource,
+            options,
+            cancellationToken);
+    }
+
+    /// <summary>
+    /// Updates a history store's name or metadata. Supply <c>name</c>, <c>metadata</c>, or both; any field you omit
+    /// is not part of the update. The response returns the store with its current name and metadata.
+    /// </summary>
+    /// <remarks>Update a history store name or metadata.</remarks>
+    /// <param name="request">The parameters of the call.</param>
+    /// <param name="options">Settings for this call.</param>
+    /// <param name="cancellationToken">Cancels the call.</param>
+    /// <returns>The <see cref="HistoryStoreResource"/>.</returns>
+    /// <exception cref="SdkException">The call failed.</exception>
+    public virtual Task<HistoryStoreResource> UpdateHistoryStoreAsync(
+        string storeId,
+        UpdateHistoryStoreRequest request,
+        RequestOptions? options = null,
+        CancellationToken cancellationToken = default)
+    {
+        Require.NotNull(storeId, nameof(storeId));
+        Require.NotNull(request, nameof(request));
+        Require.Length("store_id", storeId, minimum: 0, maximum: 1048576);
+        request.Validate();
+        return _pipeline.SendAsync(
+            new SdkRequest(HttpMethod.Post, $"/agents/history_stores/{PathSegment.Encode("store_id", storeId)}")
+            {
+                OperationId = "updateHistoryStore",
+                Body = RequestBody.Json(request, SdkJsonContext.Default.UpdateHistoryStoreRequest),
+                ErrorTypes = new ErrorTypes
+                {
+                    { SdkJsonContext.Default.ErrorResponse2, "400", "401", "404", "409", "429", "500", "503" },
+                },
+            },
+            SdkJsonContext.Default.HistoryStoreResource,
+            options,
+            cancellationToken);
+    }
+
+    /// <summary>
+    /// Deletes a history store without deleting its source sessions. Use <c>store_id</c> to identify the store to
+    /// remove. The response confirms whether the store was deleted and includes its ID.
+    /// </summary>
+    /// <remarks>Delete a history store without deleting its source sessions.</remarks>
+    /// <param name="options">Settings for this call.</param>
+    /// <param name="cancellationToken">Cancels the call.</param>
+    /// <returns>The <see cref="DeletedHistoryStoreResource"/>.</returns>
+    /// <exception cref="SdkException">The call failed.</exception>
+    public virtual Task<DeletedHistoryStoreResource> DeleteHistoryStoreAsync(
+        string storeId,
+        RequestOptions? options = null,
+        CancellationToken cancellationToken = default)
+    {
+        Require.NotNull(storeId, nameof(storeId));
+        Require.Length("store_id", storeId, minimum: 0, maximum: 1048576);
+        return _pipeline.SendAsync(
+            new SdkRequest(HttpMethod.Delete, $"/agents/history_stores/{PathSegment.Encode("store_id", storeId)}")
+            {
+                OperationId = "deleteHistoryStore",
+                ErrorTypes = new ErrorTypes
+                {
+                    { SdkJsonContext.Default.ErrorResponse2, "400", "401", "404", "409", "429", "500", "503" },
+                },
+            },
+            SdkJsonContext.Default.DeletedHistoryStoreResource,
+            options,
+            cancellationToken);
+    }
+
+    /// <summary>
+    /// Lists sessions enrolled in a history store. Use <c>store_id</c> to select the store, and pass the <c>page</c>
+    /// cursor from the previous response to continue through results. The response includes pagination metadata to
+    /// indicate whether more sessions are available.
+    /// </summary>
+    /// <remarks>List sessions enrolled in a history store.</remarks>
+    /// <param name="request">The parameters of the call.</param>
+    /// <param name="options">Settings for this call.</param>
+    /// <param name="cancellationToken">Cancels the call.</param>
+    /// <returns>The <see cref="HistoryStoreSessionList"/>.</returns>
+    /// <exception cref="SdkException">The call failed.</exception>
+    public virtual Task<HistoryStoreSessionList> ListHistoryStoreSessionsAsync(
+        string storeId,
+        ListHistoryStoreSessionsRequest? request = null,
+        RequestOptions? options = null,
+        CancellationToken cancellationToken = default)
+    {
+        Require.NotNull(storeId, nameof(storeId));
+        Require.Length("store_id", storeId, minimum: 0, maximum: 1048576);
+        request?.Validate();
+        return _pipeline.SendAsync(
+            new SdkRequest(HttpMethod.Get, $"/agents/history_stores/{PathSegment.Encode("store_id", storeId)}/sessions")
+            {
+                OperationId = "listHistoryStoreSessions",
+                Query = new QueryParameters { { "limit", request?.Limit }, { "page", request?.Page } },
+                ErrorTypes = new ErrorTypes
+                {
+                    { SdkJsonContext.Default.ErrorResponse2, "400", "401", "404", "409", "429", "500", "503" },
+                },
+            },
+            SdkJsonContext.Default.HistoryStoreSessionList,
+            options,
+            cancellationToken);
+    }
+
+    /// <summary>
+    /// Lists sessions enrolled in a history store. Use <c>store_id</c> to select the store, and pass the <c>page</c>
+    /// cursor from the previous response to continue through results. The response includes pagination metadata to
+    /// indicate whether more sessions are available.
+    /// </summary>
+    /// <remarks>
+    /// Follows every page, asking for the next one only when the items before it were read. Stop reading to stop
+    /// asking.
+    /// </remarks>
+    /// <param name="request">The parameters of the call.</param>
+    /// <param name="options">Settings for this call.</param>
+    /// <param name="cancellationToken">Cancels the call.</param>
+    /// <returns>The items of every page, in order.</returns>
+    /// <exception cref="SdkException">The call failed.</exception>
+    public virtual IAsyncEnumerable<SessionResource> ListHistoryStoreSessionsAutoPagingAsync(
+        string storeId,
+        ListHistoryStoreSessionsRequest? request = null,
+        RequestOptions? options = null,
+        CancellationToken cancellationToken = default) =>
+        Paginator.ItemsAsync(
+            ListHistoryStoreSessionsPagesAsync(storeId, request, options, cancellationToken),
+            cancellationToken);
+
+    /// <summary>
+    /// Lists sessions enrolled in a history store. Use <c>store_id</c> to select the store, and pass the <c>page</c>
+    /// cursor from the previous response to continue through results. The response includes pagination metadata to
+    /// indicate whether more sessions are available.
+    /// </summary>
+    /// <remarks>
+    /// Follows every page, asking for the next one only when the one before it was read. Stop reading to stop asking.
+    /// </remarks>
+    /// <param name="request">The parameters of the call.</param>
+    /// <param name="options">Settings for this call.</param>
+    /// <param name="cancellationToken">Cancels the call.</param>
+    /// <returns>The pages, in order.</returns>
+    /// <exception cref="SdkException">The call failed.</exception>
+    public virtual IAsyncEnumerable<SdkPage<HistoryStoreSessionList, SessionResource>> ListHistoryStoreSessionsPagesAsync(
+        string storeId,
+        ListHistoryStoreSessionsRequest? request = null,
+        RequestOptions? options = null,
+        CancellationToken cancellationToken = default)
+    {
+        Require.NotNull(storeId, nameof(storeId));
+        Require.Length("store_id", storeId, minimum: 0, maximum: 1048576);
+        request?.Validate();
+        return Paginator.PagesAsync(
+            request ?? new ListHistoryStoreSessionsRequest(),
+            (current, token) => ListHistoryStoreSessionsAsync(storeId, current, options, token),
+            page => page.Data,
+            current => current.Page,
+            (current, page) => page.HasMore && page.Next is { Length: > 0 } cursor
+                ? current with { Page = cursor }
+                : null,
+            cancellationToken);
+    }
+
+    /// <summary>
+    /// Creates a memory store in the project. Supply <c>name</c> to label the store and <c>metadata</c> to attach
+    /// string key-value data; both fields can be omitted. A successful response includes the store's generated
+    /// identifier and creation timestamp.
+    /// </summary>
+    /// <remarks>Create a memory store.</remarks>
+    /// <param name="request">The parameters of the call.</param>
+    /// <param name="options">Settings for this call.</param>
+    /// <param name="cancellationToken">Cancels the call.</param>
+    /// <returns>The <see cref="MemoryStoreResource"/>.</returns>
+    /// <exception cref="SdkException">The call failed.</exception>
+    public virtual Task<MemoryStoreResource> CreateMemoryStoreAsync(
+        CreateMemoryStoreRequest request,
+        RequestOptions? options = null,
+        CancellationToken cancellationToken = default)
+    {
+        Require.NotNull(request, nameof(request));
+        request.Validate();
+        return _pipeline.SendAsync(
+            new SdkRequest(HttpMethod.Post, "/agents/memory_stores")
+            {
+                OperationId = "createMemoryStore",
+                Body = RequestBody.Json(request, SdkJsonContext.Default.CreateMemoryStoreRequest),
+                ErrorTypes = new ErrorTypes
+                {
+                    { SdkJsonContext.Default.ErrorResponse2, "400", "401", "404", "409", "429", "500", "503" },
+                },
+            },
+            SdkJsonContext.Default.MemoryStoreResource,
+            options,
+            cancellationToken);
+    }
+
+    /// <summary>
+    /// Lists memory stores available in the project. Use <c>limit</c> to control the number of stores on a page and
+    /// <c>page</c> to continue from the cursor returned by the previous response. The response includes pagination
+    /// metadata indicating whether more stores are available.
+    /// </summary>
+    /// <remarks>List memory stores.</remarks>
+    /// <param name="request">The parameters of the call.</param>
+    /// <param name="options">Settings for this call.</param>
+    /// <param name="cancellationToken">Cancels the call.</param>
+    /// <returns>The <see cref="MemoryStoreList"/>.</returns>
+    /// <exception cref="SdkException">The call failed.</exception>
+    public virtual Task<MemoryStoreList> ListMemoryStoresAsync(
+        ListMemoryStoresRequest? request = null,
+        RequestOptions? options = null,
+        CancellationToken cancellationToken = default)
+    {
+        request?.Validate();
+        return _pipeline.SendAsync(
+            new SdkRequest(HttpMethod.Get, "/agents/memory_stores")
+            {
+                OperationId = "listMemoryStores",
+                Query = new QueryParameters { { "limit", request?.Limit }, { "page", request?.Page } },
+                ErrorTypes = new ErrorTypes
+                {
+                    { SdkJsonContext.Default.ErrorResponse2, "400", "401", "404", "409", "429", "500", "503" },
+                },
+            },
+            SdkJsonContext.Default.MemoryStoreList,
+            options,
+            cancellationToken);
+    }
+
+    /// <summary>
+    /// Lists memory stores available in the project. Use <c>limit</c> to control the number of stores on a page and
+    /// <c>page</c> to continue from the cursor returned by the previous response. The response includes pagination
+    /// metadata indicating whether more stores are available.
+    /// </summary>
+    /// <remarks>
+    /// Follows every page, asking for the next one only when the items before it were read. Stop reading to stop
+    /// asking.
+    /// </remarks>
+    /// <param name="request">The parameters of the call.</param>
+    /// <param name="options">Settings for this call.</param>
+    /// <param name="cancellationToken">Cancels the call.</param>
+    /// <returns>The items of every page, in order.</returns>
+    /// <exception cref="SdkException">The call failed.</exception>
+    public virtual IAsyncEnumerable<MemoryStoreResource> ListMemoryStoresAutoPagingAsync(
+        ListMemoryStoresRequest? request = null,
+        RequestOptions? options = null,
+        CancellationToken cancellationToken = default) =>
+        Paginator.ItemsAsync(ListMemoryStoresPagesAsync(request, options, cancellationToken), cancellationToken);
+
+    /// <summary>
+    /// Lists memory stores available in the project. Use <c>limit</c> to control the number of stores on a page and
+    /// <c>page</c> to continue from the cursor returned by the previous response. The response includes pagination
+    /// metadata indicating whether more stores are available.
+    /// </summary>
+    /// <remarks>
+    /// Follows every page, asking for the next one only when the one before it was read. Stop reading to stop asking.
+    /// </remarks>
+    /// <param name="request">The parameters of the call.</param>
+    /// <param name="options">Settings for this call.</param>
+    /// <param name="cancellationToken">Cancels the call.</param>
+    /// <returns>The pages, in order.</returns>
+    /// <exception cref="SdkException">The call failed.</exception>
+    public virtual IAsyncEnumerable<SdkPage<MemoryStoreList, MemoryStoreResource>> ListMemoryStoresPagesAsync(
+        ListMemoryStoresRequest? request = null,
+        RequestOptions? options = null,
+        CancellationToken cancellationToken = default)
+    {
+        request?.Validate();
+        return Paginator.PagesAsync(
+            request ?? new ListMemoryStoresRequest(),
+            (current, token) => ListMemoryStoresAsync(current, options, token),
+            page => page.Data,
+            current => current.Page,
+            (current, page) => page.HasMore && page.Next is { Length: > 0 } cursor
+                ? current with { Page = cursor }
+                : null,
+            cancellationToken);
+    }
+
+    /// <summary>
+    /// Retrieves a memory store by its identifier. Use <c>store_id</c> to select the store whose details you need.
+    /// The response includes its identifier, creation timestamp, name, and metadata.
+    /// </summary>
+    /// <remarks>Retrieve a memory store.</remarks>
+    /// <param name="options">Settings for this call.</param>
+    /// <param name="cancellationToken">Cancels the call.</param>
+    /// <returns>The <see cref="MemoryStoreResource"/>.</returns>
+    /// <exception cref="SdkException">The call failed.</exception>
+    public virtual Task<MemoryStoreResource> RetrieveMemoryStoreAsync(
+        string storeId,
+        RequestOptions? options = null,
+        CancellationToken cancellationToken = default)
+    {
+        Require.NotNull(storeId, nameof(storeId));
+        Require.Length("store_id", storeId, minimum: 0, maximum: 1048576);
+        return _pipeline.SendAsync(
+            new SdkRequest(HttpMethod.Get, $"/agents/memory_stores/{PathSegment.Encode("store_id", storeId)}")
+            {
+                OperationId = "retrieveMemoryStore",
+                ErrorTypes = new ErrorTypes
+                {
+                    { SdkJsonContext.Default.ErrorResponse2, "400", "401", "404", "409", "429", "500", "503" },
+                },
+            },
+            SdkJsonContext.Default.MemoryStoreResource,
+            options,
+            cancellationToken);
+    }
+
+    /// <summary>
+    /// Updates a memory store's name, metadata, or both. Supply only the fields you want to change; the body does not
+    /// require either field. The response includes the store's current identifier, creation timestamp, name, and
+    /// metadata.
+    /// </summary>
+    /// <remarks>Update a memory store.</remarks>
+    /// <param name="request">The parameters of the call.</param>
+    /// <param name="options">Settings for this call.</param>
+    /// <param name="cancellationToken">Cancels the call.</param>
+    /// <returns>The <see cref="MemoryStoreResource"/>.</returns>
+    /// <exception cref="SdkException">The call failed.</exception>
+    public virtual Task<MemoryStoreResource> UpdateMemoryStoreAsync(
+        string storeId,
+        UpdateMemoryStoreRequest request,
+        RequestOptions? options = null,
+        CancellationToken cancellationToken = default)
+    {
+        Require.NotNull(storeId, nameof(storeId));
+        Require.NotNull(request, nameof(request));
+        Require.Length("store_id", storeId, minimum: 0, maximum: 1048576);
+        request.Validate();
+        return _pipeline.SendAsync(
+            new SdkRequest(HttpMethod.Post, $"/agents/memory_stores/{PathSegment.Encode("store_id", storeId)}")
+            {
+                OperationId = "updateMemoryStore",
+                Body = RequestBody.Json(request, SdkJsonContext.Default.UpdateMemoryStoreRequest),
+                ErrorTypes = new ErrorTypes
+                {
+                    { SdkJsonContext.Default.ErrorResponse2, "400", "401", "404", "409", "429", "500", "503" },
+                },
+            },
+            SdkJsonContext.Default.MemoryStoreResource,
+            options,
+            cancellationToken);
+    }
+
+    /// <summary>
+    /// Creates a note in a memory store with its content and path. Provide both <c>path</c> and <c>content</c>; the
+    /// path identifies where the note belongs within the store. The response includes the new note's identifier,
+    /// revision, and creation and update timestamps.
+    /// </summary>
+    /// <remarks>Create a memory note.</remarks>
+    /// <param name="request">The parameters of the call.</param>
+    /// <param name="options">Settings for this call.</param>
+    /// <param name="cancellationToken">Cancels the call.</param>
+    /// <returns>The <see cref="MemoryNoteResource"/>.</returns>
+    /// <exception cref="SdkException">The call failed.</exception>
+    public virtual Task<MemoryNoteResource> CreateMemoryNoteAsync(
+        string storeId,
+        CreateMemoryNoteRequest request,
+        RequestOptions? options = null,
+        CancellationToken cancellationToken = default)
+    {
+        Require.NotNull(storeId, nameof(storeId));
+        Require.NotNull(request, nameof(request));
+        Require.Length("store_id", storeId, minimum: 0, maximum: 1048576);
+        request.Validate();
+        return _pipeline.SendAsync(
+            new SdkRequest(HttpMethod.Post, $"/agents/memory_stores/{PathSegment.Encode("store_id", storeId)}/notes")
+            {
+                OperationId = "createMemoryNote",
+                Body = RequestBody.Json(request, SdkJsonContext.Default.CreateMemoryNoteRequest),
+                ErrorTypes = new ErrorTypes
+                {
+                    { SdkJsonContext.Default.ErrorResponse2, "400", "401", "404", "409", "429", "500", "503" },
+                },
+            },
+            SdkJsonContext.Default.MemoryNoteResource,
+            options,
+            cancellationToken);
+    }
+
+    /// <summary>
+    /// Lists note metadata for a memory store. Use <c>store_id</c> to select the store and <c>after</c> to continue
+    /// listing notes from a note identifier. Set <c>limit</c> to control the page size; the response includes
+    /// identifiers and an indicator of whether more notes are available.
+    /// </summary>
+    /// <remarks>List memory notes.</remarks>
+    /// <param name="request">The parameters of the call.</param>
+    /// <param name="options">Settings for this call.</param>
+    /// <param name="cancellationToken">Cancels the call.</param>
+    /// <returns>The <see cref="MemoryNoteList"/>.</returns>
+    /// <exception cref="SdkException">The call failed.</exception>
+    public virtual Task<MemoryNoteList> ListMemoryNotesAsync(
+        string storeId,
+        ListMemoryNotesRequest? request = null,
+        RequestOptions? options = null,
+        CancellationToken cancellationToken = default)
+    {
+        Require.NotNull(storeId, nameof(storeId));
+        Require.Length("store_id", storeId, minimum: 0, maximum: 1048576);
+        request?.Validate();
+        return _pipeline.SendAsync(
+            new SdkRequest(HttpMethod.Get, $"/agents/memory_stores/{PathSegment.Encode("store_id", storeId)}/notes")
+            {
+                OperationId = "listMemoryNotes",
+                Query = new QueryParameters { { "limit", request?.Limit }, { "after", request?.After } },
+                ErrorTypes = new ErrorTypes
+                {
+                    { SdkJsonContext.Default.ErrorResponse2, "400", "401", "404", "409", "429", "500", "503" },
+                },
+            },
+            SdkJsonContext.Default.MemoryNoteList,
+            options,
+            cancellationToken);
+    }
+
+    /// <summary>
+    /// Lists note metadata for a memory store. Use <c>store_id</c> to select the store and <c>after</c> to continue
+    /// listing notes from a note identifier. Set <c>limit</c> to control the page size; the response includes
+    /// identifiers and an indicator of whether more notes are available.
+    /// </summary>
+    /// <remarks>
+    /// Follows every page, asking for the next one only when the items before it were read. Stop reading to stop
+    /// asking.
+    /// </remarks>
+    /// <param name="request">The parameters of the call.</param>
+    /// <param name="options">Settings for this call.</param>
+    /// <param name="cancellationToken">Cancels the call.</param>
+    /// <returns>The items of every page, in order.</returns>
+    /// <exception cref="SdkException">The call failed.</exception>
+    public virtual IAsyncEnumerable<MemoryNoteMetadataResource> ListMemoryNotesAutoPagingAsync(
+        string storeId,
+        ListMemoryNotesRequest? request = null,
+        RequestOptions? options = null,
+        CancellationToken cancellationToken = default) =>
+        Paginator.ItemsAsync(
+            ListMemoryNotesPagesAsync(storeId, request, options, cancellationToken),
+            cancellationToken);
+
+    /// <summary>
+    /// Lists note metadata for a memory store. Use <c>store_id</c> to select the store and <c>after</c> to continue
+    /// listing notes from a note identifier. Set <c>limit</c> to control the page size; the response includes
+    /// identifiers and an indicator of whether more notes are available.
+    /// </summary>
+    /// <remarks>
+    /// Follows every page, asking for the next one only when the one before it was read. Stop reading to stop asking.
+    /// </remarks>
+    /// <param name="request">The parameters of the call.</param>
+    /// <param name="options">Settings for this call.</param>
+    /// <param name="cancellationToken">Cancels the call.</param>
+    /// <returns>The pages, in order.</returns>
+    /// <exception cref="SdkException">The call failed.</exception>
+    public virtual IAsyncEnumerable<SdkPage<MemoryNoteList, MemoryNoteMetadataResource>> ListMemoryNotesPagesAsync(
+        string storeId,
+        ListMemoryNotesRequest? request = null,
+        RequestOptions? options = null,
+        CancellationToken cancellationToken = default)
+    {
+        Require.NotNull(storeId, nameof(storeId));
+        Require.Length("store_id", storeId, minimum: 0, maximum: 1048576);
+        request?.Validate();
+        return Paginator.PagesAsync(
+            request ?? new ListMemoryNotesRequest(),
+            (current, token) => ListMemoryNotesAsync(storeId, current, options, token),
+            page => page.Data,
+            current => current.After,
+            (current, page) => page.HasMore && page.LastId is { Length: > 0 } cursor
+                ? current with { After = cursor }
+                : null,
+            cancellationToken);
+    }
+
+    /// <summary>
+    /// Retrieves a memory note from a store by its identifier. Use <c>store_id</c> and <c>note_id</c> to select the
+    /// note you need. The response includes its path, content, revision, and creation and update timestamps.
+    /// </summary>
+    /// <remarks>Retrieve a memory note.</remarks>
+    /// <param name="options">Settings for this call.</param>
+    /// <param name="cancellationToken">Cancels the call.</param>
+    /// <returns>The <see cref="MemoryNoteResource"/>.</returns>
+    /// <exception cref="SdkException">The call failed.</exception>
+    public virtual Task<MemoryNoteResource> RetrieveMemoryNoteAsync(
+        string storeId,
+        string noteId,
+        RequestOptions? options = null,
+        CancellationToken cancellationToken = default)
+    {
+        Require.NotNull(storeId, nameof(storeId));
+        Require.NotNull(noteId, nameof(noteId));
+        Require.Length("store_id", storeId, minimum: 0, maximum: 1048576);
+        Require.Length("note_id", noteId, minimum: 0, maximum: 1048576);
+        return _pipeline.SendAsync(
+            new SdkRequest(
+                HttpMethod.Get,
+                $"/agents/memory_stores/{PathSegment.Encode("store_id", storeId)}/notes"
+                    + $"/{PathSegment.Encode("note_id", noteId)}")
+            {
+                OperationId = "retrieveMemoryNote",
+                ErrorTypes = new ErrorTypes
+                {
+                    { SdkJsonContext.Default.ErrorResponse2, "400", "401", "404", "409", "429", "500", "503" },
+                },
+            },
+            SdkJsonContext.Default.MemoryNoteResource,
+            options,
+            cancellationToken);
+    }
+
+    /// <summary>
+    /// Updates the content of a memory note. Supply <c>content</c> and the current <c>expected_revision</c> so the
+    /// update can be applied against the version you retrieved. The response includes the updated note and its new
+    /// revision.
+    /// </summary>
+    /// <remarks>Update a memory note.</remarks>
+    /// <param name="request">The parameters of the call.</param>
+    /// <param name="options">Settings for this call.</param>
+    /// <param name="cancellationToken">Cancels the call.</param>
+    /// <returns>The <see cref="MemoryNoteResource"/>.</returns>
+    /// <exception cref="SdkException">The call failed.</exception>
+    public virtual Task<MemoryNoteResource> UpdateMemoryNoteAsync(
+        string storeId,
+        string noteId,
+        UpdateMemoryNoteRequest request,
+        RequestOptions? options = null,
+        CancellationToken cancellationToken = default)
+    {
+        Require.NotNull(storeId, nameof(storeId));
+        Require.NotNull(noteId, nameof(noteId));
+        Require.NotNull(request, nameof(request));
+        Require.Length("store_id", storeId, minimum: 0, maximum: 1048576);
+        Require.Length("note_id", noteId, minimum: 0, maximum: 1048576);
+        request.Validate();
+        return _pipeline.SendAsync(
+            new SdkRequest(
+                HttpMethod.Post,
+                $"/agents/memory_stores/{PathSegment.Encode("store_id", storeId)}/notes"
+                    + $"/{PathSegment.Encode("note_id", noteId)}")
+            {
+                OperationId = "updateMemoryNote",
+                Body = RequestBody.Json(request, SdkJsonContext.Default.UpdateMemoryNoteRequest),
+                ErrorTypes = new ErrorTypes
+                {
+                    { SdkJsonContext.Default.ErrorResponse2, "400", "401", "404", "409", "429", "500", "503" },
+                },
+            },
+            SdkJsonContext.Default.MemoryNoteResource,
+            options,
+            cancellationToken);
+    }
+
+    /// <summary>
+    /// Deletes a memory note from a store. Supply <c>expected_revision</c> to specify the note revision to delete and
+    /// prevent deleting a note that has changed since you last retrieved it. The response confirms deletion and
+    /// identifies the affected note.
+    /// </summary>
+    /// <remarks>Delete a memory note.</remarks>
+    /// <param name="request">The parameters of the call.</param>
+    /// <param name="options">Settings for this call.</param>
+    /// <param name="cancellationToken">Cancels the call.</param>
+    /// <returns>The <see cref="DeletedMemoryResource"/>.</returns>
+    /// <exception cref="SdkException">The call failed.</exception>
+    public virtual Task<DeletedMemoryResource> DeleteMemoryNoteAsync(
+        string storeId,
+        string noteId,
+        DeleteMemoryNoteRequest request,
+        RequestOptions? options = null,
+        CancellationToken cancellationToken = default)
+    {
+        Require.NotNull(storeId, nameof(storeId));
+        Require.NotNull(noteId, nameof(noteId));
+        Require.NotNull(request, nameof(request));
+        Require.Length("store_id", storeId, minimum: 0, maximum: 1048576);
+        Require.Length("note_id", noteId, minimum: 0, maximum: 1048576);
+        request.Validate();
+        return _pipeline.SendAsync(
+            new SdkRequest(
+                HttpMethod.Delete,
+                $"/agents/memory_stores/{PathSegment.Encode("store_id", storeId)}/notes"
+                    + $"/{PathSegment.Encode("note_id", noteId)}")
+            {
+                OperationId = "deleteMemoryNote",
+                Query = new QueryParameters { { "expected_revision", request.ExpectedRevision } },
+                ErrorTypes = new ErrorTypes
+                {
+                    { SdkJsonContext.Default.ErrorResponse2, "400", "401", "404", "409", "429", "500", "503" },
+                },
+            },
+            SdkJsonContext.Default.DeletedMemoryResource,
             options,
             cancellationToken);
     }
@@ -286,7 +1516,7 @@ public class AgentsClient
                 },
                 ErrorTypes = new ErrorTypes
                 {
-                    { SdkJsonContext.Default.ErrorResponse2, "400", "401", "403", "404", "409", "500", "503" },
+                    { SdkJsonContext.Default.ErrorResponse2, "400", "401", "403", "404", "409", "429", "500", "503" },
                 },
             },
             SdkJsonContext.Default.ListAgentSessionSubagentsResponse,
@@ -379,7 +1609,7 @@ public class AgentsClient
                 OperationId = "retrieveAgentSessionSubagent",
                 ErrorTypes = new ErrorTypes
                 {
-                    { SdkJsonContext.Default.ErrorResponse2, "400", "401", "403", "404", "409", "500", "503" },
+                    { SdkJsonContext.Default.ErrorResponse2, "400", "401", "403", "404", "409", "429", "500", "503" },
                 },
             },
             SdkJsonContext.Default.SubagentResource,
@@ -425,7 +1655,7 @@ public class AgentsClient
                 },
                 ErrorTypes = new ErrorTypes
                 {
-                    { SdkJsonContext.Default.ErrorResponse2, "400", "401", "403", "404", "409", "500", "503" },
+                    { SdkJsonContext.Default.ErrorResponse2, "400", "401", "403", "404", "409", "429", "500", "503" },
                 },
             },
             SdkJsonContext.Default.SessionItemListResource,
@@ -533,7 +1763,7 @@ public class AgentsClient
                 },
                 ErrorTypes = new ErrorTypes
                 {
-                    { SdkJsonContext.Default.ErrorResponse2, "400", "401", "403", "404", "409", "500", "503" },
+                    { SdkJsonContext.Default.ErrorResponse2, "400", "401", "403", "404", "409", "429", "500", "503" },
                 },
             },
             SdkJsonContext.Default.SessionTurnListResource,
@@ -636,7 +1866,7 @@ public class AgentsClient
                 OperationId = "retrieveAgentSessionSubagentTurn",
                 ErrorTypes = new ErrorTypes
                 {
-                    { SdkJsonContext.Default.ErrorResponse2, "400", "401", "403", "404", "409", "500", "503" },
+                    { SdkJsonContext.Default.ErrorResponse2, "400", "401", "403", "404", "409", "429", "500", "503" },
                 },
             },
             SdkJsonContext.Default.TurnResource,
@@ -687,7 +1917,7 @@ public class AgentsClient
                 },
                 ErrorTypes = new ErrorTypes
                 {
-                    { SdkJsonContext.Default.ErrorResponse2, "400", "401", "403", "404", "409", "500", "503" },
+                    { SdkJsonContext.Default.ErrorResponse2, "400", "401", "403", "404", "409", "429", "500", "503" },
                 },
             },
             SdkJsonContext.Default.SessionItemListResource,
@@ -796,7 +2026,7 @@ public class AgentsClient
                 },
                 ErrorTypes = new ErrorTypes
                 {
-                    { SdkJsonContext.Default.ErrorResponse2, "400", "401", "403", "404", "409", "500", "503" },
+                    { SdkJsonContext.Default.ErrorResponse2, "400", "401", "403", "404", "409", "429", "500", "503" },
                 },
             },
             SdkJsonContext.Default.AgentListResource,
@@ -874,7 +2104,7 @@ public class AgentsClient
                 Body = request is null ? null : RequestBody.Json(request, SdkJsonContext.Default.CreateAgentRequest),
                 ErrorTypes = new ErrorTypes
                 {
-                    { SdkJsonContext.Default.ErrorResponse2, "400", "401", "403", "404", "409", "500", "503" },
+                    { SdkJsonContext.Default.ErrorResponse2, "400", "401", "403", "404", "409", "429", "500", "503" },
                 },
             },
             SdkJsonContext.Default.AgentResource,
@@ -904,7 +2134,7 @@ public class AgentsClient
                 OperationId = "retrieveAgent",
                 ErrorTypes = new ErrorTypes
                 {
-                    { SdkJsonContext.Default.ErrorResponse2, "400", "401", "403", "404", "409", "500", "503" },
+                    { SdkJsonContext.Default.ErrorResponse2, "400", "401", "403", "404", "409", "429", "500", "503" },
                 },
             },
             SdkJsonContext.Default.AgentResource,
@@ -938,7 +2168,7 @@ public class AgentsClient
                 Body = request is null ? null : RequestBody.Json(request, SdkJsonContext.Default.UpdateAgentRequest),
                 ErrorTypes = new ErrorTypes
                 {
-                    { SdkJsonContext.Default.ErrorResponse2, "400", "401", "403", "404", "409", "500", "503" },
+                    { SdkJsonContext.Default.ErrorResponse2, "400", "401", "403", "404", "409", "429", "500", "503" },
                 },
             },
             SdkJsonContext.Default.AgentResource,
@@ -968,7 +2198,7 @@ public class AgentsClient
                 OperationId = "deleteAgent",
                 ErrorTypes = new ErrorTypes
                 {
-                    { SdkJsonContext.Default.ErrorResponse2, "400", "401", "403", "404", "409", "500", "503" },
+                    { SdkJsonContext.Default.ErrorResponse2, "400", "401", "403", "404", "409", "429", "500", "503" },
                 },
             },
             SdkJsonContext.Default.DeletedAgentResource,
@@ -1004,7 +2234,7 @@ public class AgentsClient
                 },
                 ErrorTypes = new ErrorTypes
                 {
-                    { SdkJsonContext.Default.ErrorResponse2, "400", "401", "403", "404", "500", "503" },
+                    { SdkJsonContext.Default.ErrorResponse2, "400", "401", "403", "404", "429", "500", "503" },
                 },
             },
             SdkJsonContext.Default.EnvironmentTemplateListResource,
@@ -1090,7 +2320,7 @@ public class AgentsClient
                     : RequestBody.Json(request, SdkJsonContext.Default.CreateAgentEnvironmentTemplateRequest),
                 ErrorTypes = new ErrorTypes
                 {
-                    { SdkJsonContext.Default.ErrorResponse2, "400", "401", "403", "404", "500", "503" },
+                    { SdkJsonContext.Default.ErrorResponse2, "400", "401", "403", "404", "429", "500", "503" },
                 },
             },
             SdkJsonContext.Default.EnvironmentTemplateResource,
@@ -1124,7 +2354,7 @@ public class AgentsClient
                 OperationId = "retrieveAgentEnvironmentTemplate",
                 ErrorTypes = new ErrorTypes
                 {
-                    { SdkJsonContext.Default.ErrorResponse2, "400", "401", "403", "404", "500", "503" },
+                    { SdkJsonContext.Default.ErrorResponse2, "400", "401", "403", "404", "429", "500", "503" },
                 },
             },
             SdkJsonContext.Default.EnvironmentTemplateResource,
@@ -1164,7 +2394,7 @@ public class AgentsClient
                     : RequestBody.Json(request, SdkJsonContext.Default.UpdateAgentEnvironmentTemplateRequest),
                 ErrorTypes = new ErrorTypes
                 {
-                    { SdkJsonContext.Default.ErrorResponse2, "400", "401", "403", "404", "409", "500", "503" },
+                    { SdkJsonContext.Default.ErrorResponse2, "400", "401", "403", "404", "409", "429", "500", "503" },
                 },
             },
             SdkJsonContext.Default.EnvironmentTemplateResource,
@@ -1198,7 +2428,7 @@ public class AgentsClient
                 OperationId = "deleteAgentEnvironmentTemplate",
                 ErrorTypes = new ErrorTypes
                 {
-                    { SdkJsonContext.Default.ErrorResponse2, "400", "401", "403", "404", "409", "500", "503" },
+                    { SdkJsonContext.Default.ErrorResponse2, "400", "401", "403", "404", "409", "429", "500", "503" },
                 },
             },
             SdkJsonContext.Default.DeletedEnvironmentTemplateResource,
@@ -1231,10 +2461,11 @@ public class AgentsClient
                     { "order", request?.Order },
                     { "after", request?.After },
                     { "agent_id", request?.AgentId },
+                    { "metadata", request?.Metadata, SdkJsonContext.Default.IReadOnlyDictionaryStringString, ParameterStyle.Nested },
                 },
                 ErrorTypes = new ErrorTypes
                 {
-                    { SdkJsonContext.Default.ErrorResponse2, "400", "401", "403", "404", "409", "500", "503" },
+                    { SdkJsonContext.Default.ErrorResponse2, "400", "401", "403", "404", "409", "429", "500", "503" },
                 },
             },
             SdkJsonContext.Default.SessionListResource,
@@ -1342,12 +2573,11 @@ public class AgentsClient
     /// <returns>What the API sends, as it arrives.</returns>
     /// <exception cref="SdkException">The call failed.</exception>
     public virtual IAsyncEnumerable<ISessionEvent> CreateSessionStreamAsync(
-        CreateAgentSessionRequest request,
+        CreateAgentSessionRequest? request = null,
         RequestOptions? options = null,
         CancellationToken cancellationToken = default)
     {
-        Require.NotNull(request, nameof(request));
-        request = request with { Stream = true };
+        request = (request ?? new CreateAgentSessionRequest()) with { Stream = true };
         request.Validate();
         return _pipeline.StreamAsync(
             new SdkRequest(HttpMethod.Post, "/agents/sessions")
@@ -1387,7 +2617,7 @@ public class AgentsClient
                 OperationId = "retrieveAgentSession",
                 ErrorTypes = new ErrorTypes
                 {
-                    { SdkJsonContext.Default.ErrorResponse2, "400", "401", "403", "404", "409", "500", "503" },
+                    { SdkJsonContext.Default.ErrorResponse2, "400", "401", "403", "404", "409", "429", "500", "503" },
                 },
             },
             SdkJsonContext.Default.SessionResource,
@@ -1396,8 +2626,8 @@ public class AgentsClient
     }
 
     /// <summary>
-    /// Updates session metadata, model, reasoning effort, or service tier. Model settings apply to subsequent turns.
-    /// Omitted fields are unchanged. See
+    /// Updates session tools, vaults, metadata, model, reasoning effort, service tier, or the default prompt cache
+    /// lifetime. Model settings apply to subsequent turns. Omitted fields are unchanged. See
     /// <see href="https://developers.openai.com/api/docs/guides/agents-api/sessions/manage">managing sessions</see>.
     /// </summary>
     /// <param name="sessionId">The ID of the session.</param>
@@ -1414,6 +2644,7 @@ public class AgentsClient
     {
         Require.NotNull(sessionId, nameof(sessionId));
         Require.Length("session_id", sessionId, minimum: 0, maximum: 1048576);
+        request?.Validate();
         return _pipeline.SendAsync(
             new SdkRequest(HttpMethod.Post, $"/agents/sessions/{PathSegment.Encode("session_id", sessionId)}")
             {
@@ -1423,7 +2654,7 @@ public class AgentsClient
                     : RequestBody.Json(request, SdkJsonContext.Default.UpdateAgentSessionRequest),
                 ErrorTypes = new ErrorTypes
                 {
-                    { SdkJsonContext.Default.ErrorResponse2, "400", "401", "403", "404", "409", "500", "503" },
+                    { SdkJsonContext.Default.ErrorResponse2, "400", "401", "403", "404", "409", "429", "500", "503" },
                 },
             },
             SdkJsonContext.Default.SessionResource,
@@ -1433,8 +2664,9 @@ public class AgentsClient
 
     /// <summary>
     /// Removes a managed agent session from the public API and returns a deletion confirmation. If backend execution
-    /// has ended, deletion can cancel a still-open public turn and abandon unpublished outputs. Running execution
-    /// must be cancelled first. Physical cleanup may continue asynchronously. See
+    /// has ended, deletion can cancel a still-open public turn and abandon unpublished outputs. Deletion may stop an
+    /// active turn. If an active turn prevents deletion, cancel it or wait for it to finish, then retry. Physical
+    /// cleanup may continue asynchronously. See
     /// <see href="https://developers.openai.com/api/docs/guides/agents-api/sessions/manage">managing sessions</see>.
     /// </summary>
     /// <param name="sessionId">The ID of the session.</param>
@@ -1455,7 +2687,7 @@ public class AgentsClient
                 OperationId = "deleteAgentSession",
                 ErrorTypes = new ErrorTypes
                 {
-                    { SdkJsonContext.Default.ErrorResponse2, "400", "401", "403", "404", "409", "500", "503" },
+                    { SdkJsonContext.Default.ErrorResponse2, "400", "401", "403", "404", "409", "429", "500", "503" },
                 },
             },
             SdkJsonContext.Default.DeletedSessionResource,
@@ -1496,7 +2728,7 @@ public class AgentsClient
                 },
                 ErrorTypes = new ErrorTypes
                 {
-                    { SdkJsonContext.Default.ErrorResponse2, "400", "401", "403", "404", "409", "500", "503" },
+                    { SdkJsonContext.Default.ErrorResponse2, "400", "401", "403", "404", "409", "429", "500", "503" },
                 },
             },
             SdkJsonContext.Default.SessionArtifactListResource,
@@ -1592,7 +2824,7 @@ public class AgentsClient
                 OperationId = "retrieveAgentSessionArtifact",
                 ErrorTypes = new ErrorTypes
                 {
-                    { SdkJsonContext.Default.ErrorResponse2, "400", "401", "403", "404", "409", "500", "503" },
+                    { SdkJsonContext.Default.ErrorResponse2, "400", "401", "403", "404", "409", "429", "500", "503" },
                 },
             },
             SdkJsonContext.Default.SessionArtifactResource,
@@ -1631,7 +2863,7 @@ public class AgentsClient
                 OperationId = "deleteAgentSessionArtifact",
                 ErrorTypes = new ErrorTypes
                 {
-                    { SdkJsonContext.Default.ErrorResponse2, "400", "401", "403", "404", "409", "500", "503" },
+                    { SdkJsonContext.Default.ErrorResponse2, "400", "401", "403", "404", "409", "429", "500", "503" },
                 },
             },
             SdkJsonContext.Default.DeletedSessionArtifactResource,
@@ -1670,7 +2902,7 @@ public class AgentsClient
                 Accept = "application/octet-stream",
                 ErrorTypes = new ErrorTypes
                 {
-                    { SdkJsonContext.Default.ErrorResponse2, "400", "401", "403", "404", "409", "500", "503" },
+                    { SdkJsonContext.Default.ErrorResponse2, "400", "401", "403", "404", "409", "429", "500", "503" },
                 },
             },
             options,
@@ -1689,12 +2921,14 @@ public class AgentsClient
     /// <para>The request is sent when the reading starts, and the connection closes when it stops.</para>
     /// </remarks>
     /// <param name="sessionId">The ID of the session.</param>
+    /// <param name="request">The parameters of the call.</param>
     /// <param name="options">Settings for this call.</param>
     /// <param name="cancellationToken">Cancels the call.</param>
     /// <returns>What the API sends, as it arrives.</returns>
     /// <exception cref="SdkException">The call failed.</exception>
     public virtual IAsyncEnumerable<ISessionEvent> ListSessionEventsAsync(
         string sessionId,
+        ListAgentSessionEventsRequest? request = null,
         RequestOptions? options = null,
         CancellationToken cancellationToken = default)
     {
@@ -1704,10 +2938,11 @@ public class AgentsClient
             new SdkRequest(HttpMethod.Get, $"/agents/sessions/{PathSegment.Encode("session_id", sessionId)}/events")
             {
                 OperationId = "listAgentSessionEvents",
+                Query = new QueryParameters { { "include_obfuscation", request?.IncludeObfuscation } },
                 Accept = "text/event-stream",
                 ErrorTypes = new ErrorTypes
                 {
-                    { SdkJsonContext.Default.ErrorResponse2, "400", "401", "403", "404", "409", "500", "503" },
+                    { SdkJsonContext.Default.ErrorResponse2, "400", "401", "403", "404", "409", "429", "500", "503" },
                 },
             },
             EventStream.Events(SdkJsonContext.Default.ISessionEvent),
@@ -1746,7 +2981,7 @@ public class AgentsClient
                     : RequestBody.Json(request, SdkJsonContext.Default.CreateAgentSessionEventsRequest),
                 ErrorTypes = new ErrorTypes
                 {
-                    { SdkJsonContext.Default.ErrorResponse2, "400", "401", "403", "404", "409", "500", "503" },
+                    { SdkJsonContext.Default.ErrorResponse2, "400", "401", "403", "404", "409", "429", "500", "503" },
                 },
                 AcceptsIdempotencyKey = true,
             },
@@ -1787,7 +3022,7 @@ public class AgentsClient
                 },
                 ErrorTypes = new ErrorTypes
                 {
-                    { SdkJsonContext.Default.ErrorResponse2, "400", "401", "403", "404", "409", "500", "503" },
+                    { SdkJsonContext.Default.ErrorResponse2, "400", "401", "403", "404", "409", "429", "500", "503" },
                 },
             },
             SdkJsonContext.Default.SessionItemListResource,
@@ -1856,9 +3091,157 @@ public class AgentsClient
     }
 
     /// <summary>
+    /// Lists evaluations for a session outcome in turn order, including evaluations that are still pending. Use
+    /// <c>limit</c>, <c>order</c>, and <c>after</c> to control page size, sort order, and the cursor for retrieving
+    /// subsequent results.
+    /// </summary>
+    /// <remarks>Lists evaluations in turn order, including pending evaluations.</remarks>
+    /// <param name="request">The parameters of the call.</param>
+    /// <param name="options">Settings for this call.</param>
+    /// <param name="cancellationToken">Cancels the call.</param>
+    /// <returns>A page of evaluations.</returns>
+    /// <exception cref="SdkException">The call failed.</exception>
+    public virtual Task<OutcomeEvaluationListResource> ListSessionOutcomeEvaluationsAsync(
+        string sessionId,
+        string outcomeId,
+        ListAgentSessionOutcomeEvaluationsRequest? request = null,
+        RequestOptions? options = null,
+        CancellationToken cancellationToken = default)
+    {
+        Require.NotNull(sessionId, nameof(sessionId));
+        Require.NotNull(outcomeId, nameof(outcomeId));
+        Require.Length("session_id", sessionId, minimum: 0, maximum: 1048576);
+        Require.Length("outcome_id", outcomeId, minimum: 0, maximum: 1048576);
+        request?.Validate();
+        return _pipeline.SendAsync(
+            new SdkRequest(
+                HttpMethod.Get,
+                $"/agents/sessions/{PathSegment.Encode("session_id", sessionId)}/outcomes"
+                    + $"/{PathSegment.Encode("outcome_id", outcomeId)}/evaluations")
+            {
+                OperationId = "listAgentSessionOutcomeEvaluations",
+                Query = new QueryParameters
+                {
+                    { "limit", request?.Limit },
+                    { "order", request?.Order },
+                    { "after", request?.After },
+                },
+                ErrorTypes = new ErrorTypes
+                {
+                    { SdkJsonContext.Default.ErrorResponse2, "400", "401", "404", "409", "429", "500", "503" },
+                },
+            },
+            SdkJsonContext.Default.OutcomeEvaluationListResource,
+            options,
+            cancellationToken);
+    }
+
+    /// <summary>
+    /// Lists evaluations for a session outcome in turn order, including evaluations that are still pending. Use
+    /// <c>limit</c>, <c>order</c>, and <c>after</c> to control page size, sort order, and the cursor for retrieving
+    /// subsequent results.
+    /// </summary>
+    /// <remarks>
+    /// Follows every page, asking for the next one only when the items before it were read. Stop reading to stop
+    /// asking.
+    /// </remarks>
+    /// <param name="request">The parameters of the call.</param>
+    /// <param name="options">Settings for this call.</param>
+    /// <param name="cancellationToken">Cancels the call.</param>
+    /// <returns>The items of every page, in order.</returns>
+    /// <exception cref="SdkException">The call failed.</exception>
+    public virtual IAsyncEnumerable<OutcomeEvaluationResource> ListSessionOutcomeEvaluationsAutoPagingAsync(
+        string sessionId,
+        string outcomeId,
+        ListAgentSessionOutcomeEvaluationsRequest? request = null,
+        RequestOptions? options = null,
+        CancellationToken cancellationToken = default) =>
+        Paginator.ItemsAsync(
+            ListSessionOutcomeEvaluationsPagesAsync(sessionId, outcomeId, request, options, cancellationToken),
+            cancellationToken);
+
+    /// <summary>
+    /// Lists evaluations for a session outcome in turn order, including evaluations that are still pending. Use
+    /// <c>limit</c>, <c>order</c>, and <c>after</c> to control page size, sort order, and the cursor for retrieving
+    /// subsequent results.
+    /// </summary>
+    /// <remarks>
+    /// Follows every page, asking for the next one only when the one before it was read. Stop reading to stop asking.
+    /// </remarks>
+    /// <param name="request">The parameters of the call.</param>
+    /// <param name="options">Settings for this call.</param>
+    /// <param name="cancellationToken">Cancels the call.</param>
+    /// <returns>The pages, in order.</returns>
+    /// <exception cref="SdkException">The call failed.</exception>
+    public virtual IAsyncEnumerable<SdkPage<OutcomeEvaluationListResource, OutcomeEvaluationResource>> ListSessionOutcomeEvaluationsPagesAsync(
+        string sessionId,
+        string outcomeId,
+        ListAgentSessionOutcomeEvaluationsRequest? request = null,
+        RequestOptions? options = null,
+        CancellationToken cancellationToken = default)
+    {
+        Require.NotNull(sessionId, nameof(sessionId));
+        Require.NotNull(outcomeId, nameof(outcomeId));
+        Require.Length("session_id", sessionId, minimum: 0, maximum: 1048576);
+        Require.Length("outcome_id", outcomeId, minimum: 0, maximum: 1048576);
+        request?.Validate();
+        return Paginator.PagesAsync(
+            request ?? new ListAgentSessionOutcomeEvaluationsRequest(),
+            (current, token) => ListSessionOutcomeEvaluationsAsync(sessionId, outcomeId, current, options, token),
+            page => page.Data,
+            current => current.After,
+            (current, page) => page.HasMore && page.LastId is { Length: > 0 } cursor
+                ? current with { After = cursor }
+                : null,
+            cancellationToken);
+    }
+
+    /// <summary>
+    /// Retrieves a single evaluation for a session outcome, including its latest status. Use the <c>session_id</c>,
+    /// <c>outcome_id</c>, and <c>evaluation_id</c> path values to identify the evaluation.
+    /// </summary>
+    /// <remarks>Returns one evaluation and its latest status.</remarks>
+    /// <param name="options">Settings for this call.</param>
+    /// <param name="cancellationToken">Cancels the call.</param>
+    /// <returns>The requested evaluation.</returns>
+    /// <exception cref="SdkException">The call failed.</exception>
+    public virtual Task<OutcomeEvaluationResource> GetSessionOutcomeEvaluationAsync(
+        string sessionId,
+        string outcomeId,
+        string evaluationId,
+        RequestOptions? options = null,
+        CancellationToken cancellationToken = default)
+    {
+        Require.NotNull(sessionId, nameof(sessionId));
+        Require.NotNull(outcomeId, nameof(outcomeId));
+        Require.NotNull(evaluationId, nameof(evaluationId));
+        Require.Length("session_id", sessionId, minimum: 0, maximum: 1048576);
+        Require.Length("outcome_id", outcomeId, minimum: 0, maximum: 1048576);
+        Require.Length("evaluation_id", evaluationId, minimum: 0, maximum: 1048576);
+        return _pipeline.SendAsync(
+            new SdkRequest(
+                HttpMethod.Get,
+                $"/agents/sessions/{PathSegment.Encode("session_id", sessionId)}/outcomes"
+                    + $"/{PathSegment.Encode("outcome_id", outcomeId)}/evaluations"
+                    + $"/{PathSegment.Encode("evaluation_id", evaluationId)}")
+            {
+                OperationId = "getAgentSessionOutcomeEvaluation",
+                ErrorTypes = new ErrorTypes
+                {
+                    { SdkJsonContext.Default.ErrorResponse2, "400", "401", "404", "409", "429", "500", "503" },
+                },
+            },
+            SdkJsonContext.Default.OutcomeEvaluationResource,
+            options,
+            cancellationToken);
+    }
+
+    /// <summary>
     /// Lists published root-turn traces as OTLP JSON, ordered by turn creation time and ID. Unpublished traces are
-    /// skipped. Each page returns data available when read; it does not wait for late traces. Trace reads and the
-    /// JSON response are limited to 16 MiB per request. If the limit is exceeded, request fewer traces.
+    /// skipped. Each page returns data available when read; it does not wait for late traces. Pages may contain fewer
+    /// traces than requested to fit the 16 MiB response limit. When <c>has_more</c> is true, pass <c>last_id</c> as
+    /// <c>after</c> to continue. If the first trace exceeds 16 MiB before conversion or cannot fit on a page by
+    /// itself, the API returns a <c>trace_too_large</c> error.
     /// </summary>
     /// <param name="sessionId">The ID of the session.</param>
     /// <param name="request">The parameters of the call.</param>
@@ -1887,7 +3270,7 @@ public class AgentsClient
                 },
                 ErrorTypes = new ErrorTypes
                 {
-                    { SdkJsonContext.Default.ErrorResponse2, "400", "401", "403", "404", "409", "500", "503" },
+                    { SdkJsonContext.Default.ErrorResponse2, "400", "401", "403", "404", "409", "429", "500", "503" },
                 },
             },
             SdkJsonContext.Default.SessionTraceListResource,
@@ -1897,8 +3280,10 @@ public class AgentsClient
 
     /// <summary>
     /// Lists published root-turn traces as OTLP JSON, ordered by turn creation time and ID. Unpublished traces are
-    /// skipped. Each page returns data available when read; it does not wait for late traces. Trace reads and the
-    /// JSON response are limited to 16 MiB per request. If the limit is exceeded, request fewer traces.
+    /// skipped. Each page returns data available when read; it does not wait for late traces. Pages may contain fewer
+    /// traces than requested to fit the 16 MiB response limit. When <c>has_more</c> is true, pass <c>last_id</c> as
+    /// <c>after</c> to continue. If the first trace exceeds 16 MiB before conversion or cannot fit on a page by
+    /// itself, the API returns a <c>trace_too_large</c> error.
     /// </summary>
     /// <remarks>
     /// Follows every page, asking for the next one only when the items before it were read. Stop reading to stop
@@ -1921,8 +3306,10 @@ public class AgentsClient
 
     /// <summary>
     /// Lists published root-turn traces as OTLP JSON, ordered by turn creation time and ID. Unpublished traces are
-    /// skipped. Each page returns data available when read; it does not wait for late traces. Trace reads and the
-    /// JSON response are limited to 16 MiB per request. If the limit is exceeded, request fewer traces.
+    /// skipped. Each page returns data available when read; it does not wait for late traces. Pages may contain fewer
+    /// traces than requested to fit the 16 MiB response limit. When <c>has_more</c> is true, pass <c>last_id</c> as
+    /// <c>after</c> to continue. If the first trace exceeds 16 MiB before conversion or cannot fit on a page by
+    /// itself, the API returns a <c>trace_too_large</c> error.
     /// </summary>
     /// <remarks>
     /// Follows every page, asking for the next one only when the one before it was read. Stop reading to stop asking.
@@ -1985,7 +3372,7 @@ public class AgentsClient
                 },
                 ErrorTypes = new ErrorTypes
                 {
-                    { SdkJsonContext.Default.ErrorResponse2, "400", "401", "403", "404", "409", "500", "503" },
+                    { SdkJsonContext.Default.ErrorResponse2, "400", "401", "403", "404", "409", "429", "500", "503" },
                 },
             },
             SdkJsonContext.Default.SessionTurnListResource,
@@ -2082,7 +3469,7 @@ public class AgentsClient
                 OperationId = "retrieveAgentSessionTurn",
                 ErrorTypes = new ErrorTypes
                 {
-                    { SdkJsonContext.Default.ErrorResponse2, "400", "401", "403", "404", "409", "500", "503" },
+                    { SdkJsonContext.Default.ErrorResponse2, "400", "401", "403", "404", "409", "429", "500", "503" },
                 },
             },
             SdkJsonContext.Default.TurnResource,
@@ -2129,7 +3516,7 @@ public class AgentsClient
                 },
                 ErrorTypes = new ErrorTypes
                 {
-                    { SdkJsonContext.Default.ErrorResponse2, "400", "401", "403", "404", "409", "500", "503" },
+                    { SdkJsonContext.Default.ErrorResponse2, "400", "401", "403", "404", "409", "429", "500", "503" },
                 },
             },
             SdkJsonContext.Default.SessionItemListResource,

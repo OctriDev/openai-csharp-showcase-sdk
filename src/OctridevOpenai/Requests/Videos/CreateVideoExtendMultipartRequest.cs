@@ -6,7 +6,6 @@ namespace OctridevOpenai;
 /// <summary>The parameters of <c>VideosClient.CreateExtendAsync</c>.</summary>
 public sealed record CreateVideoExtendMultipartRequest
 {
-    /// <summary>The <c>video</c> field.</summary>
     public required CreateVideoExtendMultipartBodyVideo Video { get; init; }
 
     /// <summary>Updated text prompt that directs the extension generation.</summary>

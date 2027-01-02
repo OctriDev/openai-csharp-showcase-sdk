@@ -3,7 +3,6 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The <c>RunStepDetailsMessageCreationObjectMessageCreation</c> object.</summary>
 public sealed record RunStepDetailsMessageCreationObjectMessageCreation : SdkModel
 {
     /// <summary>The ID of the message that was created by this run step.</summary>

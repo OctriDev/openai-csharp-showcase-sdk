@@ -25,4 +25,7 @@ public enum ParameterStyle
 
     /// <summary>The value as JSON text.</summary>
     Json,
+
+    /// <summary>A text as it is, and any other value as JSON text. A field of a form is written like this.</summary>
+    JsonOrText,
 }

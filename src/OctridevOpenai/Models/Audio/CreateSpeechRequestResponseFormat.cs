@@ -15,22 +15,16 @@ namespace OctridevOpenai;
 [JsonConverter(typeof(CreateSpeechRequestResponseFormatJsonConverter))]
 public readonly record struct CreateSpeechRequestResponseFormat(string Value)
 {
-    /// <summary>The value <c>mp3</c>.</summary>
     public static CreateSpeechRequestResponseFormat Mp3 { get; } = new("mp3");
 
-    /// <summary>The value <c>opus</c>.</summary>
     public static CreateSpeechRequestResponseFormat Opus { get; } = new("opus");
 
-    /// <summary>The value <c>aac</c>.</summary>
     public static CreateSpeechRequestResponseFormat Aac { get; } = new("aac");
 
-    /// <summary>The value <c>flac</c>.</summary>
     public static CreateSpeechRequestResponseFormat Flac { get; } = new("flac");
 
-    /// <summary>The value <c>wav</c>.</summary>
     public static CreateSpeechRequestResponseFormat Wav { get; } = new("wav");
 
-    /// <summary>The value <c>pcm</c>.</summary>
     public static CreateSpeechRequestResponseFormat Pcm { get; } = new("pcm");
 
     /// <summary>Converts a string to a <see cref="CreateSpeechRequestResponseFormat"/>.</summary>

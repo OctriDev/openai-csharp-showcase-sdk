@@ -3,7 +3,6 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The <c>ImageGenToolCallModerationDetails</c> object.</summary>
 public sealed record ImageGenToolCallModerationDetails : SdkModel
 {
     /// <summary>The stage where moderation blocked the image generation call.</summary>

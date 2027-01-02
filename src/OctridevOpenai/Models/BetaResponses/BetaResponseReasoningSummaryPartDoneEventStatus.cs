@@ -15,7 +15,6 @@ namespace OctridevOpenai;
 [JsonConverter(typeof(BetaResponseReasoningSummaryPartDoneEventStatusJsonConverter))]
 public readonly record struct BetaResponseReasoningSummaryPartDoneEventStatus(string Value)
 {
-    /// <summary>The value <c>incomplete</c>.</summary>
     public static BetaResponseReasoningSummaryPartDoneEventStatus Incomplete { get; } = new("incomplete");
 
     /// <summary>Converts a string to a <see cref="BetaResponseReasoningSummaryPartDoneEventStatus"/>.</summary>

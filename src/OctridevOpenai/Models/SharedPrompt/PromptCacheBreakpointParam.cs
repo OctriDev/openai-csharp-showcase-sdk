@@ -4,8 +4,8 @@
 namespace OctridevOpenai;
 
 /// <summary>
-/// Marks the exact end of a reusable prompt prefix. The breakpoint inherits its TTL from the request's
-/// <c>prompt_cache_options.ttl</c>; the boundary is not rounded to a token block.
+/// Marks the exact end of a reusable prompt prefix. When <c>ttl</c> is omitted, the breakpoint inherits the
+/// request's <c>prompt_cache_options.ttl</c>; the boundary is not rounded to a token block.
 /// </summary>
 public sealed record PromptCacheBreakpointParam : SdkModel
 {
@@ -13,4 +13,8 @@ public sealed record PromptCacheBreakpointParam : SdkModel
     [JsonPropertyName("mode")]
     [JsonRequired]
     public string Mode { get; init; } = "explicit";
+
+    /// <summary>The minimum lifetime of this cache breakpoint. Defaults to the request TTL.</summary>
+    [JsonPropertyName("ttl")]
+    public PromptCacheBreakpointParamTtl? Ttl { get; init; }
 }

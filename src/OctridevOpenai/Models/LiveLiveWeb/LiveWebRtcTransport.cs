@@ -16,7 +16,10 @@ public sealed record LiveWebRtcTransport
     [JsonRequired]
     public string Type { get; init; } = "webrtc";
 
-    /// <summary>Session Description Protocol message for the WebRTC connection.</summary>
+    /// <summary>
+    /// SDP offer in the request or SDP answer in the response. The offer must include audio. For video input, include
+    /// a video media section with H.264 enabled in the initial offer.
+    /// </summary>
     [JsonPropertyName("sdp")]
     public required string Sdp { get; init; }
 }

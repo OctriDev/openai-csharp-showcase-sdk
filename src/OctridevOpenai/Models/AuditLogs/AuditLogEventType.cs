@@ -12,477 +12,328 @@ namespace OctridevOpenai;
 [JsonConverter(typeof(AuditLogEventTypeJsonConverter))]
 public readonly record struct AuditLogEventType(string Value)
 {
-    /// <summary>The value <c>api_key.created</c>.</summary>
     public static AuditLogEventType ApiKeyCreated { get; } = new("api_key.created");
 
-    /// <summary>The value <c>api_key.updated</c>.</summary>
     public static AuditLogEventType ApiKeyUpdated { get; } = new("api_key.updated");
 
-    /// <summary>The value <c>api_key.deleted</c>.</summary>
     public static AuditLogEventType ApiKeyDeleted { get; } = new("api_key.deleted");
 
-    /// <summary>The value <c>certificate.created</c>.</summary>
     public static AuditLogEventType CertificateCreated { get; } = new("certificate.created");
 
-    /// <summary>The value <c>certificate.updated</c>.</summary>
     public static AuditLogEventType CertificateUpdated { get; } = new("certificate.updated");
 
-    /// <summary>The value <c>certificate.deleted</c>.</summary>
     public static AuditLogEventType CertificateDeleted { get; } = new("certificate.deleted");
 
-    /// <summary>The value <c>certificates.activated</c>.</summary>
     public static AuditLogEventType CertificatesActivated { get; } = new("certificates.activated");
 
-    /// <summary>The value <c>certificates.deactivated</c>.</summary>
     public static AuditLogEventType CertificatesDeactivated { get; } = new("certificates.deactivated");
 
-    /// <summary>The value <c>checkpoint.permission.created</c>.</summary>
     public static AuditLogEventType CheckpointPermissionCreated { get; } = new("checkpoint.permission.created");
 
-    /// <summary>The value <c>checkpoint.permission.deleted</c>.</summary>
     public static AuditLogEventType CheckpointPermissionDeleted { get; } = new("checkpoint.permission.deleted");
 
-    /// <summary>The value <c>external_key.registered</c>.</summary>
     public static AuditLogEventType ExternalKeyRegistered { get; } = new("external_key.registered");
 
-    /// <summary>The value <c>external_key.removed</c>.</summary>
     public static AuditLogEventType ExternalKeyRemoved { get; } = new("external_key.removed");
 
-    /// <summary>The value <c>external_storage.registered</c>.</summary>
     public static AuditLogEventType ExternalStorageRegistered { get; } = new("external_storage.registered");
 
-    /// <summary>The value <c>external_storage.removed</c>.</summary>
     public static AuditLogEventType ExternalStorageRemoved { get; } = new("external_storage.removed");
 
-    /// <summary>The value <c>group.created</c>.</summary>
     public static AuditLogEventType GroupCreated { get; } = new("group.created");
 
-    /// <summary>The value <c>group.updated</c>.</summary>
     public static AuditLogEventType GroupUpdated { get; } = new("group.updated");
 
-    /// <summary>The value <c>group.deleted</c>.</summary>
     public static AuditLogEventType GroupDeleted { get; } = new("group.deleted");
 
-    /// <summary>The value <c>invite.sent</c>.</summary>
     public static AuditLogEventType InviteSent { get; } = new("invite.sent");
 
-    /// <summary>The value <c>invite.accepted</c>.</summary>
     public static AuditLogEventType InviteAccepted { get; } = new("invite.accepted");
 
-    /// <summary>The value <c>invite.deleted</c>.</summary>
     public static AuditLogEventType InviteDeleted { get; } = new("invite.deleted");
 
-    /// <summary>The value <c>ip_allowlist.created</c>.</summary>
     public static AuditLogEventType IpAllowlistCreated { get; } = new("ip_allowlist.created");
 
-    /// <summary>The value <c>ip_allowlist.updated</c>.</summary>
     public static AuditLogEventType IpAllowlistUpdated { get; } = new("ip_allowlist.updated");
 
-    /// <summary>The value <c>ip_allowlist.deleted</c>.</summary>
     public static AuditLogEventType IpAllowlistDeleted { get; } = new("ip_allowlist.deleted");
 
-    /// <summary>The value <c>ip_allowlist.config.activated</c>.</summary>
     public static AuditLogEventType IpAllowlistConfigActivated { get; } = new("ip_allowlist.config.activated");
 
-    /// <summary>The value <c>ip_allowlist.config.deactivated</c>.</summary>
     public static AuditLogEventType IpAllowlistConfigDeactivated { get; } = new("ip_allowlist.config.deactivated");
 
-    /// <summary>The value <c>login.succeeded</c>.</summary>
     public static AuditLogEventType LoginSucceeded { get; } = new("login.succeeded");
 
-    /// <summary>The value <c>login.failed</c>.</summary>
     public static AuditLogEventType LoginFailed { get; } = new("login.failed");
 
-    /// <summary>The value <c>logout.succeeded</c>.</summary>
     public static AuditLogEventType LogoutSucceeded { get; } = new("logout.succeeded");
 
-    /// <summary>The value <c>logout.failed</c>.</summary>
     public static AuditLogEventType LogoutFailed { get; } = new("logout.failed");
 
-    /// <summary>The value <c>organization.updated</c>.</summary>
     public static AuditLogEventType OrganizationUpdated { get; } = new("organization.updated");
 
-    /// <summary>The value <c>project.created</c>.</summary>
     public static AuditLogEventType ProjectCreated { get; } = new("project.created");
 
-    /// <summary>The value <c>project.updated</c>.</summary>
     public static AuditLogEventType ProjectUpdated { get; } = new("project.updated");
 
-    /// <summary>The value <c>project.archived</c>.</summary>
     public static AuditLogEventType ProjectArchived { get; } = new("project.archived");
 
-    /// <summary>The value <c>project.deleted</c>.</summary>
     public static AuditLogEventType ProjectDeleted { get; } = new("project.deleted");
 
-    /// <summary>The value <c>rate_limit.updated</c>.</summary>
     public static AuditLogEventType RateLimitUpdated { get; } = new("rate_limit.updated");
 
-    /// <summary>The value <c>rate_limit.deleted</c>.</summary>
     public static AuditLogEventType RateLimitDeleted { get; } = new("rate_limit.deleted");
 
-    /// <summary>The value <c>resource.deleted</c>.</summary>
     public static AuditLogEventType ResourceDeleted { get; } = new("resource.deleted");
 
-    /// <summary>The value <c>tunnel.created</c>.</summary>
     public static AuditLogEventType TunnelCreated { get; } = new("tunnel.created");
 
-    /// <summary>The value <c>tunnel.updated</c>.</summary>
     public static AuditLogEventType TunnelUpdated { get; } = new("tunnel.updated");
 
-    /// <summary>The value <c>tunnel.deleted</c>.</summary>
     public static AuditLogEventType TunnelDeleted { get; } = new("tunnel.deleted");
 
-    /// <summary>The value <c>workload_identity_provider.created</c>.</summary>
     public static AuditLogEventType WorkloadIdentityProviderCreated { get; } = new("workload_identity_provider.created");
 
-    /// <summary>The value <c>workload_identity_provider.updated</c>.</summary>
     public static AuditLogEventType WorkloadIdentityProviderUpdated { get; } = new("workload_identity_provider.updated");
 
-    /// <summary>The value <c>workload_identity_provider.deleted</c>.</summary>
     public static AuditLogEventType WorkloadIdentityProviderDeleted { get; } = new("workload_identity_provider.deleted");
 
-    /// <summary>The value <c>workload_identity_provider_mapping.created</c>.</summary>
     public static AuditLogEventType WorkloadIdentityProviderMappingCreated { get; } = new(
         "workload_identity_provider_mapping.created");
 
-    /// <summary>The value <c>workload_identity_provider_mapping.updated</c>.</summary>
     public static AuditLogEventType WorkloadIdentityProviderMappingUpdated { get; } = new(
         "workload_identity_provider_mapping.updated");
 
-    /// <summary>The value <c>workload_identity_provider_mapping.deleted</c>.</summary>
     public static AuditLogEventType WorkloadIdentityProviderMappingDeleted { get; } = new(
         "workload_identity_provider_mapping.deleted");
 
-    /// <summary>The value <c>role.created</c>.</summary>
     public static AuditLogEventType RoleCreated { get; } = new("role.created");
 
-    /// <summary>The value <c>role.updated</c>.</summary>
     public static AuditLogEventType RoleUpdated { get; } = new("role.updated");
 
-    /// <summary>The value <c>role.deleted</c>.</summary>
     public static AuditLogEventType RoleDeleted { get; } = new("role.deleted");
 
-    /// <summary>The value <c>role.assignment.created</c>.</summary>
     public static AuditLogEventType RoleAssignmentCreated { get; } = new("role.assignment.created");
 
-    /// <summary>The value <c>role.assignment.deleted</c>.</summary>
     public static AuditLogEventType RoleAssignmentDeleted { get; } = new("role.assignment.deleted");
 
-    /// <summary>The value <c>role.bound_to_resource</c>.</summary>
     public static AuditLogEventType RoleBoundToResource { get; } = new("role.bound_to_resource");
 
-    /// <summary>The value <c>role.unbound_from_resource</c>.</summary>
     public static AuditLogEventType RoleUnboundFromResource { get; } = new("role.unbound_from_resource");
 
-    /// <summary>The value <c>scim.enabled</c>.</summary>
     public static AuditLogEventType ScimEnabled { get; } = new("scim.enabled");
 
-    /// <summary>The value <c>scim.disabled</c>.</summary>
     public static AuditLogEventType ScimDisabled { get; } = new("scim.disabled");
 
-    /// <summary>The value <c>service_account.created</c>.</summary>
     public static AuditLogEventType ServiceAccountCreated { get; } = new("service_account.created");
 
-    /// <summary>The value <c>service_account.updated</c>.</summary>
     public static AuditLogEventType ServiceAccountUpdated { get; } = new("service_account.updated");
 
-    /// <summary>The value <c>service_account.deleted</c>.</summary>
     public static AuditLogEventType ServiceAccountDeleted { get; } = new("service_account.deleted");
 
-    /// <summary>The value <c>user.added</c>.</summary>
     public static AuditLogEventType UserAdded { get; } = new("user.added");
 
-    /// <summary>The value <c>user.updated</c>.</summary>
     public static AuditLogEventType UserUpdated { get; } = new("user.updated");
 
-    /// <summary>The value <c>user.deleted</c>.</summary>
     public static AuditLogEventType UserDeleted { get; } = new("user.deleted");
 
-    /// <summary>The value <c>tenant.metadata.updated</c>.</summary>
     public static AuditLogEventType TenantMetadataUpdated { get; } = new("tenant.metadata.updated");
 
-    /// <summary>The value <c>tenant.microsoft_entra_mapping.upserted</c>.</summary>
     public static AuditLogEventType TenantMicrosoftEntraMappingUpserted { get; } = new(
         "tenant.microsoft_entra_mapping.upserted");
 
-    /// <summary>The value <c>tenant.microsoft_entra_mapping.deleted</c>.</summary>
     public static AuditLogEventType TenantMicrosoftEntraMappingDeleted { get; } = new(
         "tenant.microsoft_entra_mapping.deleted");
 
-    /// <summary>The value <c>tenant.workload_identity.provider.created</c>.</summary>
     public static AuditLogEventType TenantWorkloadIdentityProviderCreated { get; } = new(
         "tenant.workload_identity.provider.created");
 
-    /// <summary>The value <c>tenant.workload_identity.provider.updated</c>.</summary>
     public static AuditLogEventType TenantWorkloadIdentityProviderUpdated { get; } = new(
         "tenant.workload_identity.provider.updated");
 
-    /// <summary>The value <c>tenant.workload_identity.provider.archived</c>.</summary>
     public static AuditLogEventType TenantWorkloadIdentityProviderArchived { get; } = new(
         "tenant.workload_identity.provider.archived");
 
-    /// <summary>The value <c>tenant.workload_identity.mapping.created</c>.</summary>
     public static AuditLogEventType TenantWorkloadIdentityMappingCreated { get; } = new(
         "tenant.workload_identity.mapping.created");
 
-    /// <summary>The value <c>tenant.workload_identity.mapping.updated</c>.</summary>
     public static AuditLogEventType TenantWorkloadIdentityMappingUpdated { get; } = new(
         "tenant.workload_identity.mapping.updated");
 
-    /// <summary>The value <c>tenant.workload_identity.mapping.archived</c>.</summary>
     public static AuditLogEventType TenantWorkloadIdentityMappingArchived { get; } = new(
         "tenant.workload_identity.mapping.archived");
 
-    /// <summary>The value <c>tenant.workload_identity.binding.created</c>.</summary>
     public static AuditLogEventType TenantWorkloadIdentityBindingCreated { get; } = new(
         "tenant.workload_identity.binding.created");
 
-    /// <summary>The value <c>tenant.workload_identity.principal.provisioned</c>.</summary>
     public static AuditLogEventType TenantWorkloadIdentityPrincipalProvisioned { get; } = new(
         "tenant.workload_identity.principal.provisioned");
 
-    /// <summary>The value <c>tenant.workload_identity.access_token.issued</c>.</summary>
     public static AuditLogEventType TenantWorkloadIdentityAccessTokenIssued { get; } = new(
         "tenant.workload_identity.access_token.issued");
 
-    /// <summary>The value <c>tenant.admin_api_key.created</c>.</summary>
     public static AuditLogEventType TenantAdminApiKeyCreated { get; } = new("tenant.admin_api_key.created");
 
-    /// <summary>The value <c>tenant.admin_api_key.updated</c>.</summary>
     public static AuditLogEventType TenantAdminApiKeyUpdated { get; } = new("tenant.admin_api_key.updated");
 
-    /// <summary>The value <c>tenant.admin_api_key.deleted</c>.</summary>
     public static AuditLogEventType TenantAdminApiKeyDeleted { get; } = new("tenant.admin_api_key.deleted");
 
-    /// <summary>The value <c>tenant.project_api_key.created</c>.</summary>
     public static AuditLogEventType TenantProjectApiKeyCreated { get; } = new("tenant.project_api_key.created");
 
-    /// <summary>The value <c>tenant.trusted_access.business_verification.started</c>.</summary>
     public static AuditLogEventType TenantTrustedAccessBusinessVerificationStarted { get; } = new(
         "tenant.trusted_access.business_verification.started");
 
-    /// <summary>The value <c>tenant.trusted_access.application.submitted</c>.</summary>
     public static AuditLogEventType TenantTrustedAccessApplicationSubmitted { get; } = new(
         "tenant.trusted_access.application.submitted");
 
-    /// <summary>The value <c>tenant.chatgpt_access_token.revoked</c>.</summary>
     public static AuditLogEventType TenantChatgptAccessTokenRevoked { get; } = new("tenant.chatgpt_access_token.revoked");
 
-    /// <summary>The value <c>tenant.migration.completed</c>.</summary>
     public static AuditLogEventType TenantMigrationCompleted { get; } = new("tenant.migration.completed");
 
-    /// <summary>The value <c>tenant.sso.migrated</c>.</summary>
     public static AuditLogEventType TenantSsoMigrated { get; } = new("tenant.sso.migrated");
 
-    /// <summary>The value <c>tenant.domains.migrated</c>.</summary>
     public static AuditLogEventType TenantDomainsMigrated { get; } = new("tenant.domains.migrated");
 
-    /// <summary>The value <c>tenant.sso_connection.created</c>.</summary>
     public static AuditLogEventType TenantSsoConnectionCreated { get; } = new("tenant.sso_connection.created");
 
-    /// <summary>The value <c>tenant.sso_connection.updated</c>.</summary>
     public static AuditLogEventType TenantSsoConnectionUpdated { get; } = new("tenant.sso_connection.updated");
 
-    /// <summary>The value <c>tenant.sso_connection.deleted</c>.</summary>
     public static AuditLogEventType TenantSsoConnectionDeleted { get; } = new("tenant.sso_connection.deleted");
 
-    /// <summary>The value <c>tenant.sso_connection.setup.started</c>.</summary>
     public static AuditLogEventType TenantSsoConnectionSetupStarted { get; } = new("tenant.sso_connection.setup.started");
 
-    /// <summary>The value <c>tenant.policy.created</c>.</summary>
     public static AuditLogEventType TenantPolicyCreated { get; } = new("tenant.policy.created");
 
-    /// <summary>The value <c>tenant.policy.updated</c>.</summary>
     public static AuditLogEventType TenantPolicyUpdated { get; } = new("tenant.policy.updated");
 
-    /// <summary>The value <c>tenant.policy.deleted</c>.</summary>
     public static AuditLogEventType TenantPolicyDeleted { get; } = new("tenant.policy.deleted");
 
-    /// <summary>The value <c>tenant.policy.attached</c>.</summary>
     public static AuditLogEventType TenantPolicyAttached { get; } = new("tenant.policy.attached");
 
-    /// <summary>The value <c>tenant.policy.detached</c>.</summary>
     public static AuditLogEventType TenantPolicyDetached { get; } = new("tenant.policy.detached");
 
-    /// <summary>The value <c>tenant.principal_authentication_policy.resolved</c>.</summary>
     public static AuditLogEventType TenantPrincipalAuthenticationPolicyResolved { get; } = new(
         "tenant.principal_authentication_policy.resolved");
 
-    /// <summary>The value <c>tenant.scim.setup.started</c>.</summary>
     public static AuditLogEventType TenantScimSetupStarted { get; } = new("tenant.scim.setup.started");
 
-    /// <summary>The value <c>tenant.scim.deletion.requested</c>.</summary>
     public static AuditLogEventType TenantScimDeletionRequested { get; } = new("tenant.scim.deletion.requested");
 
-    /// <summary>The value <c>tenant.scim.directory.created</c>.</summary>
     public static AuditLogEventType TenantScimDirectoryCreated { get; } = new("tenant.scim.directory.created");
 
-    /// <summary>The value <c>tenant.product_access_policy.updated</c>.</summary>
     public static AuditLogEventType TenantProductAccessPolicyUpdated { get; } = new("tenant.product_access_policy.updated");
 
-    /// <summary>The value <c>tenant.resource_share_grant.created</c>.</summary>
     public static AuditLogEventType TenantResourceShareGrantCreated { get; } = new("tenant.resource_share_grant.created");
 
-    /// <summary>The value <c>tenant.resource_share_grant.updated</c>.</summary>
     public static AuditLogEventType TenantResourceShareGrantUpdated { get; } = new("tenant.resource_share_grant.updated");
 
-    /// <summary>The value <c>tenant.resource_share_grant.accepted</c>.</summary>
     public static AuditLogEventType TenantResourceShareGrantAccepted { get; } = new("tenant.resource_share_grant.accepted");
 
-    /// <summary>The value <c>tenant.resource_share_grant.declined</c>.</summary>
     public static AuditLogEventType TenantResourceShareGrantDeclined { get; } = new("tenant.resource_share_grant.declined");
 
-    /// <summary>The value <c>tenant.resource_share_grant.revoked</c>.</summary>
     public static AuditLogEventType TenantResourceShareGrantRevoked { get; } = new("tenant.resource_share_grant.revoked");
 
-    /// <summary>The value <c>tenant.resource_share_grant.deleted</c>.</summary>
     public static AuditLogEventType TenantResourceShareGrantDeleted { get; } = new("tenant.resource_share_grant.deleted");
 
-    /// <summary>The value <c>tenant.service_account.updated</c>.</summary>
     public static AuditLogEventType TenantServiceAccountUpdated { get; } = new("tenant.service_account.updated");
 
-    /// <summary>The value <c>tenant.service_account.deleted</c>.</summary>
     public static AuditLogEventType TenantServiceAccountDeleted { get; } = new("tenant.service_account.deleted");
 
-    /// <summary>The value <c>tenant.service_account.token.revoked</c>.</summary>
     public static AuditLogEventType TenantServiceAccountTokenRevoked { get; } = new("tenant.service_account.token.revoked");
 
-    /// <summary>The value <c>tenant.billing.overage_limit.updated</c>.</summary>
     public static AuditLogEventType TenantBillingOverageLimitUpdated { get; } = new("tenant.billing.overage_limit.updated");
 
-    /// <summary>The value <c>tenant.billing.alerts.updated</c>.</summary>
     public static AuditLogEventType TenantBillingAlertsUpdated { get; } = new("tenant.billing.alerts.updated");
 
-    /// <summary>The value <c>tenant.billing.info.updated</c>.</summary>
     public static AuditLogEventType TenantBillingInfoUpdated { get; } = new("tenant.billing.info.updated");
 
-    /// <summary>The value <c>tenant.usage_limit.workspace.updated</c>.</summary>
     public static AuditLogEventType TenantUsageLimitWorkspaceUpdated { get; } = new("tenant.usage_limit.workspace.updated");
 
-    /// <summary>The value <c>tenant.usage_limit.group.updated</c>.</summary>
     public static AuditLogEventType TenantUsageLimitGroupUpdated { get; } = new("tenant.usage_limit.group.updated");
 
-    /// <summary>The value <c>tenant.usage_limit.user.updated</c>.</summary>
     public static AuditLogEventType TenantUsageLimitUserUpdated { get; } = new("tenant.usage_limit.user.updated");
 
-    /// <summary>The value <c>tenant.usage_limit.increase_request.updated</c>.</summary>
     public static AuditLogEventType TenantUsageLimitIncreaseRequestUpdated { get; } = new(
         "tenant.usage_limit.increase_request.updated");
 
-    /// <summary>The value <c>tenant.usage_limit.increase_request.resolved</c>.</summary>
     public static AuditLogEventType TenantUsageLimitIncreaseRequestResolved { get; } = new(
         "tenant.usage_limit.increase_request.resolved");
 
-    /// <summary>The value <c>tenant.group.created</c>.</summary>
     public static AuditLogEventType TenantGroupCreated { get; } = new("tenant.group.created");
 
-    /// <summary>The value <c>tenant.group.updated</c>.</summary>
     public static AuditLogEventType TenantGroupUpdated { get; } = new("tenant.group.updated");
 
-    /// <summary>The value <c>tenant.group.deleted</c>.</summary>
     public static AuditLogEventType TenantGroupDeleted { get; } = new("tenant.group.deleted");
 
-    /// <summary>The value <c>tenant.group.member.added</c>.</summary>
     public static AuditLogEventType TenantGroupMemberAdded { get; } = new("tenant.group.member.added");
 
-    /// <summary>The value <c>tenant.group.member.removed</c>.</summary>
     public static AuditLogEventType TenantGroupMemberRemoved { get; } = new("tenant.group.member.removed");
 
-    /// <summary>The value <c>tenant.migration_rollout.status.updated</c>.</summary>
     public static AuditLogEventType TenantMigrationRolloutStatusUpdated { get; } = new(
         "tenant.migration_rollout.status.updated");
 
-    /// <summary>The value <c>tenant.migration_rollout.tier.updated</c>.</summary>
     public static AuditLogEventType TenantMigrationRolloutTierUpdated { get; } = new("tenant.migration_rollout.tier.updated");
 
-    /// <summary>The value <c>tenant.role.metadata.updated</c>.</summary>
     public static AuditLogEventType TenantRoleMetadataUpdated { get; } = new("tenant.role.metadata.updated");
 
-    /// <summary>The value <c>tenant.custom_role.created</c>.</summary>
     public static AuditLogEventType TenantCustomRoleCreated { get; } = new("tenant.custom_role.created");
 
-    /// <summary>The value <c>tenant.custom_role.updated</c>.</summary>
     public static AuditLogEventType TenantCustomRoleUpdated { get; } = new("tenant.custom_role.updated");
 
-    /// <summary>The value <c>tenant.custom_role.deleted</c>.</summary>
     public static AuditLogEventType TenantCustomRoleDeleted { get; } = new("tenant.custom_role.deleted");
 
-    /// <summary>The value <c>tenant.role_assignment.created</c>.</summary>
     public static AuditLogEventType TenantRoleAssignmentCreated { get; } = new("tenant.role_assignment.created");
 
-    /// <summary>The value <c>tenant.role_assignment.deleted</c>.</summary>
     public static AuditLogEventType TenantRoleAssignmentDeleted { get; } = new("tenant.role_assignment.deleted");
 
-    /// <summary>The value <c>tenant.resource_role_assignment.created</c>.</summary>
     public static AuditLogEventType TenantResourceRoleAssignmentCreated { get; } = new(
         "tenant.resource_role_assignment.created");
 
-    /// <summary>The value <c>tenant.resource_role_assignment.deleted</c>.</summary>
     public static AuditLogEventType TenantResourceRoleAssignmentDeleted { get; } = new(
         "tenant.resource_role_assignment.deleted");
 
-    /// <summary>The value <c>tenant.resource_access.updated</c>.</summary>
     public static AuditLogEventType TenantResourceAccessUpdated { get; } = new("tenant.resource_access.updated");
 
-    /// <summary>The value <c>tenant.resource_access.deleted</c>.</summary>
     public static AuditLogEventType TenantResourceAccessDeleted { get; } = new("tenant.resource_access.deleted");
 
-    /// <summary>The value <c>tenant.ads_account.onboarding.redemption</c>.</summary>
     public static AuditLogEventType TenantAdsAccountOnboardingRedemption { get; } = new(
         "tenant.ads_account.onboarding.redemption");
 
-    /// <summary>The value <c>tenant.session_policy.created</c>.</summary>
     public static AuditLogEventType TenantSessionPolicyCreated { get; } = new("tenant.session_policy.created");
 
-    /// <summary>The value <c>tenant.session_policy.updated</c>.</summary>
     public static AuditLogEventType TenantSessionPolicyUpdated { get; } = new("tenant.session_policy.updated");
 
-    /// <summary>The value <c>tenant.session_policy.deleted</c>.</summary>
     public static AuditLogEventType TenantSessionPolicyDeleted { get; } = new("tenant.session_policy.deleted");
 
-    /// <summary>The value <c>tenant.session_revocation.started</c>.</summary>
     public static AuditLogEventType TenantSessionRevocationStarted { get; } = new("tenant.session_revocation.started");
 
-    /// <summary>The value <c>tenant.third_party_app_policy.updated</c>.</summary>
     public static AuditLogEventType TenantThirdPartyAppPolicyUpdated { get; } = new("tenant.third_party_app_policy.updated");
 
-    /// <summary>The value <c>tenant.user.added</c>.</summary>
     public static AuditLogEventType TenantUserAdded { get; } = new("tenant.user.added");
 
-    /// <summary>The value <c>tenant.user.updated</c>.</summary>
     public static AuditLogEventType TenantUserUpdated { get; } = new("tenant.user.updated");
 
-    /// <summary>The value <c>tenant.user.removed</c>.</summary>
     public static AuditLogEventType TenantUserRemoved { get; } = new("tenant.user.removed");
 
-    /// <summary>The value <c>tenant.user.looked_up</c>.</summary>
     public static AuditLogEventType TenantUserLookedUp { get; } = new("tenant.user.looked_up");
 
-    /// <summary>The value <c>tenant.user.invited</c>.</summary>
     public static AuditLogEventType TenantUserInvited { get; } = new("tenant.user.invited");
 
-    /// <summary>The value <c>tenant.membership.revoked</c>.</summary>
     public static AuditLogEventType TenantMembershipRevoked { get; } = new("tenant.membership.revoked");
 
-    /// <summary>The value <c>tenant.api_organization_invite.upserted</c>.</summary>
     public static AuditLogEventType TenantApiOrganizationInviteUpserted { get; } = new(
         "tenant.api_organization_invite.upserted");
 
-    /// <summary>The value <c>tenant.api_organization_invite.deleted</c>.</summary>
     public static AuditLogEventType TenantApiOrganizationInviteDeleted { get; } = new(
         "tenant.api_organization_invite.deleted");
 
-    /// <summary>The value <c>tenant.chatgpt_workspace_invite.upserted</c>.</summary>
     public static AuditLogEventType TenantChatgptWorkspaceInviteUpserted { get; } = new(
         "tenant.chatgpt_workspace_invite.upserted");
 
-    /// <summary>The value <c>tenant.membership.accepted</c>.</summary>
     public static AuditLogEventType TenantMembershipAccepted { get; } = new("tenant.membership.accepted");
 
-    /// <summary>The value <c>tenant.membership.declined</c>.</summary>
     public static AuditLogEventType TenantMembershipDeclined { get; } = new("tenant.membership.declined");
 
-    /// <summary>The value <c>tenant.workspace_invite_email_settings.updated</c>.</summary>
     public static AuditLogEventType TenantWorkspaceInviteEmailSettingsUpdated { get; } = new(
         "tenant.workspace_invite_email_settings.updated");
 

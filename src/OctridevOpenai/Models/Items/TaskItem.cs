@@ -51,12 +51,10 @@ public sealed record TaskItem : SdkModel, IThreadItem
     [JsonRequired]
     public required TaskType TaskType { get; init; }
 
-    /// <summary>The <c>heading</c> field.</summary>
     [JsonPropertyName("heading")]
     [JsonIgnore(Condition = JsonIgnoreCondition.Never)]
     public required string? Heading { get; init; }
 
-    /// <summary>The <c>summary</c> field.</summary>
     [JsonPropertyName("summary")]
     [JsonIgnore(Condition = JsonIgnoreCondition.Never)]
     public required string? Summary { get; init; }

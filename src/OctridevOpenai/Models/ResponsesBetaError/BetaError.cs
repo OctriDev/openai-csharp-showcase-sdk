@@ -3,7 +3,6 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The <c>BetaError</c> object.</summary>
 public sealed record BetaError : SdkModel
 {
     /// <summary>Creates the object from the fields its initializer sets.</summary>
@@ -21,27 +20,22 @@ public sealed record BetaError : SdkModel
         Type = null!;
     }
 
-    /// <summary>The <c>code</c> field.</summary>
     [JsonPropertyName("code")]
     [JsonIgnore(Condition = JsonIgnoreCondition.Never)]
     public required string? Code { get; init; }
 
-    /// <summary>The <c>message</c> field.</summary>
     [JsonPropertyName("message")]
     [JsonRequired]
     public required string Message { get; init; }
 
-    /// <summary>The <c>param</c> field.</summary>
     [JsonPropertyName("param")]
     [JsonIgnore(Condition = JsonIgnoreCondition.Never)]
     public required string? Param { get; init; }
 
-    /// <summary>The <c>type</c> field.</summary>
     [JsonPropertyName("type")]
     [JsonRequired]
     public required string Type { get; init; }
 
-    /// <summary>The <c>misalignment</c> field.</summary>
     [JsonPropertyName("misalignment")]
     public BetaMisalignmentErrorDetailsResource? Misalignment { get; init; }
 }

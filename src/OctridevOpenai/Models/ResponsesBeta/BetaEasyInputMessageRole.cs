@@ -14,16 +14,12 @@ namespace OctridevOpenai;
 [JsonConverter(typeof(BetaEasyInputMessageRoleJsonConverter))]
 public readonly record struct BetaEasyInputMessageRole(string Value)
 {
-    /// <summary>The value <c>user</c>.</summary>
     public static BetaEasyInputMessageRole User { get; } = new("user");
 
-    /// <summary>The value <c>assistant</c>.</summary>
     public static BetaEasyInputMessageRole Assistant { get; } = new("assistant");
 
-    /// <summary>The value <c>system</c>.</summary>
     public static BetaEasyInputMessageRole System { get; } = new("system");
 
-    /// <summary>The value <c>developer</c>.</summary>
     public static BetaEasyInputMessageRole Developer { get; } = new("developer");
 
     /// <summary>Converts a string to a <see cref="BetaEasyInputMessageRole"/>.</summary>

@@ -6,11 +6,36 @@ namespace OctridevOpenai;
 /// <summary>The parameters of <see cref="AgentsClient.UpdateSessionAsync"/>.</summary>
 public sealed record UpdateAgentSessionRequest : IClearable
 {
+    /// <summary>
+    /// Inactivity timeout. Send null to disable expiration. If session expiration is unavailable, omit this field.
+    /// Even null is rejected.
+    /// </summary>
+    [JsonPropertyName("expires_after")]
+    public SessionExpirationParam? ExpiresAfter { get; init; }
+
+    /// <summary>Cyber program for subsequent turns. Send null to restore the model default.</summary>
+    [JsonPropertyName("access_programs")]
+    public AccessProgramsUpdateParam? AccessPrograms { get; init; }
+
+    /// <summary>Default prompt cache lifetime for future turns. Send null to clear the session default.</summary>
+    [JsonPropertyName("prompt_cache_options")]
+    public PromptCacheOptionsParam2? PromptCacheOptions { get; init; }
+
+    /// <summary>Replaces the session's referenced vaults. Omit to retain them; null or [] clears them.</summary>
+    [JsonPropertyName("vault_ids")]
+    public IReadOnlyList<string>? VaultIds { get; init; }
+
+    /// <summary>
+    /// Default action review for new root turns. Existing turns and their subagents keep their review mode.
+    /// </summary>
+    [JsonPropertyName("review")]
+    public SessionReviewParam? Review { get; init; }
+
     /// <summary>Omit to retain the limit; null or a null limit removes it without resetting spend.</summary>
     [JsonPropertyName("spend_control")]
-    public SessionSpendControlParam? SpendControl { get; init; }
+    public SessionBudgetControlParams? SpendControl { get; init; }
 
-    /// <summary>Model settings for subsequent turns. Omitted fields stay unchanged.</summary>
+    /// <summary>Agent settings to update on this session. Omitted fields stay unchanged.</summary>
     [JsonPropertyName("agent")]
     public UpdateSessionAgentParam? Agent { get; init; }
 
@@ -22,7 +47,7 @@ public sealed record UpdateAgentSessionRequest : IClearable
     public IReadOnlyDictionary<string, string>? Metadata { get; init; }
 
     /// <summary>
-    /// The fields to send as <c>null</c>, which clears them, such as <c>nameof(SpendControl)</c>. Any other field
+    /// The fields to send as <c>null</c>, which clears them, such as <c>nameof(ExpiresAfter)</c>. Any other field
     /// without a value is left out.
     /// </summary>
     [JsonIgnore]
@@ -30,6 +55,10 @@ public sealed record UpdateAgentSessionRequest : IClearable
 
     IReadOnlyList<ClearableField> IClearable.ClearableFields =>
     [
+        new(nameof(ExpiresAfter), "expires_after", ExpiresAfter),
+        new(nameof(AccessPrograms), "access_programs", AccessPrograms),
+        new(nameof(PromptCacheOptions), "prompt_cache_options", PromptCacheOptions),
+        new(nameof(VaultIds), "vault_ids", VaultIds),
         new(nameof(SpendControl), "spend_control", SpendControl),
         new(nameof(Metadata), "metadata", Metadata),
     ];
@@ -38,4 +67,9 @@ public sealed record UpdateAgentSessionRequest : IClearable
     [JsonExtensionData]
     [JsonPropertyName("$extraFields")]
     internal IDictionary<string, JsonElement>? SdkExtraFields => this.WithNulls(null);
+
+    internal void Validate()
+    {
+        Require.Items("vault_ids", VaultIds, minimum: 0, maximum: 16384);
+    }
 }

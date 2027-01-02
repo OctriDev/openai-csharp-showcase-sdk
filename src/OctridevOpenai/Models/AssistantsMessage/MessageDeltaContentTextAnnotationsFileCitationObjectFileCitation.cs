@@ -3,7 +3,6 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The <c>MessageDeltaContentTextAnnotationsFileCitationObjectFileCitation</c> object.</summary>
 public sealed record MessageDeltaContentTextAnnotationsFileCitationObjectFileCitation : SdkModel
 {
     /// <summary>The ID of the specific File the citation is from.</summary>

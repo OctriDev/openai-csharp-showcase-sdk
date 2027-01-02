@@ -12,10 +12,8 @@ namespace OctridevOpenai;
 [JsonConverter(typeof(RealtimeServerEventRateLimitsUpdatedRateLimitNameJsonConverter))]
 public readonly record struct RealtimeServerEventRateLimitsUpdatedRateLimitName(string Value)
 {
-    /// <summary>The value <c>requests</c>.</summary>
     public static RealtimeServerEventRateLimitsUpdatedRateLimitName Requests { get; } = new("requests");
 
-    /// <summary>The value <c>tokens</c>.</summary>
     public static RealtimeServerEventRateLimitsUpdatedRateLimitName Tokens { get; } = new("tokens");
 
     /// <summary>Converts a string to a <see cref="RealtimeServerEventRateLimitsUpdatedRateLimitName"/>.</summary>

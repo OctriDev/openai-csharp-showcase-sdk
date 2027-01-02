@@ -8,7 +8,7 @@ namespace OctridevOpenai;
 /// <see href="https://developers.openai.com/api/docs/guides/live-prompting">Live prompting guide</see> when
 /// writing frontend instructions and the backend prompt under delegation.responses.instructions.
 /// </summary>
-public sealed record LiveMediaSessionCreateParams : SdkModel, IClearable
+public sealed record LiveMediaSessionCreateParams : SdkModel
 {
     /// <summary>
     /// The Live model. Required in the session configuration for every transport; do not pass it as a URL query
@@ -17,9 +17,19 @@ public sealed record LiveMediaSessionCreateParams : SdkModel, IClearable
     [JsonPropertyName("model")]
     public required string Model { get; init; }
 
-    /// <summary>The <c>instructions</c> field.</summary>
+    [JsonPropertyName("safety_identifier")]
+    public string? SafetyIdentifier { get; init; }
+
     [JsonPropertyName("instructions")]
     public string? Instructions { get; init; }
+
+    /// <summary>
+    /// How readily the model starts speaking during a pause. Defaults to <c>medium</c>. With <c>low</c>, the model
+    /// gives the caller more time to continue speaking. With <c>high</c>, the model may reply sooner or interrupt a
+    /// caller who pauses to think. Immutable after startup.
+    /// </summary>
+    [JsonPropertyName("speech_eagerness")]
+    public LiveSpeechEagerness? SpeechEagerness { get; init; }
 
     /// <summary>
     /// Startup audio configuration. WebRTC and SIP negotiate their audio format on the media transport.
@@ -62,16 +72,15 @@ public sealed record LiveMediaSessionCreateParams : SdkModel, IClearable
     [JsonPropertyName("client")]
     public LiveClientConfigParam? Client { get; init; }
 
-    /// <summary>
-    /// The fields to send as <c>null</c>, which clears them, such as <c>nameof(Instructions)</c>. Any other field
-    /// without a value is left out.
-    /// </summary>
-    [JsonIgnore]
-    public IReadOnlyCollection<string> Clear { get; init; } = [];
+    /// <summary>Starts inference when microphone speech is detected.</summary>
+    [JsonPropertyName("wake_policy")]
+    public LiveSpeechWakePolicyParam? WakePolicy { get; init; }
 
-    IReadOnlyList<ClearableField> IClearable.ClearableFields =>
-    [
-        new(nameof(Instructions), "instructions", Instructions),
-        new(nameof(Delegation), "delegation", Delegation),
-    ];
+    /// <summary>
+    /// Whole seconds of inactivity after which a Live WebRTC or SIP session with a speech wake policy pauses
+    /// inference. The connection and conversation history are retained. Omit to keep inference active after the first
+    /// wake until the session ends.
+    /// </summary>
+    [JsonPropertyName("idle_timeout_s")]
+    public long? IdleTimeoutS { get; init; }
 }

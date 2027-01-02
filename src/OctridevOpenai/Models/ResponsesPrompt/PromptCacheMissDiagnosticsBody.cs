@@ -3,7 +3,6 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The <c>PromptCacheMissDiagnosticsBody</c> object.</summary>
 public sealed record PromptCacheMissDiagnosticsBody : SdkModel, IPromptCacheDiagnostics
 {
     /// <summary>Always <c>cache_miss</c>.</summary>

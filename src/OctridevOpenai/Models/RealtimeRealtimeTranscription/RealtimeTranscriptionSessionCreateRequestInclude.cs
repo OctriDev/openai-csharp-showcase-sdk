@@ -12,7 +12,6 @@ namespace OctridevOpenai;
 [JsonConverter(typeof(RealtimeTranscriptionSessionCreateRequestIncludeJsonConverter))]
 public readonly record struct RealtimeTranscriptionSessionCreateRequestInclude(string Value)
 {
-    /// <summary>The value <c>item.input_audio_transcription.logprobs</c>.</summary>
     public static RealtimeTranscriptionSessionCreateRequestInclude ItemInputAudioTranscriptionLogprobs { get; } = new(
         "item.input_audio_transcription.logprobs");
 

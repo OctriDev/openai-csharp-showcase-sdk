@@ -4,7 +4,11 @@
 namespace OctridevOpenai;
 
 /// <summary>Default response format. Used to generate text responses.</summary>
-public sealed record BetaResponseFormatText : SdkModel, IBetaTextResponseFormatConfiguration
+public sealed record BetaResponseFormatText
+    : SdkModel,
+        IBetaTextResponseFormatConfiguration,
+        IBetaResponseConfigurationUpdateItemParamTextFormat,
+        IBetaResponseConfigurationUpdateTextFormat
 {
     /// <summary>The type of response format being defined. Always <c>text</c>.</summary>
     [JsonPropertyName("type")]

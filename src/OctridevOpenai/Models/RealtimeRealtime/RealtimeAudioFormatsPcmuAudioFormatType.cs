@@ -7,7 +7,6 @@ namespace OctridevOpenai;
 [JsonConverter(typeof(JsonStringEnumConverter<RealtimeAudioFormatsPcmuAudioFormatType>))]
 public enum RealtimeAudioFormatsPcmuAudioFormatType
 {
-    /// <summary>The value <c>audio/pcmu</c>.</summary>
     [JsonStringEnumMemberName("audio/pcmu")]
     AudioPcmu,
 }

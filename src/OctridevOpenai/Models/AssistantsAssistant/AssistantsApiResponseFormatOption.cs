@@ -28,16 +28,15 @@ namespace OctridevOpenai;
 /// </para>
 /// </summary>
 /// <remarks>
-/// Read <see cref="SdkUnion.Value"/> with a type pattern: it is
-/// <see cref="AssistantsApiResponseFormatOptionAuto"/>, <see cref="ResponseFormatText"/>,
+/// Read <see cref="SdkUnion.Value"/> with a type pattern: it is <c>string</c>, <see cref="ResponseFormatText"/>,
 /// <see cref="ResponseFormatJsonObject"/>, or <see cref="ResponseFormatJsonSchema"/>, or a
 /// <see cref="JsonElement"/> when the API sends something else.
 /// </remarks>
 [JsonConverter(typeof(AssistantsApiResponseFormatOptionJsonConverter))]
 public sealed class AssistantsApiResponseFormatOption : SdkUnion
 {
-    /// <summary>Holds a <c>AssistantsApiResponseFormatOptionAuto</c>.</summary>
-    public AssistantsApiResponseFormatOption(AssistantsApiResponseFormatOptionAuto value) => Value = value;
+    /// <summary>Holds a <c>string</c>.</summary>
+    public AssistantsApiResponseFormatOption(string value) => Value = value;
 
     /// <summary>Holds a <c>ResponseFormatText</c>.</summary>
     public AssistantsApiResponseFormatOption(ResponseFormatText value) => Value = value;
@@ -50,9 +49,8 @@ public sealed class AssistantsApiResponseFormatOption : SdkUnion
 
     internal AssistantsApiResponseFormatOption(JsonElement value) => Value = value;
 
-    /// <summary>Converts a <c>AssistantsApiResponseFormatOptionAuto</c>.</summary>
-    public static implicit operator AssistantsApiResponseFormatOption(AssistantsApiResponseFormatOptionAuto value) =>
-        new(value);
+    /// <summary>Converts a <c>string</c>.</summary>
+    public static implicit operator AssistantsApiResponseFormatOption(string value) => new(value);
 
     /// <summary>Converts a <c>ResponseFormatText</c>.</summary>
     public static implicit operator AssistantsApiResponseFormatOption(ResponseFormatText value) => new(value);
@@ -70,7 +68,7 @@ internal sealed class AssistantsApiResponseFormatOptionJsonConverter
     protected override AssistantsApiResponseFormatOption? Read(JsonElement json) =>
         Match(json) switch
         {
-            AssistantsApiResponseFormatOptionAuto item1 => new(item1),
+            string item1 => new(item1),
             ResponseFormatText item2 => new(item2),
             ResponseFormatJsonObject item3 => new(item3),
             ResponseFormatJsonSchema item4 => new(item4),
@@ -84,8 +82,8 @@ internal sealed class AssistantsApiResponseFormatOptionJsonConverter
     {
         switch (value.Value)
         {
-            case AssistantsApiResponseFormatOptionAuto item1:
-                JsonSerializer.Serialize(writer, item1, SdkJsonContext.Default.AssistantsApiResponseFormatOptionAuto);
+            case string item1:
+                JsonSerializer.Serialize(writer, item1, SdkJsonContext.Default.String);
                 break;
             case ResponseFormatText item2:
                 JsonSerializer.Serialize(writer, item2, SdkJsonContext.Default.ResponseFormatText);
@@ -105,9 +103,7 @@ internal sealed class AssistantsApiResponseFormatOptionJsonConverter
     private static object? Match(JsonElement json) =>
         json.ValueKind switch
         {
-            JsonValueKind.String => UnionReader.FirstMatch(
-                json,
-                SdkJsonContext.Default.AssistantsApiResponseFormatOptionAuto),
+            JsonValueKind.String => UnionReader.FirstMatch(json, SdkJsonContext.Default.String),
             JsonValueKind.Object => UnionReader.BestMatch<object>(
                 json,
                 SdkJsonContext.Default.ResponseFormatText,

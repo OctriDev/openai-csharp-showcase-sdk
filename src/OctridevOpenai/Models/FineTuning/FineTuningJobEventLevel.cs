@@ -12,13 +12,10 @@ namespace OctridevOpenai;
 [JsonConverter(typeof(FineTuningJobEventLevelJsonConverter))]
 public readonly record struct FineTuningJobEventLevel(string Value)
 {
-    /// <summary>The value <c>info</c>.</summary>
     public static FineTuningJobEventLevel Info { get; } = new("info");
 
-    /// <summary>The value <c>warn</c>.</summary>
     public static FineTuningJobEventLevel Warn { get; } = new("warn");
 
-    /// <summary>The value <c>error</c>.</summary>
     public static FineTuningJobEventLevel Error { get; } = new("error");
 
     /// <summary>Converts a string to a <see cref="FineTuningJobEventLevel"/>.</summary>

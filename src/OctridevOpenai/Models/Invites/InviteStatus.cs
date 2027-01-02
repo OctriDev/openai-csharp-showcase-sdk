@@ -12,13 +12,10 @@ namespace OctridevOpenai;
 [JsonConverter(typeof(InviteStatusJsonConverter))]
 public readonly record struct InviteStatus(string Value)
 {
-    /// <summary>The value <c>accepted</c>.</summary>
     public static InviteStatus Accepted { get; } = new("accepted");
 
-    /// <summary>The value <c>expired</c>.</summary>
     public static InviteStatus Expired { get; } = new("expired");
 
-    /// <summary>The value <c>pending</c>.</summary>
     public static InviteStatus Pending { get; } = new("pending");
 
     /// <summary>Converts a string to a <see cref="InviteStatus"/>.</summary>

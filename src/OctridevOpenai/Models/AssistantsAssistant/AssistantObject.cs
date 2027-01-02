@@ -44,12 +44,10 @@ public sealed record AssistantObject : SdkModel
     [JsonRequired]
     public required long CreatedAt { get; init; }
 
-    /// <summary>The <c>name</c> field.</summary>
     [JsonPropertyName("name")]
     [JsonIgnore(Condition = JsonIgnoreCondition.Never)]
     public required string? Name { get; init; }
 
-    /// <summary>The <c>description</c> field.</summary>
     [JsonPropertyName("description")]
     [JsonIgnore(Condition = JsonIgnoreCondition.Never)]
     public required string? Description { get; init; }
@@ -64,7 +62,6 @@ public sealed record AssistantObject : SdkModel
     [JsonRequired]
     public required string Model { get; init; }
 
-    /// <summary>The <c>instructions</c> field.</summary>
     [JsonPropertyName("instructions")]
     [JsonIgnore(Condition = JsonIgnoreCondition.Never)]
     public required string? Instructions { get; init; }
@@ -88,7 +85,7 @@ public sealed record AssistantObject : SdkModel
     /// <summary>
     /// <para>
     /// Set of 16 key-value pairs that can be attached to an object. This can be useful for storing additional
-    /// information about the object in a structured format, and querying for objects via API or the dashboard.
+    /// information about the object in a structured format.
     /// </para>
     /// <para>
     /// Keys are strings with a maximum length of 64 characters. Values are strings with a maximum length of 512
@@ -99,15 +96,12 @@ public sealed record AssistantObject : SdkModel
     [JsonIgnore(Condition = JsonIgnoreCondition.Never)]
     public required IReadOnlyDictionary<string, string>? Metadata { get; init; }
 
-    /// <summary>The <c>temperature</c> field.</summary>
     [JsonPropertyName("temperature")]
     public double? Temperature { get; init; }
 
-    /// <summary>The <c>top_p</c> field.</summary>
     [JsonPropertyName("top_p")]
     public double? TopP { get; init; }
 
-    /// <summary>The <c>response_format</c> field.</summary>
     [JsonPropertyName("response_format")]
     public AssistantsApiResponseFormatOption? ResponseFormat { get; init; }
 }

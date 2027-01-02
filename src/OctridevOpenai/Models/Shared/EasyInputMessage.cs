@@ -11,6 +11,7 @@ namespace OctridevOpenai;
 /// </summary>
 public sealed record EasyInputMessage
     : SdkModel,
+        IConversationInputItem,
         ICreateEvalCompletionsRunDataSourceInputMessagesTemplateInputMessagesTemplate,
         IClearable
 {
@@ -21,19 +22,18 @@ public sealed record EasyInputMessage
     public required EasyInputMessageRole Role { get; init; }
 
     /// <summary>
-    /// Text, image, or audio input to the model, used to generate a response. Can also contain previous assistant
+    /// Text, image, or file input to the model, used to generate a response. Can also contain previous assistant
     /// responses.
     /// </summary>
     [JsonPropertyName("content")]
     public required EasyInputMessageContent Content { get; init; }
 
-    /// <summary>The <c>phase</c> field.</summary>
     [JsonPropertyName("phase")]
     public MessagePhase? Phase { get; init; }
 
     /// <summary>The type of the message input. Always <c>message</c>.</summary>
     [JsonPropertyName("type")]
-    public EasyInputMessageType? Type { get; init; }
+    public string? Type { get; init; }
 
     /// <summary>
     /// The fields to send as <c>null</c>, which clears them, such as <c>nameof(Phase)</c>. Any other field without a

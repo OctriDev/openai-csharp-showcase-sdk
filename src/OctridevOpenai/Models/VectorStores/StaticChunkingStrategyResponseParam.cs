@@ -3,7 +3,6 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The <c>StaticChunkingStrategyResponseParam</c> object.</summary>
 public sealed record StaticChunkingStrategyResponseParam : SdkModel, IVectorStoreFileObjectChunkingStrategy
 {
     /// <summary>Always <c>static</c>.</summary>
@@ -11,7 +10,6 @@ public sealed record StaticChunkingStrategyResponseParam : SdkModel, IVectorStor
     [JsonRequired]
     public string Type { get; init; } = "static";
 
-    /// <summary>The <c>static</c> field.</summary>
     [JsonPropertyName("static")]
     public required StaticChunkingStrategy Static { get; init; }
 }

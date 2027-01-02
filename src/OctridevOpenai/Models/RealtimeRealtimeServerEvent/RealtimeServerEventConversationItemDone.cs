@@ -21,7 +21,6 @@ public sealed record RealtimeServerEventConversationItemDone : SdkModel, IRealti
     [JsonRequired]
     public string Type { get; init; } = "conversation.item.done";
 
-    /// <summary>The <c>previous_item_id</c> field.</summary>
     [JsonPropertyName("previous_item_id")]
     public string? PreviousItemId { get; init; }
 

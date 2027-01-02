@@ -14,16 +14,12 @@ namespace OctridevOpenai;
 [JsonConverter(typeof(GraderStringCheckOperationJsonConverter))]
 public readonly record struct GraderStringCheckOperation(string Value)
 {
-    /// <summary>The value <c>eq</c>.</summary>
     public static GraderStringCheckOperation Eq { get; } = new("eq");
 
-    /// <summary>The value <c>ne</c>.</summary>
     public static GraderStringCheckOperation Ne { get; } = new("ne");
 
-    /// <summary>The value <c>like</c>.</summary>
     public static GraderStringCheckOperation Like { get; } = new("like");
 
-    /// <summary>The value <c>ilike</c>.</summary>
     public static GraderStringCheckOperation Ilike { get; } = new("ilike");
 
     /// <summary>Converts a string to a <see cref="GraderStringCheckOperation"/>.</summary>

@@ -4,18 +4,16 @@
 namespace OctridevOpenai;
 
 /// <summary>A SIP DTMF keypress received from the caller. Delivered only to sideband observers.</summary>
-public sealed record LiveTransportDtmfReceived : SdkModel, ILiveServerEvent2
+public sealed record LiveTransportDtmfReceived : SdkModel, ILiveServerEvent2, ILiveSidebandServerEvent
 {
     /// <summary>Always <c>transport.dtmf.received</c>.</summary>
     [JsonPropertyName("type")]
     [JsonRequired]
     public string Type { get; init; } = "transport.dtmf.received";
 
-    /// <summary>The <c>event_id</c> field.</summary>
     [JsonPropertyName("event_id")]
     public required string EventId { get; init; }
 
-    /// <summary>The <c>event</c> field.</summary>
     [JsonPropertyName("event")]
     public required string Event { get; init; }
 }

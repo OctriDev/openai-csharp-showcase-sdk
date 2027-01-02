@@ -7,6 +7,13 @@ namespace OctridevOpenai;
 public sealed record ImagesResponse : SdkModel
 {
     /// <summary>
+    /// The model used to generate the image. The API may return a dated snapshot in place of the requested alias or
+    /// the endpoint’s default model ID.
+    /// </summary>
+    [JsonPropertyName("model")]
+    public string? Model { get; init; }
+
+    /// <summary>
     /// The effective safety identifier used for safety monitoring and abuse detection. This is the non-empty
     /// <c>safety_identifier</c> from the request, or the deprecated <c>user</c> value when <c>safety_identifier</c>
     /// is omitted, null, or empty.
@@ -28,9 +35,9 @@ public sealed record ImagesResponse : SdkModel
     [JsonPropertyName("background")]
     public ImagesResponseBackground? Background { get; init; }
 
-    /// <summary>The output format of the image generation. Either <c>png</c>, <c>webp</c>, or <c>jpeg</c>.</summary>
+    /// <summary>The output format of the generated or edited image.</summary>
     [JsonPropertyName("output_format")]
-    public ImagesResponseOutputFormat? OutputFormat { get; init; }
+    public ImagesApiOutputFormat? OutputFormat { get; init; }
 
     /// <summary>The image dimensions as a <c>WIDTHxHEIGHT</c> string, for example <c>1536x864</c>.</summary>
     [JsonPropertyName("size")]
@@ -43,7 +50,11 @@ public sealed record ImagesResponse : SdkModel
     [JsonPropertyName("quality")]
     public ImagesResponseQuality? Quality { get; init; }
 
-    /// <summary>For <c>gpt-image-1</c> only, the token usage information for the image generation.</summary>
+    /// <summary>Token usage information for image generation with GPT Image models.</summary>
     [JsonPropertyName("usage")]
     public ImageGenUsage? Usage { get; init; }
+
+    /// <summary>Token usage for SVG authoring, separate from image rendering usage.</summary>
+    [JsonPropertyName("svg_usage")]
+    public SvgUsage? SvgUsage { get; init; }
 }

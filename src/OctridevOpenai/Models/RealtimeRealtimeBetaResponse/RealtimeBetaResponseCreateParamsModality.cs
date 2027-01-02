@@ -12,10 +12,8 @@ namespace OctridevOpenai;
 [JsonConverter(typeof(RealtimeBetaResponseCreateParamsModalityJsonConverter))]
 public readonly record struct RealtimeBetaResponseCreateParamsModality(string Value)
 {
-    /// <summary>The value <c>text</c>.</summary>
     public static RealtimeBetaResponseCreateParamsModality Text { get; } = new("text");
 
-    /// <summary>The value <c>audio</c>.</summary>
     public static RealtimeBetaResponseCreateParamsModality Audio { get; } = new("audio");
 
     /// <summary>Converts a string to a <see cref="RealtimeBetaResponseCreateParamsModality"/>.</summary>

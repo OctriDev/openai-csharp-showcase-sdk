@@ -9,9 +9,8 @@ namespace OctridevOpenai;
 /// Defaults to <c>inf</c>.
 /// </summary>
 /// <remarks>
-/// Read <see cref="SdkUnion.Value"/> with a type pattern: it is <c>long</c> or
-/// <see cref="RealtimeSessionMaxResponseOutputTokensInf"/>, or a <see cref="JsonElement"/> when the API sends
-/// something else.
+/// Read <see cref="SdkUnion.Value"/> with a type pattern: it is <c>long</c> or <c>string</c>, or a
+/// <see cref="JsonElement"/> when the API sends something else.
 /// </remarks>
 [JsonConverter(typeof(RealtimeSessionMaxResponseOutputTokensJsonConverter))]
 public sealed class RealtimeSessionMaxResponseOutputTokens : SdkUnion
@@ -19,18 +18,16 @@ public sealed class RealtimeSessionMaxResponseOutputTokens : SdkUnion
     /// <summary>Holds a <c>long</c>.</summary>
     public RealtimeSessionMaxResponseOutputTokens(long value) => Value = value;
 
-    /// <summary>Holds a <c>RealtimeSessionMaxResponseOutputTokensInf</c>.</summary>
-    public RealtimeSessionMaxResponseOutputTokens(RealtimeSessionMaxResponseOutputTokensInf value) => Value = value;
+    /// <summary>Holds a <c>string</c>.</summary>
+    public RealtimeSessionMaxResponseOutputTokens(string value) => Value = value;
 
     internal RealtimeSessionMaxResponseOutputTokens(JsonElement value) => Value = value;
 
     /// <summary>Converts a <c>long</c>.</summary>
     public static implicit operator RealtimeSessionMaxResponseOutputTokens(long value) => new(value);
 
-    /// <summary>Converts a <c>RealtimeSessionMaxResponseOutputTokensInf</c>.</summary>
-    public static implicit operator RealtimeSessionMaxResponseOutputTokens(
-        RealtimeSessionMaxResponseOutputTokensInf value) =>
-        new(value);
+    /// <summary>Converts a <c>string</c>.</summary>
+    public static implicit operator RealtimeSessionMaxResponseOutputTokens(string value) => new(value);
 }
 
 internal sealed class RealtimeSessionMaxResponseOutputTokensJsonConverter
@@ -40,7 +37,7 @@ internal sealed class RealtimeSessionMaxResponseOutputTokensJsonConverter
         Match(json) switch
         {
             long item1 => new(item1),
-            RealtimeSessionMaxResponseOutputTokensInf item2 => new(item2),
+            string item2 => new(item2),
             _ => new(UnionReader.Unknown(json)),
         };
 
@@ -54,11 +51,8 @@ internal sealed class RealtimeSessionMaxResponseOutputTokensJsonConverter
             case long item1:
                 JsonSerializer.Serialize(writer, item1, SdkJsonContext.Default.Int64);
                 break;
-            case RealtimeSessionMaxResponseOutputTokensInf item2:
-                JsonSerializer.Serialize(
-                    writer,
-                    item2,
-                    SdkJsonContext.Default.RealtimeSessionMaxResponseOutputTokensInf);
+            case string item2:
+                JsonSerializer.Serialize(writer, item2, SdkJsonContext.Default.String);
                 break;
             case JsonElement unknown:
                 unknown.WriteTo(writer);
@@ -70,9 +64,7 @@ internal sealed class RealtimeSessionMaxResponseOutputTokensJsonConverter
         json.ValueKind switch
         {
             JsonValueKind.Number => UnionReader.FirstMatch(json, SdkJsonContext.Default.Int64),
-            JsonValueKind.String => UnionReader.FirstMatch(
-                json,
-                SdkJsonContext.Default.RealtimeSessionMaxResponseOutputTokensInf),
+            JsonValueKind.String => UnionReader.FirstMatch(json, SdkJsonContext.Default.String),
             _ => null,
         };
 }

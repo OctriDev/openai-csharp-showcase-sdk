@@ -3,7 +3,6 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The <c>HostedToolPermissionUpdate</c> object.</summary>
 public sealed record HostedToolPermissionUpdate : SdkModel
 {
     /// <summary>Whether to enable the hosted tool for the project.</summary>

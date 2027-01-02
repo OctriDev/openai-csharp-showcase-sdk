@@ -15,12 +15,10 @@ namespace OctridevOpenai;
 /// <see cref="ComputerToolCallOutputResource"/>, <see cref="ToolSearchCall"/>, <see cref="ToolSearchOutput"/>,
 /// <see cref="AdditionalTools"/>, <see cref="ResponseConfigurationUpdate"/>, <see cref="ReasoningItem"/>,
 /// <see cref="Program"/>, <see cref="ProgramOutput"/>, <see cref="CompactionBody"/>,
-/// <see cref="CodeInterpreterToolCall"/>, <see cref="LocalShellToolCall"/>,
-/// <see cref="LocalShellToolCallOutput"/>, <see cref="FunctionShellCall"/>,
-/// <see cref="FunctionShellCallOutput"/>, <see cref="ApplyPatchToolCall"/>,
-/// <see cref="ApplyPatchToolCallOutput"/>, <see cref="McpListTools"/>, <see cref="McpApprovalRequest"/>,
-/// <see cref="McpApprovalResponseResource"/>, <see cref="McpToolCall"/>, <see cref="CustomToolCall"/>, or
-/// <see cref="CustomToolCallOutput"/>.
+/// <see cref="CodeInterpreterToolCall"/>, <see cref="FunctionShellCall"/>, <see cref="FunctionShellCallOutput"/>,
+/// <see cref="ApplyPatchToolCall"/>, <see cref="ApplyPatchToolCallOutput"/>, <see cref="McpListTools"/>,
+/// <see cref="McpApprovalRequest"/>, <see cref="McpApprovalResponseResource"/>, <see cref="McpToolCall"/>,
+/// <see cref="CustomToolCall"/>, or <see cref="CustomToolCallOutput"/>.
 /// </remarks>
 [JsonConverter(typeof(ConversationItemJsonConverter))]
 #pragma warning disable CA1040 // The interface groups the types the API may send here; they share no member.
@@ -53,8 +51,6 @@ internal sealed class ConversationItemJsonConverter : UnionJsonConverter<IConver
             "program_output" => json.Deserialize(SdkJsonContext.Default.ProgramOutput),
             "compaction" => json.Deserialize(SdkJsonContext.Default.CompactionBody),
             "code_interpreter_call" => json.Deserialize(SdkJsonContext.Default.CodeInterpreterToolCall),
-            "local_shell_call" => json.Deserialize(SdkJsonContext.Default.LocalShellToolCall),
-            "local_shell_call_output" => json.Deserialize(SdkJsonContext.Default.LocalShellToolCallOutput),
             "shell_call" => json.Deserialize(SdkJsonContext.Default.FunctionShellCall),
             "shell_call_output" => json.Deserialize(SdkJsonContext.Default.FunctionShellCallOutput),
             "apply_patch_call" => json.Deserialize(SdkJsonContext.Default.ApplyPatchToolCall),

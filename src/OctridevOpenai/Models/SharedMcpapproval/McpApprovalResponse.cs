@@ -4,14 +4,13 @@
 namespace OctridevOpenai;
 
 /// <summary>A response to an MCP approval request.</summary>
-public sealed record McpApprovalResponse : SdkModel, IItem, IClearable
+public sealed record McpApprovalResponse : SdkModel, IConversationInputItem, IItem, IItemRequest, IClearable
 {
     /// <summary>The type of the item. Always <c>mcp_approval_response</c>.</summary>
     [JsonPropertyName("type")]
     [JsonRequired]
     public string Type { get; init; } = "mcp_approval_response";
 
-    /// <summary>The <c>id</c> field.</summary>
     [JsonPropertyName("id")]
     public string? Id { get; init; }
 
@@ -23,7 +22,6 @@ public sealed record McpApprovalResponse : SdkModel, IItem, IClearable
     [JsonPropertyName("approve")]
     public required bool Approve { get; init; }
 
-    /// <summary>The <c>reason</c> field.</summary>
     [JsonPropertyName("reason")]
     public string? Reason { get; init; }
 

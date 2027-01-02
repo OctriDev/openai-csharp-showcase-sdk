@@ -3,7 +3,6 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The <c>BetaAccessProgramsBody</c> object.</summary>
 public sealed record BetaAccessProgramsBody : SdkModel
 {
     /// <summary>The effective Cyber access program used for this response.</summary>

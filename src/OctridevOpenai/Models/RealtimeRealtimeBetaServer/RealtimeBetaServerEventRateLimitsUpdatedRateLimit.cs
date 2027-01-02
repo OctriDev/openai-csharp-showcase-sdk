@@ -3,7 +3,6 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The <c>RealtimeBetaServerEventRateLimitsUpdatedRateLimit</c> object.</summary>
 public sealed record RealtimeBetaServerEventRateLimitsUpdatedRateLimit : SdkModel
 {
     /// <summary>The name of the rate limit (<c>requests</c>, <c>tokens</c>).</summary>

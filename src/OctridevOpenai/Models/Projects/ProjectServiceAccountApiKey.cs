@@ -3,23 +3,22 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The <c>ProjectServiceAccountApiKey</c> object.</summary>
 public sealed record ProjectServiceAccountApiKey : SdkModel
 {
+    [JsonPropertyName("spend_limit")]
+    public ApiKeySpendLimitBody? SpendLimit { get; init; }
+
     /// <summary>The object type, which is always <c>organization.project.service_account.api_key</c></summary>
     [JsonPropertyName("object")]
     [JsonRequired]
     public string Object { get; init; } = "organization.project.service_account.api_key";
 
-    /// <summary>The <c>value</c> field.</summary>
     [JsonPropertyName("value")]
     public required string Value { get; init; }
 
-    /// <summary>The <c>name</c> field.</summary>
     [JsonPropertyName("name")]
     public required string Name { get; init; }
 
-    /// <summary>The <c>created_at</c> field.</summary>
     [JsonPropertyName("created_at")]
     public required long CreatedAt { get; init; }
 
@@ -27,7 +26,6 @@ public sealed record ProjectServiceAccountApiKey : SdkModel
     [JsonPropertyName("expires_at")]
     public long? ExpiresAt { get; init; }
 
-    /// <summary>The <c>id</c> field.</summary>
     [JsonPropertyName("id")]
     public required string Id { get; init; }
 }

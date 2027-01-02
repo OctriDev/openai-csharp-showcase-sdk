@@ -32,7 +32,6 @@ public sealed record RealtimeBetaServerEventConversationItemCreated : SdkModel
     [JsonRequired]
     public string Type { get; init; } = "conversation.item.created";
 
-    /// <summary>The <c>previous_item_id</c> field.</summary>
     [JsonPropertyName("previous_item_id")]
     public string? PreviousItemId { get; init; }
 

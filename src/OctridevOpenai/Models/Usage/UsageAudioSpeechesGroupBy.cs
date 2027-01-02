@@ -12,16 +12,12 @@ namespace OctridevOpenai;
 [JsonConverter(typeof(UsageAudioSpeechesGroupByJsonConverter))]
 public readonly record struct UsageAudioSpeechesGroupBy(string Value)
 {
-    /// <summary>The value <c>project_id</c>.</summary>
     public static UsageAudioSpeechesGroupBy ProjectId { get; } = new("project_id");
 
-    /// <summary>The value <c>user_id</c>.</summary>
     public static UsageAudioSpeechesGroupBy UserId { get; } = new("user_id");
 
-    /// <summary>The value <c>api_key_id</c>.</summary>
     public static UsageAudioSpeechesGroupBy ApiKeyId { get; } = new("api_key_id");
 
-    /// <summary>The value <c>model</c>.</summary>
     public static UsageAudioSpeechesGroupBy Model { get; } = new("model");
 
     /// <summary>Converts a string to a <see cref="UsageAudioSpeechesGroupBy"/>.</summary>

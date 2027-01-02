@@ -12,13 +12,10 @@ namespace OctridevOpenai;
 [JsonConverter(typeof(ImageGenPartialImageEventBackgroundJsonConverter))]
 public readonly record struct ImageGenPartialImageEventBackground(string Value)
 {
-    /// <summary>The value <c>transparent</c>.</summary>
     public static ImageGenPartialImageEventBackground Transparent { get; } = new("transparent");
 
-    /// <summary>The value <c>opaque</c>.</summary>
     public static ImageGenPartialImageEventBackground Opaque { get; } = new("opaque");
 
-    /// <summary>The value <c>auto</c>.</summary>
     public static ImageGenPartialImageEventBackground Auto { get; } = new("auto");
 
     /// <summary>Converts a string to a <see cref="ImageGenPartialImageEventBackground"/>.</summary>

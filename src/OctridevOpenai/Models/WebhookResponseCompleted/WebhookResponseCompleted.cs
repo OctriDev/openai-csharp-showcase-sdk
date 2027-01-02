@@ -20,7 +20,7 @@ public sealed record WebhookResponseCompleted : SdkModel
 
     /// <summary>The object of the event. Always <c>event</c>.</summary>
     [JsonPropertyName("object")]
-    public WebhookResponseCompletedObject? Object { get; init; }
+    public string? Object { get; init; }
 
     /// <summary>The type of the event. Always <c>response.completed</c>.</summary>
     [JsonPropertyName("type")]

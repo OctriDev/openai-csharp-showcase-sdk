@@ -12,16 +12,12 @@ namespace OctridevOpenai;
 [JsonConverter(typeof(C2PaValidationStateApiJsonConverter))]
 public readonly record struct C2PaValidationStateApi(string Value)
 {
-    /// <summary>The value <c>trusted</c>.</summary>
     public static C2PaValidationStateApi Trusted { get; } = new("trusted");
 
-    /// <summary>The value <c>valid</c>.</summary>
     public static C2PaValidationStateApi Valid { get; } = new("valid");
 
-    /// <summary>The value <c>invalid</c>.</summary>
     public static C2PaValidationStateApi Invalid { get; } = new("invalid");
 
-    /// <summary>The value <c>not_present</c>.</summary>
     public static C2PaValidationStateApi NotPresent { get; } = new("not_present");
 
     /// <summary>Converts a string to a <see cref="C2PaValidationStateApi"/>.</summary>

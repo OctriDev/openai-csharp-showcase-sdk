@@ -3,7 +3,6 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The <c>UsageTimeBucket</c> object.</summary>
 public sealed record UsageTimeBucket : SdkModel
 {
     /// <summary>Always <c>bucket</c>.</summary>
@@ -11,15 +10,12 @@ public sealed record UsageTimeBucket : SdkModel
     [JsonRequired]
     public string Object { get; init; } = "bucket";
 
-    /// <summary>The <c>start_time</c> field.</summary>
     [JsonPropertyName("start_time")]
     public required long StartTime { get; init; }
 
-    /// <summary>The <c>end_time</c> field.</summary>
     [JsonPropertyName("end_time")]
     public required long EndTime { get; init; }
 
-    /// <summary>The <c>results</c> field.</summary>
     [JsonPropertyName("results")]
     public required IReadOnlyList<IUsageTimeBucketResultsItem> Results { get; init; }
 }

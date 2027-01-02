@@ -3,7 +3,6 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The <c>BetaContainerNetworkPolicyDisabledParam</c> object.</summary>
 public sealed record BetaContainerNetworkPolicyDisabledParam
     : SdkModel,
         IBetaAutoCodeInterpreterToolParamNetworkPolicy,

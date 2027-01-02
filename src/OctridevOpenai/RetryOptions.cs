@@ -5,8 +5,9 @@ namespace OctridevOpenai;
 
 /// <summary>When and how often a failed request is sent again.</summary>
 /// <remarks>
-/// The wait doubles after each attempt, with some randomness, unless the response says how long to wait. A request
-/// that may already have been applied is only repeated when repeating it is safe.
+/// The wait doubles after each attempt, with some randomness, unless the response says how long to wait. A server that
+/// asks for more than a minute, and more than <see cref="MaxDelay"/>, gets no further attempt. A request that may
+/// already have been applied is only repeated when repeating it is safe.
 /// </remarks>
 public sealed record RetryOptions
 {
@@ -19,8 +20,8 @@ public sealed record RetryOptions
     /// <summary>The wait before the first retry.</summary>
     public TimeSpan InitialDelay { get; init; } = TimeSpan.FromMilliseconds(500);
 
-    /// <summary>The longest wait between two attempts.</summary>
-    public TimeSpan MaxDelay { get; init; } = TimeSpan.FromSeconds(8);
+    /// <summary>The longest wait between two attempts, unless the response asks for a longer one.</summary>
+    public TimeSpan MaxDelay { get; init; } = TimeSpan.FromSeconds(60);
 
     /// <summary>The HTTP statuses worth another attempt.</summary>
     public IReadOnlyCollection<int> StatusCodes { get; init; } = [408, 425, 429, 500, 502, 503, 504];

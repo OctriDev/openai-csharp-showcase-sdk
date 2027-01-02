@@ -3,7 +3,6 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The <c>RunGraderResponseMetadata</c> object.</summary>
 public sealed record RunGraderResponseMetadata : SdkModel
 {
     /// <summary>Creates the object from the fields its initializer sets.</summary>
@@ -23,37 +22,30 @@ public sealed record RunGraderResponseMetadata : SdkModel
         Scores = null!;
     }
 
-    /// <summary>The <c>name</c> field.</summary>
     [JsonPropertyName("name")]
     [JsonRequired]
     public required string Name { get; init; }
 
-    /// <summary>The <c>type</c> field.</summary>
     [JsonPropertyName("type")]
     [JsonRequired]
     public required string Type { get; init; }
 
-    /// <summary>The <c>errors</c> field.</summary>
     [JsonPropertyName("errors")]
     [JsonRequired]
     public required RunGraderResponseMetadataErrors Errors { get; init; }
 
-    /// <summary>The <c>execution_time</c> field.</summary>
     [JsonPropertyName("execution_time")]
     [JsonRequired]
     public required double ExecutionTime { get; init; }
 
-    /// <summary>The <c>scores</c> field.</summary>
     [JsonPropertyName("scores")]
     [JsonRequired]
     public required IReadOnlyDictionary<string, JsonNode?> Scores { get; init; }
 
-    /// <summary>The <c>token_usage</c> field.</summary>
     [JsonPropertyName("token_usage")]
     [JsonIgnore(Condition = JsonIgnoreCondition.Never)]
     public required RunGraderResponseMetadataTokenUsage? TokenUsage { get; init; }
 
-    /// <summary>The <c>sampled_model_name</c> field.</summary>
     [JsonPropertyName("sampled_model_name")]
     [JsonIgnore(Condition = JsonIgnoreCondition.Never)]
     public required string? SampledModelName { get; init; }

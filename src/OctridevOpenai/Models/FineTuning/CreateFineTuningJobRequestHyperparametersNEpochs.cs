@@ -7,27 +7,22 @@ namespace OctridevOpenai;
 /// The number of epochs to train the model for. An epoch refers to one full cycle through the training dataset.
 /// </summary>
 /// <remarks>
-/// Read <see cref="SdkUnion.Value"/> with a type pattern: it is
-/// <see cref="CreateFineTuningJobRequestHyperparametersNEpochsAuto"/> or <c>long</c>, or a
+/// Read <see cref="SdkUnion.Value"/> with a type pattern: it is <c>string</c> or <c>long</c>, or a
 /// <see cref="JsonElement"/> when the API sends something else.
 /// </remarks>
 [JsonConverter(typeof(CreateFineTuningJobRequestHyperparametersNEpochsJsonConverter))]
 public sealed class CreateFineTuningJobRequestHyperparametersNEpochs : SdkUnion
 {
-    /// <summary>Holds a <c>CreateFineTuningJobRequestHyperparametersNEpochsAuto</c>.</summary>
-    public CreateFineTuningJobRequestHyperparametersNEpochs(
-        CreateFineTuningJobRequestHyperparametersNEpochsAuto value) =>
-        Value = value;
+    /// <summary>Holds a <c>string</c>.</summary>
+    public CreateFineTuningJobRequestHyperparametersNEpochs(string value) => Value = value;
 
     /// <summary>Holds a <c>long</c>.</summary>
     public CreateFineTuningJobRequestHyperparametersNEpochs(long value) => Value = value;
 
     internal CreateFineTuningJobRequestHyperparametersNEpochs(JsonElement value) => Value = value;
 
-    /// <summary>Converts a <c>CreateFineTuningJobRequestHyperparametersNEpochsAuto</c>.</summary>
-    public static implicit operator CreateFineTuningJobRequestHyperparametersNEpochs(
-        CreateFineTuningJobRequestHyperparametersNEpochsAuto value) =>
-        new(value);
+    /// <summary>Converts a <c>string</c>.</summary>
+    public static implicit operator CreateFineTuningJobRequestHyperparametersNEpochs(string value) => new(value);
 
     /// <summary>Converts a <c>long</c>.</summary>
     public static implicit operator CreateFineTuningJobRequestHyperparametersNEpochs(long value) => new(value);
@@ -39,7 +34,7 @@ internal sealed class CreateFineTuningJobRequestHyperparametersNEpochsJsonConver
     protected override CreateFineTuningJobRequestHyperparametersNEpochs? Read(JsonElement json) =>
         Match(json) switch
         {
-            CreateFineTuningJobRequestHyperparametersNEpochsAuto item1 => new(item1),
+            string item1 => new(item1),
             long item2 => new(item2),
             _ => new(UnionReader.Unknown(json)),
         };
@@ -51,11 +46,8 @@ internal sealed class CreateFineTuningJobRequestHyperparametersNEpochsJsonConver
     {
         switch (value.Value)
         {
-            case CreateFineTuningJobRequestHyperparametersNEpochsAuto item1:
-                JsonSerializer.Serialize(
-                    writer,
-                    item1,
-                    SdkJsonContext.Default.CreateFineTuningJobRequestHyperparametersNEpochsAuto);
+            case string item1:
+                JsonSerializer.Serialize(writer, item1, SdkJsonContext.Default.String);
                 break;
             case long item2:
                 JsonSerializer.Serialize(writer, item2, SdkJsonContext.Default.Int64);
@@ -69,9 +61,7 @@ internal sealed class CreateFineTuningJobRequestHyperparametersNEpochsJsonConver
     private static object? Match(JsonElement json) =>
         json.ValueKind switch
         {
-            JsonValueKind.String => UnionReader.FirstMatch(
-                json,
-                SdkJsonContext.Default.CreateFineTuningJobRequestHyperparametersNEpochsAuto),
+            JsonValueKind.String => UnionReader.FirstMatch(json, SdkJsonContext.Default.String),
             JsonValueKind.Number => UnionReader.FirstMatch(json, SdkJsonContext.Default.Int64),
             _ => null,
         };

@@ -3,7 +3,6 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The <c>FunctionObject</c> object.</summary>
 public sealed record FunctionObject : SdkModel, IClearable
 {
     /// <summary>
@@ -31,7 +30,6 @@ public sealed record FunctionObject : SdkModel, IClearable
     [JsonPropertyName("parameters")]
     public IReadOnlyDictionary<string, JsonNode?>? Parameters { get; init; }
 
-    /// <summary>The <c>strict</c> field.</summary>
     [JsonPropertyName("strict")]
     public bool? Strict { get; init; }
 

@@ -3,10 +3,8 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The <c>AgentSessionRequiredActionPayloadResource</c> object.</summary>
 public sealed record AgentSessionRequiredActionPayloadResource : SdkModel
 {
-    /// <summary>The <c>type</c> field.</summary>
     [JsonPropertyName("type")]
     public required AgentSessionRequiredActionTypeResource Type { get; init; }
 }

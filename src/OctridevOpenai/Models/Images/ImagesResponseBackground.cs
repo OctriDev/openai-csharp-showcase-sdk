@@ -14,10 +14,8 @@ namespace OctridevOpenai;
 [JsonConverter(typeof(ImagesResponseBackgroundJsonConverter))]
 public readonly record struct ImagesResponseBackground(string Value)
 {
-    /// <summary>The value <c>transparent</c>.</summary>
     public static ImagesResponseBackground Transparent { get; } = new("transparent");
 
-    /// <summary>The value <c>opaque</c>.</summary>
     public static ImagesResponseBackground Opaque { get; } = new("opaque");
 
     /// <summary>Converts a string to a <see cref="ImagesResponseBackground"/>.</summary>

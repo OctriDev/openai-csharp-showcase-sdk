@@ -12,13 +12,10 @@ namespace OctridevOpenai;
 [JsonConverter(typeof(BetaImageBackgroundJsonConverter))]
 public readonly record struct BetaImageBackground(string Value)
 {
-    /// <summary>The value <c>transparent</c>.</summary>
     public static BetaImageBackground Transparent { get; } = new("transparent");
 
-    /// <summary>The value <c>opaque</c>.</summary>
     public static BetaImageBackground Opaque { get; } = new("opaque");
 
-    /// <summary>The value <c>auto</c>.</summary>
     public static BetaImageBackground Auto { get; } = new("auto");
 
     /// <summary>Converts a string to a <see cref="BetaImageBackground"/>.</summary>

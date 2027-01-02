@@ -24,7 +24,7 @@ public sealed record WebhookRealtimeCallIncoming : SdkModel
 
     /// <summary>The object of the event. Always <c>event</c>.</summary>
     [JsonPropertyName("object")]
-    public WebhookRealtimeCallIncomingObject? Object { get; init; }
+    public string? Object { get; init; }
 
     /// <summary>The type of the event. Always <c>realtime.call.incoming</c>.</summary>
     [JsonPropertyName("type")]

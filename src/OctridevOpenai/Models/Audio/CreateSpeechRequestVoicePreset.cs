@@ -12,13 +12,10 @@ namespace OctridevOpenai;
 [JsonConverter(typeof(CreateSpeechRequestVoicePresetJsonConverter))]
 public readonly record struct CreateSpeechRequestVoicePreset(string Value)
 {
-    /// <summary>The value <c>fable</c>.</summary>
     public static CreateSpeechRequestVoicePreset Fable { get; } = new("fable");
 
-    /// <summary>The value <c>onyx</c>.</summary>
     public static CreateSpeechRequestVoicePreset Onyx { get; } = new("onyx");
 
-    /// <summary>The value <c>nova</c>.</summary>
     public static CreateSpeechRequestVoicePreset Nova { get; } = new("nova");
 
     /// <summary>Converts a string to a <see cref="CreateSpeechRequestVoicePreset"/>.</summary>

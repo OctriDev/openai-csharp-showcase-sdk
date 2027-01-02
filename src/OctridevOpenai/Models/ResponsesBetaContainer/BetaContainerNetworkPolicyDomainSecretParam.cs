@@ -3,7 +3,6 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The <c>BetaContainerNetworkPolicyDomainSecretParam</c> object.</summary>
 public sealed record BetaContainerNetworkPolicyDomainSecretParam : SdkModel
 {
     /// <summary>The domain associated with the secret.</summary>

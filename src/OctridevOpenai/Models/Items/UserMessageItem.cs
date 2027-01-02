@@ -57,7 +57,6 @@ public sealed record UserMessageItem : SdkModel, IThreadItem
     [JsonRequired]
     public required IReadOnlyList<Attachment> Attachments { get; init; }
 
-    /// <summary>The <c>inference_options</c> field.</summary>
     [JsonPropertyName("inference_options")]
     [JsonIgnore(Condition = JsonIgnoreCondition.Never)]
     public required InferenceOptions? InferenceOptions { get; init; }

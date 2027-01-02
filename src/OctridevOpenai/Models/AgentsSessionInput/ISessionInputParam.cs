@@ -5,7 +5,10 @@ namespace OctridevOpenai;
 
 /// <summary>Input submitted to an existing session.</summary>
 /// <remarks>
-/// Implemented by <see cref="SessionInputParamAgentSessionInputComputerUseApprovalRequestResult"/>,
+/// Implemented by <see cref="SessionInputParamAgentSessionInputSetOutcome"/>,
+/// <see cref="SessionInputParamAgentSessionInputClearOutcome"/>,
+/// <see cref="SessionInputParamAgentSessionInputMcpApprovalRequestResult"/>,
+/// <see cref="SessionInputParamAgentSessionInputComputerUseApprovalRequestResult"/>,
 /// <see cref="SessionInputParamAgentSessionInputMessage"/>,
 /// <see cref="SessionInputParamAgentSessionInputCancel"/>, or
 /// <see cref="SessionInputParamAgentSessionInputToolResult"/>.
@@ -24,6 +27,12 @@ internal sealed class SessionInputParamJsonConverter : UnionJsonConverter<ISessi
     protected override ISessionInputParam? Read(JsonElement json) =>
         UnionReader.Tag(json, "type") switch
         {
+            "agent.session.input.set_outcome" => json.Deserialize(
+                SdkJsonContext.Default.SessionInputParamAgentSessionInputSetOutcome),
+            "agent.session.input.clear_outcome" => json.Deserialize(
+                SdkJsonContext.Default.SessionInputParamAgentSessionInputClearOutcome),
+            "agent.session.input.mcp_approval_request_result" => json.Deserialize(
+                SdkJsonContext.Default.SessionInputParamAgentSessionInputMcpApprovalRequestResult),
             "agent.session.input.computer_use_approval_request_result" => json.Deserialize(
                 SdkJsonContext.Default.SessionInputParamAgentSessionInputComputerUseApprovalRequestResult),
             "agent.session.input.message" => json.Deserialize(

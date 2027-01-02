@@ -12,10 +12,8 @@ namespace OctridevOpenai;
 [JsonConverter(typeof(ModerationInputTypeJsonConverter))]
 public readonly record struct ModerationInputType(string Value)
 {
-    /// <summary>The value <c>text</c>.</summary>
     public static ModerationInputType Text { get; } = new("text");
 
-    /// <summary>The value <c>image</c>.</summary>
     public static ModerationInputType Image { get; } = new("image");
 
     /// <summary>Converts a string to a <see cref="ModerationInputType"/>.</summary>

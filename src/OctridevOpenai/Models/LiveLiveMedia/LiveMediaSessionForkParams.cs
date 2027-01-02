@@ -4,9 +4,8 @@
 namespace OctridevOpenai;
 
 /// <summary>
-/// Optional overrides for a stored Live session. Omitted settings are inherited. The model, voice, frontend
-/// instructions, and prior conversation come from the stored session. WebRTC negotiates its audio format;
-/// audio.format is only supported on WebSocket forks.
+/// Optional configuration overrides for the new Live session. Omit this object or send an empty object to inherit
+/// the stored session's settings.
 /// </summary>
 public sealed record LiveMediaSessionForkParams : SdkModel
 {
@@ -18,7 +17,7 @@ public sealed record LiveMediaSessionForkParams : SdkModel
     /// Update the Responses backend for an existing Live session without changing delegation ownership.
     /// </summary>
     [JsonPropertyName("delegation")]
-    public LiveResponsesDelegationUpdateParam? Delegation { get; init; }
+    public LiveResponsesDelegationUpdateParamRequest? Delegation { get; init; }
 
     /// <summary>
     /// Startup-only capabilities for an untrusted frontend attached to a unified WebRTC session. Trusted sideband

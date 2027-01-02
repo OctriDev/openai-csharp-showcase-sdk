@@ -17,10 +17,8 @@ namespace OctridevOpenai;
 [JsonConverter(typeof(RealtimeResponseCreateParamsConversationJsonConverter))]
 public readonly record struct RealtimeResponseCreateParamsConversation(string Value)
 {
-    /// <summary>The value <c>auto</c>.</summary>
     public static RealtimeResponseCreateParamsConversation Auto { get; } = new("auto");
 
-    /// <summary>The value <c>none</c>.</summary>
     public static RealtimeResponseCreateParamsConversation None { get; } = new("none");
 
     /// <summary>Converts a string to a <see cref="RealtimeResponseCreateParamsConversation"/>.</summary>

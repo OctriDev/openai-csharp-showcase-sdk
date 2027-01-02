@@ -15,10 +15,8 @@ namespace OctridevOpenai;
 [JsonConverter(typeof(CreateSpeechRequestStreamFormatJsonConverter))]
 public readonly record struct CreateSpeechRequestStreamFormat(string Value)
 {
-    /// <summary>The value <c>sse</c>.</summary>
     public static CreateSpeechRequestStreamFormat Sse { get; } = new("sse");
 
-    /// <summary>The value <c>audio</c>.</summary>
     public static CreateSpeechRequestStreamFormat Audio { get; } = new("audio");
 
     /// <summary>Converts a string to a <see cref="CreateSpeechRequestStreamFormat"/>.</summary>

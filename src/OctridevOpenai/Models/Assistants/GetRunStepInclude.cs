@@ -12,7 +12,6 @@ namespace OctridevOpenai;
 [JsonConverter(typeof(GetRunStepIncludeJsonConverter))]
 public readonly record struct GetRunStepInclude(string Value)
 {
-    /// <summary>The value <c>step_details.tool_calls[*].file_search.results[*].content</c>.</summary>
     public static GetRunStepInclude StepDetailsToolCallsFileSearchResultsContent { get; } = new(
         "step_details.tool_calls[*].file_search.results[*].content");
 

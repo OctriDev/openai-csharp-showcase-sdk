@@ -9,15 +9,12 @@ public sealed record BrowserAuthenticationRequestItemResource
         ISessionTurnItemResource,
         IAgentOutputItemResource
 {
-    /// <summary>The <c>turn_id</c> field.</summary>
     [JsonPropertyName("turn_id")]
     public required string TurnId { get; init; }
 
-    /// <summary>The <c>request_id</c> field.</summary>
     [JsonPropertyName("request_id")]
     public required string RequestId { get; init; }
 
-    /// <summary>The <c>request</c> field.</summary>
     [JsonPropertyName("request")]
     public required BrowserAuthenticationHistoryRequestKindResourceBrowserAuthentication Request { get; init; }
 

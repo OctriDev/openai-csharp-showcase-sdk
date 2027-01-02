@@ -4,14 +4,13 @@
 namespace OctridevOpenai;
 
 /// <summary>A tool call representing a request to create, delete, or update files using diff patches.</summary>
-public sealed record ApplyPatchToolCallItemParam : SdkModel, IItem, IClearable
+public sealed record ApplyPatchToolCallItemParam : SdkModel, IConversationInputItem, IItem, IItemRequest, IClearable
 {
     /// <summary>The type of the item. Always <c>apply_patch_call</c>.</summary>
     [JsonPropertyName("type")]
     [JsonRequired]
     public string Type { get; init; } = "apply_patch_call";
 
-    /// <summary>The <c>id</c> field.</summary>
     [JsonPropertyName("id")]
     public string? Id { get; init; }
 
@@ -19,7 +18,6 @@ public sealed record ApplyPatchToolCallItemParam : SdkModel, IItem, IClearable
     [JsonPropertyName("call_id")]
     public required string CallId { get; init; }
 
-    /// <summary>The <c>caller</c> field.</summary>
     [JsonPropertyName("caller")]
     public IToolCallCallerParam? Caller { get; init; }
 

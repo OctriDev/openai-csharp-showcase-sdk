@@ -21,10 +21,10 @@ public class BatchClient
     }
 
     /// <summary>
-    /// Creates and executes a batch from an uploaded file of requests. Supply the required <c>input_file_id</c>,
-    /// <c>endpoint</c>, and <c>completion_window</c>; the batch endpoint must be one of the supported API paths, and
-    /// the only supported completion window is <c>24h</c>. The response includes the batch status so you can track
-    /// processing.
+    /// Creates and executes a batch of requests from an uploaded input file. Provide the uploaded
+    /// <c>input_file_id</c>, the shared <c>endpoint</c>, and the supported <c>completion_window</c>; the input file
+    /// must use JSONL format. Processing is asynchronous, so use the returned batch ID to retrieve its status and
+    /// results.
     /// </summary>
     /// <remarks>Creates and executes a batch from an uploaded file of requests</remarks>
     /// <param name="request">The parameters of the call.</param>
@@ -51,8 +51,9 @@ public class BatchClient
     }
 
     /// <summary>
-    /// Lists batches created by your organization. Use <c>after</c> to continue from a batch ID and <c>limit</c> to
-    /// set the number of results, from 1 to 100.
+    /// Lists batches created by your organization. Use <c>after</c> to continue from a batch ID cursor and
+    /// <c>limit</c> to control the number of results per page. The response includes pagination cursors and indicates
+    /// whether more batches are available.
     /// </summary>
     /// <remarks>List your organization's batches.</remarks>
     /// <param name="request">The parameters of the call.</param>
@@ -78,8 +79,9 @@ public class BatchClient
     }
 
     /// <summary>
-    /// Lists batches created by your organization. Use <c>after</c> to continue from a batch ID and <c>limit</c> to
-    /// set the number of results, from 1 to 100.
+    /// Lists batches created by your organization. Use <c>after</c> to continue from a batch ID cursor and
+    /// <c>limit</c> to control the number of results per page. The response includes pagination cursors and indicates
+    /// whether more batches are available.
     /// </summary>
     /// <remarks>
     /// Follows every page, asking for the next one only when the items before it were read. Stop reading to stop
@@ -97,8 +99,9 @@ public class BatchClient
         Paginator.ItemsAsync(ListPagesAsync(request, options, cancellationToken), cancellationToken);
 
     /// <summary>
-    /// Lists batches created by your organization. Use <c>after</c> to continue from a batch ID and <c>limit</c> to
-    /// set the number of results, from 1 to 100.
+    /// Lists batches created by your organization. Use <c>after</c> to continue from a batch ID cursor and
+    /// <c>limit</c> to control the number of results per page. The response includes pagination cursors and indicates
+    /// whether more batches are available.
     /// </summary>
     /// <remarks>
     /// Follows every page, asking for the next one only when the one before it was read. Stop reading to stop asking.
@@ -125,8 +128,8 @@ public class BatchClient
     }
 
     /// <summary>
-    /// Retrieves a batch by its identifier. Use <c>batch_id</c> to inspect the batch configuration, status, and
-    /// available output or error file references.
+    /// Retrieves a batch by its identifier. Use <c>batch_id</c> to inspect the batch's status, processing timestamps,
+    /// endpoint, and input file details.
     /// </summary>
     /// <remarks>Retrieves a batch.</remarks>
     /// <param name="batchId">The ID of the batch to retrieve.</param>

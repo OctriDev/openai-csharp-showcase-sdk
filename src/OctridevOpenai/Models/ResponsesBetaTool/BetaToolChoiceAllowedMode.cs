@@ -16,10 +16,8 @@ namespace OctridevOpenai;
 [JsonConverter(typeof(BetaToolChoiceAllowedModeJsonConverter))]
 public readonly record struct BetaToolChoiceAllowedMode(string Value)
 {
-    /// <summary>The value <c>auto</c>.</summary>
     public static BetaToolChoiceAllowedMode Auto { get; } = new("auto");
 
-    /// <summary>The value <c>required</c>.</summary>
     public static BetaToolChoiceAllowedMode Required { get; } = new("required");
 
     /// <summary>Converts a string to a <see cref="BetaToolChoiceAllowedMode"/>.</summary>

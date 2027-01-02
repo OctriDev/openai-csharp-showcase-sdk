@@ -10,26 +10,22 @@ namespace OctridevOpenai;
 /// using <c>gpt-4o-transcribe-diarize</c> for inputs longer than 30 seconds.
 /// </summary>
 /// <remarks>
-/// Read <see cref="SdkUnion.Value"/> with a type pattern: it is
-/// <see cref="CreateTranscriptionRequestChunkingStrategyAuto"/> or <see cref="VadConfig"/>, or a
+/// Read <see cref="SdkUnion.Value"/> with a type pattern: it is <c>string</c> or <see cref="VadConfig"/>, or a
 /// <see cref="JsonElement"/> when the API sends something else.
 /// </remarks>
 [JsonConverter(typeof(CreateTranscriptionRequestChunkingStrategyJsonConverter))]
 public sealed class CreateTranscriptionRequestChunkingStrategy : SdkUnion
 {
-    /// <summary>Holds a <c>CreateTranscriptionRequestChunkingStrategyAuto</c>.</summary>
-    public CreateTranscriptionRequestChunkingStrategy(CreateTranscriptionRequestChunkingStrategyAuto value) =>
-        Value = value;
+    /// <summary>Holds a <c>string</c>.</summary>
+    public CreateTranscriptionRequestChunkingStrategy(string value) => Value = value;
 
     /// <summary>Holds a <c>VadConfig</c>.</summary>
     public CreateTranscriptionRequestChunkingStrategy(VadConfig value) => Value = value;
 
     internal CreateTranscriptionRequestChunkingStrategy(JsonElement value) => Value = value;
 
-    /// <summary>Converts a <c>CreateTranscriptionRequestChunkingStrategyAuto</c>.</summary>
-    public static implicit operator CreateTranscriptionRequestChunkingStrategy(
-        CreateTranscriptionRequestChunkingStrategyAuto value) =>
-        new(value);
+    /// <summary>Converts a <c>string</c>.</summary>
+    public static implicit operator CreateTranscriptionRequestChunkingStrategy(string value) => new(value);
 
     /// <summary>Converts a <c>VadConfig</c>.</summary>
     public static implicit operator CreateTranscriptionRequestChunkingStrategy(VadConfig value) => new(value);
@@ -41,7 +37,7 @@ internal sealed class CreateTranscriptionRequestChunkingStrategyJsonConverter
     protected override CreateTranscriptionRequestChunkingStrategy? Read(JsonElement json) =>
         Match(json) switch
         {
-            CreateTranscriptionRequestChunkingStrategyAuto item1 => new(item1),
+            string item1 => new(item1),
             VadConfig item2 => new(item2),
             _ => new(UnionReader.Unknown(json)),
         };
@@ -53,11 +49,8 @@ internal sealed class CreateTranscriptionRequestChunkingStrategyJsonConverter
     {
         switch (value.Value)
         {
-            case CreateTranscriptionRequestChunkingStrategyAuto item1:
-                JsonSerializer.Serialize(
-                    writer,
-                    item1,
-                    SdkJsonContext.Default.CreateTranscriptionRequestChunkingStrategyAuto);
+            case string item1:
+                JsonSerializer.Serialize(writer, item1, SdkJsonContext.Default.String);
                 break;
             case VadConfig item2:
                 JsonSerializer.Serialize(writer, item2, SdkJsonContext.Default.VadConfig);
@@ -71,9 +64,7 @@ internal sealed class CreateTranscriptionRequestChunkingStrategyJsonConverter
     private static object? Match(JsonElement json) =>
         json.ValueKind switch
         {
-            JsonValueKind.String => UnionReader.FirstMatch(
-                json,
-                SdkJsonContext.Default.CreateTranscriptionRequestChunkingStrategyAuto),
+            JsonValueKind.String => UnionReader.FirstMatch(json, SdkJsonContext.Default.String),
             JsonValueKind.Object => UnionReader.BestMatch<object>(json, SdkJsonContext.Default.VadConfig),
             _ => null,
         };

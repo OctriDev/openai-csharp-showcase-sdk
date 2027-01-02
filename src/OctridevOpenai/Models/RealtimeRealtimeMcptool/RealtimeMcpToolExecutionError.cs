@@ -3,7 +3,6 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The <c>RealtimeMcpToolExecutionError</c> object.</summary>
 public sealed record RealtimeMcpToolExecutionError : SdkModel, IRealtimeMcpToolCallError
 {
     /// <summary>Always <c>tool_execution_error</c>.</summary>
@@ -11,7 +10,6 @@ public sealed record RealtimeMcpToolExecutionError : SdkModel, IRealtimeMcpToolC
     [JsonRequired]
     public string Type { get; init; } = "tool_execution_error";
 
-    /// <summary>The <c>message</c> field.</summary>
     [JsonPropertyName("message")]
     public required string Message { get; init; }
 }

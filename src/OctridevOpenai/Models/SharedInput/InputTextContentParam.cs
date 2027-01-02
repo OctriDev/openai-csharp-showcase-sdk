@@ -7,6 +7,8 @@ namespace OctridevOpenai;
 public sealed record InputTextContentParam
     : SdkModel,
         IFunctionCallOutputItemParamOutputItem,
+        IResponsesFunctionCallOutputItemParamOutputItem,
+        IResponsesCustomToolCallOutputItemParamOutputItem,
         IUserMessageItemParamContentItem,
         IClearable
 {
@@ -19,7 +21,6 @@ public sealed record InputTextContentParam
     [JsonPropertyName("text")]
     public required string Text { get; init; }
 
-    /// <summary>The <c>prompt_cache_breakpoint</c> field.</summary>
     [JsonPropertyName("prompt_cache_breakpoint")]
     public PromptCacheBreakpointParam? PromptCacheBreakpoint { get; init; }
 

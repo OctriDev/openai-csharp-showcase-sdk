@@ -4,9 +4,12 @@
 namespace OctridevOpenai;
 
 /// <summary>
-/// Reference to a prompt template and its variables.
-/// <see href="https://developers.openai.com/api/docs/guides/text?api-mode=responses#version-prompts-in-code">Learn
-/// more</see>.
+/// <para>Reference to a prompt template and its variables.</para>
+/// <para>
+/// This field is deprecated in favor of
+/// <see href="https://developers.openai.com/api/docs/guides/prompting/migrate-from-prompt-object">prompts in
+/// application code</see>. OpenAI scheduled the shutdown of saved prompts for November 30, 2026.
+/// </para>
 /// </summary>
 public sealed record BetaPrompt : SdkModel, IClearable
 {
@@ -14,7 +17,6 @@ public sealed record BetaPrompt : SdkModel, IClearable
     [JsonPropertyName("id")]
     public required string Id { get; init; }
 
-    /// <summary>The <c>version</c> field.</summary>
     [JsonPropertyName("version")]
     public string? Version { get; init; }
 

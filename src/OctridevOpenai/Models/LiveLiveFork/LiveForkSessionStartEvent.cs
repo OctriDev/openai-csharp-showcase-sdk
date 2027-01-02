@@ -9,7 +9,6 @@ namespace OctridevOpenai;
 /// </summary>
 public sealed record LiveForkSessionStartEvent : SdkModel, ILiveForkClientEvent
 {
-    /// <summary>The <c>event_id</c> field.</summary>
     [JsonPropertyName("event_id")]
     public string? EventId { get; init; }
 

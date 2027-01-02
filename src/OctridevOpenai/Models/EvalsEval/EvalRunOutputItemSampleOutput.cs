@@ -3,7 +3,6 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The <c>EvalRunOutputItemSampleOutput</c> object.</summary>
 public sealed record EvalRunOutputItemSampleOutput : SdkModel
 {
     /// <summary>The role of the message (e.g. "system", "assistant", "user").</summary>

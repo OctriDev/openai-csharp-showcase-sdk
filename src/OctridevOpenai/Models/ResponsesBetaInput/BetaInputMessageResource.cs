@@ -3,9 +3,16 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The <c>BetaInputMessageResource</c> object.</summary>
+/// <summary>
+/// A message input to the model with a role indicating instruction following hierarchy. Instructions given with
+/// the <c>developer</c> or <c>system</c> role take precedence over instructions given with the <c>user</c> role.
+/// </summary>
 public sealed record BetaInputMessageResource : SdkModel, IBetaItemResource
 {
+    /// <summary>The unique ID of the message input.</summary>
+    [JsonPropertyName("id")]
+    public required string Id { get; init; }
+
     /// <summary>The agent that produced this item.</summary>
     [JsonPropertyName("agent")]
     public BetaAgentTag? Agent { get; init; }
@@ -17,20 +24,15 @@ public sealed record BetaInputMessageResource : SdkModel, IBetaItemResource
 
     /// <summary>The role of the message input. One of <c>user</c>, <c>system</c>, or <c>developer</c>.</summary>
     [JsonPropertyName("role")]
-    public required BetaInputMessageRole Role { get; init; }
+    public required BetaInputMessageResourceRole Role { get; init; }
 
     /// <summary>
     /// The status of item. One of <c>in_progress</c>, <c>completed</c>, or <c>incomplete</c>. Populated when items
     /// are returned via API.
     /// </summary>
     [JsonPropertyName("status")]
-    public BetaInputMessageStatus? Status { get; init; }
+    public BetaInputMessageResourceStatus? Status { get; init; }
 
-    /// <summary>A list of one or many input items to the model, containing different content types.</summary>
     [JsonPropertyName("content")]
-    public required IReadOnlyList<IBetaInputContent> Content { get; init; }
-
-    /// <summary>The unique ID of the message input.</summary>
-    [JsonPropertyName("id")]
-    public required string Id { get; init; }
+    public required IReadOnlyList<IBetaReturnedInputContent> Content { get; init; }
 }

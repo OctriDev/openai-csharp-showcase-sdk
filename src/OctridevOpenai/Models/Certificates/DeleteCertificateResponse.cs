@@ -3,7 +3,6 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The <c>DeleteCertificateResponse</c> object.</summary>
 public sealed record DeleteCertificateResponse : SdkModel
 {
     /// <summary>The object type, must be <c>certificate.deleted</c>.</summary>

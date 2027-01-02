@@ -12,10 +12,8 @@ namespace OctridevOpenai;
 [JsonConverter(typeof(BetaApplyPatchCallOutputStatusJsonConverter))]
 public readonly record struct BetaApplyPatchCallOutputStatus(string Value)
 {
-    /// <summary>The value <c>completed</c>.</summary>
     public static BetaApplyPatchCallOutputStatus Completed { get; } = new("completed");
 
-    /// <summary>The value <c>failed</c>.</summary>
     public static BetaApplyPatchCallOutputStatus Failed { get; } = new("failed");
 
     /// <summary>Converts a string to a <see cref="BetaApplyPatchCallOutputStatus"/>.</summary>

@@ -11,7 +11,6 @@ public sealed record BetaTextContent : SdkModel, IBetaAgentMessageContentItem, I
     [JsonRequired]
     public string Type { get; init; } = "text";
 
-    /// <summary>The <c>text</c> field.</summary>
     [JsonPropertyName("text")]
     public required string Text { get; init; }
 }

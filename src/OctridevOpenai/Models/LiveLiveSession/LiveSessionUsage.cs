@@ -4,12 +4,32 @@
 namespace OctridevOpenai;
 
 /// <summary>
-/// Cumulative audio duration for a Live session. Values are totals for the session, not increments to sum across
-/// usage events.
+/// Cumulative billable duration for a Live session. Eligible WebRTC sessions also report the active and paused
+/// breakdown. Do not sum values across usage events.
 /// </summary>
 public sealed record LiveSessionUsage : SdkModel
 {
-    /// <summary>The cumulative Live audio duration in seconds. Do not sum this value across usage events.</summary>
+    /// <summary>
+    /// The cumulative billable duration in whole seconds. When present, the active and paused breakdown adds up to
+    /// this total.
+    /// </summary>
     [JsonPropertyName("seconds")]
-    public required double Seconds { get; init; }
+    public required long Seconds { get; init; }
+
+    /// <summary>
+    /// Cumulative billable video duration in whole seconds. Video overlaps <c>seconds</c> and is charged separately.
+    /// Omitted when video metering does not apply.
+    /// </summary>
+    [JsonPropertyName("video_seconds")]
+    public long? VideoSeconds { get; init; }
+
+    /// <summary>The remaining billable seconds attributed to active audio and any unused prepaid duration.</summary>
+    [JsonPropertyName("active_seconds")]
+    public long? ActiveSeconds { get; init; }
+
+    /// <summary>
+    /// Billable time attributed to paused inference at the configured rate, rounded down to whole seconds.
+    /// </summary>
+    [JsonPropertyName("paused_seconds")]
+    public long? PausedSeconds { get; init; }
 }

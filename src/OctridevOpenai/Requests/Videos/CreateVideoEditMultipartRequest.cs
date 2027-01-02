@@ -6,7 +6,6 @@ namespace OctridevOpenai;
 /// <summary>The parameters of <c>VideosClient.CreateEditAsync</c>.</summary>
 public sealed record CreateVideoEditMultipartRequest
 {
-    /// <summary>The <c>video</c> field.</summary>
     public required CreateVideoEditMultipartBodyVideo Video { get; init; }
 
     /// <summary>Text prompt that describes how to edit the source video.</summary>

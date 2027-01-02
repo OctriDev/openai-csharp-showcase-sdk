@@ -19,7 +19,6 @@ public sealed record ApplyPatchToolCall : SdkModel, IConversationItem, IOutputIt
     [JsonPropertyName("call_id")]
     public required string CallId { get; init; }
 
-    /// <summary>The <c>caller</c> field.</summary>
     [JsonPropertyName("caller")]
     public IToolCallCaller? Caller { get; init; }
 

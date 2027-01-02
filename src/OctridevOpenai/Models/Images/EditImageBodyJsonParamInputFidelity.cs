@@ -12,10 +12,8 @@ namespace OctridevOpenai;
 [JsonConverter(typeof(EditImageBodyJsonParamInputFidelityJsonConverter))]
 public readonly record struct EditImageBodyJsonParamInputFidelity(string Value)
 {
-    /// <summary>The value <c>high</c>.</summary>
     public static EditImageBodyJsonParamInputFidelity High { get; } = new("high");
 
-    /// <summary>The value <c>low</c>.</summary>
     public static EditImageBodyJsonParamInputFidelity Low { get; } = new("low");
 
     /// <summary>Converts a string to a <see cref="EditImageBodyJsonParamInputFidelity"/>.</summary>

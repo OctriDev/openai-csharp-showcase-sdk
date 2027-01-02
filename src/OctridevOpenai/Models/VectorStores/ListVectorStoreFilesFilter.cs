@@ -12,16 +12,12 @@ namespace OctridevOpenai;
 [JsonConverter(typeof(ListVectorStoreFilesFilterJsonConverter))]
 public readonly record struct ListVectorStoreFilesFilter(string Value)
 {
-    /// <summary>The value <c>in_progress</c>.</summary>
     public static ListVectorStoreFilesFilter InProgress { get; } = new("in_progress");
 
-    /// <summary>The value <c>completed</c>.</summary>
     public static ListVectorStoreFilesFilter Completed { get; } = new("completed");
 
-    /// <summary>The value <c>failed</c>.</summary>
     public static ListVectorStoreFilesFilter Failed { get; } = new("failed");
 
-    /// <summary>The value <c>cancelled</c>.</summary>
     public static ListVectorStoreFilesFilter Cancelled { get; } = new("cancelled");
 
     /// <summary>Converts a string to a <see cref="ListVectorStoreFilesFilter"/>.</summary>

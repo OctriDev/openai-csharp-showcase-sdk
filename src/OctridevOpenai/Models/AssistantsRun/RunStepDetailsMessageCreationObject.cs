@@ -11,7 +11,6 @@ public sealed record RunStepDetailsMessageCreationObject : SdkModel, IRunStepObj
     [JsonRequired]
     public string Type { get; init; } = "message_creation";
 
-    /// <summary>The <c>message_creation</c> field.</summary>
     [JsonPropertyName("message_creation")]
     public required RunStepDetailsMessageCreationObjectMessageCreation MessageCreation { get; init; }
 }

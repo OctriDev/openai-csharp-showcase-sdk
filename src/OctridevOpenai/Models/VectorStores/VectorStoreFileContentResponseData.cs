@@ -3,7 +3,6 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The <c>VectorStoreFileContentResponseData</c> object.</summary>
 public sealed record VectorStoreFileContentResponseData : SdkModel
 {
     /// <summary>The content type (currently only <c>"text"</c>)</summary>

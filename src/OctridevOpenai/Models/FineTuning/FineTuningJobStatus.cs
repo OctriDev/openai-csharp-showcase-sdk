@@ -15,28 +15,20 @@ namespace OctridevOpenai;
 [JsonConverter(typeof(FineTuningJobStatusJsonConverter))]
 public readonly record struct FineTuningJobStatus(string Value)
 {
-    /// <summary>The value <c>validating_files</c>.</summary>
     public static FineTuningJobStatus ValidatingFiles { get; } = new("validating_files");
 
-    /// <summary>The value <c>queued</c>.</summary>
     public static FineTuningJobStatus Queued { get; } = new("queued");
 
-    /// <summary>The value <c>running</c>.</summary>
     public static FineTuningJobStatus Running { get; } = new("running");
 
-    /// <summary>The value <c>succeeded</c>.</summary>
     public static FineTuningJobStatus Succeeded { get; } = new("succeeded");
 
-    /// <summary>The value <c>failed</c>.</summary>
     public static FineTuningJobStatus Failed { get; } = new("failed");
 
-    /// <summary>The value <c>cancelled</c>.</summary>
     public static FineTuningJobStatus Cancelled { get; } = new("cancelled");
 
-    /// <summary>The value <c>pausing</c>.</summary>
     public static FineTuningJobStatus Pausing { get; } = new("pausing");
 
-    /// <summary>The value <c>paused</c>.</summary>
     public static FineTuningJobStatus Paused { get; } = new("paused");
 
     /// <summary>Converts a string to a <see cref="FineTuningJobStatus"/>.</summary>

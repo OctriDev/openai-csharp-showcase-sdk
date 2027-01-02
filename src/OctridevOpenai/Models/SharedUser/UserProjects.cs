@@ -11,7 +11,6 @@ public sealed record UserProjects : SdkModel
     [JsonRequired]
     public string Object { get; init; } = "list";
 
-    /// <summary>The <c>data</c> field.</summary>
     [JsonPropertyName("data")]
     public required IReadOnlyList<UserProjectsData> Data { get; init; }
 }

@@ -12,25 +12,18 @@ namespace OctridevOpenai;
 [JsonConverter(typeof(CreateImageEditRequestQualityJsonConverter))]
 public readonly record struct CreateImageEditRequestQuality(string Value)
 {
-    /// <summary>The value <c>low</c>.</summary>
     public static CreateImageEditRequestQuality Low { get; } = new("low");
 
-    /// <summary>The value <c>medium</c>.</summary>
     public static CreateImageEditRequestQuality Medium { get; } = new("medium");
 
-    /// <summary>The value <c>high</c>.</summary>
     public static CreateImageEditRequestQuality High { get; } = new("high");
 
-    /// <summary>The value <c>xhigh</c>.</summary>
     public static CreateImageEditRequestQuality Xhigh { get; } = new("xhigh");
 
-    /// <summary>The value <c>max</c>.</summary>
     public static CreateImageEditRequestQuality Max { get; } = new("max");
 
-    /// <summary>The value <c>auto</c>.</summary>
     public static CreateImageEditRequestQuality Auto { get; } = new("auto");
 
-    /// <summary>The value <c>standard</c>.</summary>
     public static CreateImageEditRequestQuality Standard { get; } = new("standard");
 
     /// <summary>Converts a string to a <see cref="CreateImageEditRequestQuality"/>.</summary>

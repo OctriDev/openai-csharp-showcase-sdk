@@ -3,7 +3,6 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The <c>ValidateGraderRequest</c> object.</summary>
 public sealed record ValidateGraderRequest : SdkModel
 {
     /// <summary>The grader used for the fine-tuning job.</summary>

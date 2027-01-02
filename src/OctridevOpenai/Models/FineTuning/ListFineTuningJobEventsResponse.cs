@@ -3,10 +3,8 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The <c>ListFineTuningJobEventsResponse</c> object.</summary>
 public sealed record ListFineTuningJobEventsResponse : SdkModel
 {
-    /// <summary>The <c>data</c> field.</summary>
     [JsonPropertyName("data")]
     public required IReadOnlyList<FineTuningJobEvent> Data { get; init; }
 
@@ -15,7 +13,6 @@ public sealed record ListFineTuningJobEventsResponse : SdkModel
     [JsonRequired]
     public string Object { get; init; } = "list";
 
-    /// <summary>The <c>has_more</c> field.</summary>
     [JsonPropertyName("has_more")]
     public required bool HasMore { get; init; }
 }

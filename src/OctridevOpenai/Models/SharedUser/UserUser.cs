@@ -11,31 +11,24 @@ public sealed record UserUser : SdkModel
     [JsonRequired]
     public string Object { get; init; } = "user";
 
-    /// <summary>The <c>id</c> field.</summary>
     [JsonPropertyName("id")]
     public required string Id { get; init; }
 
-    /// <summary>The <c>email</c> field.</summary>
     [JsonPropertyName("email")]
     public string? Email { get; init; }
 
-    /// <summary>The <c>name</c> field.</summary>
     [JsonPropertyName("name")]
     public string? Name { get; init; }
 
-    /// <summary>The <c>picture</c> field.</summary>
     [JsonPropertyName("picture")]
     public string? Picture { get; init; }
 
-    /// <summary>The <c>enabled</c> field.</summary>
     [JsonPropertyName("enabled")]
     public bool? Enabled { get; init; }
 
-    /// <summary>The <c>banned</c> field.</summary>
     [JsonPropertyName("banned")]
     public bool? Banned { get; init; }
 
-    /// <summary>The <c>banned_at</c> field.</summary>
     [JsonPropertyName("banned_at")]
     public long? BannedAt { get; init; }
 }

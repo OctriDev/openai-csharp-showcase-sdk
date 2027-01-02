@@ -24,10 +24,8 @@ namespace OctridevOpenai;
 [JsonConverter(typeof(CreateMessageRequestRoleJsonConverter))]
 public readonly record struct CreateMessageRequestRole(string Value)
 {
-    /// <summary>The value <c>user</c>.</summary>
     public static CreateMessageRequestRole User { get; } = new("user");
 
-    /// <summary>The value <c>assistant</c>.</summary>
     public static CreateMessageRequestRole Assistant { get; } = new("assistant");
 
     /// <summary>Converts a string to a <see cref="CreateMessageRequestRole"/>.</summary>

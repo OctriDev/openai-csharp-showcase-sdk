@@ -3,11 +3,29 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The <c>CompactResource</c> object.</summary>
 public sealed record CompactResource : SdkModel
 {
+    /// <summary>Creates the object from the fields its initializer sets.</summary>
+    public CompactResource()
+    {
+    }
+
+    [JsonConstructor]
+    [System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
+    internal CompactResource(string? safetyIdentifier)
+    {
+        SafetyIdentifier = safetyIdentifier;
+        Id = null!;
+        Output = null!;
+        Usage = null!;
+    }
+
+    [JsonPropertyName("image")]
+    public ResolvedImageOptions? Image { get; init; }
+
     /// <summary>The unique identifier for the compacted response.</summary>
     [JsonPropertyName("id")]
+    [JsonRequired]
     public required string Id { get; init; }
 
     /// <summary>The object type. Always <c>response.compaction</c>.</summary>
@@ -15,15 +33,26 @@ public sealed record CompactResource : SdkModel
     [JsonRequired]
     public string Object { get; init; } = "response.compaction";
 
+    [JsonPropertyName("safety_identifier")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.Never)]
+    public required string? SafetyIdentifier { get; init; }
+
     /// <summary>The compacted list of output items.</summary>
     [JsonPropertyName("output")]
+    [JsonRequired]
     public required IReadOnlyList<IItemField> Output { get; init; }
 
     /// <summary>Unix timestamp (in seconds) when the compacted conversation was created.</summary>
     [JsonPropertyName("created_at")]
+    [JsonRequired]
     public required long CreatedAt { get; init; }
+
+    /// <summary>The service tier used for compaction, when reported.</summary>
+    [JsonPropertyName("service_tier")]
+    public string? ServiceTier { get; init; }
 
     /// <summary>Token accounting for the compaction pass, including cached, reasoning, and total tokens.</summary>
     [JsonPropertyName("usage")]
+    [JsonRequired]
     public required ResponseUsage Usage { get; init; }
 }

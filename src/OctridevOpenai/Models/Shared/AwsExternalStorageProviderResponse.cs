@@ -3,31 +3,29 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The <c>AwsExternalStorageProviderResponse</c> object.</summary>
-public sealed record AwsExternalStorageProviderResponse : SdkModel, IProvider, IExternalStorageResponseProvider
+public sealed record AwsExternalStorageProviderResponse
+    : SdkModel,
+        IAuditLogExternalStorageRegisteredDataProvider,
+        IExternalStorageResponseProvider,
+        IExternalStorageCreateResourceProvider
 {
     /// <summary>Always <c>aws</c>.</summary>
     [JsonPropertyName("type")]
     [JsonRequired]
     public string Type { get; init; } = "aws";
 
-    /// <summary>The <c>account_id</c> field.</summary>
     [JsonPropertyName("account_id")]
     public required string AccountId { get; init; }
 
-    /// <summary>The <c>region</c> field.</summary>
     [JsonPropertyName("region")]
     public required string Region { get; init; }
 
-    /// <summary>The <c>bucket</c> field.</summary>
     [JsonPropertyName("bucket")]
     public required string Bucket { get; init; }
 
-    /// <summary>The <c>role_arn</c> field.</summary>
     [JsonPropertyName("role_arn")]
     public required string RoleArn { get; init; }
 
-    /// <summary>The <c>external_id</c> field.</summary>
     [JsonPropertyName("external_id")]
     public required string ExternalId { get; init; }
 }

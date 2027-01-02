@@ -3,14 +3,11 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The <c>BetaMultiAgentCallOutputItemParam</c> object.</summary>
-public sealed record BetaMultiAgentCallOutputItemParam : SdkModel, IBetaItem, IClearable
+public sealed record BetaMultiAgentCallOutputItemParam : SdkModel, IBetaItem, IBetaItemRequest, IClearable
 {
-    /// <summary>The <c>agent</c> field.</summary>
     [JsonPropertyName("agent")]
     public BetaAgentTagParam? Agent { get; init; }
 
-    /// <summary>The <c>id</c> field.</summary>
     [JsonPropertyName("id")]
     public string? Id { get; init; }
 

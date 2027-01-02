@@ -10,7 +10,6 @@ public sealed record RealtimeServerEventErrorError : SdkModel
     [JsonPropertyName("type")]
     public required string Type { get; init; }
 
-    /// <summary>The <c>code</c> field.</summary>
     [JsonPropertyName("code")]
     public string? Code { get; init; }
 
@@ -18,11 +17,9 @@ public sealed record RealtimeServerEventErrorError : SdkModel
     [JsonPropertyName("message")]
     public required string Message { get; init; }
 
-    /// <summary>The <c>param</c> field.</summary>
     [JsonPropertyName("param")]
     public string? Param { get; init; }
 
-    /// <summary>The <c>event_id</c> field.</summary>
     [JsonPropertyName("event_id")]
     public string? EventId { get; init; }
 }

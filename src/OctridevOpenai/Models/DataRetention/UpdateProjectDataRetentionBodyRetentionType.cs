@@ -12,22 +12,16 @@ namespace OctridevOpenai;
 [JsonConverter(typeof(UpdateProjectDataRetentionBodyRetentionTypeJsonConverter))]
 public readonly record struct UpdateProjectDataRetentionBodyRetentionType(string Value)
 {
-    /// <summary>The value <c>organization_default</c>.</summary>
     public static UpdateProjectDataRetentionBodyRetentionType OrganizationDefault { get; } = new("organization_default");
 
-    /// <summary>The value <c>none</c>.</summary>
     public static UpdateProjectDataRetentionBodyRetentionType None { get; } = new("none");
 
-    /// <summary>The value <c>zero_data_retention</c>.</summary>
     public static UpdateProjectDataRetentionBodyRetentionType ZeroDataRetention { get; } = new("zero_data_retention");
 
-    /// <summary>The value <c>modified_abuse_monitoring</c>.</summary>
     public static UpdateProjectDataRetentionBodyRetentionType ModifiedAbuseMonitoring { get; } = new("modified_abuse_monitoring");
 
-    /// <summary>The value <c>enhanced_zero_data_retention</c>.</summary>
     public static UpdateProjectDataRetentionBodyRetentionType EnhancedZeroDataRetention { get; } = new("enhanced_zero_data_retention");
 
-    /// <summary>The value <c>enhanced_modified_abuse_monitoring</c>.</summary>
     public static UpdateProjectDataRetentionBodyRetentionType EnhancedModifiedAbuseMonitoring { get; } = new("enhanced_modified_abuse_monitoring");
 
     /// <summary>Converts a string to a <see cref="UpdateProjectDataRetentionBodyRetentionType"/>.</summary>

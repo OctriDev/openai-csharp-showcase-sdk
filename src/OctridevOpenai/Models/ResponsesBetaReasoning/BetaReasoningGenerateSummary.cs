@@ -18,13 +18,10 @@ namespace OctridevOpenai;
 [JsonConverter(typeof(BetaReasoningGenerateSummaryJsonConverter))]
 public readonly record struct BetaReasoningGenerateSummary(string Value)
 {
-    /// <summary>The value <c>auto</c>.</summary>
     public static BetaReasoningGenerateSummary Auto { get; } = new("auto");
 
-    /// <summary>The value <c>concise</c>.</summary>
     public static BetaReasoningGenerateSummary Concise { get; } = new("concise");
 
-    /// <summary>The value <c>detailed</c>.</summary>
     public static BetaReasoningGenerateSummary Detailed { get; } = new("detailed");
 
     /// <summary>Converts a string to a <see cref="BetaReasoningGenerateSummary"/>.</summary>

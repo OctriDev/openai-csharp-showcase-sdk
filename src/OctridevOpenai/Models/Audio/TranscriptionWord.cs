@@ -3,7 +3,6 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The <c>TranscriptionWord</c> object.</summary>
 public sealed record TranscriptionWord : SdkModel
 {
     /// <summary>The text content of the word.</summary>

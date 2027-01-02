@@ -12,19 +12,14 @@ namespace OctridevOpenai;
 [JsonConverter(typeof(GetEvalRunsStatusJsonConverter))]
 public readonly record struct GetEvalRunsStatus(string Value)
 {
-    /// <summary>The value <c>queued</c>.</summary>
     public static GetEvalRunsStatus Queued { get; } = new("queued");
 
-    /// <summary>The value <c>in_progress</c>.</summary>
     public static GetEvalRunsStatus InProgress { get; } = new("in_progress");
 
-    /// <summary>The value <c>completed</c>.</summary>
     public static GetEvalRunsStatus Completed { get; } = new("completed");
 
-    /// <summary>The value <c>canceled</c>.</summary>
     public static GetEvalRunsStatus Canceled { get; } = new("canceled");
 
-    /// <summary>The value <c>failed</c>.</summary>
     public static GetEvalRunsStatus Failed { get; } = new("failed");
 
     /// <summary>Converts a string to a <see cref="GetEvalRunsStatus"/>.</summary>

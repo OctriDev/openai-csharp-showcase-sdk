@@ -48,7 +48,10 @@ public sealed record RealtimeSessionCreateRequestGa
 
     /// <summary>
     /// <para>Additional fields to include in server outputs.</para>
-    /// <para><c>item.input_audio_transcription.logprobs</c>: Include logprobs for input audio transcription.</para>
+    /// <para>
+    /// <c>item.input_audio_transcription.logprobs</c>: Include logprobs for input audio transcription on supported
+    /// models. Omit this option with <c>gpt-live-transcribe</c>.
+    /// </para>
     /// </summary>
     [JsonPropertyName("include")]
     public IReadOnlyList<RealtimeSessionCreateRequestGaInclude>? Include { get; init; }
@@ -79,12 +82,12 @@ public sealed record RealtimeSessionCreateRequestGa
 
     /// <summary>
     /// Whether the model may call multiple tools in parallel. Only supported by reasoning Realtime models such as
-    /// <c>gpt-realtime-2</c>.
+    /// <c>gpt-realtime-2.1</c>.
     /// </summary>
     [JsonPropertyName("parallel_tool_calls")]
     public bool? ParallelToolCalls { get; init; }
 
-    /// <summary>Configuration for reasoning-capable Realtime models such as <c>gpt-realtime-2</c>.</summary>
+    /// <summary>Configuration for reasoning-capable Realtime models such as <c>gpt-realtime-2.1</c>.</summary>
     [JsonPropertyName("reasoning")]
     public RealtimeReasoning? Reasoning { get; init; }
 
@@ -122,10 +125,14 @@ public sealed record RealtimeSessionCreateRequestGa
     public RealtimeTruncation? Truncation { get; init; }
 
     /// <summary>
-    /// Reference to a prompt template and its variables.
-    /// <see href="https://developers.openai.com/api/docs/guides/text?api-mode=responses#version-prompts-in-code">Learn
-    /// more</see>.
+    /// <para>Reference to a prompt template and its variables.</para>
+    /// <para>
+    /// This field is deprecated in favor of
+    /// <see href="https://developers.openai.com/api/docs/guides/prompting/migrate-from-prompt-object">prompts in
+    /// application code</see>. OpenAI scheduled the shutdown of saved prompts for November 30, 2026.
+    /// </para>
     /// </summary>
+    [Obsolete("The API has deprecated this.")]
     [JsonPropertyName("prompt")]
     public Prompt? Prompt { get; init; }
 

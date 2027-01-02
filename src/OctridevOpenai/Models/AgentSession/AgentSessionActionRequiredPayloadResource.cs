@@ -3,7 +3,6 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The <c>AgentSessionActionRequiredPayloadResource</c> object.</summary>
 public sealed record AgentSessionActionRequiredPayloadResource : SdkModel
 {
     /// <summary>The ID of the session.</summary>

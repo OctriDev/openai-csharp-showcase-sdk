@@ -4,12 +4,23 @@
 namespace OctridevOpenai;
 
 /// <summary>
-/// Constrains effort on reasoning for reasoning models. Currently supported values are <c>none</c>,
-/// <c>minimal</c>, <c>low</c>, <c>medium</c>, <c>high</c>, <c>xhigh</c>, and <c>max</c>. Reducing reasoning
-/// effort can result in faster responses and fewer tokens used on reasoning in a response. Not all reasoning
-/// models support every value. See the
-/// <see href="https://developers.openai.com/api/docs/guides/reasoning">reasoning guide</see> for model-specific
-/// support.
+/// <para>
+/// Controls how much the model reasons. Lower effort can reduce latency and reasoning token use. Supported values
+/// and defaults depend on the model and API. Values can include <c>none</c>, <c>minimal</c>, <c>low</c>,
+/// <c>medium</c>, <c>high</c>, <c>xhigh</c>, and <c>max</c>.
+/// </para>
+/// <para>
+/// The schema lists <c>medium</c> as the default. If you omit this field, the model's default can be <c>none</c>.
+/// If you need <c>medium</c>, set it explicitly when supported. A client that inserts <c>medium</c> can enable
+/// reasoning and cause the API to reject a custom <c>temperature</c> or <c>top_p</c>.
+/// </para>
+/// <para>
+/// When creating a response, use <c>reasoning.effort</c>. In Chat Completions, use <c>reasoning_effort</c>. The
+/// same model can accept <c>max</c> on Responses and reject it on Chat Completions. Chat Completions can reject
+/// an explicit <c>null</c>. See the
+/// <see href="https://developers.openai.com/api/docs/guides/reasoning#reasoning-effort">reasoning effort
+/// examples</see>.
+/// </para>
 /// </summary>
 /// <remarks>
 /// The API may add values, so any string converts to this type and a value this version does not name is kept as
@@ -19,25 +30,18 @@ namespace OctridevOpenai;
 [JsonConverter(typeof(ReasoningEffortJsonConverter))]
 public readonly record struct ReasoningEffort(string Value)
 {
-    /// <summary>The value <c>none</c>.</summary>
     public static ReasoningEffort None { get; } = new("none");
 
-    /// <summary>The value <c>minimal</c>.</summary>
     public static ReasoningEffort Minimal { get; } = new("minimal");
 
-    /// <summary>The value <c>low</c>.</summary>
     public static ReasoningEffort Low { get; } = new("low");
 
-    /// <summary>The value <c>medium</c>.</summary>
     public static ReasoningEffort Medium { get; } = new("medium");
 
-    /// <summary>The value <c>high</c>.</summary>
     public static ReasoningEffort High { get; } = new("high");
 
-    /// <summary>The value <c>xhigh</c>.</summary>
     public static ReasoningEffort Xhigh { get; } = new("xhigh");
 
-    /// <summary>The value <c>max</c>.</summary>
     public static ReasoningEffort Max { get; } = new("max");
 
     /// <summary>Converts a string to a <see cref="ReasoningEffort"/>.</summary>

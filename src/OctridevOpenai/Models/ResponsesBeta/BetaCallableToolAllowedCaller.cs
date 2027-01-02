@@ -12,10 +12,8 @@ namespace OctridevOpenai;
 [JsonConverter(typeof(BetaCallableToolAllowedCallerJsonConverter))]
 public readonly record struct BetaCallableToolAllowedCaller(string Value)
 {
-    /// <summary>The value <c>direct</c>.</summary>
     public static BetaCallableToolAllowedCaller Direct { get; } = new("direct");
 
-    /// <summary>The value <c>programmatic</c>.</summary>
     public static BetaCallableToolAllowedCaller Programmatic { get; } = new("programmatic");
 
     /// <summary>Converts a string to a <see cref="BetaCallableToolAllowedCaller"/>.</summary>

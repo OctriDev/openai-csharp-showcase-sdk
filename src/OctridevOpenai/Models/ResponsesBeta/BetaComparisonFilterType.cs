@@ -22,35 +22,27 @@ namespace OctridevOpenai;
 [JsonConverter(typeof(JsonStringEnumConverter<BetaComparisonFilterType>))]
 public enum BetaComparisonFilterType
 {
-    /// <summary>The value <c>eq</c>.</summary>
     [JsonStringEnumMemberName("eq")]
     Eq,
 
-    /// <summary>The value <c>ne</c>.</summary>
     [JsonStringEnumMemberName("ne")]
     Ne,
 
-    /// <summary>The value <c>gt</c>.</summary>
     [JsonStringEnumMemberName("gt")]
     Gt,
 
-    /// <summary>The value <c>gte</c>.</summary>
     [JsonStringEnumMemberName("gte")]
     Gte,
 
-    /// <summary>The value <c>lt</c>.</summary>
     [JsonStringEnumMemberName("lt")]
     Lt,
 
-    /// <summary>The value <c>lte</c>.</summary>
     [JsonStringEnumMemberName("lte")]
     Lte,
 
-    /// <summary>The value <c>in</c>.</summary>
     [JsonStringEnumMemberName("in")]
     In,
 
-    /// <summary>The value <c>nin</c>.</summary>
     [JsonStringEnumMemberName("nin")]
     Nin,
 }

@@ -15,19 +15,14 @@ namespace OctridevOpenai;
 [JsonConverter(typeof(AudioTranscriptionDelayJsonConverter))]
 public readonly record struct AudioTranscriptionDelay(string Value)
 {
-    /// <summary>The value <c>minimal</c>.</summary>
     public static AudioTranscriptionDelay Minimal { get; } = new("minimal");
 
-    /// <summary>The value <c>low</c>.</summary>
     public static AudioTranscriptionDelay Low { get; } = new("low");
 
-    /// <summary>The value <c>medium</c>.</summary>
     public static AudioTranscriptionDelay Medium { get; } = new("medium");
 
-    /// <summary>The value <c>high</c>.</summary>
     public static AudioTranscriptionDelay High { get; } = new("high");
 
-    /// <summary>The value <c>xhigh</c>.</summary>
     public static AudioTranscriptionDelay Xhigh { get; } = new("xhigh");
 
     /// <summary>Converts a string to a <see cref="AudioTranscriptionDelay"/>.</summary>

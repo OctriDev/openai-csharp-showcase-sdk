@@ -28,7 +28,6 @@ public sealed record LiveInstructionsAppendParam
         Content = null!;
     }
 
-    /// <summary>The <c>event_id</c> field.</summary>
     [JsonPropertyName("event_id")]
     public string? EventId { get; init; }
 
@@ -37,7 +36,6 @@ public sealed record LiveInstructionsAppendParam
     [JsonRequired]
     public string Type { get; init; } = "session.instructions.append";
 
-    /// <summary>The <c>delegation_id</c> field.</summary>
     [JsonPropertyName("delegation_id")]
     [JsonIgnore(Condition = JsonIgnoreCondition.Never)]
     public required string? DelegationId { get; init; }

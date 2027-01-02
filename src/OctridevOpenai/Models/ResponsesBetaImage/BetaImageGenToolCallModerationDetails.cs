@@ -3,7 +3,6 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The <c>BetaImageGenToolCallModerationDetails</c> object.</summary>
 public sealed record BetaImageGenToolCallModerationDetails : SdkModel
 {
     /// <summary>The stage where moderation blocked the image generation call.</summary>

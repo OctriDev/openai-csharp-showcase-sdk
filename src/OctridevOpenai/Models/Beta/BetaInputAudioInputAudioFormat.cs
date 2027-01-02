@@ -12,10 +12,8 @@ namespace OctridevOpenai;
 [JsonConverter(typeof(BetaInputAudioInputAudioFormatJsonConverter))]
 public readonly record struct BetaInputAudioInputAudioFormat(string Value)
 {
-    /// <summary>The value <c>mp3</c>.</summary>
     public static BetaInputAudioInputAudioFormat Mp3 { get; } = new("mp3");
 
-    /// <summary>The value <c>wav</c>.</summary>
     public static BetaInputAudioInputAudioFormat Wav { get; } = new("wav");
 
     /// <summary>Converts a string to a <see cref="BetaInputAudioInputAudioFormat"/>.</summary>

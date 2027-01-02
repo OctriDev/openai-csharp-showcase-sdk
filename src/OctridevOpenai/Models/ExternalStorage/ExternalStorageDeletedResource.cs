@@ -3,7 +3,6 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The <c>ExternalStorageDeletedResource</c> object.</summary>
 public sealed record ExternalStorageDeletedResource : SdkModel
 {
     /// <summary>Always <c>organization.external_storage.deleted</c>.</summary>
@@ -11,11 +10,9 @@ public sealed record ExternalStorageDeletedResource : SdkModel
     [JsonRequired]
     public string Object { get; init; } = "organization.external_storage.deleted";
 
-    /// <summary>The <c>id</c> field.</summary>
     [JsonPropertyName("id")]
     public required string Id { get; init; }
 
-    /// <summary>The <c>deleted</c> field.</summary>
     [JsonPropertyName("deleted")]
     public required bool Deleted { get; init; }
 }

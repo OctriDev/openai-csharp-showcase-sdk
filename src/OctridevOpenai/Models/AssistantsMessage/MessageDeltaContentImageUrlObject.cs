@@ -15,7 +15,6 @@ public sealed record MessageDeltaContentImageUrlObject : SdkModel, IMessageDelta
     [JsonRequired]
     public string Type { get; init; } = "image_url";
 
-    /// <summary>The <c>image_url</c> field.</summary>
     [JsonPropertyName("image_url")]
     public MessageDeltaContentImageUrlObjectImageUrl? ImageUrl { get; init; }
 }

@@ -3,7 +3,6 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The <c>ProvenanceResource</c> object.</summary>
 public sealed record ProvenanceResource : SdkModel
 {
     /// <summary>The object type. Always <c>content_provenance_check</c> for this endpoint.</summary>

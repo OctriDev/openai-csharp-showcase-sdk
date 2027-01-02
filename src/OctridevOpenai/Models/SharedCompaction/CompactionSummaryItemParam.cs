@@ -8,9 +8,8 @@ namespace OctridevOpenai;
 /// <see href="https://developers.openai.com/api/reference/resources/responses/methods/compact">v1/responses/compact
 /// API</see>.
 /// </summary>
-public sealed record CompactionSummaryItemParam : SdkModel, IItem, IClearable
+public sealed record CompactionSummaryItemParam : SdkModel, IConversationInputItem, IItem, IItemRequest, IClearable
 {
-    /// <summary>The <c>id</c> field.</summary>
     [JsonPropertyName("id")]
     public string? Id { get; init; }
 

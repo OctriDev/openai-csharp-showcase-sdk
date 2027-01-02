@@ -3,7 +3,6 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The <c>ChatCompletionDeleted</c> object.</summary>
 public sealed record ChatCompletionDeleted : SdkModel
 {
     /// <summary>The type of object being deleted.</summary>

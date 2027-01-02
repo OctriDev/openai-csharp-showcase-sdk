@@ -3,14 +3,13 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The <c>DecisionInputRefusal</c> object.</summary>
-public sealed record DecisionInputRefusal : SdkModel, IDecisionInputContentPartsItem
+public sealed record DecisionInputRefusal : SdkModel, IDecisionInputAssistantContentPartsItem
 {
     /// <summary>Always <c>refusal</c>.</summary>
     [JsonPropertyName("type")]
-    public string Type { get; } = "refusal";
+    [JsonRequired]
+    public string Type { get; init; } = "refusal";
 
-    /// <summary>The <c>refusal</c> field.</summary>
     [JsonPropertyName("refusal")]
     public required string Refusal { get; init; }
 }

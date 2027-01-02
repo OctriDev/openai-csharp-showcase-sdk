@@ -3,7 +3,6 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The <c>WebhookSafetyDeactivationIssuedData</c> object.</summary>
 public sealed record WebhookSafetyDeactivationIssuedData : SdkModel
 {
     /// <summary>The safety case ID to pass to <c>GET /v1/safety/cases/{id}</c>.</summary>

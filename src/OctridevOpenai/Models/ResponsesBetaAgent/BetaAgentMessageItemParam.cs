@@ -4,13 +4,11 @@
 namespace OctridevOpenai;
 
 /// <summary>A message routed between agents.</summary>
-public sealed record BetaAgentMessageItemParam : SdkModel, IBetaItem, IClearable
+public sealed record BetaAgentMessageItemParam : SdkModel, IBetaItem, IBetaItemRequest, IClearable
 {
-    /// <summary>The <c>agent</c> field.</summary>
     [JsonPropertyName("agent")]
     public BetaAgentTagParam? Agent { get; init; }
 
-    /// <summary>The <c>id</c> field.</summary>
     [JsonPropertyName("id")]
     public string? Id { get; init; }
 

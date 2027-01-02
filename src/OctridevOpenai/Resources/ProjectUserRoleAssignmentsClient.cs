@@ -3,7 +3,6 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The <c>projectUserRoleAssignments</c> operations of the API.</summary>
 /// <remarks>Reached through <see cref="OpenAiClient"/>, and safe to share between threads.</remarks>
 public class ProjectUserRoleAssignmentsClient
 {
@@ -144,8 +143,8 @@ public class ProjectUserRoleAssignmentsClient
     }
 
     /// <summary>
-    /// Retrieves a project role assigned to a user. Use <c>project_id</c>, <c>user_id</c>, and <c>role_id</c> to
-    /// identify the role assignment and its project context.
+    /// Retrieves a project role assignment for a user. Use <c>project_id</c>, <c>user_id</c>, and <c>role_id</c> to
+    /// identify the assignment and inspect its permissions and assignment details.
     /// </summary>
     /// <remarks>Retrieves a project role assigned to a user.</remarks>
     /// <param name="projectId">The ID of the project to inspect.</param>

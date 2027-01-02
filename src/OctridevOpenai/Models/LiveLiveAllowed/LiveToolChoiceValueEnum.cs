@@ -12,13 +12,10 @@ namespace OctridevOpenai;
 [JsonConverter(typeof(LiveToolChoiceValueEnumJsonConverter))]
 public readonly record struct LiveToolChoiceValueEnum(string Value)
 {
-    /// <summary>The value <c>none</c>.</summary>
     public static LiveToolChoiceValueEnum None { get; } = new("none");
 
-    /// <summary>The value <c>auto</c>.</summary>
     public static LiveToolChoiceValueEnum Auto { get; } = new("auto");
 
-    /// <summary>The value <c>required</c>.</summary>
     public static LiveToolChoiceValueEnum Required { get; } = new("required");
 
     /// <summary>Converts a string to a <see cref="LiveToolChoiceValueEnum"/>.</summary>

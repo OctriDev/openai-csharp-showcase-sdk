@@ -3,14 +3,11 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The <c>DecisionInputCustomToolCallOutput</c> object.</summary>
 public sealed record DecisionInputCustomToolCallOutput : SdkModel, IDecisionInputItem, IClearable
 {
-    /// <summary>The <c>id</c> field.</summary>
     [JsonPropertyName("id")]
     public string? Id { get; init; }
 
-    /// <summary>The <c>call_id</c> field.</summary>
     [JsonPropertyName("call_id")]
     public required string CallId { get; init; }
 
@@ -18,7 +15,6 @@ public sealed record DecisionInputCustomToolCallOutput : SdkModel, IDecisionInpu
     [JsonPropertyName("output")]
     public required DecisionInputToolOutputContent Output { get; init; }
 
-    /// <summary>The <c>status</c> field.</summary>
     [JsonPropertyName("status")]
     public FunctionCallStatusParam? Status { get; init; }
 

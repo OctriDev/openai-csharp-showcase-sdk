@@ -12,13 +12,10 @@ namespace OctridevOpenai;
 [JsonConverter(typeof(VectorStoreFileObjectLastErrorCodeJsonConverter))]
 public readonly record struct VectorStoreFileObjectLastErrorCode(string Value)
 {
-    /// <summary>The value <c>server_error</c>.</summary>
     public static VectorStoreFileObjectLastErrorCode ServerError { get; } = new("server_error");
 
-    /// <summary>The value <c>unsupported_file</c>.</summary>
     public static VectorStoreFileObjectLastErrorCode UnsupportedFile { get; } = new("unsupported_file");
 
-    /// <summary>The value <c>invalid_file</c>.</summary>
     public static VectorStoreFileObjectLastErrorCode InvalidFile { get; } = new("invalid_file");
 
     /// <summary>Converts a string to a <see cref="VectorStoreFileObjectLastErrorCode"/>.</summary>

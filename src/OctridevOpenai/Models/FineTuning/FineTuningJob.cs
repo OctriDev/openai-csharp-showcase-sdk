@@ -46,17 +46,14 @@ public sealed record FineTuningJob : SdkModel
     [JsonRequired]
     public required long CreatedAt { get; init; }
 
-    /// <summary>The <c>error</c> field.</summary>
     [JsonPropertyName("error")]
     [JsonIgnore(Condition = JsonIgnoreCondition.Never)]
     public required FineTuningJobError? Error { get; init; }
 
-    /// <summary>The <c>fine_tuned_model</c> field.</summary>
     [JsonPropertyName("fine_tuned_model")]
     [JsonIgnore(Condition = JsonIgnoreCondition.Never)]
     public required string? FineTunedModel { get; init; }
 
-    /// <summary>The <c>finished_at</c> field.</summary>
     [JsonPropertyName("finished_at")]
     [JsonIgnore(Condition = JsonIgnoreCondition.Never)]
     public required long? FinishedAt { get; init; }
@@ -99,7 +96,6 @@ public sealed record FineTuningJob : SdkModel
     [JsonRequired]
     public required FineTuningJobStatus Status { get; init; }
 
-    /// <summary>The <c>trained_tokens</c> field.</summary>
     [JsonPropertyName("trained_tokens")]
     [JsonIgnore(Condition = JsonIgnoreCondition.Never)]
     public required long? TrainedTokens { get; init; }
@@ -112,7 +108,6 @@ public sealed record FineTuningJob : SdkModel
     [JsonRequired]
     public required string TrainingFile { get; init; }
 
-    /// <summary>The <c>validation_file</c> field.</summary>
     [JsonPropertyName("validation_file")]
     [JsonIgnore(Condition = JsonIgnoreCondition.Never)]
     public required string? ValidationFile { get; init; }
@@ -126,18 +121,16 @@ public sealed record FineTuningJob : SdkModel
     [JsonIgnore(Condition = JsonIgnoreCondition.Never)]
     public required long? Seed { get; init; }
 
-    /// <summary>The <c>estimated_finish</c> field.</summary>
     [JsonPropertyName("estimated_finish")]
     public long? EstimatedFinish { get; init; }
 
-    /// <summary>The <c>method</c> field.</summary>
     [JsonPropertyName("method")]
     public FineTuneMethod? Method { get; init; }
 
     /// <summary>
     /// <para>
     /// Set of 16 key-value pairs that can be attached to an object. This can be useful for storing additional
-    /// information about the object in a structured format, and querying for objects via API or the dashboard.
+    /// information about the object in a structured format.
     /// </para>
     /// <para>
     /// Keys are strings with a maximum length of 64 characters. Values are strings with a maximum length of 512

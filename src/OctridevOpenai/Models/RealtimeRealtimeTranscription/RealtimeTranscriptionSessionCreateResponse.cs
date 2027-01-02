@@ -32,8 +32,8 @@ public sealed record RealtimeTranscriptionSessionCreateResponse : SdkModel
     public AudioTranscriptionResponse? InputAudioTranscription { get; init; }
 
     /// <summary>
-    /// Configuration for turn detection. Can be set to <c>null</c> to turn off. Server VAD means that the model will
-    /// detect the start and end of speech based on audio volume and respond at the end of user speech.
+    /// This field is <c>null</c> when voice activity detection (VAD) is disabled. Server VAD detects when speech
+    /// starts and stops based on audio volume.
     /// </summary>
     [JsonPropertyName("turn_detection")]
     public RealtimeTranscriptionSessionCreateResponseTurnDetection? TurnDetection { get; init; }

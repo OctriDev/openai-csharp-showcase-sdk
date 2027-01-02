@@ -3,7 +3,6 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The <c>RunStepDetailsToolCallsCodeOutputImageObjectImage</c> object.</summary>
 public sealed record RunStepDetailsToolCallsCodeOutputImageObjectImage : SdkModel
 {
     /// <summary>

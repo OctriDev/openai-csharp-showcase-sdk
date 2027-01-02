@@ -14,7 +14,6 @@ namespace OctridevOpenai;
 [JsonConverter(typeof(RealtimeTranscriptionSessionCreateRequestTurnDetectionTypeJsonConverter))]
 public readonly record struct RealtimeTranscriptionSessionCreateRequestTurnDetectionType(string Value)
 {
-    /// <summary>The value <c>server_vad</c>.</summary>
     public static RealtimeTranscriptionSessionCreateRequestTurnDetectionType ServerVad { get; } = new("server_vad");
 
     /// <summary>

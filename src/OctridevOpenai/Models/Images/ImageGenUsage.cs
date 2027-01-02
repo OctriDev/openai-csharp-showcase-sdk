@@ -3,7 +3,7 @@
 
 namespace OctridevOpenai;
 
-/// <summary>For <c>gpt-image-1</c> only, the token usage information for the image generation.</summary>
+/// <summary>Token usage information for image generation with GPT Image models.</summary>
 public sealed record ImageGenUsage : SdkModel
 {
     /// <summary>The number of tokens (images and text) in the input prompt.</summary>

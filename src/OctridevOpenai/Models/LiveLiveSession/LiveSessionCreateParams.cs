@@ -16,9 +16,19 @@ public sealed record LiveSessionCreateParams : SdkModel
     [JsonPropertyName("model")]
     public required string Model { get; init; }
 
-    /// <summary>The <c>instructions</c> field.</summary>
+    [JsonPropertyName("safety_identifier")]
+    public string? SafetyIdentifier { get; init; }
+
     [JsonPropertyName("instructions")]
     public string? Instructions { get; init; }
+
+    /// <summary>
+    /// How readily the model starts speaking during a pause. Defaults to <c>medium</c>. With <c>low</c>, the model
+    /// gives the caller more time to continue speaking. With <c>high</c>, the model may reply sooner or interrupt a
+    /// caller who pauses to think. Immutable after startup.
+    /// </summary>
+    [JsonPropertyName("speech_eagerness")]
+    public LiveSpeechEagerness? SpeechEagerness { get; init; }
 
     /// <summary>
     /// Ordered text-only history supplied before startup. Supports developer, user, and assistant messages with one
@@ -29,7 +39,7 @@ public sealed record LiveSessionCreateParams : SdkModel
 
     /// <summary>
     /// Startup audio configuration. Only primary WebSockets accept audio.format; WebRTC and SIP negotiate their media
-    /// format. Voice and format are immutable after startup.
+    /// format. Voice, gain, and format are immutable after startup.
     /// </summary>
     [JsonPropertyName("audio")]
     public LiveInitialSessionAudioParam? Audio { get; init; }
@@ -47,7 +57,7 @@ public sealed record LiveSessionCreateParams : SdkModel
     /// triggers.
     /// </summary>
     [JsonPropertyName("triggers")]
-    public IReadOnlyList<LiveDecisionTriggerInputParam2>? Triggers { get; init; }
+    public IReadOnlyList<LiveDecisionTriggerInputParam>? Triggers { get; init; }
 
     /// <summary>
     /// Whether to store the session for later forking and recording download. Defaults to false for new sessions.

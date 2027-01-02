@@ -3,22 +3,18 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The <c>OciExternalStorageProviderParams</c> object.</summary>
 public sealed record OciExternalStorageProviderParams : SdkModel, ICreateExternalStorageBodyProvider
 {
     /// <summary>Always <c>oci</c>.</summary>
     [JsonPropertyName("type")]
     public string Type { get; } = "oci";
 
-    /// <summary>The <c>tenancy_ocid</c> field.</summary>
     [JsonPropertyName("tenancy_ocid")]
     public required string TenancyOcid { get; init; }
 
-    /// <summary>The <c>region</c> field.</summary>
     [JsonPropertyName("region")]
     public required string Region { get; init; }
 
-    /// <summary>The <c>bucket</c> field.</summary>
     [JsonPropertyName("bucket")]
     public required string Bucket { get; init; }
 }

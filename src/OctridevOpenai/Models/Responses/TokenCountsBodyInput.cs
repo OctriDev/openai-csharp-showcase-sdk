@@ -3,10 +3,11 @@
 
 namespace OctridevOpenai;
 
-/// <summary>Holds <c>string</c> or <c>IReadOnlyList&lt;InputItem&gt;</c>.</summary>
+/// <summary>Holds <c>string</c> or <c>IReadOnlyList&lt;TokenCountsBodyInputItem&gt;</c>.</summary>
 /// <remarks>
 /// Read <see cref="SdkUnion.Value"/> with a type pattern: it is <c>string</c> or
-/// <c>IReadOnlyList&lt;InputItem&gt;</c>, or a <see cref="JsonElement"/> when the API sends something else.
+/// <c>IReadOnlyList&lt;TokenCountsBodyInputItem&gt;</c>, or a <see cref="JsonElement"/> when the API sends
+/// something else.
 /// </remarks>
 [JsonConverter(typeof(TokenCountsBodyInputJsonConverter))]
 public sealed class TokenCountsBodyInput : SdkUnion
@@ -14,19 +15,19 @@ public sealed class TokenCountsBodyInput : SdkUnion
     /// <summary>Holds a <c>string</c>.</summary>
     public TokenCountsBodyInput(string value) => Value = value;
 
-    /// <summary>Holds a <c>IReadOnlyList&lt;InputItem&gt;</c>.</summary>
-    public TokenCountsBodyInput(IReadOnlyList<InputItem> value) => Value = value;
+    /// <summary>Holds a <c>IReadOnlyList&lt;TokenCountsBodyInputItem&gt;</c>.</summary>
+    public TokenCountsBodyInput(IReadOnlyList<TokenCountsBodyInputItem> value) => Value = value;
 
     internal TokenCountsBodyInput(JsonElement value) => Value = value;
 
     /// <summary>Converts a <c>string</c>.</summary>
     public static implicit operator TokenCountsBodyInput(string value) => new(value);
 
-    /// <summary>Converts a <c>InputItem[]</c>.</summary>
-    public static implicit operator TokenCountsBodyInput(InputItem[] value) => new(value);
+    /// <summary>Converts a <c>TokenCountsBodyInputItem[]</c>.</summary>
+    public static implicit operator TokenCountsBodyInput(TokenCountsBodyInputItem[] value) => new(value);
 
-    /// <summary>Converts a <c>List&lt;InputItem&gt;</c>.</summary>
-    public static implicit operator TokenCountsBodyInput(List<InputItem> value) => new(value);
+    /// <summary>Converts a <c>List&lt;TokenCountsBodyInputItem&gt;</c>.</summary>
+    public static implicit operator TokenCountsBodyInput(List<TokenCountsBodyInputItem> value) => new(value);
 }
 
 internal sealed class TokenCountsBodyInputJsonConverter : UnionJsonConverter<TokenCountsBodyInput>
@@ -35,7 +36,7 @@ internal sealed class TokenCountsBodyInputJsonConverter : UnionJsonConverter<Tok
         Match(json) switch
         {
             string item1 => new(item1),
-            IReadOnlyList<InputItem> item2 => new(item2),
+            IReadOnlyList<TokenCountsBodyInputItem> item2 => new(item2),
             _ => new(UnionReader.Unknown(json)),
         };
 
@@ -46,8 +47,8 @@ internal sealed class TokenCountsBodyInputJsonConverter : UnionJsonConverter<Tok
             case string item1:
                 JsonSerializer.Serialize(writer, item1, SdkJsonContext.Default.String);
                 break;
-            case IReadOnlyList<InputItem> item2:
-                JsonSerializer.Serialize(writer, item2, SdkJsonContext.Default.IReadOnlyListInputItem);
+            case IReadOnlyList<TokenCountsBodyInputItem> item2:
+                JsonSerializer.Serialize(writer, item2, SdkJsonContext.Default.IReadOnlyListTokenCountsBodyInputItem);
                 break;
             case JsonElement unknown:
                 unknown.WriteTo(writer);
@@ -59,7 +60,9 @@ internal sealed class TokenCountsBodyInputJsonConverter : UnionJsonConverter<Tok
         json.ValueKind switch
         {
             JsonValueKind.String => UnionReader.FirstMatch(json, SdkJsonContext.Default.String),
-            JsonValueKind.Array => UnionReader.FirstMatch(json, SdkJsonContext.Default.IReadOnlyListInputItem),
+            JsonValueKind.Array => UnionReader.FirstMatch(
+                json,
+                SdkJsonContext.Default.IReadOnlyListTokenCountsBodyInputItem),
             _ => null,
         };
 }

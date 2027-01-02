@@ -18,13 +18,10 @@ namespace OctridevOpenai;
 [JsonConverter(typeof(ReasoningGenerateSummaryJsonConverter))]
 public readonly record struct ReasoningGenerateSummary(string Value)
 {
-    /// <summary>The value <c>auto</c>.</summary>
     public static ReasoningGenerateSummary Auto { get; } = new("auto");
 
-    /// <summary>The value <c>concise</c>.</summary>
     public static ReasoningGenerateSummary Concise { get; } = new("concise");
 
-    /// <summary>The value <c>detailed</c>.</summary>
     public static ReasoningGenerateSummary Detailed { get; } = new("detailed");
 
     /// <summary>Converts a string to a <see cref="ReasoningGenerateSummary"/>.</summary>

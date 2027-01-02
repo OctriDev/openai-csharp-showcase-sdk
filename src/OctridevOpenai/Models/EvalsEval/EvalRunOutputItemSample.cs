@@ -48,7 +48,6 @@ public sealed record EvalRunOutputItemSample : SdkModel
     [JsonRequired]
     public required EvalRunOutputItemSampleUsage Usage { get; init; }
 
-    /// <summary>The <c>error</c> field.</summary>
     [JsonPropertyName("error")]
     [JsonIgnore(Condition = JsonIgnoreCondition.Never)]
     public required EvalApiError? Error { get; init; }

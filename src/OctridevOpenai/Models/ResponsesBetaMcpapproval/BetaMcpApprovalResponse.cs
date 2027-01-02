@@ -4,7 +4,7 @@
 namespace OctridevOpenai;
 
 /// <summary>A response to an MCP approval request.</summary>
-public sealed record BetaMcpApprovalResponse : SdkModel, IBetaItem, IClearable
+public sealed record BetaMcpApprovalResponse : SdkModel, IBetaItem, IBetaItemRequest, IClearable
 {
     /// <summary>The agent that produced this item.</summary>
     [JsonPropertyName("agent")]
@@ -15,7 +15,6 @@ public sealed record BetaMcpApprovalResponse : SdkModel, IBetaItem, IClearable
     [JsonRequired]
     public string Type { get; init; } = "mcp_approval_response";
 
-    /// <summary>The <c>id</c> field.</summary>
     [JsonPropertyName("id")]
     public string? Id { get; init; }
 
@@ -27,7 +26,6 @@ public sealed record BetaMcpApprovalResponse : SdkModel, IBetaItem, IClearable
     [JsonPropertyName("approve")]
     public required bool Approve { get; init; }
 
-    /// <summary>The <c>reason</c> field.</summary>
     [JsonPropertyName("reason")]
     public string? Reason { get; init; }
 

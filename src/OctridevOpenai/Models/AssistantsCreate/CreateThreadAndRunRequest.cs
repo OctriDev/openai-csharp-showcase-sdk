@@ -3,7 +3,6 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The <c>CreateThreadAndRunRequest</c> object.</summary>
 public sealed record CreateThreadAndRunRequest : SdkModel, IClearable
 {
     /// <summary>
@@ -53,7 +52,7 @@ public sealed record CreateThreadAndRunRequest : SdkModel, IClearable
     /// <summary>
     /// <para>
     /// Set of 16 key-value pairs that can be attached to an object. This can be useful for storing additional
-    /// information about the object in a structured format, and querying for objects via API or the dashboard.
+    /// information about the object in a structured format.
     /// </para>
     /// <para>
     /// Keys are strings with a maximum length of 64 characters. Values are strings with a maximum length of 512
@@ -107,11 +106,9 @@ public sealed record CreateThreadAndRunRequest : SdkModel, IClearable
     [JsonPropertyName("max_completion_tokens")]
     public long? MaxCompletionTokens { get; init; }
 
-    /// <summary>The <c>truncation_strategy</c> field.</summary>
     [JsonPropertyName("truncation_strategy")]
     public TruncationObject? TruncationStrategy { get; init; }
 
-    /// <summary>The <c>tool_choice</c> field.</summary>
     [JsonPropertyName("tool_choice")]
     public AssistantsApiToolChoiceOption? ToolChoice { get; init; }
 

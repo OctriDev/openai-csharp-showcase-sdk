@@ -15,7 +15,6 @@ public sealed record UsageCodeInterpreterSessionsResult : SdkModel, IUsageTimeBu
     [JsonPropertyName("num_sessions")]
     public required long NumSessions { get; init; }
 
-    /// <summary>The <c>project_id</c> field.</summary>
     [JsonPropertyName("project_id")]
     public string? ProjectId { get; init; }
 }

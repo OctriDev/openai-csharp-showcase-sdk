@@ -6,15 +6,16 @@ namespace OctridevOpenai;
 /// <summary>An event sent by the Live API on a primary WebSocket or sideband connection.</summary>
 /// <remarks>
 /// Implemented by <see cref="LiveSessionStarted"/>, <see cref="LiveSessionUpdated"/>,
-/// <see cref="LiveInputAudioMuted"/>, <see cref="LiveInputAudioUnmuted"/>,
-/// <see cref="LiveOutputAudioFixturePlaying"/>, <see cref="LiveOutputAudioFixturePlayed"/>,
-/// <see cref="LiveInstructionsAppended"/>, <see cref="LiveThinkingAppended"/>,
-/// <see cref="LiveCommentaryAppended"/>, <see cref="LiveInputAudioAppend"/>, <see cref="LiveOutputAudioDelta"/>,
-/// <see cref="LiveInputTranscriptDelta"/>, <see cref="LiveOutputTranscriptDelta"/>,
-/// <see cref="LiveDelegationCreated"/>, <see cref="LiveDecisionEvent"/>, <see cref="LiveDecisionItemCreated"/>,
-/// <see cref="LiveDecisionItemDeleted"/>, <see cref="LiveResponseEvent"/>, <see cref="LiveSessionUsageUpdated"/>,
-/// <see cref="LiveSessionClosed"/>, <see cref="LiveErrorEvent"/>, <see cref="LiveInfoEvent"/>,
-/// <see cref="LiveTransportDtmfReceived"/>, <see cref="LiveTransportDtmfSend"/>,
+/// <see cref="LiveSessionResumed"/>, <see cref="LiveSessionPaused"/>, <see cref="LiveInputAudioMuted"/>,
+/// <see cref="LiveInputAudioUnmuted"/>, <see cref="LiveOutputAudioFixturePlaying"/>,
+/// <see cref="LiveOutputAudioFixturePlayed"/>, <see cref="LiveInstructionsAppended"/>,
+/// <see cref="LiveThinkingAppended"/>, <see cref="LiveCommentaryAppended"/>, <see cref="LiveInputAudioAppend"/>,
+/// <see cref="LiveOutputAudioDelta"/>, <see cref="LiveInputTranscriptDelta"/>,
+/// <see cref="LiveOutputTranscriptDelta"/>, <see cref="LiveDelegationCreated"/>,
+/// <see cref="LiveDelegationVideoDelta"/>, <see cref="LiveDecisionEvent"/>,
+/// <see cref="LiveDecisionItemCreated"/>, <see cref="LiveDecisionItemDeleted"/>, <see cref="LiveResponseEvent"/>,
+/// <see cref="LiveSessionUsageUpdated"/>, <see cref="LiveSessionClosed"/>, <see cref="LiveErrorEvent"/>,
+/// <see cref="LiveInfoEvent"/>, <see cref="LiveTransportDtmfReceived"/>, <see cref="LiveTransportDtmfSent"/>,
 /// <see cref="LiveTransportRinging"/>, <see cref="LiveTransportAnswered"/>, or <see cref="LiveTransportFailed"/>.
 /// </remarks>
 [JsonConverter(typeof(LiveServerEvent2JsonConverter))]
@@ -33,6 +34,8 @@ internal sealed class LiveServerEvent2JsonConverter : UnionJsonConverter<ILiveSe
         {
             "session.started" => json.Deserialize(SdkJsonContext.Default.LiveSessionStarted),
             "session.updated" => json.Deserialize(SdkJsonContext.Default.LiveSessionUpdated),
+            "session.resumed" => json.Deserialize(SdkJsonContext.Default.LiveSessionResumed),
+            "session.paused" => json.Deserialize(SdkJsonContext.Default.LiveSessionPaused),
             "session.input_audio.muted" => json.Deserialize(SdkJsonContext.Default.LiveInputAudioMuted),
             "session.input_audio.unmuted" => json.Deserialize(SdkJsonContext.Default.LiveInputAudioUnmuted),
             "session.output_audio.fixture.playing" => json.Deserialize(
@@ -47,6 +50,7 @@ internal sealed class LiveServerEvent2JsonConverter : UnionJsonConverter<ILiveSe
             "session.input_transcript.delta" => json.Deserialize(SdkJsonContext.Default.LiveInputTranscriptDelta),
             "session.output_transcript.delta" => json.Deserialize(SdkJsonContext.Default.LiveOutputTranscriptDelta),
             "session.delegation.created" => json.Deserialize(SdkJsonContext.Default.LiveDelegationCreated),
+            "session.delegation.video.delta" => json.Deserialize(SdkJsonContext.Default.LiveDelegationVideoDelta),
             "decision.event" => json.Deserialize(SdkJsonContext.Default.LiveDecisionEvent),
             "decision.item.created" => json.Deserialize(SdkJsonContext.Default.LiveDecisionItemCreated),
             "decision.item.deleted" => json.Deserialize(SdkJsonContext.Default.LiveDecisionItemDeleted),
@@ -56,7 +60,7 @@ internal sealed class LiveServerEvent2JsonConverter : UnionJsonConverter<ILiveSe
             "error" => json.Deserialize(SdkJsonContext.Default.LiveErrorEvent),
             "info" => json.Deserialize(SdkJsonContext.Default.LiveInfoEvent),
             "transport.dtmf.received" => json.Deserialize(SdkJsonContext.Default.LiveTransportDtmfReceived),
-            "transport.dtmf.send" => json.Deserialize(SdkJsonContext.Default.LiveTransportDtmfSend),
+            "transport.dtmf.sent" => json.Deserialize(SdkJsonContext.Default.LiveTransportDtmfSent),
             "transport.ringing" => json.Deserialize(SdkJsonContext.Default.LiveTransportRinging),
             "transport.answered" => json.Deserialize(SdkJsonContext.Default.LiveTransportAnswered),
             "transport.failed" => json.Deserialize(SdkJsonContext.Default.LiveTransportFailed),

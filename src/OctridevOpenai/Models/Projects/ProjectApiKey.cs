@@ -22,6 +22,9 @@ public sealed record ProjectApiKey : SdkModel
         Owner = null!;
     }
 
+    [JsonPropertyName("spend_limit")]
+    public ApiKeySpendLimitBody? SpendLimit { get; init; }
+
     /// <summary>The object type, which is always <c>organization.project.api_key</c></summary>
     [JsonPropertyName("object")]
     [JsonRequired]
@@ -42,6 +45,13 @@ public sealed record ProjectApiKey : SdkModel
     [JsonRequired]
     public required long CreatedAt { get; init; }
 
+    [JsonPropertyName("status")]
+    [JsonRequired]
+    public required ProjectApiKeyStatus Status { get; init; }
+
+    [JsonPropertyName("deleted_at")]
+    public long? DeletedAt { get; init; }
+
     /// <summary>The Unix timestamp (in seconds) when the API key expires, or null if it does not expire.</summary>
     [JsonPropertyName("expires_at")]
     public long? ExpiresAt { get; init; }
@@ -61,7 +71,6 @@ public sealed record ProjectApiKey : SdkModel
     [JsonRequired]
     public required ProjectApiKeyOwnerProjectAccess OwnerProjectAccess { get; init; }
 
-    /// <summary>The <c>owner</c> field.</summary>
     [JsonPropertyName("owner")]
     [JsonRequired]
     public required ProjectApiKeyOwner Owner { get; init; }

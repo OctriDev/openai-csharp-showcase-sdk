@@ -24,7 +24,6 @@ public sealed record WebhookAgentSessionActionRequired : SdkModel
     [JsonRequired]
     public string Type { get; init; } = "agent.session.action_required";
 
-    /// <summary>The <c>data</c> field.</summary>
     [JsonPropertyName("data")]
     public required AgentSessionActionRequiredPayloadResource Data { get; init; }
 }

@@ -12,7 +12,6 @@ namespace OctridevOpenai;
 [JsonConverter(typeof(TranscriptionIncludeJsonConverter))]
 public readonly record struct TranscriptionInclude(string Value)
 {
-    /// <summary>The value <c>logprobs</c>.</summary>
     public static TranscriptionInclude Logprobs { get; } = new("logprobs");
 
     /// <summary>Converts a string to a <see cref="TranscriptionInclude"/>.</summary>

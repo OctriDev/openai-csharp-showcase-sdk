@@ -6,6 +6,8 @@ namespace OctridevOpenai;
 /// <summary>A web search tool available to the Live session’s Responses backend.</summary>
 public sealed record LiveWebSearchToolInputParam
     : SdkModel,
+        ILiveResponsesDelegationSettingsInputParamToolsItemRequest,
+        ILiveResponsesDelegationSettingsUpdateInputParamToolsItemRequest,
         ILiveResponsesDelegationSettingsInputParamToolsItem,
         ILiveResponsesDelegationSettingsUpdateInputParamToolsItem
 {

@@ -3,7 +3,6 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The <c>ExternalStorageListResource</c> object.</summary>
 public sealed record ExternalStorageListResource : SdkModel
 {
     /// <summary>Creates the object from the fields its initializer sets.</summary>
@@ -25,22 +24,18 @@ public sealed record ExternalStorageListResource : SdkModel
     [JsonRequired]
     public string Object { get; init; } = "list";
 
-    /// <summary>The <c>data</c> field.</summary>
     [JsonPropertyName("data")]
     [JsonRequired]
     public required IReadOnlyList<ExternalStorageResponse> Data { get; init; }
 
-    /// <summary>The <c>first_id</c> field.</summary>
     [JsonPropertyName("first_id")]
     [JsonIgnore(Condition = JsonIgnoreCondition.Never)]
     public required string? FirstId { get; init; }
 
-    /// <summary>The <c>last_id</c> field.</summary>
     [JsonPropertyName("last_id")]
     [JsonIgnore(Condition = JsonIgnoreCondition.Never)]
     public required string? LastId { get; init; }
 
-    /// <summary>The <c>has_more</c> field.</summary>
     [JsonPropertyName("has_more")]
     [JsonRequired]
     public required bool HasMore { get; init; }

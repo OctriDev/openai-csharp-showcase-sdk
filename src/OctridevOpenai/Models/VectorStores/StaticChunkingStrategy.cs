@@ -3,7 +3,6 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The <c>StaticChunkingStrategy</c> object.</summary>
 public sealed record StaticChunkingStrategy : SdkModel
 {
     /// <summary>

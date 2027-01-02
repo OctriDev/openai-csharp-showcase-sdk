@@ -12,19 +12,14 @@ namespace OctridevOpenai;
 [JsonConverter(typeof(ChatCompletionStreamResponseDeltaRoleJsonConverter))]
 public readonly record struct ChatCompletionStreamResponseDeltaRole(string Value)
 {
-    /// <summary>The value <c>developer</c>.</summary>
     public static ChatCompletionStreamResponseDeltaRole Developer { get; } = new("developer");
 
-    /// <summary>The value <c>system</c>.</summary>
     public static ChatCompletionStreamResponseDeltaRole System { get; } = new("system");
 
-    /// <summary>The value <c>user</c>.</summary>
     public static ChatCompletionStreamResponseDeltaRole User { get; } = new("user");
 
-    /// <summary>The value <c>assistant</c>.</summary>
     public static ChatCompletionStreamResponseDeltaRole Assistant { get; } = new("assistant");
 
-    /// <summary>The value <c>tool</c>.</summary>
     public static ChatCompletionStreamResponseDeltaRole Tool { get; } = new("tool");
 
     /// <summary>Converts a string to a <see cref="ChatCompletionStreamResponseDeltaRole"/>.</summary>

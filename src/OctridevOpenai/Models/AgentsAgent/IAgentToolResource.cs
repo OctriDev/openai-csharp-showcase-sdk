@@ -7,7 +7,9 @@ namespace OctridevOpenai;
 /// <remarks>
 /// Implemented by <see cref="AgentToolResourceFunction"/>,
 /// <see cref="AgentToolResourceProgrammaticToolCalling"/>, <see cref="AgentToolResourceMcp"/>,
-/// <see cref="AgentToolResourceWebSearch"/>, or <see cref="AgentToolResourceComputerUse"/>.
+/// <see cref="AgentToolResourceWebSearch"/>, <see cref="AgentToolResourceComputerUse"/>,
+/// <see cref="AgentToolResourceAutomations"/>, <see cref="AgentToolResourceMemory"/>, or
+/// <see cref="AgentToolResourceHistory"/>.
 /// </remarks>
 [JsonConverter(typeof(AgentToolResourceJsonConverter))]
 #pragma warning disable CA1040 // The interface groups the types the API may send here; they share no member.
@@ -29,6 +31,9 @@ internal sealed class AgentToolResourceJsonConverter : UnionJsonConverter<IAgent
             "mcp" => json.Deserialize(SdkJsonContext.Default.AgentToolResourceMcp),
             "web_search" => json.Deserialize(SdkJsonContext.Default.AgentToolResourceWebSearch),
             "computer_use" => json.Deserialize(SdkJsonContext.Default.AgentToolResourceComputerUse),
+            "automations" => json.Deserialize(SdkJsonContext.Default.AgentToolResourceAutomations),
+            "memory" => json.Deserialize(SdkJsonContext.Default.AgentToolResourceMemory),
+            "history" => json.Deserialize(SdkJsonContext.Default.AgentToolResourceHistory),
             _ => new UnknownAgentToolResource(UnionReader.Unknown(json)),
         };
 }

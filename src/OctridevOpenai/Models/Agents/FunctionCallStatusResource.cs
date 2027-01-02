@@ -12,16 +12,12 @@ namespace OctridevOpenai;
 [JsonConverter(typeof(FunctionCallStatusResourceJsonConverter))]
 public readonly record struct FunctionCallStatusResource(string Value)
 {
-    /// <summary>The value <c>in_progress</c>.</summary>
     public static FunctionCallStatusResource InProgress { get; } = new("in_progress");
 
-    /// <summary>The value <c>completed</c>.</summary>
     public static FunctionCallStatusResource Completed { get; } = new("completed");
 
-    /// <summary>The value <c>failed</c>.</summary>
     public static FunctionCallStatusResource Failed { get; } = new("failed");
 
-    /// <summary>The value <c>incomplete</c>.</summary>
     public static FunctionCallStatusResource Incomplete { get; } = new("incomplete");
 
     /// <summary>Converts a string to a <see cref="FunctionCallStatusResource"/>.</summary>

@@ -12,13 +12,10 @@ namespace OctridevOpenai;
 [JsonConverter(typeof(RunObjectLastErrorCodeJsonConverter))]
 public readonly record struct RunObjectLastErrorCode(string Value)
 {
-    /// <summary>The value <c>server_error</c>.</summary>
     public static RunObjectLastErrorCode ServerError { get; } = new("server_error");
 
-    /// <summary>The value <c>rate_limit_exceeded</c>.</summary>
     public static RunObjectLastErrorCode RateLimitExceeded { get; } = new("rate_limit_exceeded");
 
-    /// <summary>The value <c>invalid_prompt</c>.</summary>
     public static RunObjectLastErrorCode InvalidPrompt { get; } = new("invalid_prompt");
 
     /// <summary>Converts a string to a <see cref="RunObjectLastErrorCode"/>.</summary>

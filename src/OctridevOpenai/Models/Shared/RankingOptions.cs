@@ -3,7 +3,6 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The <c>RankingOptions</c> object.</summary>
 public sealed record RankingOptions : SdkModel
 {
     /// <summary>The ranker to use for the file search.</summary>

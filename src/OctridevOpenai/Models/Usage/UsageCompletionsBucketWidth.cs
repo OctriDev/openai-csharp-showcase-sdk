@@ -12,13 +12,10 @@ namespace OctridevOpenai;
 [JsonConverter(typeof(UsageCompletionsBucketWidthJsonConverter))]
 public readonly record struct UsageCompletionsBucketWidth(string Value)
 {
-    /// <summary>The value <c>1m</c>.</summary>
     public static UsageCompletionsBucketWidth Value1m { get; } = new("1m");
 
-    /// <summary>The value <c>1h</c>.</summary>
     public static UsageCompletionsBucketWidth Value1h { get; } = new("1h");
 
-    /// <summary>The value <c>1d</c>.</summary>
     public static UsageCompletionsBucketWidth Value1d { get; } = new("1d");
 
     /// <summary>Converts a string to a <see cref="UsageCompletionsBucketWidth"/>.</summary>

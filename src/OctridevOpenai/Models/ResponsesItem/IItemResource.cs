@@ -10,14 +10,15 @@ namespace OctridevOpenai;
 /// <see cref="ComputerToolCallOutputResource"/>, <see cref="WebSearchToolCall"/>,
 /// <see cref="FunctionToolCallResource"/>, <see cref="FunctionToolCallOutputResource"/>,
 /// <see cref="ToolSearchCall"/>, <see cref="ToolSearchOutput"/>, <see cref="AdditionalTools"/>,
-/// <see cref="ResponseConfigurationUpdate"/>, <see cref="ReasoningItem"/>, <see cref="Program"/>,
-/// <see cref="ProgramOutput"/>, <see cref="CompactionBody"/>, <see cref="ImageGenToolCall"/>,
-/// <see cref="CodeInterpreterToolCall"/>, <see cref="LocalShellToolCall"/>,
-/// <see cref="LocalShellToolCallOutput"/>, <see cref="FunctionShellCall"/>,
+/// <see cref="ResponseConfigurationUpdate"/>, <see cref="ReasoningItem"/>, <see cref="ReasoningDeadline"/>,
+/// <see cref="CurrentTimeReminder"/>, <see cref="ClockCall"/>, <see cref="ClockCallOutput"/>,
+/// <see cref="Program"/>, <see cref="ProgramOutput"/>, <see cref="CompactionBody"/>,
+/// <see cref="ImageGenToolCall"/>, <see cref="CodeInterpreterToolCall"/>, <see cref="FunctionShellCall"/>,
 /// <see cref="FunctionShellCallOutput"/>, <see cref="ApplyPatchToolCall"/>,
 /// <see cref="ApplyPatchToolCallOutput"/>, <see cref="McpListTools"/>, <see cref="McpApprovalRequest"/>,
-/// <see cref="McpApprovalResponseResource"/>, <see cref="McpToolCall"/>, <see cref="CustomToolCallResource"/>, or
-/// <see cref="CustomToolCallOutputResource"/>.
+/// <see cref="McpApprovalResponseResource"/>, <see cref="McpToolCall"/>, <see cref="CustomToolCallResource"/>,
+/// <see cref="CustomToolCallOutputResource"/>, <see cref="VideoMetadataCall"/>, <see cref="VideoReadCall"/>,
+/// <see cref="VideoMetadataCallOutput"/>, or <see cref="VideoReadCallOutput"/>.
 /// </remarks>
 [JsonConverter(typeof(ItemResourceJsonConverter))]
 #pragma warning disable CA1040 // The interface groups the types the API may send here; they share no member.
@@ -44,13 +45,15 @@ internal sealed class ItemResourceJsonConverter : UnionJsonConverter<IItemResour
             "additional_tools" => json.Deserialize(SdkJsonContext.Default.AdditionalTools),
             "configuration_update" => json.Deserialize(SdkJsonContext.Default.ResponseConfigurationUpdate),
             "reasoning" => json.Deserialize(SdkJsonContext.Default.ReasoningItem),
+            "reasoning_deadline" => json.Deserialize(SdkJsonContext.Default.ReasoningDeadline),
+            "current_time_reminder" => json.Deserialize(SdkJsonContext.Default.CurrentTimeReminder),
+            "clock_call" => json.Deserialize(SdkJsonContext.Default.ClockCall),
+            "clock_call_output" => json.Deserialize(SdkJsonContext.Default.ClockCallOutput),
             "program" => json.Deserialize(SdkJsonContext.Default.Program),
             "program_output" => json.Deserialize(SdkJsonContext.Default.ProgramOutput),
             "compaction" => json.Deserialize(SdkJsonContext.Default.CompactionBody),
             "image_generation_call" => json.Deserialize(SdkJsonContext.Default.ImageGenToolCall),
             "code_interpreter_call" => json.Deserialize(SdkJsonContext.Default.CodeInterpreterToolCall),
-            "local_shell_call" => json.Deserialize(SdkJsonContext.Default.LocalShellToolCall),
-            "local_shell_call_output" => json.Deserialize(SdkJsonContext.Default.LocalShellToolCallOutput),
             "shell_call" => json.Deserialize(SdkJsonContext.Default.FunctionShellCall),
             "shell_call_output" => json.Deserialize(SdkJsonContext.Default.FunctionShellCallOutput),
             "apply_patch_call" => json.Deserialize(SdkJsonContext.Default.ApplyPatchToolCall),
@@ -61,6 +64,10 @@ internal sealed class ItemResourceJsonConverter : UnionJsonConverter<IItemResour
             "mcp_call" => json.Deserialize(SdkJsonContext.Default.McpToolCall),
             "custom_tool_call" => json.Deserialize(SdkJsonContext.Default.CustomToolCallResource),
             "custom_tool_call_output" => json.Deserialize(SdkJsonContext.Default.CustomToolCallOutputResource),
+            "video_metadata_call" => json.Deserialize(SdkJsonContext.Default.VideoMetadataCall),
+            "video_read_call" => json.Deserialize(SdkJsonContext.Default.VideoReadCall),
+            "video_metadata_call_output" => json.Deserialize(SdkJsonContext.Default.VideoMetadataCallOutput),
+            "video_read_call_output" => json.Deserialize(SdkJsonContext.Default.VideoReadCallOutput),
             "message" =>
                 UnionReader.BestMatch<IItemResource>(
                     json,

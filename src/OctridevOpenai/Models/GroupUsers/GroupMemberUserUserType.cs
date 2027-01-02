@@ -12,10 +12,8 @@ namespace OctridevOpenai;
 [JsonConverter(typeof(GroupMemberUserUserTypeJsonConverter))]
 public readonly record struct GroupMemberUserUserType(string Value)
 {
-    /// <summary>The value <c>user</c>.</summary>
     public static GroupMemberUserUserType User { get; } = new("user");
 
-    /// <summary>The value <c>tenant_user</c>.</summary>
     public static GroupMemberUserUserType TenantUser { get; } = new("tenant_user");
 
     /// <summary>Converts a string to a <see cref="GroupMemberUserUserType"/>.</summary>

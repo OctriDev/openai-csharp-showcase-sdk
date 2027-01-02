@@ -4,7 +4,11 @@
 namespace OctridevOpenai;
 
 /// <summary>
-/// The output format of the generated image. One of <c>png</c>, <c>webp</c>, or <c>jpeg</c>. Default: <c>png</c>.
+/// The output format of the generated image. One of <c>png</c>, <c>webp</c>, <c>jpeg</c>, <c>gif</c>, or
+/// <c>svg</c>. Default: <c>png</c>. GIF and SVG output require a model that supports the selected format. GIF
+/// output does not support partial image streaming (<c>partial_images</c> greater than <c>0</c>),
+/// <c>input_image_mask</c>, or custom <c>output_compression</c>. Responses lifecycle events can still be streamed
+/// for GIF output.
 /// </summary>
 /// <remarks>
 /// The API may add values, so any string converts to this type and a value this version does not name is kept as
@@ -14,14 +18,15 @@ namespace OctridevOpenai;
 [JsonConverter(typeof(ImageGenToolOutputFormatJsonConverter))]
 public readonly record struct ImageGenToolOutputFormat(string Value)
 {
-    /// <summary>The value <c>png</c>.</summary>
     public static ImageGenToolOutputFormat Png { get; } = new("png");
 
-    /// <summary>The value <c>webp</c>.</summary>
     public static ImageGenToolOutputFormat Webp { get; } = new("webp");
 
-    /// <summary>The value <c>jpeg</c>.</summary>
     public static ImageGenToolOutputFormat Jpeg { get; } = new("jpeg");
+
+    public static ImageGenToolOutputFormat Gif { get; } = new("gif");
+
+    public static ImageGenToolOutputFormat Svg { get; } = new("svg");
 
     /// <summary>Converts a string to a <see cref="ImageGenToolOutputFormat"/>.</summary>
     public static implicit operator ImageGenToolOutputFormat(string value) => new(value);

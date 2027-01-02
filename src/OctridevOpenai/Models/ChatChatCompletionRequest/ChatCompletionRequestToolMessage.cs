@@ -3,7 +3,6 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The <c>ChatCompletionRequestToolMessage</c> object.</summary>
 public sealed record ChatCompletionRequestToolMessage : SdkModel, IChatCompletionRequestMessage
 {
     /// <summary>The role of the messages author, in this case <c>tool</c>.</summary>

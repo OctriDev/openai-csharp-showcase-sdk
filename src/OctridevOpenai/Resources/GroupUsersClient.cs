@@ -3,7 +3,6 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The <c>groupUsers</c> operations of the API.</summary>
 /// <remarks>Reached through <see cref="OpenAiClient"/>, and safe to share between threads.</remarks>
 public class GroupUsersClient
 {
@@ -21,9 +20,8 @@ public class GroupUsersClient
     }
 
     /// <summary>
-    /// Lists the users assigned to a group. Use <c>after</c> to continue from the last user's identifier in a
-    /// previous response, and use <c>limit</c> and <c>order</c> to control the page size and sort order. The response
-    /// indicates whether more users are available and provides the cursor for the next page.
+    /// Lists the users assigned to a group. Use <c>after</c> to continue from the last user ID in a previous
+    /// response, and use <c>limit</c> and <c>order</c> to control the page size and sort direction.
     /// </summary>
     /// <remarks>Lists the users assigned to a group.</remarks>
     /// <param name="groupId">The ID of the group to inspect.</param>
@@ -63,9 +61,8 @@ public class GroupUsersClient
     }
 
     /// <summary>
-    /// Lists the users assigned to a group. Use <c>after</c> to continue from the last user's identifier in a
-    /// previous response, and use <c>limit</c> and <c>order</c> to control the page size and sort order. The response
-    /// indicates whether more users are available and provides the cursor for the next page.
+    /// Lists the users assigned to a group. Use <c>after</c> to continue from the last user ID in a previous
+    /// response, and use <c>limit</c> and <c>order</c> to control the page size and sort direction.
     /// </summary>
     /// <remarks>
     /// Follows every page, asking for the next one only when the items before it were read. Stop reading to stop
@@ -85,9 +82,8 @@ public class GroupUsersClient
         Paginator.ItemsAsync(ListPagesAsync(groupId, request, options, cancellationToken), cancellationToken);
 
     /// <summary>
-    /// Lists the users assigned to a group. Use <c>after</c> to continue from the last user's identifier in a
-    /// previous response, and use <c>limit</c> and <c>order</c> to control the page size and sort order. The response
-    /// indicates whether more users are available and provides the cursor for the next page.
+    /// Lists the users assigned to a group. Use <c>after</c> to continue from the last user ID in a previous
+    /// response, and use <c>limit</c> and <c>order</c> to control the page size and sort direction.
     /// </summary>
     /// <remarks>
     /// Follows every page, asking for the next one only when the one before it was read. Stop reading to stop asking.
@@ -118,8 +114,8 @@ public class GroupUsersClient
     }
 
     /// <summary>
-    /// Adds a user to a group in the organization. Supply the user's identifier in <c>user_id</c> to specify the
-    /// membership to create. The response confirms the added user and the group they were added to.
+    /// Adds a user to a group in the organization. Provide the user’s ID in <c>user_id</c> and identify the target
+    /// group with <c>group_id</c>. A 200 response confirms the group and user IDs associated with the membership.
     /// </summary>
     /// <remarks>Adds a user to a group.</remarks>
     /// <param name="groupId">The ID of the group to update.</param>
@@ -154,9 +150,8 @@ public class GroupUsersClient
     }
 
     /// <summary>
-    /// Retrieves a user's membership details for a group. Provide both <c>group_id</c> and <c>user_id</c> to identify
-    /// the membership to inspect. The response includes the user's name, email, profile picture, account type, and
-    /// service-account status.
+    /// Retrieves a user who belongs to an organization group. Use <c>group_id</c> and <c>user_id</c> to identify the
+    /// group membership to inspect.
     /// </summary>
     /// <remarks>Retrieves a user in a group.</remarks>
     /// <param name="groupId">The ID of the group to inspect.</param>
@@ -188,8 +183,8 @@ public class GroupUsersClient
     }
 
     /// <summary>
-    /// Removes a user's membership from a group. Supply <c>group_id</c> and <c>user_id</c> to identify the group
-    /// membership to remove. The response confirms whether the membership was deleted.
+    /// Removes a user’s membership from a group in the organization. Use <c>group_id</c> and <c>user_id</c> to
+    /// identify the group membership to remove. A 200 response confirms that the membership was deleted.
     /// </summary>
     /// <remarks>Removes a user from a group.</remarks>
     /// <param name="groupId">The ID of the group to update.</param>

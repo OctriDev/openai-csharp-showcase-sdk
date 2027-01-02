@@ -9,23 +9,22 @@ namespace OctridevOpenai;
 /// tweak VAD detection parameters manually. If unset, the audio is transcribed as a single block.
 /// </summary>
 /// <remarks>
-/// Read <see cref="SdkUnion.Value"/> with a type pattern: it is <see cref="TranscriptionChunkingStrategyAuto"/>
-/// or <see cref="VadConfig"/>, or a <see cref="JsonElement"/> when the API sends something else.
+/// Read <see cref="SdkUnion.Value"/> with a type pattern: it is <c>string</c> or <see cref="VadConfig"/>, or a
+/// <see cref="JsonElement"/> when the API sends something else.
 /// </remarks>
 [JsonConverter(typeof(TranscriptionChunkingStrategyJsonConverter))]
 public sealed class TranscriptionChunkingStrategy : SdkUnion
 {
-    /// <summary>Holds a <c>TranscriptionChunkingStrategyAuto</c>.</summary>
-    public TranscriptionChunkingStrategy(TranscriptionChunkingStrategyAuto value) => Value = value;
+    /// <summary>Holds a <c>string</c>.</summary>
+    public TranscriptionChunkingStrategy(string value) => Value = value;
 
     /// <summary>Holds a <c>VadConfig</c>.</summary>
     public TranscriptionChunkingStrategy(VadConfig value) => Value = value;
 
     internal TranscriptionChunkingStrategy(JsonElement value) => Value = value;
 
-    /// <summary>Converts a <c>TranscriptionChunkingStrategyAuto</c>.</summary>
-    public static implicit operator TranscriptionChunkingStrategy(TranscriptionChunkingStrategyAuto value) =>
-        new(value);
+    /// <summary>Converts a <c>string</c>.</summary>
+    public static implicit operator TranscriptionChunkingStrategy(string value) => new(value);
 
     /// <summary>Converts a <c>VadConfig</c>.</summary>
     public static implicit operator TranscriptionChunkingStrategy(VadConfig value) => new(value);
@@ -36,7 +35,7 @@ internal sealed class TranscriptionChunkingStrategyJsonConverter : UnionJsonConv
     protected override TranscriptionChunkingStrategy? Read(JsonElement json) =>
         Match(json) switch
         {
-            TranscriptionChunkingStrategyAuto item1 => new(item1),
+            string item1 => new(item1),
             VadConfig item2 => new(item2),
             _ => new(UnionReader.Unknown(json)),
         };
@@ -48,8 +47,8 @@ internal sealed class TranscriptionChunkingStrategyJsonConverter : UnionJsonConv
     {
         switch (value.Value)
         {
-            case TranscriptionChunkingStrategyAuto item1:
-                JsonSerializer.Serialize(writer, item1, SdkJsonContext.Default.TranscriptionChunkingStrategyAuto);
+            case string item1:
+                JsonSerializer.Serialize(writer, item1, SdkJsonContext.Default.String);
                 break;
             case VadConfig item2:
                 JsonSerializer.Serialize(writer, item2, SdkJsonContext.Default.VadConfig);
@@ -63,9 +62,7 @@ internal sealed class TranscriptionChunkingStrategyJsonConverter : UnionJsonConv
     private static object? Match(JsonElement json) =>
         json.ValueKind switch
         {
-            JsonValueKind.String => UnionReader.FirstMatch(
-                json,
-                SdkJsonContext.Default.TranscriptionChunkingStrategyAuto),
+            JsonValueKind.String => UnionReader.FirstMatch(json, SdkJsonContext.Default.String),
             JsonValueKind.Object => UnionReader.BestMatch<object>(json, SdkJsonContext.Default.VadConfig),
             _ => null,
         };

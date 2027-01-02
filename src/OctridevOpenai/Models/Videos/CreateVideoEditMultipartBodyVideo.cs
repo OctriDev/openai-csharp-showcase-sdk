@@ -3,24 +3,24 @@
 
 namespace OctridevOpenai;
 
-/// <summary>Holds <c>string</c> or <see cref="VideoReferenceInputParam"/>.</summary>
+/// <summary>Holds <c>FileUpload</c> or <see cref="VideoReferenceInputParam"/>.</summary>
 /// <remarks>
-/// Read <see cref="SdkUnion.Value"/> with a type pattern: it is <c>string</c> or
+/// Read <see cref="SdkUnion.Value"/> with a type pattern: it is <c>FileUpload</c> or
 /// <see cref="VideoReferenceInputParam"/>, or a <see cref="JsonElement"/> when the API sends something else.
 /// </remarks>
 [JsonConverter(typeof(CreateVideoEditMultipartBodyVideoJsonConverter))]
 public sealed class CreateVideoEditMultipartBodyVideo : SdkUnion
 {
-    /// <summary>Holds a <c>string</c>.</summary>
-    public CreateVideoEditMultipartBodyVideo(string value) => Value = value;
+    /// <summary>Holds a <c>FileUpload</c>.</summary>
+    public CreateVideoEditMultipartBodyVideo(FileUpload value) => Value = value;
 
     /// <summary>Holds a <c>VideoReferenceInputParam</c>.</summary>
     public CreateVideoEditMultipartBodyVideo(VideoReferenceInputParam value) => Value = value;
 
     internal CreateVideoEditMultipartBodyVideo(JsonElement value) => Value = value;
 
-    /// <summary>Converts a <c>string</c>.</summary>
-    public static implicit operator CreateVideoEditMultipartBodyVideo(string value) => new(value);
+    /// <summary>Converts a <c>FileUpload</c>.</summary>
+    public static implicit operator CreateVideoEditMultipartBodyVideo(FileUpload value) => new(value);
 
     /// <summary>Converts a <c>VideoReferenceInputParam</c>.</summary>
     public static implicit operator CreateVideoEditMultipartBodyVideo(VideoReferenceInputParam value) => new(value);
@@ -32,7 +32,7 @@ internal sealed class CreateVideoEditMultipartBodyVideoJsonConverter
     protected override CreateVideoEditMultipartBodyVideo? Read(JsonElement json) =>
         Match(json) switch
         {
-            string item1 => new(item1),
+            FileUpload item1 => new(item1),
             VideoReferenceInputParam item2 => new(item2),
             _ => new(UnionReader.Unknown(json)),
         };
@@ -44,8 +44,8 @@ internal sealed class CreateVideoEditMultipartBodyVideoJsonConverter
     {
         switch (value.Value)
         {
-            case string item1:
-                JsonSerializer.Serialize(writer, item1, SdkJsonContext.Default.String);
+            case FileUpload item1:
+                JsonSerializer.Serialize(writer, item1, SdkJsonContext.Default.FileUpload);
                 break;
             case VideoReferenceInputParam item2:
                 JsonSerializer.Serialize(writer, item2, SdkJsonContext.Default.VideoReferenceInputParam);
@@ -59,7 +59,7 @@ internal sealed class CreateVideoEditMultipartBodyVideoJsonConverter
     private static object? Match(JsonElement json) =>
         json.ValueKind switch
         {
-            JsonValueKind.String => UnionReader.FirstMatch(json, SdkJsonContext.Default.String),
+            JsonValueKind.String => UnionReader.FirstMatch(json, SdkJsonContext.Default.FileUpload),
             JsonValueKind.Object => UnionReader.BestMatch<object>(
                 json,
                 SdkJsonContext.Default.VideoReferenceInputParam),

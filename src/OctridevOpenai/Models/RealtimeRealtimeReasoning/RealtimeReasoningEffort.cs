@@ -4,7 +4,7 @@
 namespace OctridevOpenai;
 
 /// <summary>
-/// Constrains effort on reasoning for reasoning-capable Realtime models such as <c>gpt-realtime-2</c>.
+/// Constrains effort on reasoning for reasoning-capable Realtime models such as <c>gpt-realtime-2.1</c>.
 /// </summary>
 /// <remarks>
 /// The API may add values, so any string converts to this type and a value this version does not name is kept as
@@ -14,19 +14,14 @@ namespace OctridevOpenai;
 [JsonConverter(typeof(RealtimeReasoningEffortJsonConverter))]
 public readonly record struct RealtimeReasoningEffort(string Value)
 {
-    /// <summary>The value <c>minimal</c>.</summary>
     public static RealtimeReasoningEffort Minimal { get; } = new("minimal");
 
-    /// <summary>The value <c>low</c>.</summary>
     public static RealtimeReasoningEffort Low { get; } = new("low");
 
-    /// <summary>The value <c>medium</c>.</summary>
     public static RealtimeReasoningEffort Medium { get; } = new("medium");
 
-    /// <summary>The value <c>high</c>.</summary>
     public static RealtimeReasoningEffort High { get; } = new("high");
 
-    /// <summary>The value <c>xhigh</c>.</summary>
     public static RealtimeReasoningEffort Xhigh { get; } = new("xhigh");
 
     /// <summary>Converts a string to a <see cref="RealtimeReasoningEffort"/>.</summary>

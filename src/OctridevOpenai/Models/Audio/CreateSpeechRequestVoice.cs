@@ -9,7 +9,8 @@ namespace OctridevOpenai;
 /// <c>verse</c>, <c>marin</c>, and <c>cedar</c>. You may also provide a custom voice object with an <c>id</c>,
 /// for example <c>{ "id": "voice_1234" }</c>. Previews of the voices are available in the
 /// <see href="https://developers.openai.com/api/docs/guides/text-to-speech#voice-options">Text to speech
-/// guide</see>. Custom voices must be created from audio samples.
+/// guide</see>. Custom voices must be created from audio samples. Voices created from text prompts are supported
+/// only in Live.
 /// </summary>
 /// <remarks>
 /// Read <see cref="SdkUnion.Value"/> with a type pattern: it is <c>string</c>,

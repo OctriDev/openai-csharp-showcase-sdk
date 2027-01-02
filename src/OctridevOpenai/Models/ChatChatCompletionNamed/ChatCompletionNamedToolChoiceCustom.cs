@@ -12,7 +12,6 @@ public sealed record ChatCompletionNamedToolChoiceCustom : SdkModel
     [JsonPropertyName("type")]
     public string Type { get; } = "custom";
 
-    /// <summary>The <c>custom</c> field.</summary>
     [JsonPropertyName("custom")]
     public required ChatCompletionNamedToolChoiceCustomCustom Custom { get; init; }
 }

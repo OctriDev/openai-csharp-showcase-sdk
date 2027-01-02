@@ -3,7 +3,6 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The <c>AdminApiKeyOwner</c> object.</summary>
 public sealed record AdminApiKeyOwner : SdkModel
 {
     /// <summary>Always <c>user</c></summary>

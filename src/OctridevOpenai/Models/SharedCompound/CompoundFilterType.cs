@@ -7,11 +7,9 @@ namespace OctridevOpenai;
 [JsonConverter(typeof(JsonStringEnumConverter<CompoundFilterType>))]
 public enum CompoundFilterType
 {
-    /// <summary>The value <c>and</c>.</summary>
     [JsonStringEnumMemberName("and")]
     And,
 
-    /// <summary>The value <c>or</c>.</summary>
     [JsonStringEnumMemberName("or")]
     Or,
 }

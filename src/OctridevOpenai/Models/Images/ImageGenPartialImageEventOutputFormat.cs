@@ -12,13 +12,10 @@ namespace OctridevOpenai;
 [JsonConverter(typeof(ImageGenPartialImageEventOutputFormatJsonConverter))]
 public readonly record struct ImageGenPartialImageEventOutputFormat(string Value)
 {
-    /// <summary>The value <c>png</c>.</summary>
     public static ImageGenPartialImageEventOutputFormat Png { get; } = new("png");
 
-    /// <summary>The value <c>webp</c>.</summary>
     public static ImageGenPartialImageEventOutputFormat Webp { get; } = new("webp");
 
-    /// <summary>The value <c>jpeg</c>.</summary>
     public static ImageGenPartialImageEventOutputFormat Jpeg { get; } = new("jpeg");
 
     /// <summary>Converts a string to a <see cref="ImageGenPartialImageEventOutputFormat"/>.</summary>

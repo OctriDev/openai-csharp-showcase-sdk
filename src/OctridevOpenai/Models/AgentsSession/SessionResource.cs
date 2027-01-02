@@ -17,6 +17,7 @@ public sealed record SessionResource : SdkModel
     {
         Error = error;
         Usage = usage;
+        SpendControl = null!;
         Metadata = null!;
         Id = null!;
         RequiredActions = null!;
@@ -25,11 +26,31 @@ public sealed record SessionResource : SdkModel
         VaultIds = null!;
     }
 
+    /// <summary>The outcome configured by input events, if any.</summary>
+    [JsonPropertyName("outcome")]
+    public SessionOutcomeResource? Outcome { get; init; }
+
     /// <summary>
-    /// Configured spending limit and best-effort consumption, in USD cents. Unlimited sessions omit this object.
+    /// Access programs explicitly selected for this session. Omitted when the session uses the model default.
+    /// </summary>
+    [JsonPropertyName("access_programs")]
+    public AccessProgramsResource? AccessPrograms { get; init; }
+
+    /// <summary>Default prompt cache lifetime for turns in this session, when configured.</summary>
+    [JsonPropertyName("prompt_cache_options")]
+    public PromptCacheOptionsResource? PromptCacheOptions { get; init; }
+
+    /// <summary>Review applied to eligible actions in this session. Omission means none.</summary>
+    [JsonPropertyName("review")]
+    public SessionReviewResource? Review { get; init; }
+
+    /// <summary>
+    /// Spending limit and best-effort consumption, in USD cents. The limit is null for an unlimited session.
+    /// Consumption is null when unavailable.
     /// </summary>
     [JsonPropertyName("spend_control")]
-    public SessionSpendControlResource? SpendControl { get; init; }
+    [JsonRequired]
+    public required SessionBudgetControlResource SpendControl { get; init; }
 
     /// <summary>Custom string key-value pairs attached to the session.</summary>
     [JsonPropertyName("metadata")]
@@ -55,6 +76,10 @@ public sealed record SessionResource : SdkModel
     [JsonPropertyName("last_active_at")]
     [JsonRequired]
     public required long LastActiveAt { get; init; }
+
+    /// <summary>Inactivity timeout, or null if the session does not expire.</summary>
+    [JsonPropertyName("expires_after")]
+    public SessionExpirationResource? ExpiresAfter { get; init; }
 
     /// <summary>The current status of the session.</summary>
     [JsonPropertyName("status")]
@@ -86,7 +111,10 @@ public sealed record SessionResource : SdkModel
     [JsonRequired]
     public required IReadOnlyList<string> VaultIds { get; init; }
 
-    /// <summary>Best-effort token usage for the session, or null if unknown. Recorded usage may change.</summary>
+    /// <summary>
+    /// Best-effort token usage for the session, including its subagents, or null if unknown. Recorded usage may
+    /// change.
+    /// </summary>
     [JsonPropertyName("usage")]
     [JsonIgnore(Condition = JsonIgnoreCondition.Never)]
     public required TokenUsageResource? Usage { get; init; }

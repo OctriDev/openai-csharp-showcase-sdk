@@ -12,7 +12,6 @@ namespace OctridevOpenai;
 [JsonConverter(typeof(BetaDeleteResponseOpenaiBetaJsonConverter))]
 public readonly record struct BetaDeleteResponseOpenaiBeta(string Value)
 {
-    /// <summary>The value <c>responses_multi_agent=v1</c>.</summary>
     public static BetaDeleteResponseOpenaiBeta ResponsesMultiAgentV1 { get; } = new("responses_multi_agent=v1");
 
     /// <summary>Converts a string to a <see cref="BetaDeleteResponseOpenaiBeta"/>.</summary>

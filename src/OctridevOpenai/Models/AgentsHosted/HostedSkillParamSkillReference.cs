@@ -3,14 +3,17 @@
 
 namespace OctridevOpenai;
 
-/// <summary>References a skill uploaded through the Skills API.</summary>
+/// <summary>References a skill by ID.</summary>
 public sealed record HostedSkillParamSkillReference : SdkModel, IHostedSkillParam, IClearable
 {
     /// <summary>The type of the object. Always <c>skill_reference</c>.</summary>
     [JsonPropertyName("type")]
     public string Type { get; } = "skill_reference";
 
-    /// <summary>The ID of the skill created through <c>/v1/skills</c>.</summary>
+    /// <summary>
+    /// A project skill ID from <c>/v1/skills</c>. Beta agent environments also accept OpenAI skills by ID, such as
+    /// <c>openai/diagnose-ci-jobs</c>.
+    /// </summary>
     [JsonPropertyName("skill_id")]
     public required string SkillId { get; init; }
 

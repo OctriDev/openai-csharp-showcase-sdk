@@ -10,10 +10,12 @@ namespace OctridevOpenai;
 /// </summary>
 public sealed record FileSearchToolCall
     : SdkModel,
-        IItem,
+        IConversationInputItem,
         IConversationItem,
+        IItem,
         IOutputItem,
         IItemResource,
+        IItemRequest,
         IItemField,
         IClearable
 {

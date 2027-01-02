@@ -14,13 +14,12 @@ public sealed record ChatCompletionRequestMessageContentPartAudio
     [JsonPropertyName("type")]
     public string Type { get; } = "input_audio";
 
-    /// <summary>The <c>input_audio</c> field.</summary>
     [JsonPropertyName("input_audio")]
     public required ChatCompletionRequestMessageContentPartAudioInputAudio InputAudio { get; init; }
 
     /// <summary>
-    /// Marks the exact end of a reusable prompt prefix. The breakpoint inherits its TTL from the request's
-    /// <c>prompt_cache_options.ttl</c>; the boundary is not rounded to a token block.
+    /// Marks the exact end of a reusable prompt prefix. When <c>ttl</c> is omitted, the breakpoint inherits the
+    /// request's <c>prompt_cache_options.ttl</c>; the boundary is not rounded to a token block.
     /// </summary>
     [JsonPropertyName("prompt_cache_breakpoint")]
     public PromptCacheBreakpointParam? PromptCacheBreakpoint { get; init; }

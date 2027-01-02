@@ -26,4 +26,8 @@ public sealed record AgentToolResourceFunction : SdkModel, IAgentToolResource
     /// <summary>Whether the function is deferred and discovered through tool search.</summary>
     [JsonPropertyName("defer_loading")]
     public required bool DeferLoading { get; init; }
+
+    /// <summary>Whether the agent continues without waiting for the function result.</summary>
+    [JsonPropertyName("async")]
+    public bool? Async { get; init; }
 }

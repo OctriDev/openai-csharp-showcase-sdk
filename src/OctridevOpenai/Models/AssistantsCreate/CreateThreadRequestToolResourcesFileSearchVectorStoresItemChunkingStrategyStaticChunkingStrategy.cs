@@ -3,10 +3,6 @@
 
 namespace OctridevOpenai;
 
-/// <summary>
-/// The <c>CreateThreadRequestToolResourcesFileSearchVectorStoresItemChunkingStrategyStaticChunkingStrategy</c>
-/// object.
-/// </summary>
 public sealed record CreateThreadRequestToolResourcesFileSearchVectorStoresItemChunkingStrategyStaticChunkingStrategy
     : SdkModel,
         ICreateThreadRequestToolResourcesFileSearchVectorStoresItemChunkingStrategy
@@ -15,7 +11,6 @@ public sealed record CreateThreadRequestToolResourcesFileSearchVectorStoresItemC
     [JsonPropertyName("type")]
     public string Type { get; } = "static";
 
-    /// <summary>The <c>static</c> field.</summary>
     [JsonPropertyName("static")]
     public required CreateThreadRequestToolResourcesFileSearchVectorStoresItemChunkingStrategyStaticChunkingStrategyStatic Static { get; init; }
 }

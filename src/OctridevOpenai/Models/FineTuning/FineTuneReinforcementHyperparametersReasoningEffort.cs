@@ -12,16 +12,12 @@ namespace OctridevOpenai;
 [JsonConverter(typeof(FineTuneReinforcementHyperparametersReasoningEffortJsonConverter))]
 public readonly record struct FineTuneReinforcementHyperparametersReasoningEffort(string Value)
 {
-    /// <summary>The value <c>default</c>.</summary>
     public static FineTuneReinforcementHyperparametersReasoningEffort Default { get; } = new("default");
 
-    /// <summary>The value <c>low</c>.</summary>
     public static FineTuneReinforcementHyperparametersReasoningEffort Low { get; } = new("low");
 
-    /// <summary>The value <c>medium</c>.</summary>
     public static FineTuneReinforcementHyperparametersReasoningEffort Medium { get; } = new("medium");
 
-    /// <summary>The value <c>high</c>.</summary>
     public static FineTuneReinforcementHyperparametersReasoningEffort High { get; } = new("high");
 
     /// <summary>Converts a string to a <see cref="FineTuneReinforcementHyperparametersReasoningEffort"/>.</summary>

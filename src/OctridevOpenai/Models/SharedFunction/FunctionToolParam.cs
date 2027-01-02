@@ -3,22 +3,21 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The <c>FunctionToolParam</c> object.</summary>
-public sealed record FunctionToolParam : SdkModel, INamespaceToolParamToolsItem, IClearable
+public sealed record FunctionToolParam
+    : SdkModel,
+        INamespaceToolParamToolsItem,
+        IConfigurationToolDefinition,
+        IClearable
 {
-    /// <summary>The <c>name</c> field.</summary>
     [JsonPropertyName("name")]
     public required string Name { get; init; }
 
-    /// <summary>The <c>description</c> field.</summary>
     [JsonPropertyName("description")]
     public string? Description { get; init; }
 
-    /// <summary>The <c>parameters</c> field.</summary>
     [JsonPropertyName("parameters")]
     public IReadOnlyDictionary<string, JsonNode?>? Parameters { get; init; }
 
-    /// <summary>The <c>strict</c> field.</summary>
     [JsonPropertyName("strict")]
     public bool? Strict { get; init; }
 

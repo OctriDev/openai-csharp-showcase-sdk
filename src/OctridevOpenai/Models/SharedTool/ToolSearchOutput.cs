@@ -3,7 +3,6 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The <c>ToolSearchOutput</c> object.</summary>
 public sealed record ToolSearchOutput : SdkModel, IConversationItem, IOutputItem, IItemResource, IItemField
 {
     /// <summary>Creates the object from the fields its initializer sets.</summary>
@@ -30,7 +29,6 @@ public sealed record ToolSearchOutput : SdkModel, IConversationItem, IOutputItem
     [JsonRequired]
     public required string Id { get; init; }
 
-    /// <summary>The <c>call_id</c> field.</summary>
     [JsonPropertyName("call_id")]
     [JsonIgnore(Condition = JsonIgnoreCondition.Never)]
     public required string? CallId { get; init; }
@@ -43,7 +41,7 @@ public sealed record ToolSearchOutput : SdkModel, IConversationItem, IOutputItem
     /// <summary>The loaded tool definitions returned by tool search.</summary>
     [JsonPropertyName("tools")]
     [JsonRequired]
-    public required IReadOnlyList<ITool> Tools { get; init; }
+    public required IReadOnlyList<IReplayTool> Tools { get; init; }
 
     /// <summary>The status of the tool search output item that was recorded.</summary>
     [JsonPropertyName("status")]

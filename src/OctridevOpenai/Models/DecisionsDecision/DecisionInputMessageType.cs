@@ -3,11 +3,27 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The values of <c>DecisionInputMessageType</c>.</summary>
-[JsonConverter(typeof(JsonStringEnumConverter<DecisionInputMessageType>))]
-public enum DecisionInputMessageType
+/// <summary>The known values of <c>DecisionInputMessageType</c>.</summary>
+/// <remarks>
+/// The API may add values, so any string converts to this type and a value this version does not name is kept as
+/// received.
+/// </remarks>
+/// <param name="Value">The value as the API spells it.</param>
+[JsonConverter(typeof(DecisionInputMessageTypeJsonConverter))]
+public readonly record struct DecisionInputMessageType(string Value)
 {
-    /// <summary>The value <c>message</c>.</summary>
-    [JsonStringEnumMemberName("message")]
-    Message,
+    public static DecisionInputMessageType Message { get; } = new("message");
+
+    /// <summary>Converts a string to a <see cref="DecisionInputMessageType"/>.</summary>
+    public static implicit operator DecisionInputMessageType(string value) => new(value);
+
+    /// <inheritdoc/>
+    public override string ToString() => Value ?? "";
+}
+
+internal sealed class DecisionInputMessageTypeJsonConverter : StringValueJsonConverter<DecisionInputMessageType>
+{
+    protected override DecisionInputMessageType FromString(string value) => new(value);
+
+    protected override string ToString(DecisionInputMessageType value) => value.Value;
 }

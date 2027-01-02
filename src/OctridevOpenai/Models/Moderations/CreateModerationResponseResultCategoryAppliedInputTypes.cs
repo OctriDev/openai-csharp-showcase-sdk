@@ -8,27 +8,27 @@ public sealed record CreateModerationResponseResultCategoryAppliedInputTypes : S
 {
     /// <summary>The applied input type(s) for the category 'hate'.</summary>
     [JsonPropertyName("hate")]
-    public required IReadOnlyList<CreateModerationResponseResultCategoryAppliedInputTypesHate> Hate { get; init; }
+    public required IReadOnlyList<string> Hate { get; init; }
 
     /// <summary>The applied input type(s) for the category 'hate/threatening'.</summary>
     [JsonPropertyName("hate/threatening")]
-    public required IReadOnlyList<CreateModerationResponseResultCategoryAppliedInputTypesHateThreatening> HateThreatening { get; init; }
+    public required IReadOnlyList<string> HateThreatening { get; init; }
 
     /// <summary>The applied input type(s) for the category 'harassment'.</summary>
     [JsonPropertyName("harassment")]
-    public required IReadOnlyList<CreateModerationResponseResultCategoryAppliedInputTypesHarassment> Harassment { get; init; }
+    public required IReadOnlyList<string> Harassment { get; init; }
 
     /// <summary>The applied input type(s) for the category 'harassment/threatening'.</summary>
     [JsonPropertyName("harassment/threatening")]
-    public required IReadOnlyList<CreateModerationResponseResultCategoryAppliedInputTypesHarassmentThreatening> HarassmentThreatening { get; init; }
+    public required IReadOnlyList<string> HarassmentThreatening { get; init; }
 
     /// <summary>The applied input type(s) for the category 'illicit'.</summary>
     [JsonPropertyName("illicit")]
-    public required IReadOnlyList<CreateModerationResponseResultCategoryAppliedInputTypesIllicit> Illicit { get; init; }
+    public required IReadOnlyList<string> Illicit { get; init; }
 
     /// <summary>The applied input type(s) for the category 'illicit/violent'.</summary>
     [JsonPropertyName("illicit/violent")]
-    public required IReadOnlyList<CreateModerationResponseResultCategoryAppliedInputTypesIllicitViolent> IllicitViolent { get; init; }
+    public required IReadOnlyList<string> IllicitViolent { get; init; }
 
     /// <summary>The applied input type(s) for the category 'self-harm'.</summary>
     [JsonPropertyName("self-harm")]
@@ -48,7 +48,7 @@ public sealed record CreateModerationResponseResultCategoryAppliedInputTypes : S
 
     /// <summary>The applied input type(s) for the category 'sexual/minors'.</summary>
     [JsonPropertyName("sexual/minors")]
-    public required IReadOnlyList<CreateModerationResponseResultCategoryAppliedInputTypesSexualMinor> SexualMinors { get; init; }
+    public required IReadOnlyList<string> SexualMinors { get; init; }
 
     /// <summary>The applied input type(s) for the category 'violence'.</summary>
     [JsonPropertyName("violence")]

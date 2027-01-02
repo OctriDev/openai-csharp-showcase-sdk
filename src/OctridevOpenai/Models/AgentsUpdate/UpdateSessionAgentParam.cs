@@ -3,9 +3,16 @@
 
 namespace OctridevOpenai;
 
-/// <summary>Model settings that can change after session creation.</summary>
+/// <summary>Agent settings that can change after session creation.</summary>
 public sealed record UpdateSessionAgentParam : SdkModel, IClearable
 {
+    /// <summary>
+    /// Replaces the session tools. Functions and MCP servers change on the next model call. Built-in tools change by
+    /// the next turn. Omit to keep the current tools, or pass null or an empty array to clear them.
+    /// </summary>
+    [JsonPropertyName("tools")]
+    public IReadOnlyList<IAgentToolConfigParam>? Tools { get; init; }
+
     /// <summary>The model for subsequent turns. Omit to keep the current model.</summary>
     [JsonPropertyName("model")]
     public string? Model { get; init; }
@@ -19,14 +26,15 @@ public sealed record UpdateSessionAgentParam : SdkModel, IClearable
     public ServiceTierParam? ServiceTier { get; init; }
 
     /// <summary>
-    /// The fields to send as <c>null</c>, which clears them, such as <c>nameof(ServiceTier)</c>. Any other field
-    /// without a value is left out.
+    /// The fields to send as <c>null</c>, which clears them, such as <c>nameof(Tools)</c>. Any other field without a
+    /// value is left out.
     /// </summary>
     [JsonIgnore]
     public IReadOnlyCollection<string> Clear { get; init; } = [];
 
     IReadOnlyList<ClearableField> IClearable.ClearableFields =>
     [
+        new(nameof(Tools), "tools", Tools),
         new(nameof(ServiceTier), "service_tier", ServiceTier),
     ];
 }

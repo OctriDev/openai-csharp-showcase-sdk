@@ -8,7 +8,16 @@ namespace OctridevOpenai;
 /// <see href="https://developers.openai.com/api/docs/guides/tools-web-search">web search guide</see> for more
 /// information.
 /// </summary>
-public sealed record WebSearchToolCall : SdkModel, IItem, IConversationItem, IOutputItem, IItemResource, IItemField
+public sealed record WebSearchToolCall
+    : SdkModel,
+        IConversationInputItem,
+        IConversationItem,
+        IItem,
+        IOutputItem,
+        IItemResource,
+        IItemRequest,
+        IItemField,
+        IClearable
 {
     /// <summary>The unique ID of the web search tool call.</summary>
     [JsonPropertyName("id")]
@@ -29,4 +38,19 @@ public sealed record WebSearchToolCall : SdkModel, IItem, IConversationItem, IOu
     /// </summary>
     [JsonPropertyName("action")]
     public IWebSearchToolCallAction? Action { get; init; }
+
+    [JsonPropertyName("results")]
+    public IReadOnlyList<IWebSearchResult>? Results { get; init; }
+
+    /// <summary>
+    /// The fields to send as <c>null</c>, which clears them, such as <c>nameof(Results)</c>. Any other field without
+    /// a value is left out.
+    /// </summary>
+    [JsonIgnore]
+    public IReadOnlyCollection<string> Clear { get; init; } = [];
+
+    IReadOnlyList<ClearableField> IClearable.ClearableFields =>
+    [
+        new(nameof(Results), "results", Results),
+    ];
 }

@@ -4,10 +4,11 @@
 namespace OctridevOpenai;
 
 /// <summary>
-/// The format of the output, in one of these options: <c>json</c>, <c>text</c>, <c>srt</c>, <c>verbose_json</c>,
-/// <c>vtt</c>, or <c>diarized_json</c>. For <c>gpt-4o-transcribe</c> and <c>gpt-4o-mini-transcribe</c>, the only
-/// supported format is <c>json</c>. For <c>gpt-4o-transcribe-diarize</c>, the supported formats are <c>json</c>,
-/// <c>text</c>, and <c>diarized_json</c>, with <c>diarized_json</c> required to receive speaker annotations.
+/// Use <c>json</c> with <c>gpt-transcribe</c>. This model does not support <c>verbose_json</c> or
+/// <c>diarized_json</c>. Legacy <c>whisper-1</c> also supports <c>text</c>, <c>srt</c>, <c>verbose_json</c> and
+/// <c>vtt</c>. The legacy <c>gpt-4o-transcribe</c> and <c>gpt-4o-mini-transcribe</c> models support <c>json</c>.
+/// For <c>gpt-4o-transcribe-diarize</c>, use <c>json</c>, <c>text</c>, or <c>diarized_json</c>. Only
+/// <c>diarized_json</c> returns speaker annotations.
 /// </summary>
 /// <remarks>
 /// The API may add values, so any string converts to this type and a value this version does not name is kept as
@@ -17,22 +18,16 @@ namespace OctridevOpenai;
 [JsonConverter(typeof(AudioResponseFormatJsonConverter))]
 public readonly record struct AudioResponseFormat(string Value)
 {
-    /// <summary>The value <c>json</c>.</summary>
     public static AudioResponseFormat Json { get; } = new("json");
 
-    /// <summary>The value <c>text</c>.</summary>
     public static AudioResponseFormat Text { get; } = new("text");
 
-    /// <summary>The value <c>srt</c>.</summary>
     public static AudioResponseFormat Srt { get; } = new("srt");
 
-    /// <summary>The value <c>verbose_json</c>.</summary>
     public static AudioResponseFormat VerboseJson { get; } = new("verbose_json");
 
-    /// <summary>The value <c>vtt</c>.</summary>
     public static AudioResponseFormat Vtt { get; } = new("vtt");
 
-    /// <summary>The value <c>diarized_json</c>.</summary>
     public static AudioResponseFormat DiarizedJson { get; } = new("diarized_json");
 
     /// <summary>Converts a string to a <see cref="AudioResponseFormat"/>.</summary>

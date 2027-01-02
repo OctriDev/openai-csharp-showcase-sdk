@@ -12,13 +12,10 @@ namespace OctridevOpenai;
 [JsonConverter(typeof(LiveReasoningSummaryJsonConverter))]
 public readonly record struct LiveReasoningSummary(string Value)
 {
-    /// <summary>The value <c>concise</c>.</summary>
     public static LiveReasoningSummary Concise { get; } = new("concise");
 
-    /// <summary>The value <c>detailed</c>.</summary>
     public static LiveReasoningSummary Detailed { get; } = new("detailed");
 
-    /// <summary>The value <c>auto</c>.</summary>
     public static LiveReasoningSummary Auto { get; } = new("auto");
 
     /// <summary>Converts a string to a <see cref="LiveReasoningSummary"/>.</summary>

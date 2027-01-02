@@ -3,8 +3,15 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The <c>BetaProgrammaticToolCallingParam</c> object.</summary>
-public sealed record BetaProgrammaticToolCallingParam : SdkModel, IBetaTool, IBetaToolSearchOutputTool
+public sealed record BetaProgrammaticToolCallingParam
+    : SdkModel,
+        IBetaToolRequest,
+        IBetaToolSearchOutputTool,
+        IBetaReplayTool,
+        IBetaConfigurationToolDefinition,
+        IBetaTool,
+        IBetaToolSearchOutputToolRequest,
+        IBetaResponseContextTool
 {
     /// <summary>The type of the tool. Always <c>programmatic_tool_calling</c>.</summary>
     [JsonPropertyName("type")]

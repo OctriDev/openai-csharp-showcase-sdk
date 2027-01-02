@@ -4,7 +4,14 @@
 namespace OctridevOpenai;
 
 /// <summary>An output message from the model.</summary>
-public sealed record OutputMessage : SdkModel, IItem, IOutputItem, IItemResource, IClearable
+public sealed record OutputMessage
+    : SdkModel,
+        IConversationInputItem,
+        IItem,
+        IOutputItem,
+        IItemResource,
+        IItemRequest,
+        IClearable
 {
     /// <summary>The unique ID of the output message.</summary>
     [JsonPropertyName("id")]
@@ -24,7 +31,6 @@ public sealed record OutputMessage : SdkModel, IItem, IOutputItem, IItemResource
     [JsonPropertyName("content")]
     public required IReadOnlyList<IOutputMessageContent> Content { get; init; }
 
-    /// <summary>The <c>phase</c> field.</summary>
     [JsonPropertyName("phase")]
     public MessagePhase? Phase { get; init; }
 

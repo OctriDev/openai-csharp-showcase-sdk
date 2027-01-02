@@ -8,7 +8,14 @@ namespace OctridevOpenai;
 /// <see href="https://developers.openai.com/api/docs/guides/function-calling">function calling guide</see> for
 /// more information.
 /// </summary>
-public sealed record FunctionToolCall : SdkModel, IItem, IOutputItem, IItemField, IClearable
+public sealed record FunctionToolCall
+    : SdkModel,
+        IConversationInputItem,
+        IItem,
+        IOutputItem,
+        IItemRequest,
+        IItemField,
+        IClearable
 {
     /// <summary>The unique ID of the function tool call.</summary>
     [JsonPropertyName("id")]
@@ -23,7 +30,6 @@ public sealed record FunctionToolCall : SdkModel, IItem, IOutputItem, IItemField
     [JsonPropertyName("call_id")]
     public required string CallId { get; init; }
 
-    /// <summary>The <c>caller</c> field.</summary>
     [JsonPropertyName("caller")]
     public IToolCallCaller? Caller { get; init; }
 

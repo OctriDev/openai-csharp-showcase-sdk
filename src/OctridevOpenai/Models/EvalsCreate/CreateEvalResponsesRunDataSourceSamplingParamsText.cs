@@ -27,7 +27,6 @@ public sealed record CreateEvalResponsesRunDataSourceSamplingParamsText : SdkMod
     /// <see href="https://developers.openai.com/api/docs/guides/structured-outputs">Structured Outputs guide</see>.
     /// </para>
     /// <para>The default format is <c>{ "type": "text" }</c> with no additional options.</para>
-    /// <para>Not recommended for gpt-4o and newer models:</para>
     /// <para>
     /// Setting to <c>{ "type": "json_object" }</c> enables the older JSON mode, which ensures the message the model
     /// generates is valid JSON. Using <c>json_schema</c> is preferred for models that support it.

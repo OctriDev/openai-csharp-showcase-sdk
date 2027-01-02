@@ -3,7 +3,6 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The <c>RealtimeConversationItemMessageUserContent</c> object.</summary>
 public sealed record RealtimeConversationItemMessageUserContent : SdkModel
 {
     /// <summary>The content type (<c>input_text</c>, <c>input_audio</c>, or <c>input_image</c>).</summary>

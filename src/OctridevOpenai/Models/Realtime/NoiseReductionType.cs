@@ -15,10 +15,8 @@ namespace OctridevOpenai;
 [JsonConverter(typeof(NoiseReductionTypeJsonConverter))]
 public readonly record struct NoiseReductionType(string Value)
 {
-    /// <summary>The value <c>near_field</c>.</summary>
     public static NoiseReductionType NearField { get; } = new("near_field");
 
-    /// <summary>The value <c>far_field</c>.</summary>
     public static NoiseReductionType FarField { get; } = new("far_field");
 
     /// <summary>Converts a string to a <see cref="NoiseReductionType"/>.</summary>

@@ -13,7 +13,6 @@ public sealed record StaticChunkingStrategyRequestParam
     [JsonPropertyName("type")]
     public string Type { get; } = "static";
 
-    /// <summary>The <c>static</c> field.</summary>
     [JsonPropertyName("static")]
     public required StaticChunkingStrategy Static { get; init; }
 }

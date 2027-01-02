@@ -7,6 +7,8 @@ namespace OctridevOpenai;
 public sealed record BetaInputFileContentParam
     : SdkModel,
         IBetaFunctionCallOutputItemParamOutputItem,
+        IBetaResponsesFunctionCallOutputItemParamOutputItem,
+        IBetaResponsesCustomToolCallOutputItemParamOutputItem,
         IBetaUserMessageItemParamContentItem,
         IClearable
 {
@@ -15,19 +17,15 @@ public sealed record BetaInputFileContentParam
     [JsonRequired]
     public string Type { get; init; } = "input_file";
 
-    /// <summary>The <c>file_id</c> field.</summary>
     [JsonPropertyName("file_id")]
     public string? FileId { get; init; }
 
-    /// <summary>The <c>filename</c> field.</summary>
     [JsonPropertyName("filename")]
     public string? Filename { get; init; }
 
-    /// <summary>The <c>file_data</c> field.</summary>
     [JsonPropertyName("file_data")]
     public string? FileData { get; init; }
 
-    /// <summary>The <c>file_url</c> field.</summary>
     [JsonPropertyName("file_url")]
     public string? FileUrl { get; init; }
 
@@ -40,7 +38,6 @@ public sealed record BetaInputFileContentParam
     [JsonPropertyName("detail")]
     public BetaFileDetailEnum? Detail { get; init; }
 
-    /// <summary>The <c>prompt_cache_breakpoint</c> field.</summary>
     [JsonPropertyName("prompt_cache_breakpoint")]
     public BetaPromptCacheBreakpointParam? PromptCacheBreakpoint { get; init; }
 

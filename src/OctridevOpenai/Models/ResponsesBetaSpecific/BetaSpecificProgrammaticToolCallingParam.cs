@@ -3,7 +3,6 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The <c>BetaSpecificProgrammaticToolCallingParam</c> object.</summary>
 public sealed record BetaSpecificProgrammaticToolCallingParam : SdkModel
 {
     /// <summary>The tool to call. Always <c>programmatic_tool_calling</c>.</summary>

@@ -12,4 +12,11 @@ public sealed record RealtimeTranslationSessionCreateRequestAudioInputNoiseReduc
     /// </summary>
     [JsonPropertyName("type")]
     public required NoiseReductionType Type { get; init; }
+
+    /// <summary>
+    /// Input noise suppression strength. Higher values apply more suppression. Defaults to 1 when noise reduction is
+    /// first enabled. Omitting strength from a session update preserves the current strength.
+    /// </summary>
+    [JsonPropertyName("strength")]
+    public double? Strength { get; init; }
 }

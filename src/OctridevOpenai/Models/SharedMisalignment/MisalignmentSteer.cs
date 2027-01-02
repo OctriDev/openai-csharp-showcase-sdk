@@ -3,7 +3,6 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The <c>MisalignmentSteer</c> object.</summary>
 public sealed record MisalignmentSteer : SdkModel
 {
     /// <summary>The public continuation instruction.</summary>

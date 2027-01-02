@@ -12,10 +12,8 @@ namespace OctridevOpenai;
 [JsonConverter(typeof(BetaResponseInjectFailedEventErrorCodeJsonConverter))]
 public readonly record struct BetaResponseInjectFailedEventErrorCode(string Value)
 {
-    /// <summary>The value <c>response_already_completed</c>.</summary>
     public static BetaResponseInjectFailedEventErrorCode ResponseAlreadyCompleted { get; } = new("response_already_completed");
 
-    /// <summary>The value <c>response_not_found</c>.</summary>
     public static BetaResponseInjectFailedEventErrorCode ResponseNotFound { get; } = new("response_not_found");
 
     /// <summary>Converts a string to a <see cref="BetaResponseInjectFailedEventErrorCode"/>.</summary>

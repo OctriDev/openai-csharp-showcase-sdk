@@ -21,15 +21,24 @@ public class FineTuningClient
     }
 
     /// <summary>
-    /// Runs a grader against a model sample and, optionally, a data source item. Supply a grader definition and
-    /// <c>model_sample</c> to receive the overall reward, grader metadata, and any sub-rewards.
+    /// Runs a grader against a model sample and dataset item. Supply a grader definition and <c>model_sample</c> to
+    /// evaluate the sample. This operation is closing down and will be removed on December 15, 2026.
     /// </summary>
-    /// <remarks>Run a grader.</remarks>
+    /// <remarks>
+    /// <para>
+    /// This operation shut down for self-serve fine-tuning on December 15, 2026. Existing fine-tuned models can serve
+    /// requests until their base model shuts down. See the
+    /// <see href="https://developers.openai.com/api/docs/deprecations#update-to-openais-self-serve-fine-tuning">fine-tuning
+    /// deprecation notice</see>.
+    /// </para>
+    /// <para>Run a grader.</para>
+    /// </remarks>
     /// <param name="request">The parameters of the call.</param>
     /// <param name="options">Settings for this call.</param>
     /// <param name="cancellationToken">Cancels the call.</param>
     /// <returns>The <see cref="RunGraderResponse"/>.</returns>
     /// <exception cref="SdkException">The call failed.</exception>
+    [Obsolete("The API has deprecated this operation.")]
     public virtual Task<RunGraderResponse> RunGraderAsync(
         RunGraderRequest request,
         RequestOptions? options = null,
@@ -49,15 +58,24 @@ public class FineTuningClient
     }
 
     /// <summary>
-    /// Validates a grader definition without running it against a model sample. Supply a <c>grader</c> that matches
-    /// one of the supported grader types to receive the validated definition.
+    /// Validates a grader definition before you use it in a fine-tuning workflow. Supply the grader configuration to
+    /// check that it is valid. This operation is closing down and will be removed on December 15, 2026.
     /// </summary>
-    /// <remarks>Validate a grader.</remarks>
+    /// <remarks>
+    /// <para>
+    /// This operation shut down for self-serve fine-tuning on December 15, 2026. Existing fine-tuned models can serve
+    /// requests until their base model shuts down. See the
+    /// <see href="https://developers.openai.com/api/docs/deprecations#update-to-openais-self-serve-fine-tuning">fine-tuning
+    /// deprecation notice</see>.
+    /// </para>
+    /// <para>Validate a grader.</para>
+    /// </remarks>
     /// <param name="request">The parameters of the call.</param>
     /// <param name="options">Settings for this call.</param>
     /// <param name="cancellationToken">Cancels the call.</param>
     /// <returns>The <see cref="ValidateGraderResponse"/>.</returns>
     /// <exception cref="SdkException">The call failed.</exception>
+    [Obsolete("The API has deprecated this operation.")]
     public virtual Task<ValidateGraderResponse> ValidateGraderAsync(
         ValidateGraderRequest request,
         RequestOptions? options = null,
@@ -77,10 +95,17 @@ public class FineTuningClient
     }
 
     /// <summary>
-    /// Lists permissions for a fine-tuned model checkpoint. Use <c>project_id</c> to filter permissions by project
-    /// and <c>after</c> to continue from a permission ID; this endpoint requires an admin API key.
+    /// Lists permissions for a fine-tuned model checkpoint, optionally scoped to a project. Use the checkpoint ID and
+    /// pagination parameters to retrieve permission records; an admin API key is required. This operation is closing
+    /// down and will be removed on December 15, 2026.
     /// </summary>
     /// <remarks>
+    /// <para>
+    /// This operation shut down for self-serve fine-tuning on December 15, 2026. Existing fine-tuned models can serve
+    /// requests until their base model shuts down. See the
+    /// <see href="https://developers.openai.com/api/docs/deprecations#update-to-openais-self-serve-fine-tuning">fine-tuning
+    /// deprecation notice</see>.
+    /// </para>
     /// <para>
     /// NOTE: This endpoint requires an
     /// <see href="https://developers.openai.com/api/reference/resources/admin/subresources/organization/subresources/admin_api_keys">admin
@@ -98,6 +123,7 @@ public class FineTuningClient
     /// <param name="cancellationToken">Cancels the call.</param>
     /// <returns>The <see cref="ListFineTuningCheckpointPermissionResponse"/>.</returns>
     /// <exception cref="SdkException">The call failed.</exception>
+    [Obsolete("The API has deprecated this operation.")]
     public virtual Task<ListFineTuningCheckpointPermissionResponse> ListCheckpointPermissionsAsync(
         string fineTunedModelCheckpoint,
         ListFineTuningCheckpointPermissionsRequest? request = null,
@@ -127,8 +153,9 @@ public class FineTuningClient
     }
 
     /// <summary>
-    /// Lists permissions for a fine-tuned model checkpoint. Use <c>project_id</c> to filter permissions by project
-    /// and <c>after</c> to continue from a permission ID; this endpoint requires an admin API key.
+    /// Lists permissions for a fine-tuned model checkpoint, optionally scoped to a project. Use the checkpoint ID and
+    /// pagination parameters to retrieve permission records; an admin API key is required. This operation is closing
+    /// down and will be removed on December 15, 2026.
     /// </summary>
     /// <remarks>
     /// Follows every page, asking for the next one only when the items before it were read. Stop reading to stop
@@ -142,6 +169,7 @@ public class FineTuningClient
     /// <param name="cancellationToken">Cancels the call.</param>
     /// <returns>The items of every page, in order.</returns>
     /// <exception cref="SdkException">The call failed.</exception>
+    [Obsolete("The API has deprecated this operation.")]
     public virtual IAsyncEnumerable<FineTuningCheckpointPermission> ListCheckpointPermissionsAutoPagingAsync(
         string fineTunedModelCheckpoint,
         ListFineTuningCheckpointPermissionsRequest? request = null,
@@ -152,8 +180,9 @@ public class FineTuningClient
             cancellationToken);
 
     /// <summary>
-    /// Lists permissions for a fine-tuned model checkpoint. Use <c>project_id</c> to filter permissions by project
-    /// and <c>after</c> to continue from a permission ID; this endpoint requires an admin API key.
+    /// Lists permissions for a fine-tuned model checkpoint, optionally scoped to a project. Use the checkpoint ID and
+    /// pagination parameters to retrieve permission records; an admin API key is required. This operation is closing
+    /// down and will be removed on December 15, 2026.
     /// </summary>
     /// <remarks>
     /// Follows every page, asking for the next one only when the one before it was read. Stop reading to stop asking.
@@ -166,6 +195,7 @@ public class FineTuningClient
     /// <param name="cancellationToken">Cancels the call.</param>
     /// <returns>The pages, in order.</returns>
     /// <exception cref="SdkException">The call failed.</exception>
+    [Obsolete("The API has deprecated this operation.")]
     public virtual IAsyncEnumerable<SdkPage<ListFineTuningCheckpointPermissionResponse, FineTuningCheckpointPermission>> ListCheckpointPermissionsPagesAsync(
         string fineTunedModelCheckpoint,
         ListFineTuningCheckpointPermissionsRequest? request = null,
@@ -185,10 +215,17 @@ public class FineTuningClient
     }
 
     /// <summary>
-    /// Creates permissions that let other projects in the organization access a fine-tuned model checkpoint. Supply
-    /// the target project IDs in <c>project_ids</c>; this operation requires an admin API key.
+    /// Creates checkpoint permissions that let organization owners share a fine-tuned model with other projects.
+    /// Supply <c>project_ids</c> for the projects to grant access to, and authenticate with an admin API key. This
+    /// operation is closing down and will be removed on December 15, 2026.
     /// </summary>
     /// <remarks>
+    /// <para>
+    /// This operation shut down for self-serve fine-tuning on December 15, 2026. Existing fine-tuned models can serve
+    /// requests until their base model shuts down. See the
+    /// <see href="https://developers.openai.com/api/docs/deprecations#update-to-openais-self-serve-fine-tuning">fine-tuning
+    /// deprecation notice</see>.
+    /// </para>
     /// <para>
     /// NOTE: Calling this endpoint requires an
     /// <see href="https://developers.openai.com/api/reference/resources/admin/subresources/organization/subresources/admin_api_keys">admin
@@ -206,6 +243,7 @@ public class FineTuningClient
     /// <param name="cancellationToken">Cancels the call.</param>
     /// <returns>The <see cref="ListFineTuningCheckpointPermissionResponse"/>.</returns>
     /// <exception cref="SdkException">The call failed.</exception>
+    [Obsolete("The API has deprecated this operation.")]
     public virtual Task<ListFineTuningCheckpointPermissionResponse> CreateCheckpointPermissionAsync(
         string fineTunedModelCheckpoint,
         CreateFineTuningCheckpointPermissionRequest request,
@@ -230,10 +268,17 @@ public class FineTuningClient
     }
 
     /// <summary>
-    /// Deletes a permission for a fine-tuned model checkpoint. Use an admin API key as an organization owner, and
-    /// provide both identifiers to target the permission. The response confirms whether the permission was deleted.
+    /// Deletes a permission for a fine-tuned model checkpoint. Identify the checkpoint and the permission with
+    /// <c>fine_tuned_model_checkpoint</c> and <c>permission_id</c>, and authenticate with an admin API key. This
+    /// operation is closing down and will be removed on December 15, 2026.
     /// </summary>
     /// <remarks>
+    /// <para>
+    /// This operation shut down for self-serve fine-tuning on December 15, 2026. Existing fine-tuned models can serve
+    /// requests until their base model shuts down. See the
+    /// <see href="https://developers.openai.com/api/docs/deprecations#update-to-openais-self-serve-fine-tuning">fine-tuning
+    /// deprecation notice</see>.
+    /// </para>
     /// <para>
     /// NOTE: This endpoint requires an
     /// <see href="https://developers.openai.com/api/reference/resources/admin/subresources/organization/subresources/admin_api_keys">admin
@@ -251,6 +296,7 @@ public class FineTuningClient
     /// <param name="cancellationToken">Cancels the call.</param>
     /// <returns>The <see cref="DeleteFineTuningCheckpointPermissionResponse"/>.</returns>
     /// <exception cref="SdkException">The call failed.</exception>
+    [Obsolete("The API has deprecated this operation.")]
     public virtual Task<DeleteFineTuningCheckpointPermissionResponse> DeleteCheckpointPermissionAsync(
         string fineTunedModelCheckpoint,
         string permissionId,
@@ -275,12 +321,17 @@ public class FineTuningClient
     }
 
     /// <summary>
-    /// Creates and queues a fine-tuning job to train a model on a dataset. Supply <c>model</c> and
-    /// <c>training_file</c>, and optionally configure the training method, validation data, integrations, and
-    /// metadata. The job runs asynchronously; retrieve it with GET /fine_tuning/jobs/{fine_tuning_job_id} to check
-    /// its status.
+    /// Creates and queues a fine-tuning job to train a model on a dataset. Provide <c>model</c> and
+    /// <c>training_file</c>, and configure the training method with <c>method</c> or the deprecated
+    /// <c>hyperparameters</c> field. This operation is closing down and will be removed on December 15, 2026.
     /// </summary>
     /// <remarks>
+    /// <para>
+    /// This operation shut down for self-serve fine-tuning on December 15, 2026. Existing fine-tuned models can serve
+    /// requests until their base model shuts down. See the
+    /// <see href="https://developers.openai.com/api/docs/deprecations#update-to-openais-self-serve-fine-tuning">fine-tuning
+    /// deprecation notice</see>.
+    /// </para>
     /// <para>Creates a fine-tuning job which begins the process of creating a new model from a given dataset.</para>
     /// <para>
     /// Response includes details of the enqueued job including job status and the name of the fine-tuned models once
@@ -296,6 +347,7 @@ public class FineTuningClient
     /// <param name="cancellationToken">Cancels the call.</param>
     /// <returns>The <see cref="FineTuningJob"/>.</returns>
     /// <exception cref="SdkException">The call failed.</exception>
+    [Obsolete("The API has deprecated this operation.")]
     public virtual Task<FineTuningJob> CreateJobAsync(
         CreateFineTuningJobRequest request,
         RequestOptions? options = null,
@@ -315,16 +367,25 @@ public class FineTuningClient
     }
 
     /// <summary>
-    /// Lists fine-tuning jobs belonging to your organization. Use <c>after</c> to continue from the last job in a
-    /// previous page, and use <c>limit</c> to control how many jobs to retrieve. You can filter jobs by metadata
-    /// using the <c>metadata[k]=v</c> query syntax.
+    /// Lists fine-tuning jobs belonging to your organization. Use <c>after</c> to continue from a previous result,
+    /// <c>limit</c> to control the number of jobs, and <c>metadata</c> to filter by metadata values. This operation
+    /// is closing down and will be removed on December 15, 2026.
     /// </summary>
-    /// <remarks>List your organization's fine-tuning jobs</remarks>
+    /// <remarks>
+    /// <para>
+    /// This operation shut down for self-serve fine-tuning on December 15, 2026. Existing fine-tuned models can serve
+    /// requests until their base model shuts down. See the
+    /// <see href="https://developers.openai.com/api/docs/deprecations#update-to-openais-self-serve-fine-tuning">fine-tuning
+    /// deprecation notice</see>.
+    /// </para>
+    /// <para>List your organization's fine-tuning jobs</para>
+    /// </remarks>
     /// <param name="request">The parameters of the call.</param>
     /// <param name="options">Settings for this call.</param>
     /// <param name="cancellationToken">Cancels the call.</param>
     /// <returns>The <see cref="ListPaginatedFineTuningJobsResponse"/>.</returns>
     /// <exception cref="SdkException">The call failed.</exception>
+    [Obsolete("The API has deprecated this operation.")]
     public virtual Task<ListPaginatedFineTuningJobsResponse> ListJobsAsync(
         ListFineTuningJobsRequest? request = null,
         RequestOptions? options = null,
@@ -348,10 +409,68 @@ public class FineTuningClient
     }
 
     /// <summary>
-    /// Retrieves details for a fine-tuning job. Use <c>fine_tuning_job_id</c> to identify the job whose status,
-    /// model, and training details you need. The response includes result file IDs when they are available.
+    /// Lists fine-tuning jobs belonging to your organization. Use <c>after</c> to continue from a previous result,
+    /// <c>limit</c> to control the number of jobs, and <c>metadata</c> to filter by metadata values. This operation
+    /// is closing down and will be removed on December 15, 2026.
     /// </summary>
     /// <remarks>
+    /// Follows every page, asking for the next one only when the items before it were read. Stop reading to stop
+    /// asking.
+    /// </remarks>
+    /// <param name="request">The parameters of the call.</param>
+    /// <param name="options">Settings for this call.</param>
+    /// <param name="cancellationToken">Cancels the call.</param>
+    /// <returns>The items of every page, in order.</returns>
+    /// <exception cref="SdkException">The call failed.</exception>
+    [Obsolete("The API has deprecated this operation.")]
+    public virtual IAsyncEnumerable<FineTuningJob> ListJobsAutoPagingAsync(
+        ListFineTuningJobsRequest? request = null,
+        RequestOptions? options = null,
+        CancellationToken cancellationToken = default) =>
+        Paginator.ItemsAsync(ListJobsPagesAsync(request, options, cancellationToken), cancellationToken);
+
+    /// <summary>
+    /// Lists fine-tuning jobs belonging to your organization. Use <c>after</c> to continue from a previous result,
+    /// <c>limit</c> to control the number of jobs, and <c>metadata</c> to filter by metadata values. This operation
+    /// is closing down and will be removed on December 15, 2026.
+    /// </summary>
+    /// <remarks>
+    /// Follows every page, asking for the next one only when the one before it was read. Stop reading to stop asking.
+    /// </remarks>
+    /// <param name="request">The parameters of the call.</param>
+    /// <param name="options">Settings for this call.</param>
+    /// <param name="cancellationToken">Cancels the call.</param>
+    /// <returns>The pages, in order.</returns>
+    /// <exception cref="SdkException">The call failed.</exception>
+    [Obsolete("The API has deprecated this operation.")]
+    public virtual IAsyncEnumerable<SdkPage<ListPaginatedFineTuningJobsResponse, FineTuningJob>> ListJobsPagesAsync(
+        ListFineTuningJobsRequest? request = null,
+        RequestOptions? options = null,
+        CancellationToken cancellationToken = default)
+    {
+        return Paginator.PagesAsync(
+            request ?? new ListFineTuningJobsRequest(),
+            (current, token) => ListJobsAsync(current, options, token),
+            page => page.Data,
+            current => current.After,
+            (current, page) => page.HasMore && page.Data[^1].Id is { Length: > 0 } cursor
+                ? current with { After = cursor }
+                : null,
+            cancellationToken);
+    }
+
+    /// <summary>
+    /// Retrieves the details and current status of a fine-tuning job. Supply <c>fine_tuning_job_id</c> to identify
+    /// the job whose configuration and results you need. This operation is closing down and will be removed on
+    /// December 15, 2026.
+    /// </summary>
+    /// <remarks>
+    /// <para>
+    /// This operation shut down for self-serve fine-tuning on December 15, 2026. Existing fine-tuned models can serve
+    /// requests until their base model shuts down. See the
+    /// <see href="https://developers.openai.com/api/docs/deprecations#update-to-openais-self-serve-fine-tuning">fine-tuning
+    /// deprecation notice</see>.
+    /// </para>
     /// <para>Get info about a fine-tuning job.</para>
     /// <para>
     /// <see href="https://developers.openai.com/api/docs/guides/model-optimization">Learn more about
@@ -363,6 +482,7 @@ public class FineTuningClient
     /// <param name="cancellationToken">Cancels the call.</param>
     /// <returns>The <see cref="FineTuningJob"/>.</returns>
     /// <exception cref="SdkException">The call failed.</exception>
+    [Obsolete("The API has deprecated this operation.")]
     public virtual Task<FineTuningJob> RetrieveJobAsync(
         string fineTuningJobId,
         RequestOptions? options = null,
@@ -383,15 +503,25 @@ public class FineTuningClient
     }
 
     /// <summary>
-    /// Cancels a fine-tuning job immediately. Use <c>fine_tuning_job_id</c> to identify the job you want to stop. The
-    /// response returns the job object with its current status.
+    /// Cancels a fine-tuning job immediately. Supply <c>fine_tuning_job_id</c> to identify the job to cancel; the job
+    /// must be in a state that allows cancellation. This operation is closing down and will be removed on December
+    /// 15, 2026.
     /// </summary>
-    /// <remarks>Immediately cancel a fine-tune job.</remarks>
+    /// <remarks>
+    /// <para>
+    /// This operation shut down for self-serve fine-tuning on December 15, 2026. Existing fine-tuned models can serve
+    /// requests until their base model shuts down. See the
+    /// <see href="https://developers.openai.com/api/docs/deprecations#update-to-openais-self-serve-fine-tuning">fine-tuning
+    /// deprecation notice</see>.
+    /// </para>
+    /// <para>Immediately cancel a fine-tune job.</para>
+    /// </remarks>
     /// <param name="fineTuningJobId">The ID of the fine-tuning job to cancel.</param>
     /// <param name="options">Settings for this call.</param>
     /// <param name="cancellationToken">Cancels the call.</param>
     /// <returns>The <see cref="FineTuningJob"/>.</returns>
     /// <exception cref="SdkException">The call failed.</exception>
+    [Obsolete("The API has deprecated this operation.")]
     public virtual Task<FineTuningJob> CancelJobAsync(
         string fineTuningJobId,
         RequestOptions? options = null,
@@ -412,17 +542,26 @@ public class FineTuningClient
     }
 
     /// <summary>
-    /// Lists checkpoints produced by a fine-tuning job. Use <c>fine_tuning_job_id</c> to select the job, and use
-    /// <c>after</c> to continue from a checkpoint on a previous page. Set <c>limit</c> to control the number of
-    /// checkpoints retrieved.
+    /// Lists the model checkpoints produced by a fine-tuning job. Supply <c>fine_tuning_job_id</c> to select the job,
+    /// and use <c>after</c> and <c>limit</c> to page through its checkpoints. This operation is closing down and will
+    /// be removed on December 15, 2026.
     /// </summary>
-    /// <remarks>List checkpoints for a fine-tuning job.</remarks>
+    /// <remarks>
+    /// <para>
+    /// This operation shut down for self-serve fine-tuning on December 15, 2026. Existing fine-tuned models can serve
+    /// requests until their base model shuts down. See the
+    /// <see href="https://developers.openai.com/api/docs/deprecations#update-to-openais-self-serve-fine-tuning">fine-tuning
+    /// deprecation notice</see>.
+    /// </para>
+    /// <para>List checkpoints for a fine-tuning job.</para>
+    /// </remarks>
     /// <param name="fineTuningJobId">The ID of the fine-tuning job to get checkpoints for.</param>
     /// <param name="request">The parameters of the call.</param>
     /// <param name="options">Settings for this call.</param>
     /// <param name="cancellationToken">Cancels the call.</param>
     /// <returns>The <see cref="ListFineTuningJobCheckpointsResponse"/>.</returns>
     /// <exception cref="SdkException">The call failed.</exception>
+    [Obsolete("The API has deprecated this operation.")]
     public virtual Task<ListFineTuningJobCheckpointsResponse> ListJobCheckpointsAsync(
         string fineTuningJobId,
         ListFineTuningJobCheckpointsRequest? request = null,
@@ -445,9 +584,9 @@ public class FineTuningClient
     }
 
     /// <summary>
-    /// Lists checkpoints produced by a fine-tuning job. Use <c>fine_tuning_job_id</c> to select the job, and use
-    /// <c>after</c> to continue from a checkpoint on a previous page. Set <c>limit</c> to control the number of
-    /// checkpoints retrieved.
+    /// Lists the model checkpoints produced by a fine-tuning job. Supply <c>fine_tuning_job_id</c> to select the job,
+    /// and use <c>after</c> and <c>limit</c> to page through its checkpoints. This operation is closing down and will
+    /// be removed on December 15, 2026.
     /// </summary>
     /// <remarks>
     /// Follows every page, asking for the next one only when the items before it were read. Stop reading to stop
@@ -459,6 +598,7 @@ public class FineTuningClient
     /// <param name="cancellationToken">Cancels the call.</param>
     /// <returns>The items of every page, in order.</returns>
     /// <exception cref="SdkException">The call failed.</exception>
+    [Obsolete("The API has deprecated this operation.")]
     public virtual IAsyncEnumerable<FineTuningJobCheckpoint> ListJobCheckpointsAutoPagingAsync(
         string fineTuningJobId,
         ListFineTuningJobCheckpointsRequest? request = null,
@@ -469,9 +609,9 @@ public class FineTuningClient
             cancellationToken);
 
     /// <summary>
-    /// Lists checkpoints produced by a fine-tuning job. Use <c>fine_tuning_job_id</c> to select the job, and use
-    /// <c>after</c> to continue from a checkpoint on a previous page. Set <c>limit</c> to control the number of
-    /// checkpoints retrieved.
+    /// Lists the model checkpoints produced by a fine-tuning job. Supply <c>fine_tuning_job_id</c> to select the job,
+    /// and use <c>after</c> and <c>limit</c> to page through its checkpoints. This operation is closing down and will
+    /// be removed on December 15, 2026.
     /// </summary>
     /// <remarks>
     /// Follows every page, asking for the next one only when the one before it was read. Stop reading to stop asking.
@@ -482,6 +622,7 @@ public class FineTuningClient
     /// <param name="cancellationToken">Cancels the call.</param>
     /// <returns>The pages, in order.</returns>
     /// <exception cref="SdkException">The call failed.</exception>
+    [Obsolete("The API has deprecated this operation.")]
     public virtual IAsyncEnumerable<SdkPage<ListFineTuningJobCheckpointsResponse, FineTuningJobCheckpoint>> ListJobCheckpointsPagesAsync(
         string fineTuningJobId,
         ListFineTuningJobCheckpointsRequest? request = null,
@@ -501,17 +642,26 @@ public class FineTuningClient
     }
 
     /// <summary>
-    /// Lists status-update events for a fine-tuning job. Use <c>fine_tuning_job_id</c> to select the job, and use
-    /// <c>after</c> to continue from an event on a previous page. Set <c>limit</c> to control the number of events
-    /// retrieved.
+    /// Lists status events recorded for a fine-tuning job. Supply <c>fine_tuning_job_id</c> to select the job, and
+    /// use <c>after</c> and <c>limit</c> to retrieve events in pages. This operation is closing down and will be
+    /// removed on December 15, 2026.
     /// </summary>
-    /// <remarks>Get status updates for a fine-tuning job.</remarks>
+    /// <remarks>
+    /// <para>
+    /// This operation shut down for self-serve fine-tuning on December 15, 2026. Existing fine-tuned models can serve
+    /// requests until their base model shuts down. See the
+    /// <see href="https://developers.openai.com/api/docs/deprecations#update-to-openais-self-serve-fine-tuning">fine-tuning
+    /// deprecation notice</see>.
+    /// </para>
+    /// <para>Get status updates for a fine-tuning job.</para>
+    /// </remarks>
     /// <param name="fineTuningJobId">The ID of the fine-tuning job to get events for.</param>
     /// <param name="request">The parameters of the call.</param>
     /// <param name="options">Settings for this call.</param>
     /// <param name="cancellationToken">Cancels the call.</param>
     /// <returns>The <see cref="ListFineTuningJobEventsResponse"/>.</returns>
     /// <exception cref="SdkException">The call failed.</exception>
+    [Obsolete("The API has deprecated this operation.")]
     public virtual Task<ListFineTuningJobEventsResponse> ListEventsAsync(
         string fineTuningJobId,
         ListFineTuningEventsRequest? request = null,
@@ -534,15 +684,83 @@ public class FineTuningClient
     }
 
     /// <summary>
-    /// Pauses a fine-tuning job that supports pausing. Use <c>fine_tuning_job_id</c> to identify the job you want to
-    /// pause. The response returns the job object and its current status.
+    /// Lists status events recorded for a fine-tuning job. Supply <c>fine_tuning_job_id</c> to select the job, and
+    /// use <c>after</c> and <c>limit</c> to retrieve events in pages. This operation is closing down and will be
+    /// removed on December 15, 2026.
     /// </summary>
-    /// <remarks>Pause a fine-tune job.</remarks>
+    /// <remarks>
+    /// Follows every page, asking for the next one only when the items before it were read. Stop reading to stop
+    /// asking.
+    /// </remarks>
+    /// <param name="fineTuningJobId">The ID of the fine-tuning job to get events for.</param>
+    /// <param name="request">The parameters of the call.</param>
+    /// <param name="options">Settings for this call.</param>
+    /// <param name="cancellationToken">Cancels the call.</param>
+    /// <returns>The items of every page, in order.</returns>
+    /// <exception cref="SdkException">The call failed.</exception>
+    [Obsolete("The API has deprecated this operation.")]
+    public virtual IAsyncEnumerable<FineTuningJobEvent> ListEventsAutoPagingAsync(
+        string fineTuningJobId,
+        ListFineTuningEventsRequest? request = null,
+        RequestOptions? options = null,
+        CancellationToken cancellationToken = default) =>
+        Paginator.ItemsAsync(
+            ListEventsPagesAsync(fineTuningJobId, request, options, cancellationToken),
+            cancellationToken);
+
+    /// <summary>
+    /// Lists status events recorded for a fine-tuning job. Supply <c>fine_tuning_job_id</c> to select the job, and
+    /// use <c>after</c> and <c>limit</c> to retrieve events in pages. This operation is closing down and will be
+    /// removed on December 15, 2026.
+    /// </summary>
+    /// <remarks>
+    /// Follows every page, asking for the next one only when the one before it was read. Stop reading to stop asking.
+    /// </remarks>
+    /// <param name="fineTuningJobId">The ID of the fine-tuning job to get events for.</param>
+    /// <param name="request">The parameters of the call.</param>
+    /// <param name="options">Settings for this call.</param>
+    /// <param name="cancellationToken">Cancels the call.</param>
+    /// <returns>The pages, in order.</returns>
+    /// <exception cref="SdkException">The call failed.</exception>
+    [Obsolete("The API has deprecated this operation.")]
+    public virtual IAsyncEnumerable<SdkPage<ListFineTuningJobEventsResponse, FineTuningJobEvent>> ListEventsPagesAsync(
+        string fineTuningJobId,
+        ListFineTuningEventsRequest? request = null,
+        RequestOptions? options = null,
+        CancellationToken cancellationToken = default)
+    {
+        Require.NotNull(fineTuningJobId, nameof(fineTuningJobId));
+        return Paginator.PagesAsync(
+            request ?? new ListFineTuningEventsRequest(),
+            (current, token) => ListEventsAsync(fineTuningJobId, current, options, token),
+            page => page.Data,
+            current => current.After,
+            (current, page) => page.HasMore && page.Data[^1].Id is { Length: > 0 } cursor
+                ? current with { After = cursor }
+                : null,
+            cancellationToken);
+    }
+
+    /// <summary>
+    /// Pauses a fine-tuning job that supports pausing and is in a state that permits it. Supply
+    /// <c>fine_tuning_job_id</c> to select the job to pause. This operation is closing down and will be removed on
+    /// December 15, 2026.
+    /// </summary>
+    /// <remarks>
+    /// <para>
+    /// This operation shut down for self-serve fine-tuning on December 15, 2026. Existing fine-tuned models can serve
+    /// requests until their base model shuts down. See the
+    /// <see href="https://developers.openai.com/api/docs/deprecations#update-to-openais-self-serve-fine-tuning">fine-tuning
+    /// deprecation notice</see>.
+    /// </para>
+    /// <para>Pause a fine-tune job.</para>
+    /// </remarks>
     /// <param name="fineTuningJobId">The ID of the fine-tuning job to pause.</param>
     /// <param name="options">Settings for this call.</param>
     /// <param name="cancellationToken">Cancels the call.</param>
     /// <returns>The <see cref="FineTuningJob"/>.</returns>
     /// <exception cref="SdkException">The call failed.</exception>
+    [Obsolete("The API has deprecated this operation.")]
     public virtual Task<FineTuningJob> PauseJobAsync(
         string fineTuningJobId,
         RequestOptions? options = null,
@@ -563,15 +781,24 @@ public class FineTuningClient
     }
 
     /// <summary>
-    /// Resumes a paused fine-tuning job that supports resuming. Use <c>fine_tuning_job_id</c> to identify the job you
-    /// want to resume. The response returns the job object and its current status.
+    /// Resumes a paused fine-tuning job that supports resuming. Supply <c>fine_tuning_job_id</c> to identify the job
+    /// to resume. This operation is closing down and will be removed on December 15, 2026.
     /// </summary>
-    /// <remarks>Resume a fine-tune job.</remarks>
+    /// <remarks>
+    /// <para>
+    /// This operation shut down for self-serve fine-tuning on December 15, 2026. Existing fine-tuned models can serve
+    /// requests until their base model shuts down. See the
+    /// <see href="https://developers.openai.com/api/docs/deprecations#update-to-openais-self-serve-fine-tuning">fine-tuning
+    /// deprecation notice</see>.
+    /// </para>
+    /// <para>Resume a fine-tune job.</para>
+    /// </remarks>
     /// <param name="fineTuningJobId">The ID of the fine-tuning job to resume.</param>
     /// <param name="options">Settings for this call.</param>
     /// <param name="cancellationToken">Cancels the call.</param>
     /// <returns>The <see cref="FineTuningJob"/>.</returns>
     /// <exception cref="SdkException">The call failed.</exception>
+    [Obsolete("The API has deprecated this operation.")]
     public virtual Task<FineTuningJob> ResumeJobAsync(
         string fineTuningJobId,
         RequestOptions? options = null,

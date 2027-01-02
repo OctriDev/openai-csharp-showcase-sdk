@@ -3,7 +3,7 @@
 
 namespace OctridevOpenai;
 
-/// <summary>Text evidence or an ordered list of text and image parts.</summary>
+/// <summary>A text string or an ordered list of text, image, and JSON parts.</summary>
 /// <remarks>
 /// Read <see cref="SdkUnion.Value"/> with a type pattern: it is <c>string</c> or
 /// <c>IReadOnlyList&lt;IDecisionInputContentPartsItem&gt;</c>, or a <see cref="JsonElement"/> when the API sends

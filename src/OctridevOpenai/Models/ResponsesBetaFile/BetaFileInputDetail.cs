@@ -12,13 +12,10 @@ namespace OctridevOpenai;
 [JsonConverter(typeof(BetaFileInputDetailJsonConverter))]
 public readonly record struct BetaFileInputDetail(string Value)
 {
-    /// <summary>The value <c>auto</c>.</summary>
     public static BetaFileInputDetail Auto { get; } = new("auto");
 
-    /// <summary>The value <c>low</c>.</summary>
     public static BetaFileInputDetail Low { get; } = new("low");
 
-    /// <summary>The value <c>high</c>.</summary>
     public static BetaFileInputDetail High { get; } = new("high");
 
     /// <summary>Converts a string to a <see cref="BetaFileInputDetail"/>.</summary>

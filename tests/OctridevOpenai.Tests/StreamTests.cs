@@ -106,6 +106,22 @@ public sealed class StreamTests
     }
 
     [Fact]
+    public async Task ReportsAnErrorInAnOrdinaryEvent()
+    {
+        const string Overloaded = "{\"error\":{\"message\":\"Overloaded\",\"code\":\"busy\"}}";
+
+        var exception = await Assert.ThrowsAsync<SdkApiException>(() =>
+            ReadAsync(
+                $"data: {{\"id\":\"1\"}}\n\ndata: {Overloaded}\n\n",
+                "text/event-stream",
+                EventStream.EventsOrError(TestJsonContext.Default.Widget)));
+
+        Assert.Equal(
+            ("The API ended the stream with an error: Overloaded", "busy"),
+            (exception.Message, exception.Code));
+    }
+
+    [Fact]
     public async Task YieldsAnErrorTheApiDeclares()
     {
         var widgets = await ReadAsync(

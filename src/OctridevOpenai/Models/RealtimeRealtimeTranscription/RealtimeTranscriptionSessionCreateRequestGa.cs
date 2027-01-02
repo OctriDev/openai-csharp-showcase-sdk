@@ -19,7 +19,10 @@ public sealed record RealtimeTranscriptionSessionCreateRequestGa
 
     /// <summary>
     /// <para>Additional fields to include in server outputs.</para>
-    /// <para><c>item.input_audio_transcription.logprobs</c>: Include logprobs for input audio transcription.</para>
+    /// <para>
+    /// <c>item.input_audio_transcription.logprobs</c>: Include logprobs for input audio transcription on supported
+    /// models. Omit this option with <c>gpt-live-transcribe</c>.
+    /// </para>
     /// </summary>
     [JsonPropertyName("include")]
     public IReadOnlyList<RealtimeTranscriptionSessionCreateRequestGaInclude>? Include { get; init; }

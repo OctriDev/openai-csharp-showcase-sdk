@@ -22,6 +22,7 @@ public sealed class SdkRequest(HttpMethod method, string path)
         Body = source.Body;
         OperationId = source.OperationId;
         Accept = source.Accept;
+        RepliesWithText = source.RepliesWithText;
         Security = source.Security;
         ErrorTypes = source.ErrorTypes;
         AcceptsIdempotencyKey = source.AcceptsIdempotencyKey;
@@ -41,6 +42,9 @@ public sealed class SdkRequest(HttpMethod method, string path)
 
     /// <summary>The media type to ask for.</summary>
     public string Accept { get; init; } = "application/json";
+
+    /// <summary>Whether the API can answer with plain text where it declares JSON.</summary>
+    internal bool RepliesWithText { get; init; }
 
     /// <summary>The sets of credentials that authorize the request. The first set the client has is sent.</summary>
     internal IReadOnlyList<IReadOnlyList<SecurityScheme>> Security { get; init; } = [[SecurityScheme.ApiKeyAuth]];

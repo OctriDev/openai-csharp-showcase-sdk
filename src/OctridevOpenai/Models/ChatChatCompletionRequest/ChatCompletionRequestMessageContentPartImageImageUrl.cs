@@ -3,10 +3,12 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The <c>ChatCompletionRequestMessageContentPartImageImageUrl</c> object.</summary>
 public sealed record ChatCompletionRequestMessageContentPartImageImageUrl : SdkModel
 {
-    /// <summary>Either a URL of the image or the base64 encoded image data.</summary>
+    /// <summary>
+    /// A fully qualified image URL or a Base64 data URL with the image's media type. For a PNG, prefix the Base64
+    /// data with <c>data:image/png;base64,</c>.
+    /// </summary>
     [JsonPropertyName("url")]
     public required string Url { get; init; }
 

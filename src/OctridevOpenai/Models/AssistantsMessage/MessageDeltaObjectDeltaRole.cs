@@ -12,10 +12,8 @@ namespace OctridevOpenai;
 [JsonConverter(typeof(MessageDeltaObjectDeltaRoleJsonConverter))]
 public readonly record struct MessageDeltaObjectDeltaRole(string Value)
 {
-    /// <summary>The value <c>user</c>.</summary>
     public static MessageDeltaObjectDeltaRole User { get; } = new("user");
 
-    /// <summary>The value <c>assistant</c>.</summary>
     public static MessageDeltaObjectDeltaRole Assistant { get; } = new("assistant");
 
     /// <summary>Converts a string to a <see cref="MessageDeltaObjectDeltaRole"/>.</summary>

@@ -3,18 +3,14 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The <c>ScoreProbabilityResource</c> object.</summary>
 public sealed record ScoreProbabilityResource : SdkModel
 {
-    /// <summary>The <c>value</c> field.</summary>
     [JsonPropertyName("value")]
     public required long Value { get; init; }
 
-    /// <summary>The <c>label</c> field.</summary>
     [JsonPropertyName("label")]
     public required string Label { get; init; }
 
-    /// <summary>The <c>probability</c> field.</summary>
     [JsonPropertyName("probability")]
     public required double Probability { get; init; }
 }

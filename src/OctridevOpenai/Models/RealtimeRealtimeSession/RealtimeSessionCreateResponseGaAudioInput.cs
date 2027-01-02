@@ -3,7 +3,6 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The <c>RealtimeSessionCreateResponseGaAudioInput</c> object.</summary>
 public sealed record RealtimeSessionCreateResponseGaAudioInput : SdkModel
 {
     /// <summary>The format of the input audio.</summary>
@@ -11,13 +10,10 @@ public sealed record RealtimeSessionCreateResponseGaAudioInput : SdkModel
     public IRealtimeAudioFormats? Format { get; init; }
 
     /// <summary>
-    /// Configuration for input audio transcription, defaults to off and can be set to <c>null</c> to turn off once
-    /// on. Input audio transcription is not native to the model, since the model consumes audio directly.
-    /// Transcription runs asynchronously through
-    /// <see href="https://developers.openai.com/api/reference/resources/audio/subresources/transcriptions/methods/create">the
-    /// /audio/transcriptions endpoint</see> and should be treated as guidance of input audio content rather than
-    /// precisely what the model heard. The client can optionally set the language and prompt for transcription, these
-    /// offer additional guidance to the transcription service.
+    /// Optional input transcription runs separately from the voice model. The transcript may differ from what the
+    /// model heard. Set this field to <c>null</c> to turn transcription off. See
+    /// <see href="https://developers.openai.com/api/docs/guides/realtime-transcription">Realtime transcription</see>
+    /// for model and language options.
     /// </summary>
     [JsonPropertyName("transcription")]
     public AudioTranscriptionResponse? Transcription { get; init; }
@@ -33,7 +29,7 @@ public sealed record RealtimeSessionCreateResponseGaAudioInput : SdkModel
 
     /// <summary>
     /// <para>
-    /// Configuration for turn detection, ether Server VAD or Semantic VAD. This can be set to <c>null</c> to turn
+    /// Configuration for turn detection, either Server VAD or Semantic VAD. This can be set to <c>null</c> to turn
     /// off, in which case the client must manually trigger model response.
     /// </para>
     /// <para>
@@ -48,8 +44,8 @@ public sealed record RealtimeSessionCreateResponseGaAudioInput : SdkModel
     /// higher latency.
     /// </para>
     /// <para>
-    /// For <c>gpt-realtime-whisper</c> transcription sessions, turn detection must be set to <c>null</c>; VAD is not
-    /// supported.
+    /// For <c>gpt-live-transcribe</c> or <c>gpt-realtime-whisper</c> transcription sessions, turn detection must be
+    /// set to <c>null</c>. These models do not support VAD.
     /// </para>
     /// </summary>
     [JsonPropertyName("turn_detection")]

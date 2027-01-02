@@ -11,7 +11,6 @@ public sealed record InputAudio : SdkModel
     [JsonRequired]
     public string Type { get; init; } = "input_audio";
 
-    /// <summary>The <c>input_audio</c> field.</summary>
     [JsonPropertyName("input_audio")]
     public required InputAudioInputAudio InputAudioValue { get; init; }
 }

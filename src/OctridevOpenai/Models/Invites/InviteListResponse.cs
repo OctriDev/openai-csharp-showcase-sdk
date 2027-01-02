@@ -3,7 +3,6 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The <c>InviteListResponse</c> object.</summary>
 public sealed record InviteListResponse : SdkModel
 {
     /// <summary>The object type, which is always <c>list</c></summary>
@@ -11,7 +10,6 @@ public sealed record InviteListResponse : SdkModel
     [JsonRequired]
     public string Object { get; init; } = "list";
 
-    /// <summary>The <c>data</c> field.</summary>
     [JsonPropertyName("data")]
     public required IReadOnlyList<Invite> Data { get; init; }
 

@@ -3,18 +3,14 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The <c>ChatCompletionMessageListDataContentPartFile</c> object.</summary>
 public sealed record ChatCompletionMessageListDataContentPartFile : SdkModel
 {
-    /// <summary>The <c>file_data</c> field.</summary>
     [JsonPropertyName("file_data")]
     public string? FileData { get; init; }
 
-    /// <summary>The <c>filename</c> field.</summary>
     [JsonPropertyName("filename")]
     public string? Filename { get; init; }
 
-    /// <summary>The <c>file_id</c> field.</summary>
     [JsonPropertyName("file_id")]
     public string? FileId { get; init; }
 }

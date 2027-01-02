@@ -6,8 +6,8 @@ namespace OctridevOpenai;
 /// <summary>Initial input submitted when creating a session.</summary>
 /// <remarks>
 /// Read <see cref="SdkUnion.Value"/> with a type pattern: it is <c>string</c> or
-/// <c>IReadOnlyList&lt;InputMessageParam&gt;</c>, or a <see cref="JsonElement"/> when the API sends something
-/// else.
+/// <c>IReadOnlyList&lt;CreateSessionItemParam&gt;</c>, or a <see cref="JsonElement"/> when the API sends
+/// something else.
 /// </remarks>
 [JsonConverter(typeof(CreateSessionInputParamJsonConverter))]
 public sealed class CreateSessionInputParam : SdkUnion
@@ -15,19 +15,19 @@ public sealed class CreateSessionInputParam : SdkUnion
     /// <summary>Holds a <c>string</c>.</summary>
     public CreateSessionInputParam(string value) => Value = value;
 
-    /// <summary>Holds a <c>IReadOnlyList&lt;InputMessageParam&gt;</c>.</summary>
-    public CreateSessionInputParam(IReadOnlyList<InputMessageParam> value) => Value = value;
+    /// <summary>Holds a <c>IReadOnlyList&lt;CreateSessionItemParam&gt;</c>.</summary>
+    public CreateSessionInputParam(IReadOnlyList<CreateSessionItemParam> value) => Value = value;
 
     internal CreateSessionInputParam(JsonElement value) => Value = value;
 
     /// <summary>Converts a <c>string</c>.</summary>
     public static implicit operator CreateSessionInputParam(string value) => new(value);
 
-    /// <summary>Converts a <c>InputMessageParam[]</c>.</summary>
-    public static implicit operator CreateSessionInputParam(InputMessageParam[] value) => new(value);
+    /// <summary>Converts a <c>CreateSessionItemParam[]</c>.</summary>
+    public static implicit operator CreateSessionInputParam(CreateSessionItemParam[] value) => new(value);
 
-    /// <summary>Converts a <c>List&lt;InputMessageParam&gt;</c>.</summary>
-    public static implicit operator CreateSessionInputParam(List<InputMessageParam> value) => new(value);
+    /// <summary>Converts a <c>List&lt;CreateSessionItemParam&gt;</c>.</summary>
+    public static implicit operator CreateSessionInputParam(List<CreateSessionItemParam> value) => new(value);
 }
 
 internal sealed class CreateSessionInputParamJsonConverter : UnionJsonConverter<CreateSessionInputParam>
@@ -36,7 +36,7 @@ internal sealed class CreateSessionInputParamJsonConverter : UnionJsonConverter<
         Match(json) switch
         {
             string item1 => new(item1),
-            IReadOnlyList<InputMessageParam> item2 => new(item2),
+            IReadOnlyList<CreateSessionItemParam> item2 => new(item2),
             _ => new(UnionReader.Unknown(json)),
         };
 
@@ -47,8 +47,8 @@ internal sealed class CreateSessionInputParamJsonConverter : UnionJsonConverter<
             case string item1:
                 JsonSerializer.Serialize(writer, item1, SdkJsonContext.Default.String);
                 break;
-            case IReadOnlyList<InputMessageParam> item2:
-                JsonSerializer.Serialize(writer, item2, SdkJsonContext.Default.IReadOnlyListInputMessageParam);
+            case IReadOnlyList<CreateSessionItemParam> item2:
+                JsonSerializer.Serialize(writer, item2, SdkJsonContext.Default.IReadOnlyListCreateSessionItemParam);
                 break;
             case JsonElement unknown:
                 unknown.WriteTo(writer);
@@ -60,7 +60,9 @@ internal sealed class CreateSessionInputParamJsonConverter : UnionJsonConverter<
         json.ValueKind switch
         {
             JsonValueKind.String => UnionReader.FirstMatch(json, SdkJsonContext.Default.String),
-            JsonValueKind.Array => UnionReader.FirstMatch(json, SdkJsonContext.Default.IReadOnlyListInputMessageParam),
+            JsonValueKind.Array => UnionReader.FirstMatch(
+                json,
+                SdkJsonContext.Default.IReadOnlyListCreateSessionItemParam),
             _ => null,
         };
 }

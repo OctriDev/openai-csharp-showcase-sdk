@@ -18,16 +18,13 @@ public sealed record ChatCompletionResponseMessage : SdkModel
         Content = content;
     }
 
-    /// <summary>The <c>content</c> field.</summary>
     [JsonPropertyName("content")]
     [JsonIgnore(Condition = JsonIgnoreCondition.Never)]
     public required string? Content { get; init; }
 
-    /// <summary>The <c>refusal</c> field.</summary>
     [JsonPropertyName("refusal")]
     public string? Refusal { get; init; }
 
-    /// <summary>The <c>tool_calls</c> field.</summary>
     [JsonPropertyName("tool_calls")]
     public IReadOnlyList<IChatCompletionMessageToolCallsItem>? ToolCalls { get; init; }
 

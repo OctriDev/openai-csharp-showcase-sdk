@@ -46,12 +46,10 @@ public sealed record CreateModerationResponseResultCategories : SdkModel
     [JsonRequired]
     public required bool HarassmentThreatening { get; init; }
 
-    /// <summary>The <c>illicit</c> field.</summary>
     [JsonPropertyName("illicit")]
     [JsonIgnore(Condition = JsonIgnoreCondition.Never)]
     public required bool? Illicit { get; init; }
 
-    /// <summary>The <c>illicit/violent</c> field.</summary>
     [JsonPropertyName("illicit/violent")]
     [JsonIgnore(Condition = JsonIgnoreCondition.Never)]
     public required bool? IllicitViolent { get; init; }

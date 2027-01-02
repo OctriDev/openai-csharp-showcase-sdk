@@ -6,7 +6,6 @@ namespace OctridevOpenai;
 /// <summary>An asynchronous outbound SIP setup failure. Delivered only to sideband observers.</summary>
 public sealed record LiveTransportFailed : SdkModel, ILiveServerEvent2, ILiveSidebandServerEvent
 {
-    /// <summary>The <c>event_id</c> field.</summary>
     [JsonPropertyName("event_id")]
     public required string EventId { get; init; }
 
@@ -19,7 +18,6 @@ public sealed record LiveTransportFailed : SdkModel, ILiveServerEvent2, ILiveSid
     [JsonRequired]
     public string Type { get; init; } = "transport.failed";
 
-    /// <summary>The <c>error</c> field.</summary>
     [JsonPropertyName("error")]
     public required LiveTransportCallError Error { get; init; }
 }

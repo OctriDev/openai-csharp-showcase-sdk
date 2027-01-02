@@ -3,7 +3,6 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The <c>BetaHybridSearchOptions</c> object.</summary>
 public sealed record BetaHybridSearchOptions : SdkModel
 {
     /// <summary>The weight of the embedding in the reciprocal ranking fusion.</summary>

@@ -3,7 +3,6 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The <c>ComputerUseApprovalResponseParamBrowserAuthenticationSubmitParam</c> object.</summary>
 public sealed record ComputerUseApprovalResponseParamBrowserAuthenticationSubmitParam : SdkModel
 {
     /// <summary>Always <c>browser_authentication</c>.</summary>

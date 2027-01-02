@@ -7,15 +7,15 @@ namespace OctridevOpenai;
 public sealed record CreateTranslationRequestModel
 {
     /// <summary>
-    /// The audio file object (not file name) translate, in one of these formats: flac, mp3, mp4, mpeg, mpga, m4a,
-    /// ogg, wav, or webm. The request must include enough format metadata for the file to be identified. We recommend
-    /// an extension-bearing filename and an appropriate content type.
+    /// The audio file to translate, in one of these formats: flac, mp3, mp4, mpeg, mpga, m4a, ogg, wav, or webm. The
+    /// request must include enough format metadata for the file to be identified. We recommend an extension-bearing
+    /// filename and an appropriate content type.
     /// </summary>
     public required FileUpload File { get; init; }
 
     /// <summary>
-    /// ID of the model to use. Only <c>whisper-1</c> (which is powered by our open source Whisper V2 model) is
-    /// currently available.
+    /// This legacy endpoint accepts only <c>whisper-1</c> and is scheduled to shut down on February 26, 2027. For
+    /// streaming translation, use <c>gpt-realtime-translate</c> on <c>/v1/realtime/translations</c>.
     /// </summary>
     public required string Model { get; init; }
 

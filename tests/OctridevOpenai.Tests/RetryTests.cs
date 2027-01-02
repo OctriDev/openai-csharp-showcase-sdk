@@ -25,7 +25,7 @@ public sealed class RetryTests
     }
 
     [Fact]
-    public async Task WaitsNoLongerThanAllowedWhateverTheServerAsks()
+    public async Task DoesNotReturnEarlierThanTheServerAsks()
     {
         var handler = new StubHandler(
             request =>
@@ -37,13 +37,15 @@ public sealed class RetryTests
             StubHandler.Json("""{"id":"1"}"""));
         var retry = new RetryOptions { StatusCodes = [503], MaxDelay = TimeSpan.FromMilliseconds(5) };
 
-        var response = await handler.CreateClient().SendAsync(
-            GetWidget,
-            TestJsonContext.Default.Widget,
-            new RequestOptions { Retry = retry })
-            .WaitAsync(TimeSpan.FromSeconds(30));
+        var exception = await Assert.ThrowsAsync<SdkInternalServerException>(
+            () =>
+                handler.CreateClient().SendAsync(
+                    GetWidget,
+                    TestJsonContext.Default.Widget,
+                    new RequestOptions { Retry = retry }));
 
-        Assert.Equal(2, response.Attempts);
+        Assert.Equal(TimeSpan.FromHours(1), exception.RetryAfter);
+        Assert.Single(handler.Requests);
     }
 
     [Fact]
@@ -69,6 +71,22 @@ public sealed class RetryTests
                     TestJsonContext.Default.Widget));
 
         Assert.Single(handler.Requests);
+    }
+
+    [Fact]
+    public async Task RepeatsAPostThatIsNotCarriedOutTwice()
+    {
+        var handler = new StubHandler(
+            StubHandler.Json("{}", HttpStatusCode.InternalServerError),
+            StubHandler.Json("""{"id":"1"}"""));
+        var request = new SdkRequest(HttpMethod.Post, "/widgets") { AcceptsIdempotencyKey = true };
+
+        await handler.CreateClient(ThreeAttempts).SendAsync(
+            request,
+            TestJsonContext.Default.Widget,
+            new RequestOptions { IdempotencyKey = "key-1" });
+
+        Assert.Equal(["key-1", "key-1"], handler.Requests.Select(sent => sent.Headers["Idempotency-Key"]));
     }
 
     [Fact]

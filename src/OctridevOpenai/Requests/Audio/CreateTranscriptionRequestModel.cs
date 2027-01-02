@@ -14,16 +14,18 @@ public sealed record CreateTranscriptionRequestModel
     public required FileUpload File { get; init; }
 
     /// <summary>
-    /// ID of the model to use. The options are <c>gpt-transcribe</c>, <c>gpt-4o-transcribe</c>,
-    /// <c>gpt-4o-mini-transcribe</c>, <c>gpt-4o-mini-transcribe-2025-12-15</c>, <c>whisper-1</c> (which is powered by
-    /// our open source Whisper V2 model), and <c>gpt-4o-transcribe-diarize</c>.
+    /// Use <c>gpt-transcribe</c> for <see href="https://developers.openai.com/api/docs/guides/transcription">file
+    /// transcription</see>. For speaker labels, <c>gpt-4o-transcribe-diarize</c> requires <c>diarized_json</c>. For
+    /// word or segment timestamps, <c>whisper-1</c> requires <c>verbose_json</c>. Both legacy models are scheduled to
+    /// shut down on February 26, 2027.
     /// </summary>
     public required string Model { get; init; }
 
     /// <summary>
-    /// The language of the input audio. Supplying the input language in
-    /// <see href="https://en.wikipedia.org/wiki/List_of_ISO_639-1_codes">ISO-639-1</see> (e.g. <c>en</c>) format will
-    /// improve accuracy and latency.
+    /// The language of the input audio in
+    /// <see href="https://en.wikipedia.org/wiki/List_of_ISO_639-1_codes">ISO-639-1</see> format for models that
+    /// accept a single language hint. For <c>gpt-transcribe</c>, use <c>languages</c> instead. Do not send both
+    /// fields.
     /// </summary>
     public string? Language { get; init; }
 
@@ -47,10 +49,11 @@ public sealed record CreateTranscriptionRequestModel
     public string? Prompt { get; init; }
 
     /// <summary>
-    /// The format of the output, in one of these options: <c>json</c>, <c>text</c>, <c>srt</c>, <c>verbose_json</c>,
-    /// <c>vtt</c>, or <c>diarized_json</c>. For <c>gpt-4o-transcribe</c> and <c>gpt-4o-mini-transcribe</c>, the only
-    /// supported format is <c>json</c>. For <c>gpt-4o-transcribe-diarize</c>, the supported formats are <c>json</c>,
-    /// <c>text</c>, and <c>diarized_json</c>, with <c>diarized_json</c> required to receive speaker annotations.
+    /// Use <c>json</c> with <c>gpt-transcribe</c>. This model does not support <c>verbose_json</c> or
+    /// <c>diarized_json</c>. Legacy <c>whisper-1</c> also supports <c>text</c>, <c>srt</c>, <c>verbose_json</c> and
+    /// <c>vtt</c>. The legacy <c>gpt-4o-transcribe</c> and <c>gpt-4o-mini-transcribe</c> models support <c>json</c>.
+    /// For <c>gpt-4o-transcribe-diarize</c>, use <c>json</c>, <c>text</c>, or <c>diarized_json</c>. Only
+    /// <c>diarized_json</c> returns speaker annotations.
     /// </summary>
     public AudioResponseFormat? ResponseFormat { get; init; }
 
@@ -63,11 +66,9 @@ public sealed record CreateTranscriptionRequestModel
     public double? Temperature { get; init; }
 
     /// <summary>
-    /// Additional information to include in the transcription response. <c>logprobs</c> will return the log
-    /// probabilities of the tokens in the response to understand the model's confidence in the transcription.
-    /// <c>logprobs</c> only works with response_format set to <c>json</c> and only with the models
-    /// <c>gpt-4o-transcribe</c>, <c>gpt-4o-mini-transcribe</c>, and <c>gpt-4o-mini-transcribe-2025-12-15</c>. This
-    /// field is not supported when using <c>gpt-4o-transcribe-diarize</c>.
+    /// Include <c>logprobs</c> to return token log probabilities with <c>response_format=json</c>. Supported by
+    /// <c>gpt-transcribe</c> and the legacy <c>gpt-4o-transcribe</c> and <c>gpt-4o-mini-transcribe</c> models,
+    /// including <c>gpt-4o-mini-transcribe-2025-12-15</c>. Diarization does not support this option.
     /// </summary>
     public IReadOnlyList<TranscriptionInclude>? Include { get; init; }
 
@@ -79,7 +80,6 @@ public sealed record CreateTranscriptionRequestModel
     /// </summary>
     public IReadOnlyList<CreateTranscriptionRequestTimestampGranularity>? TimestampGranularities { get; init; }
 
-    /// <summary>The <c>stream</c> field.</summary>
     internal bool? Stream { get; init; }
 
     /// <summary>

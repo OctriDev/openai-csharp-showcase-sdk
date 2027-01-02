@@ -13,6 +13,7 @@ public sealed record BetaReasoningItem
     : SdkModel,
         IBetaItem,
         IBetaOutputItem,
+        IBetaItemRequest,
         IBetaItemField,
         IBetaItemResource,
         IClearable
@@ -30,7 +31,6 @@ public sealed record BetaReasoningItem
     [JsonPropertyName("id")]
     public required string Id { get; init; }
 
-    /// <summary>The <c>encrypted_content</c> field.</summary>
     [JsonPropertyName("encrypted_content")]
     public string? EncryptedContent { get; init; }
 

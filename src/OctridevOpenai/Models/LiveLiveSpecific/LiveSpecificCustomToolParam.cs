@@ -3,7 +3,6 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The <c>LiveSpecificCustomToolParam</c> object.</summary>
 public sealed record LiveSpecificCustomToolParam : SdkModel, ILiveAllowedToolsChoiceParamToolsItem
 {
     /// <summary>The tool to call. Always <c>custom</c>.</summary>

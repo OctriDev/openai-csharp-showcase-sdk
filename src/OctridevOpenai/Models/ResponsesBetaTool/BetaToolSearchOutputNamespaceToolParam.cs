@@ -4,7 +4,10 @@
 namespace OctridevOpenai;
 
 /// <summary>Groups function/custom tools under a shared namespace.</summary>
-public sealed record BetaToolSearchOutputNamespaceToolParam : SdkModel, IBetaToolSearchOutputTool
+public sealed record BetaToolSearchOutputNamespaceToolParam
+    : SdkModel,
+        IBetaToolSearchOutputTool,
+        IBetaToolSearchOutputToolRequest
 {
     /// <summary>The type of the tool. Always <c>namespace</c>.</summary>
     [JsonPropertyName("type")]

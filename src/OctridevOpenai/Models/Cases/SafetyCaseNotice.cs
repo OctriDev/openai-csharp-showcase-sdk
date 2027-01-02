@@ -3,10 +3,8 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The <c>SafetyCaseNotice</c> object.</summary>
 public sealed record SafetyCaseNotice : SdkModel
 {
-    /// <summary>The <c>type</c> field.</summary>
     [JsonPropertyName("type")]
     public required SafetyCaseNoticeType Type { get; init; }
 }

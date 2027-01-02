@@ -16,7 +16,7 @@ public sealed record RealtimeTranslationClientSecretCreateRequestExpiresAfter : 
     /// currently supported.
     /// </summary>
     [JsonPropertyName("anchor")]
-    public RealtimeTranslationClientSecretCreateRequestExpiresAfterAnchor? Anchor { get; init; }
+    public string? Anchor { get; init; }
 
     /// <summary>
     /// The number of seconds from the anchor point to the expiration. Select a value between <c>10</c> and

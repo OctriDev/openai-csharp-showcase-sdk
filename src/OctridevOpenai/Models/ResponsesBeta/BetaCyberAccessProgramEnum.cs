@@ -12,13 +12,10 @@ namespace OctridevOpenai;
 [JsonConverter(typeof(BetaCyberAccessProgramEnumJsonConverter))]
 public readonly record struct BetaCyberAccessProgramEnum(string Value)
 {
-    /// <summary>The value <c>standard</c>.</summary>
     public static BetaCyberAccessProgramEnum Standard { get; } = new("standard");
 
-    /// <summary>The value <c>daybreak_blue</c>.</summary>
     public static BetaCyberAccessProgramEnum DaybreakBlue { get; } = new("daybreak_blue");
 
-    /// <summary>The value <c>daybreak_red</c>.</summary>
     public static BetaCyberAccessProgramEnum DaybreakRed { get; } = new("daybreak_red");
 
     /// <summary>Converts a string to a <see cref="BetaCyberAccessProgramEnum"/>.</summary>

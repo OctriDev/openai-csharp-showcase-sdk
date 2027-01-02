@@ -3,7 +3,6 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The <c>BetaTokenCountsResource</c> object.</summary>
 public sealed record BetaTokenCountsResource : SdkModel
 {
     /// <summary>Always <c>response.input_tokens</c>.</summary>
@@ -11,7 +10,6 @@ public sealed record BetaTokenCountsResource : SdkModel
     [JsonRequired]
     public string Object { get; init; } = "response.input_tokens";
 
-    /// <summary>The <c>input_tokens</c> field.</summary>
     [JsonPropertyName("input_tokens")]
     public required long InputTokens { get; init; }
 }

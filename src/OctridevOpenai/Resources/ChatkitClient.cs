@@ -3,7 +3,6 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The <c>chatkit</c> operations of the API.</summary>
 /// <remarks>Reached through <see cref="OpenAiClient"/>, and safe to share between threads.</remarks>
 public class ChatkitClient
 {
@@ -51,9 +50,9 @@ public class ChatkitClient
     }
 
     /// <summary>
-    /// Creates a ChatKit session powered by a specified workflow. Supply <c>workflow</c> with its required <c>id</c>
-    /// and a non-empty <c>user</c> identifier; optionally configure expiration, rate limits, tracing, and ChatKit
-    /// features. The response includes the session's client secret, expiration time, and resolved configuration.
+    /// Creates a ChatKit session for the specified workflow and end user. Supply <c>workflow</c> and <c>user</c>;
+    /// optionally configure session expiration, request limits, or ChatKit features. The response includes an
+    /// ephemeral client secret and the resolved session configuration.
     /// </summary>
     /// <remarks>Create a ChatKit session.</remarks>
     /// <param name="request">The parameters of the call.</param>
@@ -82,9 +81,9 @@ public class ChatkitClient
     }
 
     /// <summary>
-    /// Lists items belonging to a ChatKit thread. Use <c>after</c> or <c>before</c> to select items relative to a
-    /// thread item ID, and use <c>limit</c> and <c>order</c> to control the result set. The response includes
-    /// pagination identifiers and a <c>has_more</c> flag.
+    /// Lists items belonging to a ChatKit thread in creation-time order. Use <c>after</c> or <c>before</c> to
+    /// navigate the result set, and <c>limit</c> and <c>order</c> to control page size and sort direction. The
+    /// response includes cursor item IDs and a <c>has_more</c> flag for continuing pagination.
     /// </summary>
     /// <remarks>List items that belong to a ChatKit thread.</remarks>
     /// <param name="threadId">Identifier of the ChatKit thread whose items are requested.</param>
@@ -120,9 +119,9 @@ public class ChatkitClient
     }
 
     /// <summary>
-    /// Lists items belonging to a ChatKit thread. Use <c>after</c> or <c>before</c> to select items relative to a
-    /// thread item ID, and use <c>limit</c> and <c>order</c> to control the result set. The response includes
-    /// pagination identifiers and a <c>has_more</c> flag.
+    /// Lists items belonging to a ChatKit thread in creation-time order. Use <c>after</c> or <c>before</c> to
+    /// navigate the result set, and <c>limit</c> and <c>order</c> to control page size and sort direction. The
+    /// response includes cursor item IDs and a <c>has_more</c> flag for continuing pagination.
     /// </summary>
     /// <remarks>
     /// Follows every page, asking for the next one only when the items before it were read. Stop reading to stop
@@ -144,9 +143,9 @@ public class ChatkitClient
             cancellationToken);
 
     /// <summary>
-    /// Lists items belonging to a ChatKit thread. Use <c>after</c> or <c>before</c> to select items relative to a
-    /// thread item ID, and use <c>limit</c> and <c>order</c> to control the result set. The response includes
-    /// pagination identifiers and a <c>has_more</c> flag.
+    /// Lists items belonging to a ChatKit thread in creation-time order. Use <c>after</c> or <c>before</c> to
+    /// navigate the result set, and <c>limit</c> and <c>order</c> to control page size and sort direction. The
+    /// response includes cursor item IDs and a <c>has_more</c> flag for continuing pagination.
     /// </summary>
     /// <remarks>
     /// Follows every page, asking for the next one only when the one before it was read. Stop reading to stop asking.
@@ -177,8 +176,8 @@ public class ChatkitClient
     }
 
     /// <summary>
-    /// Retrieves a ChatKit thread by its identifier. Use <c>thread_id</c> to select the thread whose status and
-    /// metadata you need.
+    /// Retrieves a ChatKit thread by its identifier, including its creation time, current status, title, and user.
+    /// Use <c>thread_id</c> to select the thread you want to inspect.
     /// </summary>
     /// <remarks>Retrieve a ChatKit thread by its identifier.</remarks>
     /// <param name="threadId">Identifier of the ChatKit thread to retrieve.</param>

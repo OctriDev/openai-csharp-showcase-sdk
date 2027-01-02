@@ -12,16 +12,12 @@ namespace OctridevOpenai;
 [JsonConverter(typeof(ChatCompletionMessageListDataContentPartTypeJsonConverter))]
 public readonly record struct ChatCompletionMessageListDataContentPartType(string Value)
 {
-    /// <summary>The value <c>text</c>.</summary>
     public static ChatCompletionMessageListDataContentPartType Text { get; } = new("text");
 
-    /// <summary>The value <c>image_url</c>.</summary>
     public static ChatCompletionMessageListDataContentPartType ImageUrl { get; } = new("image_url");
 
-    /// <summary>The value <c>input_audio</c>.</summary>
     public static ChatCompletionMessageListDataContentPartType InputAudio { get; } = new("input_audio");
 
-    /// <summary>The value <c>file</c>.</summary>
     public static ChatCompletionMessageListDataContentPartType File { get; } = new("file");
 
     /// <summary>Converts a string to a <see cref="ChatCompletionMessageListDataContentPartType"/>.</summary>

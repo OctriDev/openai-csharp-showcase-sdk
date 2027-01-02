@@ -14,6 +14,13 @@ public sealed record Image : SdkModel
     public string? B64Json { get; init; }
 
     /// <summary>
+    /// Eligible generations and edits can return encrypted edit state. To continue editing, send the image and its
+    /// edit state unchanged to <c>POST /v1/images/edits</c>.
+    /// </summary>
+    [JsonPropertyName("encrypted_edit_state")]
+    public string? EncryptedEditState { get; init; }
+
+    /// <summary>
     /// The URL of the generated image when <c>response_format</c> is set to <c>url</c> for models that support that
     /// parameter. Unsupported for GPT image models.
     /// </summary>

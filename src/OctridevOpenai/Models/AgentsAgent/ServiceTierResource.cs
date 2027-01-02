@@ -12,22 +12,16 @@ namespace OctridevOpenai;
 [JsonConverter(typeof(ServiceTierResourceJsonConverter))]
 public readonly record struct ServiceTierResource(string Value)
 {
-    /// <summary>The value <c>auto</c>.</summary>
     public static ServiceTierResource Auto { get; } = new("auto");
 
-    /// <summary>The value <c>default</c>.</summary>
     public static ServiceTierResource Default { get; } = new("default");
 
-    /// <summary>The value <c>flex</c>.</summary>
     public static ServiceTierResource Flex { get; } = new("flex");
 
-    /// <summary>The value <c>priority</c>.</summary>
     public static ServiceTierResource Priority { get; } = new("priority");
 
-    /// <summary>The value <c>fast</c>.</summary>
     public static ServiceTierResource Fast { get; } = new("fast");
 
-    /// <summary>The value <c>ultrafast</c>.</summary>
     public static ServiceTierResource Ultrafast { get; } = new("ultrafast");
 
     /// <summary>Converts a string to a <see cref="ServiceTierResource"/>.</summary>

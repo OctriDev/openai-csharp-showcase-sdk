@@ -4,7 +4,7 @@
 namespace OctridevOpenai;
 
 /// <summary>A ResponsesRunDataSource object describing a model sampling configuration.</summary>
-public sealed record CreateEvalResponsesRunDataSource : SdkModel, IEvalRunDataSource, ICreateEvalRunRequestDataSource
+public sealed record CreateEvalResponsesRunDataSource : SdkModel, IEvalRunDataSource
 {
     /// <summary>The type of run data source. Always <c>responses</c>.</summary>
     [JsonPropertyName("type")]
@@ -19,11 +19,10 @@ public sealed record CreateEvalResponsesRunDataSource : SdkModel, IEvalRunDataSo
     [JsonPropertyName("input_messages")]
     public ICreateEvalResponsesRunDataSourceInputMessages? InputMessages { get; init; }
 
-    /// <summary>The <c>sampling_params</c> field.</summary>
     [JsonPropertyName("sampling_params")]
     public CreateEvalResponsesRunDataSourceSamplingParams? SamplingParams { get; init; }
 
-    /// <summary>The name of the model to use for generating completions (e.g. "o3-mini").</summary>
+    /// <summary>The model to use to sample outputs with the Responses API.</summary>
     [JsonPropertyName("model")]
     public string? Model { get; init; }
 

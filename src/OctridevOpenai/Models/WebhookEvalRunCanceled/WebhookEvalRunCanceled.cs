@@ -20,7 +20,7 @@ public sealed record WebhookEvalRunCanceled : SdkModel
 
     /// <summary>The object of the event. Always <c>event</c>.</summary>
     [JsonPropertyName("object")]
-    public WebhookEvalRunCanceledObject? Object { get; init; }
+    public string? Object { get; init; }
 
     /// <summary>The type of the event. Always <c>eval.run.canceled</c>.</summary>
     [JsonPropertyName("type")]

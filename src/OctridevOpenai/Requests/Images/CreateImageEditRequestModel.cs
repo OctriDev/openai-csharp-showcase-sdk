@@ -7,17 +7,73 @@ namespace OctridevOpenai;
 public sealed record CreateImageEditRequestModel : IClearable
 {
     /// <summary>
-    /// The GPT image model to use for image editing, including <c>gpt-image-2</c>, its dated snapshot
-    /// <c>gpt-image-2-2026-04-21</c>, <c>gpt-image-2.5-sunburst</c>, <c>gpt-image-2.5-sunburst-2026-09-08</c>,
-    /// <c>gpt-image-2.5-flare</c>, and <c>gpt-image-2.5-flare-2026-09-08</c>. Defaults to
-    /// <c>gpt-image-2.5-sunburst</c>.
+    /// Number of frames for GIF output. Accepts integers from 2 through 16. Defaults to 9 when omitted. Only
+    /// supported with output_format=gif. The requested size must satisfy the selected model's GIF size limits. GIF
+    /// output does not support streaming, partial images, masks, or custom output compression. Requires access to the
+    /// GIF preview for the selected model.
+    /// </summary>
+    [JsonPropertyName("frame_count")]
+    public long? FrameCount { get; init; }
+
+    /// <summary>
+    /// Requested delay per GIF frame, in milliseconds. Defaults to 200 when omitted. GIF output rounds to the nearest
+    /// 10 ms and caps the encoded delay at 655,350 ms per frame. Only supported with output_format=gif.
+    /// </summary>
+    [JsonPropertyName("frame_duration_ms")]
+    public long? FrameDurationMs { get; init; }
+
+    /// <summary>
+    /// Computation spent planning the image, independently of rendering quality. Uses the image model's configured
+    /// default when omitted. For SVG output, controls the reference image, independently of the SVG author's
+    /// reasoning.
+    /// </summary>
+    [JsonPropertyName("complexity")]
+    public Complexity? Complexity { get; init; }
+
+    /// <summary>
+    /// Use <c>gpt-image-2.6-flare</c> for quick iterations or <c>gpt-image-2.6-sunburst</c> for fine detail. The
+    /// default for a new edit is <c>gpt-image-2.6-sunburst</c>. With <c>previous_request_id</c>, the default is the
+    /// model from the stored edit.
     /// </summary>
     [JsonPropertyName("model")]
     public string? Model { get; init; }
 
-    /// <summary>Input image references to edit. For GPT image models, you can provide up to 16 images.</summary>
+    /// <summary>
+    /// The images to edit. This field is required unless you continue a stored edit with <c>previous_request_id</c>.
+    /// For a standard edit, you can provide up to 16 images as URLs, base64 data URLs, or file IDs.
+    /// </summary>
     [JsonPropertyName("images")]
-    public required IReadOnlyList<ImageRefParam> Images { get; init; }
+    public IReadOnlyList<ImageRefParam>? Images { get; init; }
+
+    /// <summary>
+    /// To continue a stored edit in the same project, use the value of its <c>x-request-id</c> response header. Send
+    /// a new <c>prompt</c> in a JSON request. Omit <c>images</c> to reuse the stored images. Your organization must
+    /// have access to stored edits. If Zero Data Retention (ZDR) applies to your organization or project, the API
+    /// ignores <c>previous_request_id</c> and requires <c>images</c>.
+    /// </summary>
+    [JsonPropertyName("previous_request_id")]
+    public string? PreviousRequestId { get; init; }
+
+    /// <summary>
+    /// <para>Set <c>store</c> to <c>true</c> to save this JSON edit for use with <c>previous_request_id</c>.</para>
+    /// <para>
+    /// When stored edits are enabled, the API saves eligible first edits on <c>gpt-image-2.6-sunburst</c> and edits
+    /// with <c>previous_request_id</c> by default. Set <c>store</c> to <c>false</c> to skip saving this edit. Request
+    /// IDs in a sequence expire 30 days after the first saved edit.
+    /// </para>
+    /// <para>
+    /// If Zero Data Retention (ZDR) applies to your organization or project, the API ignores <c>store</c> and does
+    /// not save the edit.
+    /// </para>
+    /// </summary>
+    [JsonPropertyName("store")]
+    public bool? Store { get; init; }
+
+    /// <summary>
+    /// To help preserve details, send the latest image and its edit state unchanged. Put that image first.
+    /// </summary>
+    [JsonPropertyName("encrypted_edit_state")]
+    public string? EncryptedEditState { get; init; }
 
     /// <summary>
     /// Reference an input image by either URL or uploaded file ID. Provide exactly one of <c>image_url</c> or
@@ -25,6 +81,14 @@ public sealed record CreateImageEditRequestModel : IClearable
     /// </summary>
     [JsonPropertyName("mask")]
     public ImageRefParam? Mask { get; init; }
+
+    /// <summary>
+    /// A transparent PNG overlaid on the first image, referenced by file ID, HTTPS URL, or base64 data URL. Must
+    /// match that image's dimensions after orientation and contain transparent pixels. Supported by GPT Image 2.5 and
+    /// 2.6. Cannot be combined with <c>mask</c>.
+    /// </summary>
+    [JsonPropertyName("markup")]
+    public ImageRefParam? Markup { get; init; }
 
     /// <summary>A text description of the desired image edit.</summary>
     [JsonPropertyName("prompt")]
@@ -35,31 +99,25 @@ public sealed record CreateImageEditRequestModel : IClearable
     public long? N { get; init; }
 
     /// <summary>
-    /// Output quality for GPT image models. The GPT image models support <c>low</c>, <c>medium</c>, and <c>high</c>.
-    /// <c>gpt-image-2.5-sunburst</c> and <c>gpt-image-2.5-flare</c>, including their <c>2026-09-08</c> snapshots,
-    /// also support <c>xhigh</c> and <c>max</c>. Defaults to <c>auto</c>.
+    /// Output quality defaults to <c>auto</c>. Choose <c>low</c>, <c>medium</c>, or <c>high</c>. GPT Image 2.6 and
+    /// 2.5 Sunburst and Flare also support <c>xhigh</c> and <c>max</c>.
     /// </summary>
     [JsonPropertyName("quality")]
     public EditImageBodyJsonParamQuality? Quality { get; init; }
 
     /// <summary>
-    /// Control how much effort the model will exert to match the style and features, especially facial features, of
-    /// input images. Supports <c>high</c> and <c>low</c> on <c>gpt-image-1</c> and <c>gpt-image-1.5</c>;
-    /// <c>gpt-image-1-mini</c> supports only <c>low</c>. For <c>gpt-image-2</c>, omit this parameter. Defaults to
-    /// <c>low</c> on supported models.
+    /// Legacy control for matching the style and features of input images. Omit it for GPT Image 2 and later.
     /// </summary>
     [JsonPropertyName("input_fidelity")]
     public EditImageBodyJsonParamInputFidelity? InputFidelity { get; init; }
 
     /// <summary>
-    /// The size of the generated images. For <c>gpt-image-2</c>, <c>gpt-image-2-2026-04-21</c>,
-    /// <c>gpt-image-2.5-sunburst</c>, <c>gpt-image-2.5-sunburst-2026-09-08</c>, <c>gpt-image-2.5-flare</c>, and
-    /// <c>gpt-image-2.5-flare-2026-09-08</c>, arbitrary resolutions are supported as <c>WIDTHxHEIGHT</c> strings, for
-    /// example <c>1536x864</c>. Width and height must both be divisible by 16 and the requested aspect ratio must be
-    /// between 1:3 and 3:1. Resolutions above <c>2560x1440</c> are experimental, and the maximum supported resolution
-    /// is <c>3840x2160</c>. The requested size must also satisfy the model's current pixel and edge limits. The
-    /// standard sizes <c>1024x1024</c>, <c>1536x1024</c>, and <c>1024x1536</c> are supported by the GPT image models;
-    /// <c>auto</c> is supported for models that allow automatic sizing.
+    /// Use <c>auto</c> (default) or a standard size such as <c>1024x1024</c>, <c>1536x1024</c> or <c>1024x1536</c>.
+    /// Sunburst and Flare also support custom <c>WIDTHxHEIGHT</c> sizes such as <c>1536x864</c>. The deprecated
+    /// <c>gpt-image-2</c> and <c>gpt-image-2-2026-04-21</c> models support custom sizes until their scheduled
+    /// shutdown on February 10, 2027. Both edges must be multiples of 16 and at most 3840 pixels. The aspect ratio
+    /// must be between 1:3 and 3:1, with 655,360 to 8,294,400 pixels in total. For GPT Image 2.5, resolutions above
+    /// <c>2560x1440</c> are experimental.
     /// </summary>
     [JsonPropertyName("size")]
     public string? Size { get; init; }
@@ -84,9 +142,20 @@ public sealed record CreateImageEditRequestModel : IClearable
     [JsonPropertyName("user")]
     public string? User { get; init; }
 
-    /// <summary>Output image format. Supported for GPT image models.</summary>
+    /// <summary>
+    /// Output image format. Supported for GPT image models. SVG output requires a supported image model and project
+    /// access.
+    /// </summary>
     [JsonPropertyName("output_format")]
-    public EditImageBodyJsonParamOutputFormat? OutputFormat { get; init; }
+    public ImagesApiOutputFormat? OutputFormat { get; init; }
+
+    /// <summary>
+    /// Selects the author model and reasoning effort for <c>output_format=svg</c>. Supply <c>svg.model</c> when SVG
+    /// model selection is enabled. Otherwise, omit this object. SVG output requires <c>n=1</c> and cannot use
+    /// streaming, partial images, or output compression.
+    /// </summary>
+    [JsonPropertyName("svg")]
+    public SvgParam? Svg { get; init; }
 
     /// <summary>Compression level for <c>jpeg</c> or <c>webp</c> output.</summary>
     [JsonPropertyName("output_compression")]
@@ -97,11 +166,9 @@ public sealed record CreateImageEditRequestModel : IClearable
     public EditImageBodyJsonParamModeration? Moderation { get; init; }
 
     /// <summary>
-    /// Set the background of the generated image output. <c>gpt-image-2.5-sunburst</c> and
-    /// <c>gpt-image-2.5-flare</c>, including their <c>2026-09-08</c> snapshots, support <c>opaque</c> and
-    /// <c>transparent</c> backgrounds. Transparent backgrounds are available for supported GPT Image models. For
-    /// <c>gpt-image-2</c> and <c>gpt-image-2-2026-04-21</c>, this support is in preview. When using
-    /// <c>transparent</c>, set the output format to <c>png</c> or <c>webp</c>.
+    /// Choose <c>auto</c> (default), <c>opaque</c> or <c>transparent</c>. For transparent backgrounds, use a
+    /// supported model such as GPT Image 2.6 Sunburst or Flare and set <c>output_format</c> to <c>png</c> or
+    /// <c>webp</c>.
     /// </summary>
     [JsonPropertyName("background")]
     public EditImageBodyJsonParamBackground? Background { get; init; }
@@ -111,19 +178,21 @@ public sealed record CreateImageEditRequestModel : IClearable
     [JsonInclude]
     internal bool? Stream { get; init; }
 
-    /// <summary>The <c>partial_images</c> field.</summary>
     [JsonPropertyName("partial_images")]
     public long? PartialImages { get; init; }
 
     /// <summary>
-    /// The fields to send as <c>null</c>, which clears them, such as <c>nameof(Model)</c>. Any other field without a
-    /// value is left out.
+    /// The fields to send as <c>null</c>, which clears them, such as <c>nameof(FrameCount)</c>. Any other field
+    /// without a value is left out.
     /// </summary>
     [JsonIgnore]
     public IReadOnlyCollection<string> Clear { get; init; } = [];
 
     IReadOnlyList<ClearableField> IClearable.ClearableFields =>
     [
+        new(nameof(FrameCount), "frame_count", FrameCount),
+        new(nameof(FrameDurationMs), "frame_duration_ms", FrameDurationMs),
+        new(nameof(Complexity), "complexity", Complexity),
         new(nameof(Model), "model", Model),
         new(nameof(N), "n", N),
         new(nameof(Quality), "quality", Quality),
@@ -131,6 +200,7 @@ public sealed record CreateImageEditRequestModel : IClearable
         new(nameof(Size), "size", Size),
         new(nameof(SafetyIdentifier), "safety_identifier", SafetyIdentifier),
         new(nameof(OutputFormat), "output_format", OutputFormat),
+        new(nameof(Svg), "svg", Svg),
         new(nameof(OutputCompression), "output_compression", OutputCompression),
         new(nameof(Moderation), "moderation", Moderation),
         new(nameof(Background), "background", Background),
@@ -144,7 +214,11 @@ public sealed record CreateImageEditRequestModel : IClearable
 
     internal void Validate()
     {
+        Require.Range("frame_count", FrameCount, minimum: 2, maximum: 16);
+        Require.Range("frame_duration_ms", FrameDurationMs, minimum: 20);
         Require.Items("images", Images, minimum: 1, maximum: 16);
+        Require.Length("previous_request_id", PreviousRequestId, minimum: 1, maximum: 128);
+        Require.Length("encrypted_edit_state", EncryptedEditState, maximum: 33555456);
         Require.Length("prompt", Prompt, minimum: 1, maximum: 32000);
         Require.Length("safety_identifier", SafetyIdentifier, maximum: 128);
     }

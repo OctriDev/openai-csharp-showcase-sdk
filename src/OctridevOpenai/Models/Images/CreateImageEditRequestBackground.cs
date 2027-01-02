@@ -12,13 +12,10 @@ namespace OctridevOpenai;
 [JsonConverter(typeof(CreateImageEditRequestBackgroundJsonConverter))]
 public readonly record struct CreateImageEditRequestBackground(string Value)
 {
-    /// <summary>The value <c>transparent</c>.</summary>
     public static CreateImageEditRequestBackground Transparent { get; } = new("transparent");
 
-    /// <summary>The value <c>opaque</c>.</summary>
     public static CreateImageEditRequestBackground Opaque { get; } = new("opaque");
 
-    /// <summary>The value <c>auto</c>.</summary>
     public static CreateImageEditRequestBackground Auto { get; } = new("auto");
 
     /// <summary>Converts a string to a <see cref="CreateImageEditRequestBackground"/>.</summary>

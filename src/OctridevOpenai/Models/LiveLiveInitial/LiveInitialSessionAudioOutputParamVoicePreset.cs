@@ -12,98 +12,101 @@ namespace OctridevOpenai;
 [JsonConverter(typeof(LiveInitialSessionAudioOutputParamVoicePresetJsonConverter))]
 public readonly record struct LiveInitialSessionAudioOutputParamVoicePreset(string Value)
 {
-    /// <summary>The value <c>alloy</c>.</summary>
+    public static LiveInitialSessionAudioOutputParamVoicePreset Aabha { get; } = new("aabha");
+
     public static LiveInitialSessionAudioOutputParamVoicePreset Alloy { get; } = new("alloy");
 
-    /// <summary>The value <c>ash</c>.</summary>
     public static LiveInitialSessionAudioOutputParamVoicePreset Ash { get; } = new("ash");
 
-    /// <summary>The value <c>ballad</c>.</summary>
+    public static LiveInitialSessionAudioOutputParamVoicePreset Bailin { get; } = new("bailin");
+
     public static LiveInitialSessionAudioOutputParamVoicePreset Ballad { get; } = new("ballad");
 
-    /// <summary>The value <c>beacon</c>.</summary>
     public static LiveInitialSessionAudioOutputParamVoicePreset Beacon { get; } = new("beacon");
 
-    /// <summary>The value <c>bossa</c>.</summary>
     public static LiveInitialSessionAudioOutputParamVoicePreset Bossa { get; } = new("bossa");
 
-    /// <summary>The value <c>brise</c>.</summary>
     public static LiveInitialSessionAudioOutputParamVoicePreset Brise { get; } = new("brise");
 
-    /// <summary>The value <c>cedar</c>.</summary>
+    public static LiveInitialSessionAudioOutputParamVoicePreset Calandria { get; } = new("calandria");
+
     public static LiveInitialSessionAudioOutputParamVoicePreset Cedar { get; } = new("cedar");
 
-    /// <summary>The value <c>cinder</c>.</summary>
     public static LiveInitialSessionAudioOutputParamVoicePreset Cinder { get; } = new("cinder");
 
-    /// <summary>The value <c>coral</c>.</summary>
+    public static LiveInitialSessionAudioOutputParamVoicePreset Compas { get; } = new("compas");
+
     public static LiveInitialSessionAudioOutputParamVoicePreset Coral { get; } = new("coral");
 
-    /// <summary>The value <c>delta</c>.</summary>
     public static LiveInitialSessionAudioOutputParamVoicePreset Delta { get; } = new("delta");
 
-    /// <summary>The value <c>echo</c>.</summary>
+    public static LiveInitialSessionAudioOutputParamVoicePreset Destello { get; } = new("destello");
+
     public static LiveInitialSessionAudioOutputParamVoicePreset Echo { get; } = new("echo");
 
-    /// <summary>The value <c>flitz</c>.</summary>
     public static LiveInitialSessionAudioOutputParamVoicePreset Flitz { get; } = new("flitz");
 
-    /// <summary>The value <c>gleam</c>.</summary>
     public static LiveInitialSessionAudioOutputParamVoicePreset Gleam { get; } = new("gleam");
 
-    /// <summary>The value <c>harema</c>.</summary>
+    public static LiveInitialSessionAudioOutputParamVoicePreset Halo { get; } = new("halo");
+
     public static LiveInitialSessionAudioOutputParamVoicePreset Harema { get; } = new("harema");
 
-    /// <summary>The value <c>juni</c>.</summary>
+    public static LiveInitialSessionAudioOutputParamVoicePreset Hornero { get; } = new("hornero");
+
     public static LiveInitialSessionAudioOutputParamVoicePreset Juni { get; } = new("juni");
 
-    /// <summary>The value <c>marin</c>.</summary>
+    public static LiveInitialSessionAudioOutputParamVoicePreset Lino { get; } = new("lino");
+
+    public static LiveInitialSessionAudioOutputParamVoicePreset Luciernaga { get; } = new("luciernaga");
+
     public static LiveInitialSessionAudioOutputParamVoicePreset Marin { get; } = new("marin");
 
-    /// <summary>The value <c>meridian</c>.</summary>
     public static LiveInitialSessionAudioOutputParamVoicePreset Meridian { get; } = new("meridian");
 
-    /// <summary>The value <c>nira</c>.</summary>
+    public static LiveInitialSessionAudioOutputParamVoicePreset Nader { get; } = new("nader");
+
     public static LiveInitialSessionAudioOutputParamVoicePreset Nira { get; } = new("nira");
 
-    /// <summary>The value <c>noeul</c>.</summary>
     public static LiveInitialSessionAudioOutputParamVoicePreset Noeul { get; } = new("noeul");
 
-    /// <summary>The value <c>nuri</c>.</summary>
     public static LiveInitialSessionAudioOutputParamVoicePreset Nuri { get; } = new("nuri");
 
-    /// <summary>The value <c>quartz</c>.</summary>
+    public static LiveInitialSessionAudioOutputParamVoicePreset Orkun { get; } = new("orkun");
+
+    public static LiveInitialSessionAudioOutputParamVoicePreset Pearl { get; } = new("pearl");
+
     public static LiveInitialSessionAudioOutputParamVoicePreset Quartz { get; } = new("quartz");
 
-    /// <summary>The value <c>ripple</c>.</summary>
     public static LiveInitialSessionAudioOutputParamVoicePreset Ripple { get; } = new("ripple");
 
-    /// <summary>The value <c>sage</c>.</summary>
     public static LiveInitialSessionAudioOutputParamVoicePreset Sage { get; } = new("sage");
 
-    /// <summary>The value <c>shida</c>.</summary>
+    public static LiveInitialSessionAudioOutputParamVoicePreset Sandeul { get; } = new("sandeul");
+
+    public static LiveInitialSessionAudioOutputParamVoicePreset Senda { get; } = new("senda");
+
     public static LiveInitialSessionAudioOutputParamVoicePreset Shida { get; } = new("shida");
 
-    /// <summary>The value <c>shimmer</c>.</summary>
     public static LiveInitialSessionAudioOutputParamVoicePreset Shimmer { get; } = new("shimmer");
 
-    /// <summary>The value <c>sillage</c>.</summary>
     public static LiveInitialSessionAudioOutputParamVoicePreset Sillage { get; } = new("sillage");
 
-    /// <summary>The value <c>stone</c>.</summary>
     public static LiveInitialSessionAudioOutputParamVoicePreset Stone { get; } = new("stone");
 
-    /// <summary>The value <c>tempo</c>.</summary>
+    public static LiveInitialSessionAudioOutputParamVoicePreset Tanyang { get; } = new("tanyang");
+
     public static LiveInitialSessionAudioOutputParamVoicePreset Tempo { get; } = new("tempo");
 
-    /// <summary>The value <c>verse</c>.</summary>
     public static LiveInitialSessionAudioOutputParamVoicePreset Verse { get; } = new("verse");
 
-    /// <summary>The value <c>vesper</c>.</summary>
     public static LiveInitialSessionAudioOutputParamVoicePreset Vesper { get; } = new("vesper");
 
-    /// <summary>The value <c>willow</c>.</summary>
     public static LiveInitialSessionAudioOutputParamVoicePreset Willow { get; } = new("willow");
+
+    public static LiveInitialSessionAudioOutputParamVoicePreset Yaz { get; } = new("yaz");
+
+    public static LiveInitialSessionAudioOutputParamVoicePreset Yomna { get; } = new("yomna");
 
     /// <summary>Converts a string to a <see cref="LiveInitialSessionAudioOutputParamVoicePreset"/>.</summary>
     public static implicit operator LiveInitialSessionAudioOutputParamVoicePreset(string value) => new(value);

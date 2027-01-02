@@ -11,7 +11,6 @@ public sealed record ChatCompletionTool : SdkModel, ICreateChatCompletionRequest
     [JsonRequired]
     public string Type { get; init; } = "function";
 
-    /// <summary>The <c>function</c> field.</summary>
     [JsonPropertyName("function")]
     public required FunctionObject Function { get; init; }
 }

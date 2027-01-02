@@ -15,10 +15,8 @@ namespace OctridevOpenai;
 [JsonConverter(typeof(CreateEmbeddingRequestEncodingFormatJsonConverter))]
 public readonly record struct CreateEmbeddingRequestEncodingFormat(string Value)
 {
-    /// <summary>The value <c>float</c>.</summary>
     public static CreateEmbeddingRequestEncodingFormat Float { get; } = new("float");
 
-    /// <summary>The value <c>base64</c>.</summary>
     public static CreateEmbeddingRequestEncodingFormat Base64 { get; } = new("base64");
 
     /// <summary>Converts a string to a <see cref="CreateEmbeddingRequestEncodingFormat"/>.</summary>

@@ -6,11 +6,9 @@ namespace OctridevOpenai;
 /// <summary>Configuration for translation input and output audio.</summary>
 public sealed record RealtimeTranslationSessionCreateRequestAudio : SdkModel
 {
-    /// <summary>The <c>input</c> field.</summary>
     [JsonPropertyName("input")]
     public RealtimeTranslationSessionCreateRequestAudioInput? Input { get; init; }
 
-    /// <summary>The <c>output</c> field.</summary>
     [JsonPropertyName("output")]
     public RealtimeTranslationSessionCreateRequestAudioOutput? Output { get; init; }
 }

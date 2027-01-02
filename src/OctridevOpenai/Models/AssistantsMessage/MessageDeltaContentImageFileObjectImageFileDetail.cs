@@ -15,13 +15,10 @@ namespace OctridevOpenai;
 [JsonConverter(typeof(MessageDeltaContentImageFileObjectImageFileDetailJsonConverter))]
 public readonly record struct MessageDeltaContentImageFileObjectImageFileDetail(string Value)
 {
-    /// <summary>The value <c>auto</c>.</summary>
     public static MessageDeltaContentImageFileObjectImageFileDetail Auto { get; } = new("auto");
 
-    /// <summary>The value <c>low</c>.</summary>
     public static MessageDeltaContentImageFileObjectImageFileDetail Low { get; } = new("low");
 
-    /// <summary>The value <c>high</c>.</summary>
     public static MessageDeltaContentImageFileObjectImageFileDetail High { get; } = new("high");
 
     /// <summary>Converts a string to a <see cref="MessageDeltaContentImageFileObjectImageFileDetail"/>.</summary>

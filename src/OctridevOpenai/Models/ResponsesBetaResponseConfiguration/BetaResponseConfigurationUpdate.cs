@@ -4,10 +4,9 @@
 namespace OctridevOpenai;
 
 /// <summary>
-/// A configuration update that applies to subsequent responses until it is replaced by another configuration
-/// update.
+/// A configuration update for subsequent responses. Each setting stays in effect until a later update changes it.
 /// </summary>
-public sealed record BetaResponseConfigurationUpdate : SdkModel, IBetaItemResource
+public sealed record BetaResponseConfigurationUpdate : SdkModel, IBetaOutputItem, IBetaItemField, IBetaItemResource
 {
     /// <summary>The agent that produced this item.</summary>
     [JsonPropertyName("agent")]
@@ -25,4 +24,12 @@ public sealed record BetaResponseConfigurationUpdate : SdkModel, IBetaItemResour
     /// <summary>The reasoning configuration applied by this update.</summary>
     [JsonPropertyName("reasoning")]
     public BetaResponseConfigurationUpdateReasoning? Reasoning { get; init; }
+
+    /// <summary>The text output configuration for subsequent responses.</summary>
+    [JsonPropertyName("text")]
+    public BetaResponseConfigurationUpdateText? Text { get; init; }
+
+    /// <summary>The tool changes made by this update.</summary>
+    [JsonPropertyName("tools")]
+    public IBetaConfigurationToolUpdate? Tools { get; init; }
 }

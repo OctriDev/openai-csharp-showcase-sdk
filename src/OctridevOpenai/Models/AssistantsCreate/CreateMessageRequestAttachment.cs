@@ -3,7 +3,6 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The <c>CreateMessageRequestAttachment</c> object.</summary>
 public sealed record CreateMessageRequestAttachment : SdkModel
 {
     /// <summary>The ID of the file to attach to the message.</summary>

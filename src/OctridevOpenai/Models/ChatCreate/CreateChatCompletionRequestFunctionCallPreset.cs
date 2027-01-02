@@ -15,10 +15,8 @@ namespace OctridevOpenai;
 [JsonConverter(typeof(CreateChatCompletionRequestFunctionCallPresetJsonConverter))]
 public readonly record struct CreateChatCompletionRequestFunctionCallPreset(string Value)
 {
-    /// <summary>The value <c>none</c>.</summary>
     public static CreateChatCompletionRequestFunctionCallPreset None { get; } = new("none");
 
-    /// <summary>The value <c>auto</c>.</summary>
     public static CreateChatCompletionRequestFunctionCallPreset Auto { get; } = new("auto");
 
     /// <summary>Converts a string to a <see cref="CreateChatCompletionRequestFunctionCallPreset"/>.</summary>

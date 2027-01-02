@@ -12,19 +12,14 @@ namespace OctridevOpenai;
 [JsonConverter(typeof(BetaClickButtonTypeJsonConverter))]
 public readonly record struct BetaClickButtonType(string Value)
 {
-    /// <summary>The value <c>left</c>.</summary>
     public static BetaClickButtonType Left { get; } = new("left");
 
-    /// <summary>The value <c>right</c>.</summary>
     public static BetaClickButtonType Right { get; } = new("right");
 
-    /// <summary>The value <c>wheel</c>.</summary>
     public static BetaClickButtonType Wheel { get; } = new("wheel");
 
-    /// <summary>The value <c>back</c>.</summary>
     public static BetaClickButtonType Back { get; } = new("back");
 
-    /// <summary>The value <c>forward</c>.</summary>
     public static BetaClickButtonType Forward { get; } = new("forward");
 
     /// <summary>Converts a string to a <see cref="BetaClickButtonType"/>.</summary>

@@ -6,13 +6,15 @@ namespace OctridevOpenai;
 /// <summary>The parameters of <see cref="ConversationsClient.CreateAsync"/>.</summary>
 public sealed record CreateConversationRequest : IClearable
 {
-    /// <summary>The <c>metadata</c> field.</summary>
     [JsonPropertyName("metadata")]
     public IReadOnlyDictionary<string, string>? Metadata { get; init; }
 
+    [JsonPropertyName("safety_identifier")]
+    public string? SafetyIdentifier { get; init; }
+
     /// <summary>Initial items to include in the conversation context. You may add up to 20 items at a time.</summary>
     [JsonPropertyName("items")]
-    public IReadOnlyList<InputItem>? Items { get; init; }
+    public IReadOnlyList<IConversationInputItem>? Items { get; init; }
 
     /// <summary>
     /// The fields to send as <c>null</c>, which clears them, such as <c>nameof(Metadata)</c>. Any other field without
@@ -24,6 +26,7 @@ public sealed record CreateConversationRequest : IClearable
     IReadOnlyList<ClearableField> IClearable.ClearableFields =>
     [
         new(nameof(Metadata), "metadata", Metadata),
+        new(nameof(SafetyIdentifier), "safety_identifier", SafetyIdentifier),
         new(nameof(Items), "items", Items),
     ];
 

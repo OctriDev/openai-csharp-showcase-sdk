@@ -15,7 +15,6 @@ public sealed record UsageVectorStoresResult : SdkModel, IUsageTimeBucketResults
     [JsonPropertyName("usage_bytes")]
     public required long UsageBytes { get; init; }
 
-    /// <summary>The <c>project_id</c> field.</summary>
     [JsonPropertyName("project_id")]
     public string? ProjectId { get; init; }
 }

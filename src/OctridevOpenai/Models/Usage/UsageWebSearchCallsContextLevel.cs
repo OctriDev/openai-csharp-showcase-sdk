@@ -12,13 +12,10 @@ namespace OctridevOpenai;
 [JsonConverter(typeof(UsageWebSearchCallsContextLevelJsonConverter))]
 public readonly record struct UsageWebSearchCallsContextLevel(string Value)
 {
-    /// <summary>The value <c>low</c>.</summary>
     public static UsageWebSearchCallsContextLevel Low { get; } = new("low");
 
-    /// <summary>The value <c>medium</c>.</summary>
     public static UsageWebSearchCallsContextLevel Medium { get; } = new("medium");
 
-    /// <summary>The value <c>high</c>.</summary>
     public static UsageWebSearchCallsContextLevel High { get; } = new("high");
 
     /// <summary>Converts a string to a <see cref="UsageWebSearchCallsContextLevel"/>.</summary>

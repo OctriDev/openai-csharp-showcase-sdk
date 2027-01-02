@@ -3,14 +3,11 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The <c>ChatCompletionMessageListDataContentPartInputAudio</c> object.</summary>
 public sealed record ChatCompletionMessageListDataContentPartInputAudio : SdkModel
 {
-    /// <summary>The <c>data</c> field.</summary>
     [JsonPropertyName("data")]
     public required string Data { get; init; }
 
-    /// <summary>The <c>format</c> field.</summary>
     [JsonPropertyName("format")]
     public required string Format { get; init; }
 }

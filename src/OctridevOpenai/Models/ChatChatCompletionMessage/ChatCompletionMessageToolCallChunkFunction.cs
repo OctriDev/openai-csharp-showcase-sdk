@@ -3,7 +3,6 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The <c>ChatCompletionMessageToolCallChunkFunction</c> object.</summary>
 public sealed record ChatCompletionMessageToolCallChunkFunction : SdkModel
 {
     /// <summary>The name of the function to call.</summary>

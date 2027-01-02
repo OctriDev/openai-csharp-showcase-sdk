@@ -12,7 +12,6 @@ namespace OctridevOpenai;
 [JsonConverter(typeof(BetaResponsesCountInputTokensOpenaiBetaJsonConverter))]
 public readonly record struct BetaResponsesCountInputTokensOpenaiBeta(string Value)
 {
-    /// <summary>The value <c>responses_multi_agent=v1</c>.</summary>
     public static BetaResponsesCountInputTokensOpenaiBeta ResponsesMultiAgentV1 { get; } = new("responses_multi_agent=v1");
 
     /// <summary>Converts a string to a <see cref="BetaResponsesCountInputTokensOpenaiBeta"/>.</summary>

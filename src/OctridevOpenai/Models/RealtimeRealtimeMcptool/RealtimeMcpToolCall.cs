@@ -27,15 +27,12 @@ public sealed record RealtimeMcpToolCall : SdkModel, IRealtimeConversationItem
     [JsonPropertyName("arguments")]
     public required string Arguments { get; init; }
 
-    /// <summary>The <c>approval_request_id</c> field.</summary>
     [JsonPropertyName("approval_request_id")]
     public string? ApprovalRequestId { get; init; }
 
-    /// <summary>The <c>output</c> field.</summary>
     [JsonPropertyName("output")]
     public string? Output { get; init; }
 
-    /// <summary>The <c>error</c> field.</summary>
     [JsonPropertyName("error")]
     public IRealtimeMcpToolCallError? Error { get; init; }
 }

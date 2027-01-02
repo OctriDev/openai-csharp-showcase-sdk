@@ -21,9 +21,9 @@ public class ModerationsClient
     }
 
     /// <summary>
-    /// Classifies text and image inputs for potentially harmful content. Supply <c>input</c> as a string, an array of
-    /// strings, or supported multimodal input; <c>model</c> defaults to <c>omni-moderation-latest</c>. Use the
-    /// returned results to review moderation flags, categories, and category scores.
+    /// Classifies text and/or image inputs to assess whether they are potentially harmful. Supply <c>input</c> as a
+    /// string, an array of strings, or an array of multimodal input objects; <c>model</c> defaults to
+    /// <c>omni-moderation-latest</c>. The response includes a moderation result for the submitted input.
     /// </summary>
     /// <remarks>
     /// Classifies if text and/or image inputs are potentially harmful. Learn more in the
@@ -32,9 +32,9 @@ public class ModerationsClient
     /// <param name="request">The parameters of the call.</param>
     /// <param name="options">Settings for this call.</param>
     /// <param name="cancellationToken">Cancels the call.</param>
-    /// <returns>The <see cref="CreateModerationResponse"/>.</returns>
+    /// <returns>The <see cref="ICreateModerationResponseValue"/>.</returns>
     /// <exception cref="SdkException">The call failed.</exception>
-    public virtual Task<CreateModerationResponse> CreateAsync(
+    public virtual Task<ICreateModerationResponseValue> CreateAsync(
         CreateModerationRequest request,
         RequestOptions? options = null,
         CancellationToken cancellationToken = default)
@@ -50,7 +50,7 @@ public class ModerationsClient
                     { SdkJsonContext.Default.ErrorResponse, "400", "403", "429", "500", "503" },
                 },
             },
-            SdkJsonContext.Default.CreateModerationResponse,
+            SdkJsonContext.Default.ICreateModerationResponseValue,
             options,
             cancellationToken);
     }

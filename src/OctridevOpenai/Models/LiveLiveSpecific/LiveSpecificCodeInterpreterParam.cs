@@ -3,7 +3,6 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The <c>LiveSpecificCodeInterpreterParam</c> object.</summary>
 public sealed record LiveSpecificCodeInterpreterParam : SdkModel, ILiveAllowedToolsChoiceParamToolsItem
 {
     /// <summary>The tool to call. Always <c>code_interpreter</c>.</summary>

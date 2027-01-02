@@ -8,6 +8,7 @@ public sealed record BetaMcpToolCall
     : SdkModel,
         IBetaItem,
         IBetaOutputItem,
+        IBetaItemRequest,
         IBetaItemField,
         IBetaItemResource,
         IClearable
@@ -37,7 +38,6 @@ public sealed record BetaMcpToolCall
     [JsonPropertyName("arguments")]
     public required string Arguments { get; init; }
 
-    /// <summary>The <c>output</c> field.</summary>
     [JsonPropertyName("output")]
     public string? Output { get; init; }
 
@@ -52,7 +52,6 @@ public sealed record BetaMcpToolCall
     [JsonPropertyName("status")]
     public BetaMcpToolCallStatus? Status { get; init; }
 
-    /// <summary>The <c>approval_request_id</c> field.</summary>
     [JsonPropertyName("approval_request_id")]
     public string? ApprovalRequestId { get; init; }
 

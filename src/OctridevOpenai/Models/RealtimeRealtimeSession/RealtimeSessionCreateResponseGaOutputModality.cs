@@ -12,10 +12,8 @@ namespace OctridevOpenai;
 [JsonConverter(typeof(RealtimeSessionCreateResponseGaOutputModalityJsonConverter))]
 public readonly record struct RealtimeSessionCreateResponseGaOutputModality(string Value)
 {
-    /// <summary>The value <c>text</c>.</summary>
     public static RealtimeSessionCreateResponseGaOutputModality Text { get; } = new("text");
 
-    /// <summary>The value <c>audio</c>.</summary>
     public static RealtimeSessionCreateResponseGaOutputModality Audio { get; } = new("audio");
 
     /// <summary>Converts a string to a <see cref="RealtimeSessionCreateResponseGaOutputModality"/>.</summary>

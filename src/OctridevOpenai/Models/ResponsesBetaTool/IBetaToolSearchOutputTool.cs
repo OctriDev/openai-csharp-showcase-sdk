@@ -9,10 +9,9 @@ namespace OctridevOpenai;
 /// <see cref="BetaComputerTool"/>, <see cref="BetaComputerUsePreviewTool"/>, <see cref="BetaWebSearchTool"/>,
 /// <see cref="BetaMcpTool"/>, <see cref="BetaCodeInterpreterTool"/>,
 /// <see cref="BetaProgrammaticToolCallingParam"/>, <see cref="BetaImageGenTool"/>,
-/// <see cref="BetaLocalShellToolParam"/>, <see cref="BetaFunctionShellToolParam"/>,
-/// <see cref="BetaCustomToolParam"/>, <see cref="BetaToolSearchOutputNamespaceToolParam"/>,
-/// <see cref="BetaToolSearchToolParam"/>, <see cref="BetaWebSearchPreviewTool"/>, or
-/// <see cref="BetaApplyPatchToolParam"/>.
+/// <see cref="BetaFunctionShellToolParam"/>, <see cref="BetaCustomToolParam"/>,
+/// <see cref="BetaToolSearchOutputNamespaceToolParam"/>, <see cref="BetaToolSearchToolParam"/>,
+/// <see cref="BetaWebSearchPreviewTool"/>, or <see cref="BetaApplyPatchToolParam"/>.
 /// </remarks>
 [JsonConverter(typeof(BetaToolSearchOutputToolJsonConverter))]
 #pragma warning disable CA1040 // The interface groups the types the API may send here; they share no member.
@@ -37,7 +36,6 @@ internal sealed class BetaToolSearchOutputToolJsonConverter : UnionJsonConverter
             "code_interpreter" => json.Deserialize(SdkJsonContext.Default.BetaCodeInterpreterTool),
             "programmatic_tool_calling" => json.Deserialize(SdkJsonContext.Default.BetaProgrammaticToolCallingParam),
             "image_generation" => json.Deserialize(SdkJsonContext.Default.BetaImageGenTool),
-            "local_shell" => json.Deserialize(SdkJsonContext.Default.BetaLocalShellToolParam),
             "shell" => json.Deserialize(SdkJsonContext.Default.BetaFunctionShellToolParam),
             "custom" => json.Deserialize(SdkJsonContext.Default.BetaCustomToolParam),
             "namespace" => json.Deserialize(SdkJsonContext.Default.BetaToolSearchOutputNamespaceToolParam),

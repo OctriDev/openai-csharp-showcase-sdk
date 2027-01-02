@@ -6,7 +6,6 @@ namespace OctridevOpenai;
 /// <summary>The details for events with this <c>type</c>.</summary>
 public sealed record AuditLogCertificatesActivated : SdkModel
 {
-    /// <summary>The <c>certificates</c> field.</summary>
     [JsonPropertyName("certificates")]
     public IReadOnlyList<AuditLogCertificatesActivatedCertificate>? Certificates { get; init; }
 }

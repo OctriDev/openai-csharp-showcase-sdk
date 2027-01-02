@@ -11,15 +11,18 @@ namespace OctridevOpenai;
 /// <see cref="BetaFunctionToolCallResource"/>, <see cref="BetaFunctionToolCallOutputResource"/>,
 /// <see cref="BetaAgentMessage"/>, <see cref="BetaMultiAgentCall"/>, <see cref="BetaMultiAgentCallOutput"/>,
 /// <see cref="BetaToolSearchCall"/>, <see cref="BetaToolSearchOutput"/>, <see cref="BetaAdditionalTools"/>,
-/// <see cref="BetaResponseConfigurationUpdate"/>, <see cref="BetaReasoningItem"/>, <see cref="BetaProgram"/>,
-/// <see cref="BetaProgramOutput"/>, <see cref="BetaCompactionBody"/>, <see cref="BetaImageGenToolCall"/>,
-/// <see cref="BetaCodeInterpreterToolCall"/>, <see cref="BetaLocalShellToolCall"/>,
-/// <see cref="BetaLocalShellToolCallOutput"/>, <see cref="BetaFunctionShellCall"/>,
+/// <see cref="BetaResponseConfigurationUpdate"/>, <see cref="BetaReasoningItem"/>,
+/// <see cref="BetaReasoningDeadline"/>, <see cref="BetaCurrentTimeReminder"/>, <see cref="BetaClockCall"/>,
+/// <see cref="BetaClockCallOutput"/>, <see cref="BetaProgram"/>, <see cref="BetaProgramOutput"/>,
+/// <see cref="BetaCompactionBody"/>, <see cref="BetaImageGenToolCall"/>,
+/// <see cref="BetaCodeInterpreterToolCall"/>, <see cref="BetaFunctionShellCall"/>,
 /// <see cref="BetaFunctionShellCallOutput"/>, <see cref="BetaApplyPatchToolCall"/>,
 /// <see cref="BetaApplyPatchToolCallOutput"/>, <see cref="BetaMcpListTools"/>,
 /// <see cref="BetaMcpApprovalRequest"/>, <see cref="BetaMcpApprovalResponseResource"/>,
-/// <see cref="BetaMcpToolCall"/>, <see cref="BetaCustomToolCallResource"/>, or
-/// <see cref="BetaCustomToolCallOutputResource"/>.
+/// <see cref="BetaMcpToolCall"/>, <see cref="BetaCustomToolCallResource"/>,
+/// <see cref="BetaCustomToolCallOutputResource"/>, <see cref="BetaVideoMetadataCall"/>,
+/// <see cref="BetaVideoReadCall"/>, <see cref="BetaVideoMetadataCallOutput"/>, or
+/// <see cref="BetaVideoReadCallOutput"/>.
 /// </remarks>
 [JsonConverter(typeof(BetaItemResourceJsonConverter))]
 #pragma warning disable CA1040 // The interface groups the types the API may send here; they share no member.
@@ -49,13 +52,15 @@ internal sealed class BetaItemResourceJsonConverter : UnionJsonConverter<IBetaIt
             "additional_tools" => json.Deserialize(SdkJsonContext.Default.BetaAdditionalTools),
             "configuration_update" => json.Deserialize(SdkJsonContext.Default.BetaResponseConfigurationUpdate),
             "reasoning" => json.Deserialize(SdkJsonContext.Default.BetaReasoningItem),
+            "reasoning_deadline" => json.Deserialize(SdkJsonContext.Default.BetaReasoningDeadline),
+            "current_time_reminder" => json.Deserialize(SdkJsonContext.Default.BetaCurrentTimeReminder),
+            "clock_call" => json.Deserialize(SdkJsonContext.Default.BetaClockCall),
+            "clock_call_output" => json.Deserialize(SdkJsonContext.Default.BetaClockCallOutput),
             "program" => json.Deserialize(SdkJsonContext.Default.BetaProgram),
             "program_output" => json.Deserialize(SdkJsonContext.Default.BetaProgramOutput),
             "compaction" => json.Deserialize(SdkJsonContext.Default.BetaCompactionBody),
             "image_generation_call" => json.Deserialize(SdkJsonContext.Default.BetaImageGenToolCall),
             "code_interpreter_call" => json.Deserialize(SdkJsonContext.Default.BetaCodeInterpreterToolCall),
-            "local_shell_call" => json.Deserialize(SdkJsonContext.Default.BetaLocalShellToolCall),
-            "local_shell_call_output" => json.Deserialize(SdkJsonContext.Default.BetaLocalShellToolCallOutput),
             "shell_call" => json.Deserialize(SdkJsonContext.Default.BetaFunctionShellCall),
             "shell_call_output" => json.Deserialize(SdkJsonContext.Default.BetaFunctionShellCallOutput),
             "apply_patch_call" => json.Deserialize(SdkJsonContext.Default.BetaApplyPatchToolCall),
@@ -66,6 +71,10 @@ internal sealed class BetaItemResourceJsonConverter : UnionJsonConverter<IBetaIt
             "mcp_call" => json.Deserialize(SdkJsonContext.Default.BetaMcpToolCall),
             "custom_tool_call" => json.Deserialize(SdkJsonContext.Default.BetaCustomToolCallResource),
             "custom_tool_call_output" => json.Deserialize(SdkJsonContext.Default.BetaCustomToolCallOutputResource),
+            "video_metadata_call" => json.Deserialize(SdkJsonContext.Default.BetaVideoMetadataCall),
+            "video_read_call" => json.Deserialize(SdkJsonContext.Default.BetaVideoReadCall),
+            "video_metadata_call_output" => json.Deserialize(SdkJsonContext.Default.BetaVideoMetadataCallOutput),
+            "video_read_call_output" => json.Deserialize(SdkJsonContext.Default.BetaVideoReadCallOutput),
             "message" =>
                 UnionReader.BestMatch<IBetaItemResource>(
                     json,

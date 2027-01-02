@@ -4,12 +4,15 @@
 
 The OpenAI REST API. Please see https://platform.openai.com/docs/api-reference for more details.
 
-> Package `OctridevOpenai` · Version `2.3.0` · 360 operations
+> Package `OctridevOpenai` · Version `2.3.0` · 437 operations
 
 ## Installation
 
+Clone the repository next to your project and reference it:
+
 ```sh
-dotnet add package OctridevOpenai --version 2.3.0
+git clone https://github.com/OctriDev/openai-csharp-showcase-sdk.git
+dotnet add reference openai-csharp-showcase-sdk/src/OctridevOpenai/OctridevOpenai.csproj
 ```
 
 It runs on .NET 10, and on every platform that implements .NET Standard 2.0, .NET Framework 4.7.2 included. Your project needs C# 11 or later, because the requests are records with `required` and `init` members. .NET Framework projects start at C# 7.3: set `<LangVersion>latest</LangVersion>` there, with a .NET SDK that has C# 11.
@@ -42,8 +45,8 @@ Set the credentials in `OpenAiClientOptions`. Keep them out of source control: r
 ## Client behavior
 
 - **Base URL**: `https://api.openai.com/v1`, unless `BaseUrl` is set.
-- **Timeout**: 30 seconds per attempt. Set `Timeout` on the client or on one call.
-- **Retries**: up to 3 attempts when the API answers 408, 425, 429, 500, 502, 503 or 504, or does not answer. The wait grows from 0.5 seconds to 8 seconds and follows `Retry-After`. `POST` and `PATCH` requests are only repeated when that is safe.
+- **Timeout**: 600 seconds per attempt. Set `Timeout` on the client or on one call.
+- **Retries**: up to 3 attempts when the API answers 408, 425, 429, 500, 502, 503 or 504, or does not answer. The wait grows from 0.5 seconds to 60 seconds and follows `Retry-After`. `POST` and `PATCH` requests are only repeated when that is safe.
 - **Idempotency**: `POST` and `PATCH` requests carry an `Idempotency-Key` that stays the same across retries.
 - **Threads**: a client is safe to share. Create one for the life of your application.
 
@@ -134,11 +137,7 @@ The `Pages` companion yields whole pages instead, each with its items and the re
 A streaming method yields each event as it arrives. The connection closes when you leave the loop:
 
 ```csharp
-await foreach (var item in client.Images.CreateStreamAsync(new CreateImageRequest
-{
-    Prompt = "A cute baby sea otter",
-    Model = "gpt-image-2.5-flare",
-}))
+await foreach (var item in client.Images.CreateEditStreamAsync(new CreateImageEditRequestModel { Prompt = "example" }))
 {
     Console.WriteLine(item);
 }
@@ -176,11 +175,11 @@ await client.Assistants.ModifyAsync("assistant-1", new ModifyAssistantRequest
 A file is a `FileUpload`, made from a stream or from bytes. The stream is read when the request is sent, and stays open:
 
 ```csharp
-using var stream = File.OpenRead("report.pdf");
+using var stream = File.OpenRead("audio.mp3");
 await client.Audio.CreateTranscriptionAsync(new CreateTranscriptionRequestModel
 {
     File = FileUpload.FromStream(stream),
-    Model = "gpt-4o-transcribe",
+    Model = "gpt-transcribe",
 });
 ```
 
@@ -200,6 +199,34 @@ await contents.CopyToAsync(file);
 - A value of an enumeration that this version does not know is kept as received.
 - A field that can be one of several types is read with a type pattern. An object of a type this version does not know arrives as the `Unknown…` type beside them, with its JSON.
 
+## Webhooks
+
+`SdkWebhooks.Unwrap` checks that a webhook came from the API and reads its event. Give it the body exactly as it was received, because the signature covers every byte. It takes the headers of ASP.NET Core as they are:
+
+```csharp
+app.MapPost("/webhooks", async (HttpRequest request) =>
+{
+    using var reader = new StreamReader(request.Body);
+    var payload = await reader.ReadToEndAsync();
+    try
+    {
+        var received = SdkWebhooks.Unwrap(payload, request.Headers, Environment.GetEnvironmentVariable("WEBHOOK_SECRET")!);
+        if (received is UnknownWebhookEvent unknown)
+        {
+            Console.WriteLine(unknown);
+        }
+
+        return Results.Ok();
+    }
+    catch (WebhookVerificationException)
+    {
+        return Results.BadRequest();
+    }
+});
+```
+
+Each event is a model of its own. One this version does not know arrives as the `Unknown…` type, with its name and body. A delivery more than five minutes old is refused, so that nobody can repeat it. `SdkWebhooks.Verify` checks a delivery without reading it.
+
 ## Errors after a successful status
 
 The API can answer with a successful status and then report an error, in the body or in the middle of a stream. The call or the loop then throws an `SdkApiException`. `Code` holds the code the API gives and `Body` what it sent.
@@ -210,6 +237,7 @@ The API can answer with a successful status and then report an error, in the bod
 - `src/OctridevOpenai/Requests`: the parameters of each method.
 - `src/OctridevOpenai/Models`: the types the API sends and receives.
 - `src/OctridevOpenai/Exceptions`: what a failed call throws.
+- `src/OctridevOpenai.Cli`: the command-line tool.
 - [`sdk-manifest.json`](sdk-manifest.json): every operation and model, for tools.
 
 Every public type is in the `OctridevOpenai` namespace.
@@ -218,8 +246,38 @@ A schema in the specification can choose the folder of its model with `x-octri-s
 
 Build with `dotnet build`, test with `dotnet test`.
 
+## Command-line client
+
+`octridev-openai-cli` calls the API from a shell, with one command for each operation. It is a .NET tool in a package of its own, `OctridevOpenai.Cli`, so this library does not depend on it.
+
+```sh
+dotnet pack src/OctridevOpenai.Cli --output artifacts
+dotnet tool install --global OctridevOpenai.Cli --version 2.3.0 --add-source artifacts
+```
+
+```sh
+export OCTRIDEV_OPENAI_AUTH='{"apiKeyAuth":"..."}'
+octridev-openai-cli --help            # the commands
+octridev-openai-cli <command> --help  # the flags of one
+```
+
+| Variable | Holds |
+| --- | --- |
+| `OCTRIDEV_OPENAI_BASE_URL` | The address of the API, when it is not the usual one. |
+| `OCTRIDEV_OPENAI_AUTH` | The credentials as JSON. |
+| `OPENAI_API_KEY` | The token sent in the Authorization header. |
+| `OPENAI_ADMIN_KEY` | The token sent in the Authorization header. |
+
+- An object is one flag with JSON in quotes. A list is a flag given several times, or a JSON array.
+- A file is given by its path, or as `-` for standard input.
+- A command that lists things prints one page. With `--all-pages` it prints every item, one JSON value to a line.
+- A command that streams prints each value as it arrives.
+- Results go to standard output and problems to standard error. The exit code is 0 for success, 1 when the call failed, 2 when the command was used the wrong way and 130 after Ctrl+C.
+
 ## Links
 
+- [Source repository](https://github.com/OctriDev/openai-csharp-showcase-sdk)
+- [Issue tracker](https://github.com/OctriDev/openai-csharp-showcase-sdk/issues)
 - [Support](https://help.openai.com/)
 - [Terms of service](https://openai.com/policies/terms-of-use)
 - License: MIT

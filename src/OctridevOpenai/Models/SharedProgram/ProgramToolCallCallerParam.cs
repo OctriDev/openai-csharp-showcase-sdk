@@ -3,7 +3,6 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The <c>ProgramToolCallCallerParam</c> object.</summary>
 public sealed record ProgramToolCallCallerParam : SdkModel, IToolCallCallerParam
 {
     /// <summary>The caller type. Always <c>program</c>.</summary>

@@ -12,22 +12,16 @@ namespace OctridevOpenai;
 [JsonConverter(typeof(ImageGenPartialImageEventQualityJsonConverter))]
 public readonly record struct ImageGenPartialImageEventQuality(string Value)
 {
-    /// <summary>The value <c>low</c>.</summary>
     public static ImageGenPartialImageEventQuality Low { get; } = new("low");
 
-    /// <summary>The value <c>medium</c>.</summary>
     public static ImageGenPartialImageEventQuality Medium { get; } = new("medium");
 
-    /// <summary>The value <c>high</c>.</summary>
     public static ImageGenPartialImageEventQuality High { get; } = new("high");
 
-    /// <summary>The value <c>xhigh</c>.</summary>
     public static ImageGenPartialImageEventQuality Xhigh { get; } = new("xhigh");
 
-    /// <summary>The value <c>max</c>.</summary>
     public static ImageGenPartialImageEventQuality Max { get; } = new("max");
 
-    /// <summary>The value <c>auto</c>.</summary>
     public static ImageGenPartialImageEventQuality Auto { get; } = new("auto");
 
     /// <summary>Converts a string to a <see cref="ImageGenPartialImageEventQuality"/>.</summary>

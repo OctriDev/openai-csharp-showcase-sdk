@@ -3,7 +3,6 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The <c>DeletedSkillResource</c> object.</summary>
 public sealed record DeletedSkillResource : SdkModel
 {
     /// <summary>Always <c>skill.deleted</c>.</summary>
@@ -11,11 +10,9 @@ public sealed record DeletedSkillResource : SdkModel
     [JsonRequired]
     public string Object { get; init; } = "skill.deleted";
 
-    /// <summary>The <c>deleted</c> field.</summary>
     [JsonPropertyName("deleted")]
     public required bool Deleted { get; init; }
 
-    /// <summary>The <c>id</c> field.</summary>
     [JsonPropertyName("id")]
     public required string Id { get; init; }
 }

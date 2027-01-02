@@ -3,7 +3,6 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The <c>BetaAdditionalTools</c> object.</summary>
 public sealed record BetaAdditionalTools : SdkModel, IBetaOutputItem, IBetaItemField, IBetaItemResource
 {
     /// <summary>The agent that produced this item.</summary>
@@ -25,5 +24,5 @@ public sealed record BetaAdditionalTools : SdkModel, IBetaOutputItem, IBetaItemF
 
     /// <summary>The additional tool definitions made available at this item.</summary>
     [JsonPropertyName("tools")]
-    public required IReadOnlyList<IBetaTool> Tools { get; init; }
+    public required IReadOnlyList<IBetaReplayTool> Tools { get; init; }
 }

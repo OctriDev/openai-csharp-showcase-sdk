@@ -3,14 +3,11 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The <c>ChatCompletionMessageListDataContentPartImageUrl</c> object.</summary>
 public sealed record ChatCompletionMessageListDataContentPartImageUrl : SdkModel
 {
-    /// <summary>The <c>url</c> field.</summary>
     [JsonPropertyName("url")]
     public required string Url { get; init; }
 
-    /// <summary>The <c>detail</c> field.</summary>
     [JsonPropertyName("detail")]
     public string? Detail { get; init; }
 }

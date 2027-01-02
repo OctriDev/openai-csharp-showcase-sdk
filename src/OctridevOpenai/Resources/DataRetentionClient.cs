@@ -3,7 +3,6 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The <c>dataRetention</c> operations of the API.</summary>
 /// <remarks>Reached through <see cref="OpenAiClient"/>, and safe to share between threads.</remarks>
 public class DataRetentionClient
 {
@@ -21,8 +20,8 @@ public class DataRetentionClient
     }
 
     /// <summary>
-    /// Retrieves the organization's data retention controls. Use this endpoint to inspect the configured retention
-    /// type, such as zero data retention or modified abuse monitoring.
+    /// Retrieves the data retention controls configured for the organization. Use this operation to inspect the
+    /// organization's current retention setting when reviewing its data handling configuration.
     /// </summary>
     /// <remarks>Retrieves organization data retention controls.</remarks>
     /// <param name="options">Settings for this call.</param>
@@ -50,8 +49,9 @@ public class DataRetentionClient
     }
 
     /// <summary>
-    /// Updates the organization's data retention controls. Set <c>retention_type</c> to one of the supported
-    /// retention modes; the requested setting or transition must be valid for the organization.
+    /// Updates the data retention controls configured for the organization. Supply <c>retention_type</c> to set the
+    /// desired retention mode from the supported options. The response returns the updated organization data
+    /// retention setting.
     /// </summary>
     /// <remarks>Updates organization data retention controls.</remarks>
     /// <param name="request">The parameters of the call.</param>
@@ -83,8 +83,8 @@ public class DataRetentionClient
     }
 
     /// <summary>
-    /// Retrieves the data retention controls configured for a project. Use this operation to inspect the project's
-    /// current retention type before changing its settings.
+    /// Retrieves the data retention controls configured for a project. Use <c>project_id</c> to identify the project
+    /// whose setting you want to inspect. The response includes the configured retention type.
     /// </summary>
     /// <remarks>Retrieves project data retention controls.</remarks>
     /// <param name="projectId">The ID of the project to inspect.</param>
@@ -117,8 +117,8 @@ public class DataRetentionClient
     }
 
     /// <summary>
-    /// Updates the data retention controls for a project. Set <c>retention_type</c> to one of the supported retention
-    /// settings to configure the project.
+    /// Updates the data retention controls for a project. Set <c>retention_type</c> to the desired retention setting;
+    /// the value must be one of the supported types. The response returns the project's configured retention type.
     /// </summary>
     /// <remarks>Updates project data retention controls.</remarks>
     /// <param name="projectId">The ID of the project to update.</param>

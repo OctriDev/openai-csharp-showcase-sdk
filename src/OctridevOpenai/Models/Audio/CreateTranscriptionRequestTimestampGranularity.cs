@@ -12,10 +12,8 @@ namespace OctridevOpenai;
 [JsonConverter(typeof(CreateTranscriptionRequestTimestampGranularityJsonConverter))]
 public readonly record struct CreateTranscriptionRequestTimestampGranularity(string Value)
 {
-    /// <summary>The value <c>word</c>.</summary>
     public static CreateTranscriptionRequestTimestampGranularity Word { get; } = new("word");
 
-    /// <summary>The value <c>segment</c>.</summary>
     public static CreateTranscriptionRequestTimestampGranularity Segment { get; } = new("segment");
 
     /// <summary>Converts a string to a <see cref="CreateTranscriptionRequestTimestampGranularity"/>.</summary>

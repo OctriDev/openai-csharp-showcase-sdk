@@ -4,7 +4,7 @@
 namespace OctridevOpenai;
 
 /// <summary>
-/// Text, image, or audio input to the model, used to generate a response. Can also contain previous assistant
+/// Text, image, or file input to the model, used to generate a response. Can also contain previous assistant
 /// responses.
 /// </summary>
 /// <remarks>

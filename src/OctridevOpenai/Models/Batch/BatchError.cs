@@ -3,7 +3,6 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The <c>BatchError</c> object.</summary>
 public sealed record BatchError : SdkModel
 {
     /// <summary>An error code identifying the error type.</summary>
@@ -14,11 +13,9 @@ public sealed record BatchError : SdkModel
     [JsonPropertyName("message")]
     public string? Message { get; init; }
 
-    /// <summary>The <c>param</c> field.</summary>
     [JsonPropertyName("param")]
     public string? Param { get; init; }
 
-    /// <summary>The <c>line</c> field.</summary>
     [JsonPropertyName("line")]
     public long? Line { get; init; }
 }

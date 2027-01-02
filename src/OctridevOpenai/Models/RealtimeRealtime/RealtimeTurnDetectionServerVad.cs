@@ -63,7 +63,6 @@ public sealed record RealtimeTurnDetectionServerVad : SdkModel, IRealtimeTurnDet
     [JsonPropertyName("interrupt_response")]
     public bool? InterruptResponse { get; init; }
 
-    /// <summary>The <c>idle_timeout_ms</c> field.</summary>
     [JsonPropertyName("idle_timeout_ms")]
     public long? IdleTimeoutMs { get; init; }
 

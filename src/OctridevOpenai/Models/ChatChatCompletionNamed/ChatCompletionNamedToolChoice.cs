@@ -10,7 +10,6 @@ public sealed record ChatCompletionNamedToolChoice : SdkModel
     [JsonPropertyName("type")]
     public string Type { get; } = "function";
 
-    /// <summary>The <c>function</c> field.</summary>
     [JsonPropertyName("function")]
     public required ChatCompletionNamedToolChoiceFunction Function { get; init; }
 }

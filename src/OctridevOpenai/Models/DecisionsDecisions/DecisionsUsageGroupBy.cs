@@ -12,25 +12,18 @@ namespace OctridevOpenai;
 [JsonConverter(typeof(DecisionsUsageGroupByJsonConverter))]
 public readonly record struct DecisionsUsageGroupBy(string Value)
 {
-    /// <summary>The value <c>project_id</c>.</summary>
     public static DecisionsUsageGroupBy ProjectId { get; } = new("project_id");
 
-    /// <summary>The value <c>user_id</c>.</summary>
     public static DecisionsUsageGroupBy UserId { get; } = new("user_id");
 
-    /// <summary>The value <c>api_key_id</c>.</summary>
     public static DecisionsUsageGroupBy ApiKeyId { get; } = new("api_key_id");
 
-    /// <summary>The value <c>model</c>.</summary>
     public static DecisionsUsageGroupBy Model { get; } = new("model");
 
-    /// <summary>The value <c>batch</c>.</summary>
     public static DecisionsUsageGroupBy Batch { get; } = new("batch");
 
-    /// <summary>The value <c>service_tier</c>.</summary>
     public static DecisionsUsageGroupBy ServiceTier { get; } = new("service_tier");
 
-    /// <summary>The value <c>api_source</c>.</summary>
     public static DecisionsUsageGroupBy ApiSource { get; } = new("api_source");
 
     /// <summary>Converts a string to a <see cref="DecisionsUsageGroupBy"/>.</summary>

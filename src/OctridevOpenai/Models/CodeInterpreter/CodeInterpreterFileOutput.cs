@@ -11,7 +11,6 @@ public sealed record CodeInterpreterFileOutput : SdkModel
     [JsonRequired]
     public string Type { get; init; } = "files";
 
-    /// <summary>The <c>files</c> field.</summary>
     [JsonPropertyName("files")]
     public required IReadOnlyList<CodeInterpreterFileOutputFile> Files { get; init; }
 }

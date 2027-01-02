@@ -12,10 +12,8 @@ namespace OctridevOpenai;
 [JsonConverter(typeof(ExternalStorageOrderJsonConverter))]
 public readonly record struct ExternalStorageOrder(string Value)
 {
-    /// <summary>The value <c>asc</c>.</summary>
     public static ExternalStorageOrder Asc { get; } = new("asc");
 
-    /// <summary>The value <c>desc</c>.</summary>
     public static ExternalStorageOrder Desc { get; } = new("desc");
 
     /// <summary>Converts a string to a <see cref="ExternalStorageOrder"/>.</summary>

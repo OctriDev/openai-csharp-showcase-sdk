@@ -3,7 +3,6 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The <c>AssistantObjectToolResourcesFileSearch</c> object.</summary>
 public sealed record AssistantObjectToolResourcesFileSearch : SdkModel
 {
     /// <summary>

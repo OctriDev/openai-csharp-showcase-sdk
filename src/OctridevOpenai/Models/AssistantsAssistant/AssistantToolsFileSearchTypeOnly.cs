@@ -3,7 +3,6 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The <c>AssistantToolsFileSearchTypeOnly</c> object.</summary>
 public sealed record AssistantToolsFileSearchTypeOnly
     : SdkModel,
         ICreateMessageRequestAttachmentsItemToolsItem,

@@ -3,13 +3,18 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The <c>AudioTranscriptionResponse</c> object.</summary>
 public sealed record AudioTranscriptionResponse : SdkModel
 {
     /// <summary>
-    /// The model used for transcription. Current options are <c>whisper-1</c>, <c>gpt-transcribe</c>,
-    /// <c>gpt-live-transcribe</c>, <c>gpt-4o-mini-transcribe</c>, <c>gpt-4o-mini-transcribe-2025-12-15</c>,
-    /// <c>gpt-4o-transcribe</c>, <c>gpt-4o-transcribe-diarize</c>, and <c>gpt-realtime-whisper</c>.
+    /// Use <c>gpt-live-transcribe</c> for
+    /// <see href="https://developers.openai.com/api/docs/guides/realtime-transcription">live transcription</see>.
+    /// This model does not support voice activity detection (VAD). To update a transcription session over WebSocket,
+    /// send <c>session.update</c> with <c>session.type</c> set to <c>transcription</c>. Set
+    /// <c>session.audio.input.transcription</c> to the model and language configuration and
+    /// <c>session.audio.input.turn_detection</c> to <c>null</c>. If you omit <c>turn_detection</c>, models that
+    /// support VAD keep the current setting. Switching to <c>gpt-live-transcribe</c> disables VAD even when you omit
+    /// the field. Use <c>gpt-transcribe</c> for committed audio over WebSocket. The legacy Whisper 1 and GPT-4o
+    /// transcription models are scheduled to shut down on February 26, 2027.
     /// </summary>
     [JsonPropertyName("model")]
     public string? Model { get; init; }
@@ -24,6 +29,10 @@ public sealed record AudioTranscriptionResponse : SdkModel
     /// </summary>
     [JsonPropertyName("languages")]
     public IReadOnlyList<string>? Languages { get; init; }
+
+    /// <summary>Words or phrases configured to guide transcription of the input audio.</summary>
+    [JsonPropertyName("keywords")]
+    public IReadOnlyList<string>? Keywords { get; init; }
 
     /// <summary>The prompt configured for input audio transcription, when present.</summary>
     [JsonPropertyName("prompt")]

@@ -3,7 +3,6 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The <c>ChatCompletionRequestFunctionMessage</c> object.</summary>
 [Obsolete("The API has deprecated this.")]
 public sealed record ChatCompletionRequestFunctionMessage : SdkModel, IChatCompletionRequestMessage
 {
@@ -24,7 +23,6 @@ public sealed record ChatCompletionRequestFunctionMessage : SdkModel, IChatCompl
     [JsonPropertyName("role")]
     public string Role { get; } = "function";
 
-    /// <summary>The <c>content</c> field.</summary>
     [JsonPropertyName("content")]
     [JsonIgnore(Condition = JsonIgnoreCondition.Never)]
     public required string? Content { get; init; }

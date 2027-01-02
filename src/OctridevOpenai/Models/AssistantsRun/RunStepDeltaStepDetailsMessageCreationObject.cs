@@ -11,7 +11,6 @@ public sealed record RunStepDeltaStepDetailsMessageCreationObject : SdkModel, IR
     [JsonRequired]
     public string Type { get; init; } = "message_creation";
 
-    /// <summary>The <c>message_creation</c> field.</summary>
     [JsonPropertyName("message_creation")]
     public RunStepDeltaStepDetailsMessageCreationObjectMessageCreation? MessageCreation { get; init; }
 }

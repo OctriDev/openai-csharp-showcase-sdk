@@ -3,7 +3,6 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The <c>BetaDirectToolCallCallerParam</c> object.</summary>
 public sealed record BetaDirectToolCallCallerParam : SdkModel, IBetaToolCallCallerParam
 {
     /// <summary>The caller type. Always <c>direct</c>.</summary>

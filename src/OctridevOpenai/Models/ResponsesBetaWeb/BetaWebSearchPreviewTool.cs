@@ -7,16 +7,21 @@ namespace OctridevOpenai;
 /// This tool searches the web for relevant results to use in a response. Learn more about the
 /// <see href="https://developers.openai.com/api/docs/guides/tools-web-search">web search tool</see>.
 /// </summary>
-public sealed record BetaWebSearchPreviewTool : SdkModel, IBetaTool, IBetaToolSearchOutputTool, IClearable
+public sealed record BetaWebSearchPreviewTool
+    : SdkModel,
+        IBetaToolSearchOutputTool,
+        IBetaReplayTool,
+        IBetaConfigurationToolDefinition,
+        IBetaTool,
+        IBetaResponseContextTool,
+        IClearable
 {
     /// <summary>
     /// The type of the web search tool. One of <c>web_search_preview</c> or <c>web_search_preview_2025_03_11</c>.
     /// </summary>
     [JsonPropertyName("type")]
-    [JsonRequired]
-    public string Type { get; init; } = "web_search_preview";
+    public required BetaWebSearchPreviewToolType Type { get; init; }
 
-    /// <summary>The <c>user_location</c> field.</summary>
     [JsonPropertyName("user_location")]
     public BetaApproximateLocation? UserLocation { get; init; }
 
@@ -27,7 +32,10 @@ public sealed record BetaWebSearchPreviewTool : SdkModel, IBetaTool, IBetaToolSe
     [JsonPropertyName("search_context_size")]
     public BetaSearchContextSize? SearchContextSize { get; init; }
 
-    /// <summary>The <c>search_content_types</c> field.</summary>
+    /// <summary>
+    /// Response only. Omit this field when using <c>web_search_preview</c> or <c>web_search_preview_2025_03_11</c>.
+    /// To choose which content types to search, use <c>web_search</c>.
+    /// </summary>
     [JsonPropertyName("search_content_types")]
     public IReadOnlyList<BetaSearchContentType>? SearchContentTypes { get; init; }
 

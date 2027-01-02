@@ -3,12 +3,11 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The <c>RealtimeBetaResponseCreateParamsTool</c> object.</summary>
 public sealed record RealtimeBetaResponseCreateParamsTool : SdkModel
 {
     /// <summary>The type of the tool, i.e. <c>function</c>.</summary>
     [JsonPropertyName("type")]
-    public RealtimeBetaResponseCreateParamsToolType? Type { get; init; }
+    public string? Type { get; init; }
 
     /// <summary>The name of the function.</summary>
     [JsonPropertyName("name")]

@@ -14,10 +14,8 @@ namespace OctridevOpenai;
 [JsonConverter(typeof(CreateModerationResponseResultCategoryAppliedInputTypesViolenceGraphicJsonConverter))]
 public readonly record struct CreateModerationResponseResultCategoryAppliedInputTypesViolenceGraphic(string Value)
 {
-    /// <summary>The value <c>text</c>.</summary>
     public static CreateModerationResponseResultCategoryAppliedInputTypesViolenceGraphic Text { get; } = new("text");
 
-    /// <summary>The value <c>image</c>.</summary>
     public static CreateModerationResponseResultCategoryAppliedInputTypesViolenceGraphic Image { get; } = new("image");
 
     /// <summary>

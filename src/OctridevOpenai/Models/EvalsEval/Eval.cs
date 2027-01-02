@@ -11,7 +11,7 @@ namespace OctridevOpenai;
 /// <list type="bullet">
 /// <item><description>Improve the quality of my chatbot</description></item>
 /// <item><description>See how well my chatbot handles customer support</description></item>
-/// <item><description>Check if o4-mini is better at my usecase than gpt-6-astra</description></item>
+/// <item><description>Compare how different models perform on the same task</description></item>
 /// </list>
 /// </summary>
 public sealed record Eval : SdkModel
@@ -65,7 +65,7 @@ public sealed record Eval : SdkModel
     /// <summary>
     /// <para>
     /// Set of 16 key-value pairs that can be attached to an object. This can be useful for storing additional
-    /// information about the object in a structured format, and querying for objects via API or the dashboard.
+    /// information about the object in a structured format.
     /// </para>
     /// <para>
     /// Keys are strings with a maximum length of 64 characters. Values are strings with a maximum length of 512

@@ -12,7 +12,6 @@ namespace OctridevOpenai;
 [JsonConverter(typeof(BetaPromptCacheTtlEnumJsonConverter))]
 public readonly record struct BetaPromptCacheTtlEnum(string Value)
 {
-    /// <summary>The value <c>30m</c>.</summary>
     public static BetaPromptCacheTtlEnum Value30m { get; } = new("30m");
 
     /// <summary>Converts a string to a <see cref="BetaPromptCacheTtlEnum"/>.</summary>

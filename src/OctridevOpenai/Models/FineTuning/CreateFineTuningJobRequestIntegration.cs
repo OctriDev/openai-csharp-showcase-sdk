@@ -3,14 +3,13 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The <c>CreateFineTuningJobRequestIntegration</c> object.</summary>
 public sealed record CreateFineTuningJobRequestIntegration : SdkModel
 {
     /// <summary>
     /// The type of integration to enable. Currently, only "wandb" (Weights and Biases) is supported.
     /// </summary>
     [JsonPropertyName("type")]
-    public required CreateFineTuningJobRequestIntegrationType Type { get; init; }
+    public required string Type { get; init; }
 
     /// <summary>
     /// The settings for your integration with Weights and Biases. This payload specifies the project that metrics

@@ -3,7 +3,6 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The <c>WebhookEndpointTestResultResource</c> object.</summary>
 public sealed record WebhookEndpointTestResultResource : SdkModel
 {
     /// <summary>The object type, which is always webhook_endpoint.test.</summary>

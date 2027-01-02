@@ -6,7 +6,6 @@ namespace OctridevOpenai;
 /// <summary>The moderation policy for the response input.</summary>
 public sealed record BetaModerationConfigParam : SdkModel
 {
-    /// <summary>The <c>mode</c> field.</summary>
     [JsonPropertyName("mode")]
     public required BetaModerationMode Mode { get; init; }
 }

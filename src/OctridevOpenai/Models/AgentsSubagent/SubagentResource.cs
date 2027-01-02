@@ -23,6 +23,14 @@ public sealed record SubagentResource : SdkModel
         ParentAgentId = null!;
     }
 
+    /// <summary>
+    /// Best-effort token usage across this subagent's own turns, including turns after a resume. On list and
+    /// retrieve, null means a subtotal is unavailable. Nested subagents have their own subtotals. Session usage
+    /// already includes these tokens.
+    /// </summary>
+    [JsonPropertyName("usage")]
+    public TokenUsageResource? Usage { get; init; }
+
     /// <summary>The ID of the subagent.</summary>
     [JsonPropertyName("id")]
     [JsonRequired]

@@ -12,10 +12,8 @@ namespace OctridevOpenai;
 [JsonConverter(typeof(BetaImageGenToolModerationJsonConverter))]
 public readonly record struct BetaImageGenToolModeration(string Value)
 {
-    /// <summary>The value <c>auto</c>.</summary>
     public static BetaImageGenToolModeration Auto { get; } = new("auto");
 
-    /// <summary>The value <c>low</c>.</summary>
     public static BetaImageGenToolModeration Low { get; } = new("low");
 
     /// <summary>Converts a string to a <see cref="BetaImageGenToolModeration"/>.</summary>

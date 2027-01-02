@@ -3,7 +3,6 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The <c>RealtimeTranslationSessionCreateRequestAudioInput</c> object.</summary>
 public sealed record RealtimeTranslationSessionCreateRequestAudioInput : SdkModel, IClearable
 {
     /// <summary>

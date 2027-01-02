@@ -12,13 +12,10 @@ namespace OctridevOpenai;
 [JsonConverter(typeof(ImageGenActionEnumJsonConverter))]
 public readonly record struct ImageGenActionEnum(string Value)
 {
-    /// <summary>The value <c>generate</c>.</summary>
     public static ImageGenActionEnum Generate { get; } = new("generate");
 
-    /// <summary>The value <c>edit</c>.</summary>
     public static ImageGenActionEnum Edit { get; } = new("edit");
 
-    /// <summary>The value <c>auto</c>.</summary>
     public static ImageGenActionEnum Auto { get; } = new("auto");
 
     /// <summary>Converts a string to a <see cref="ImageGenActionEnum"/>.</summary>

@@ -3,7 +3,6 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The <c>LiveSkillReferenceParam</c> object.</summary>
 public sealed record LiveSkillReferenceParam : SdkModel, ILiveHostedShellContainerAutoParamSkillsItem, IClearable
 {
     /// <summary>References a skill created with the /v1/skills endpoint.</summary>
@@ -14,7 +13,6 @@ public sealed record LiveSkillReferenceParam : SdkModel, ILiveHostedShellContain
     [JsonPropertyName("skill_id")]
     public required string SkillId { get; init; }
 
-    /// <summary>The <c>version</c> field.</summary>
     [JsonPropertyName("version")]
     public string? Version { get; init; }
 

@@ -10,7 +10,6 @@ public sealed record SubmitAssistantsToolOutputsToRunRequest
     [JsonPropertyName("tool_outputs")]
     public required IReadOnlyList<SubmitToolOutputsRunRequestToolOutput> ToolOutputs { get; init; }
 
-    /// <summary>The <c>stream</c> field.</summary>
     [JsonPropertyName("stream")]
     [JsonInclude]
     internal bool? Stream { get; init; }

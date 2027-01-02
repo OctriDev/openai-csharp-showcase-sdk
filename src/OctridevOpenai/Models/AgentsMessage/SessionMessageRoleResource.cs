@@ -12,10 +12,8 @@ namespace OctridevOpenai;
 [JsonConverter(typeof(SessionMessageRoleResourceJsonConverter))]
 public readonly record struct SessionMessageRoleResource(string Value)
 {
-    /// <summary>The value <c>user</c>.</summary>
     public static SessionMessageRoleResource User { get; } = new("user");
 
-    /// <summary>The value <c>assistant</c>.</summary>
     public static SessionMessageRoleResource Assistant { get; } = new("assistant");
 
     /// <summary>Converts a string to a <see cref="SessionMessageRoleResource"/>.</summary>

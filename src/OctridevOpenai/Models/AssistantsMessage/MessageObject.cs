@@ -72,12 +72,10 @@ public sealed record MessageObject : SdkModel
     [JsonIgnore(Condition = JsonIgnoreCondition.Never)]
     public required MessageObjectIncompleteDetails? IncompleteDetails { get; init; }
 
-    /// <summary>The <c>completed_at</c> field.</summary>
     [JsonPropertyName("completed_at")]
     [JsonIgnore(Condition = JsonIgnoreCondition.Never)]
     public required long? CompletedAt { get; init; }
 
-    /// <summary>The <c>incomplete_at</c> field.</summary>
     [JsonPropertyName("incomplete_at")]
     [JsonIgnore(Condition = JsonIgnoreCondition.Never)]
     public required long? IncompleteAt { get; init; }
@@ -92,12 +90,10 @@ public sealed record MessageObject : SdkModel
     [JsonRequired]
     public required IReadOnlyList<IMessageObjectContentItem> Content { get; init; }
 
-    /// <summary>The <c>assistant_id</c> field.</summary>
     [JsonPropertyName("assistant_id")]
     [JsonIgnore(Condition = JsonIgnoreCondition.Never)]
     public required string? AssistantId { get; init; }
 
-    /// <summary>The <c>run_id</c> field.</summary>
     [JsonPropertyName("run_id")]
     [JsonIgnore(Condition = JsonIgnoreCondition.Never)]
     public required string? RunId { get; init; }
@@ -110,7 +106,7 @@ public sealed record MessageObject : SdkModel
     /// <summary>
     /// <para>
     /// Set of 16 key-value pairs that can be attached to an object. This can be useful for storing additional
-    /// information about the object in a structured format, and querying for objects via API or the dashboard.
+    /// information about the object in a structured format.
     /// </para>
     /// <para>
     /// Keys are strings with a maximum length of 64 characters. Values are strings with a maximum length of 512

@@ -3,7 +3,6 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The <c>LiveLocalEnvironmentParam</c> object.</summary>
 public sealed record LiveLocalEnvironmentParam : SdkModel, ILiveHostedShellToolInputParamEnvironment, IClearable
 {
     /// <summary>Use a local computer environment.</summary>

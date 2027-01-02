@@ -7,7 +7,15 @@ namespace OctridevOpenai;
 /// A tool that controls a virtual computer. Learn more about the
 /// <see href="https://developers.openai.com/api/docs/guides/tools-computer-use">computer tool</see>.
 /// </summary>
-public sealed record ComputerUsePreviewTool : SdkModel, IToolSearchOutputTool, ITool
+public sealed record ComputerUsePreviewTool
+    : SdkModel,
+        IToolSearchOutputToolRequest,
+        IReplayTool,
+        IConfigurationToolDefinition,
+        ITool,
+        IToolRequest,
+        IToolSearchOutputTool,
+        IResponseContextTool
 {
     /// <summary>The type of the computer use tool. Always <c>computer_use_preview</c>.</summary>
     [JsonPropertyName("type")]

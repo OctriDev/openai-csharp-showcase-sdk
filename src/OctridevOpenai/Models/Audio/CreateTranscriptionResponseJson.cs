@@ -4,7 +4,7 @@
 namespace OctridevOpenai;
 
 /// <summary>Represents a transcription response returned by model, based on the provided input.</summary>
-public sealed record CreateTranscriptionResponseJson : SdkModel, ICreateTranscriptionResponse
+public sealed record CreateTranscriptionResponseJson : SdkModel
 {
     /// <summary>The transcribed text.</summary>
     [JsonPropertyName("text")]
@@ -18,9 +18,8 @@ public sealed record CreateTranscriptionResponseJson : SdkModel, ICreateTranscri
     public IReadOnlyList<TranscriptionLanguage>? Languages { get; init; }
 
     /// <summary>
-    /// The log probabilities of the tokens in the transcription. Only returned with the models
-    /// <c>gpt-4o-transcribe</c> and <c>gpt-4o-mini-transcribe</c> if <c>logprobs</c> is added to the <c>include</c>
-    /// array.
+    /// Token log probabilities for the transcription. Returned when <c>include</c> contains <c>logprobs</c> with
+    /// <c>response_format=json</c> on <c>gpt-transcribe</c> or a supported legacy transcription model.
     /// </summary>
     [JsonPropertyName("logprobs")]
     public IReadOnlyList<CreateTranscriptionResponseJsonLogprob>? Logprobs { get; init; }

@@ -3,7 +3,6 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The <c>BetaResponsesWebSocketStreamEvent</c> object.</summary>
 public sealed record BetaResponsesWebSocketStreamEvent : SdkModel
 {
     /// <summary>
@@ -19,7 +18,7 @@ public sealed record BetaResponsesWebSocketStreamEvent : SdkModel
 
     /// <summary>The type of the event. Always <c>response.audio.delta</c>.</summary>
     [JsonPropertyName("type")]
-    public BetaResponseAudioDeltaEventType? Type { get; init; }
+    public string? Type { get; init; }
 
     /// <summary>A sequence number for this chunk of the stream response.</summary>
     [JsonPropertyName("sequence_number")]

@@ -3,10 +3,8 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The <c>BetaErrorResponse</c> object.</summary>
 public sealed record BetaErrorResponse : SdkModel
 {
-    /// <summary>The <c>error</c> field.</summary>
     [JsonPropertyName("error")]
     public required BetaError Error { get; init; }
 }

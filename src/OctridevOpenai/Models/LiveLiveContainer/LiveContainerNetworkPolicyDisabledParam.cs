@@ -3,7 +3,6 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The <c>LiveContainerNetworkPolicyDisabledParam</c> object.</summary>
 public sealed record LiveContainerNetworkPolicyDisabledParam : SdkModel, ILiveHostedShellContainerAutoParamNetworkPolicy
 {
     /// <summary>Disable outbound network access. Always <c>disabled</c>.</summary>

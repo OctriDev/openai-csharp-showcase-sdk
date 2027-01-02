@@ -25,7 +25,6 @@ public sealed record AuditLog : SdkModel
     [JsonPropertyName("project")]
     public AuditLogProject? Project { get; init; }
 
-    /// <summary>The <c>actor</c> field.</summary>
     [JsonPropertyName("actor")]
     public AuditLogActor? Actor { get; init; }
 

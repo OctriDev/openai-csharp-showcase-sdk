@@ -25,7 +25,6 @@ public sealed record AnswerResourceRefusal : SdkModel, IAnswerResource
     [JsonRequired]
     public string Type { get; init; } = "refusal";
 
-    /// <summary>The <c>name</c> field.</summary>
     [JsonPropertyName("name")]
     [JsonIgnore(Condition = JsonIgnoreCondition.Never)]
     public required string? Name { get; init; }
