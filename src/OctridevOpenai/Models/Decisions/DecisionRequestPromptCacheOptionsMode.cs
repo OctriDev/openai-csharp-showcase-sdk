@@ -18,10 +18,8 @@ namespace OctridevOpenai;
 [JsonConverter(typeof(DecisionRequestPromptCacheOptionsModeJsonConverter))]
 public readonly record struct DecisionRequestPromptCacheOptionsMode(string Value)
 {
-    /// <summary>The value <c>implicit</c>.</summary>
     public static DecisionRequestPromptCacheOptionsMode Implicit { get; } = new("implicit");
 
-    /// <summary>The value <c>explicit</c>.</summary>
     public static DecisionRequestPromptCacheOptionsMode Explicit { get; } = new("explicit");
 
     /// <summary>Converts a string to a <see cref="DecisionRequestPromptCacheOptionsMode"/>.</summary>

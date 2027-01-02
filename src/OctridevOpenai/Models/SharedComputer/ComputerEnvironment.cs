@@ -12,19 +12,14 @@ namespace OctridevOpenai;
 [JsonConverter(typeof(ComputerEnvironmentJsonConverter))]
 public readonly record struct ComputerEnvironment(string Value)
 {
-    /// <summary>The value <c>windows</c>.</summary>
     public static ComputerEnvironment Windows { get; } = new("windows");
 
-    /// <summary>The value <c>mac</c>.</summary>
     public static ComputerEnvironment Mac { get; } = new("mac");
 
-    /// <summary>The value <c>linux</c>.</summary>
     public static ComputerEnvironment Linux { get; } = new("linux");
 
-    /// <summary>The value <c>ubuntu</c>.</summary>
     public static ComputerEnvironment Ubuntu { get; } = new("ubuntu");
 
-    /// <summary>The value <c>browser</c>.</summary>
     public static ComputerEnvironment Browser { get; } = new("browser");
 
     /// <summary>Converts a string to a <see cref="ComputerEnvironment"/>.</summary>

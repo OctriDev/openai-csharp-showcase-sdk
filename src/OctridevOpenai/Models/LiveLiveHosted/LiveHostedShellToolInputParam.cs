@@ -9,6 +9,8 @@ namespace OctridevOpenai;
 /// </summary>
 public sealed record LiveHostedShellToolInputParam
     : SdkModel,
+        ILiveResponsesDelegationSettingsInputParamToolsItemRequest,
+        ILiveResponsesDelegationSettingsUpdateInputParamToolsItemRequest,
         ILiveResponsesDelegationSettingsInputParamToolsItem,
         ILiveResponsesDelegationSettingsUpdateInputParamToolsItem,
         IClearable
@@ -17,7 +19,6 @@ public sealed record LiveHostedShellToolInputParam
     [JsonPropertyName("type")]
     public string Type { get; } = "shell";
 
-    /// <summary>The <c>environment</c> field.</summary>
     [JsonPropertyName("environment")]
     public ILiveHostedShellToolInputParamEnvironment? Environment { get; init; }
 

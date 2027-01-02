@@ -14,11 +14,9 @@ public sealed record FineTuningIntegrationWandb : SdkModel
     [JsonPropertyName("project")]
     public required string Project { get; init; }
 
-    /// <summary>The <c>name</c> field.</summary>
     [JsonPropertyName("name")]
     public string? Name { get; init; }
 
-    /// <summary>The <c>entity</c> field.</summary>
     [JsonPropertyName("entity")]
     public string? Entity { get; init; }
 

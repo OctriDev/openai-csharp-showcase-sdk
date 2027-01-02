@@ -20,7 +20,6 @@ public sealed record GraderMulti
     [JsonPropertyName("name")]
     public required string Name { get; init; }
 
-    /// <summary>The <c>graders</c> field.</summary>
     [JsonPropertyName("graders")]
     public required IReadOnlyDictionary<string, IGraderMultiGradersValue> Graders { get; init; }
 

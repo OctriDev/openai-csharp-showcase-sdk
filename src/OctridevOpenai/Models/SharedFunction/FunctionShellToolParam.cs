@@ -4,14 +4,22 @@
 namespace OctridevOpenai;
 
 /// <summary>A tool that allows the model to execute shell commands.</summary>
-public sealed record FunctionShellToolParam : SdkModel, IToolSearchOutputTool, ITool, IClearable
+public sealed record FunctionShellToolParam
+    : SdkModel,
+        IToolSearchOutputToolRequest,
+        IReplayTool,
+        IConfigurationToolDefinition,
+        ITool,
+        IToolRequest,
+        IToolSearchOutputTool,
+        IResponseContextTool,
+        IClearable
 {
     /// <summary>The type of the shell tool. Always <c>shell</c>.</summary>
     [JsonPropertyName("type")]
     [JsonRequired]
     public string Type { get; init; } = "shell";
 
-    /// <summary>The <c>environment</c> field.</summary>
     [JsonPropertyName("environment")]
     public IFunctionShellToolParamEnvironment? Environment { get; init; }
 

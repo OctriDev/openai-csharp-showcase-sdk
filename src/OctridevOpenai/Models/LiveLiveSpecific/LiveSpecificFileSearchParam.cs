@@ -3,7 +3,6 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The <c>LiveSpecificFileSearchParam</c> object.</summary>
 public sealed record LiveSpecificFileSearchParam : SdkModel, ILiveAllowedToolsChoiceParamToolsItem
 {
     /// <summary>The tool to call. Always <c>file_search</c>.</summary>

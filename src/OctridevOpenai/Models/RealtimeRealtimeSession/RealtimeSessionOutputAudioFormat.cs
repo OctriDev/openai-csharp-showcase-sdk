@@ -15,13 +15,10 @@ namespace OctridevOpenai;
 [JsonConverter(typeof(RealtimeSessionOutputAudioFormatJsonConverter))]
 public readonly record struct RealtimeSessionOutputAudioFormat(string Value)
 {
-    /// <summary>The value <c>pcm16</c>.</summary>
     public static RealtimeSessionOutputAudioFormat Pcm16 { get; } = new("pcm16");
 
-    /// <summary>The value <c>g711_ulaw</c>.</summary>
     public static RealtimeSessionOutputAudioFormat G711Ulaw { get; } = new("g711_ulaw");
 
-    /// <summary>The value <c>g711_alaw</c>.</summary>
     public static RealtimeSessionOutputAudioFormat G711Alaw { get; } = new("g711_alaw");
 
     /// <summary>Converts a string to a <see cref="RealtimeSessionOutputAudioFormat"/>.</summary>

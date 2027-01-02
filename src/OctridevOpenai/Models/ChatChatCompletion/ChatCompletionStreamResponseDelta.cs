@@ -16,7 +16,6 @@ public sealed record ChatCompletionStreamResponseDelta : SdkModel
     [JsonPropertyName("audio")]
     public ChatCompletionStreamResponseDeltaAudio? Audio { get; init; }
 
-    /// <summary>The <c>content</c> field.</summary>
     [JsonPropertyName("content")]
     public string? Content { get; init; }
 
@@ -28,7 +27,6 @@ public sealed record ChatCompletionStreamResponseDelta : SdkModel
     [JsonPropertyName("function_call")]
     public ChatCompletionStreamResponseDeltaFunctionCall? FunctionCall { get; init; }
 
-    /// <summary>The <c>tool_calls</c> field.</summary>
     [JsonPropertyName("tool_calls")]
     public IReadOnlyList<ChatCompletionMessageToolCallChunk>? ToolCalls { get; init; }
 
@@ -36,7 +34,6 @@ public sealed record ChatCompletionStreamResponseDelta : SdkModel
     [JsonPropertyName("role")]
     public ChatCompletionStreamResponseDeltaRole? Role { get; init; }
 
-    /// <summary>The <c>refusal</c> field.</summary>
     [JsonPropertyName("refusal")]
     public string? Refusal { get; init; }
 }

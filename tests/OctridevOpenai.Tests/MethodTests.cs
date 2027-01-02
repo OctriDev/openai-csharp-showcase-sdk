@@ -33,7 +33,7 @@ public sealed class MethodTests
 
     private static async Task CallAsync(JsonNode item)
     {
-        var baseUrl = MockServerFactAttribute.BaseUrl;
+        var baseUrl = MockServerFactAttribute.BaseUrl + "/__example";
         var response = item["response"]!;
         var status = response["status"]?.GetValue<int>();
         var client = new OpenAiClient(new OpenAiClientOptions
@@ -238,9 +238,53 @@ public sealed class MethodTests
             return fields;
         }
 
-        return value.Deserialize(type, Json);
+        var result = value.Deserialize(type, Json);
+        DropUnknown(result);
+        return result;
     }
 
-    private static FileUpload CreateFile(JsonNode value) =>
-        FileUpload.FromBytes(Encoding.UTF8.GetBytes(value.ToString()), "upload");
+    /// <summary>
+    /// A model keeps the keys it has no property for, and sends them again. Without them a property with a wrong name
+    /// is noticed.
+    /// </summary>
+    private static void DropUnknown(object? value)
+    {
+        switch (value)
+        {
+            case SdkUnion union:
+                DropUnknown(union.Value);
+                break;
+            case SdkModel model:
+                model.AdditionalProperties = null;
+                foreach (var property in model.GetType().GetProperties().Where(
+                    property => property.GetIndexParameters().Length == 0))
+                {
+                    DropUnknown(property.GetValue(model));
+                }
+
+                break;
+            case IDictionary map:
+                foreach (var item in map.Values)
+                {
+                    DropUnknown(item);
+                }
+
+                break;
+            case IEnumerable items and not string:
+                foreach (var item in items)
+                {
+                    DropUnknown(item);
+                }
+
+                break;
+        }
+    }
+
+    private static FileUpload CreateFile(JsonNode value)
+    {
+        var encoded = (value as JsonObject)?["$base64"]?.GetValue<string>();
+        return FileUpload.FromBytes(
+            encoded is null ? Encoding.UTF8.GetBytes(value.ToString()) : System.Convert.FromBase64String(encoded),
+            "upload");
+    }
 }

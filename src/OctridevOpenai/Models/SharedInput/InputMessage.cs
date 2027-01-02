@@ -7,11 +7,11 @@ namespace OctridevOpenai;
 /// A message input to the model with a role indicating instruction following hierarchy. Instructions given with
 /// the <c>developer</c> or <c>system</c> role take precedence over instructions given with the <c>user</c> role.
 /// </summary>
-public sealed record InputMessage : SdkModel, IItem
+public sealed record InputMessage : SdkModel, IConversationInputItem, IItem, IItemRequest
 {
     /// <summary>The type of the message input. Always set to <c>message</c>.</summary>
     [JsonPropertyName("type")]
-    public InputMessageType? Type { get; init; }
+    public string? Type { get; init; }
 
     /// <summary>The role of the message input. One of <c>user</c>, <c>system</c>, or <c>developer</c>.</summary>
     [JsonPropertyName("role")]

@@ -3,7 +3,6 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The <c>RunStepDeltaStepDetailsToolCallsFileSearchObject</c> object.</summary>
 public sealed record RunStepDeltaStepDetailsToolCallsFileSearchObject
     : SdkModel,
         IRunStepDeltaStepDetailsToolCallsObjectToolCallsItem

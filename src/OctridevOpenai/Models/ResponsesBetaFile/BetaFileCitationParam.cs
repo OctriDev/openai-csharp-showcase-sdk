@@ -3,7 +3,6 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The <c>BetaFileCitationParam</c> object.</summary>
 public sealed record BetaFileCitationParam : SdkModel, IBetaOutputTextContentParamAnnotationsItem
 {
     /// <summary>The citation type. Always <c>file_citation</c>.</summary>

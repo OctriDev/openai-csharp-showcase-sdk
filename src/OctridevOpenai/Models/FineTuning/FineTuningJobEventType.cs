@@ -12,10 +12,8 @@ namespace OctridevOpenai;
 [JsonConverter(typeof(FineTuningJobEventTypeJsonConverter))]
 public readonly record struct FineTuningJobEventType(string Value)
 {
-    /// <summary>The value <c>message</c>.</summary>
     public static FineTuningJobEventType Message { get; } = new("message");
 
-    /// <summary>The value <c>metrics</c>.</summary>
     public static FineTuningJobEventType Metrics { get; } = new("metrics");
 
     /// <summary>Converts a string to a <see cref="FineTuningJobEventType"/>.</summary>

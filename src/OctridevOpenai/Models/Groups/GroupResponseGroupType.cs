@@ -12,10 +12,8 @@ namespace OctridevOpenai;
 [JsonConverter(typeof(GroupResponseGroupTypeJsonConverter))]
 public readonly record struct GroupResponseGroupType(string Value)
 {
-    /// <summary>The value <c>group</c>.</summary>
     public static GroupResponseGroupType Group { get; } = new("group");
 
-    /// <summary>The value <c>tenant_group</c>.</summary>
     public static GroupResponseGroupType TenantGroup { get; } = new("tenant_group");
 
     /// <summary>Converts a string to a <see cref="GroupResponseGroupType"/>.</summary>

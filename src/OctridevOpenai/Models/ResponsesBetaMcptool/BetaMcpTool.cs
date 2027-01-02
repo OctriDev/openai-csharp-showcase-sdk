@@ -7,7 +7,16 @@ namespace OctridevOpenai;
 /// Give the model access to additional tools via remote Model Context Protocol (MCP) servers.
 /// <see href="https://developers.openai.com/api/docs/guides/tools-connectors-mcp">Learn more about MCP</see>.
 /// </summary>
-public sealed record BetaMcpTool : SdkModel, IBetaTool, IBetaToolSearchOutputTool, IClearable
+public sealed record BetaMcpTool
+    : SdkModel,
+        IBetaToolRequest,
+        IBetaToolSearchOutputTool,
+        IBetaReplayTool,
+        IBetaConfigurationToolDefinition,
+        IBetaTool,
+        IBetaToolSearchOutputToolRequest,
+        IBetaResponseContextTool,
+        IClearable
 {
     /// <summary>The type of the MCP tool. Always <c>mcp</c>.</summary>
     [JsonPropertyName("type")]
@@ -73,7 +82,6 @@ public sealed record BetaMcpTool : SdkModel, IBetaTool, IBetaToolSearchOutputToo
     [JsonPropertyName("headers")]
     public IReadOnlyDictionary<string, string>? Headers { get; init; }
 
-    /// <summary>The <c>allowed_tools</c> field.</summary>
     [JsonPropertyName("allowed_tools")]
     public BetaMcpToolAllowedTools? AllowedTools { get; init; }
 

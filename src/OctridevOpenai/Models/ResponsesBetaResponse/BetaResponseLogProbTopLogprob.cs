@@ -3,7 +3,6 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The <c>BetaResponseLogProbTopLogprob</c> object.</summary>
 public sealed record BetaResponseLogProbTopLogprob : SdkModel
 {
     /// <summary>A possible text token.</summary>

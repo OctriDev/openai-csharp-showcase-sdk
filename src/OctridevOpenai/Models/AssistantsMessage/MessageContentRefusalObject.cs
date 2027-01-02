@@ -11,7 +11,6 @@ public sealed record MessageContentRefusalObject : SdkModel, IMessageObjectConte
     [JsonRequired]
     public string Type { get; init; } = "refusal";
 
-    /// <summary>The <c>refusal</c> field.</summary>
     [JsonPropertyName("refusal")]
     public required string Refusal { get; init; }
 }

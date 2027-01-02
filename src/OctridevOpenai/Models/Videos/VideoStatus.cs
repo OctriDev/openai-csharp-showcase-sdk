@@ -12,16 +12,12 @@ namespace OctridevOpenai;
 [JsonConverter(typeof(VideoStatusJsonConverter))]
 public readonly record struct VideoStatus(string Value)
 {
-    /// <summary>The value <c>queued</c>.</summary>
     public static VideoStatus Queued { get; } = new("queued");
 
-    /// <summary>The value <c>in_progress</c>.</summary>
     public static VideoStatus InProgress { get; } = new("in_progress");
 
-    /// <summary>The value <c>completed</c>.</summary>
     public static VideoStatus Completed { get; } = new("completed");
 
-    /// <summary>The value <c>failed</c>.</summary>
     public static VideoStatus Failed { get; } = new("failed");
 
     /// <summary>Converts a string to a <see cref="VideoStatus"/>.</summary>

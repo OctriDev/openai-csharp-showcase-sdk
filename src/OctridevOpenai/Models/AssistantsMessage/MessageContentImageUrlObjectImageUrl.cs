@@ -3,7 +3,6 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The <c>MessageContentImageUrlObjectImageUrl</c> object.</summary>
 public sealed record MessageContentImageUrlObjectImageUrl : SdkModel
 {
     /// <summary>The external URL of the image, must be a supported image types: jpeg, jpg, png, gif, webp.</summary>

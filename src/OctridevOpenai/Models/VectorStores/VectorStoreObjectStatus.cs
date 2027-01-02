@@ -15,13 +15,10 @@ namespace OctridevOpenai;
 [JsonConverter(typeof(VectorStoreObjectStatusJsonConverter))]
 public readonly record struct VectorStoreObjectStatus(string Value)
 {
-    /// <summary>The value <c>expired</c>.</summary>
     public static VectorStoreObjectStatus Expired { get; } = new("expired");
 
-    /// <summary>The value <c>in_progress</c>.</summary>
     public static VectorStoreObjectStatus InProgress { get; } = new("in_progress");
 
-    /// <summary>The value <c>completed</c>.</summary>
     public static VectorStoreObjectStatus Completed { get; } = new("completed");
 
     /// <summary>Converts a string to a <see cref="VectorStoreObjectStatus"/>.</summary>

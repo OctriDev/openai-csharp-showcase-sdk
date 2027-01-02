@@ -12,10 +12,8 @@ namespace OctridevOpenai;
 [JsonConverter(typeof(McpConnectionOriginResourceJsonConverter))]
 public readonly record struct McpConnectionOriginResource(string Value)
 {
-    /// <summary>The value <c>service</c>.</summary>
     public static McpConnectionOriginResource Service { get; } = new("service");
 
-    /// <summary>The value <c>environment</c>.</summary>
     public static McpConnectionOriginResource Environment { get; } = new("environment");
 
     /// <summary>Converts a string to a <see cref="McpConnectionOriginResource"/>.</summary>

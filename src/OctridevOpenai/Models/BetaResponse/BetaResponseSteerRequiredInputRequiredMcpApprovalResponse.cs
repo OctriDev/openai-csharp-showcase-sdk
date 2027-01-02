@@ -16,7 +16,6 @@ public sealed record BetaResponseSteerRequiredInputRequiredMcpApprovalResponse
     [JsonRequired]
     public string Type { get; init; } = "mcp_approval_response";
 
-    /// <summary>The <c>approval_request_id</c> field.</summary>
     [JsonPropertyName("approval_request_id")]
     public required string ApprovalRequestId { get; init; }
 }

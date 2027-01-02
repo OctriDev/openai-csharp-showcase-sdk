@@ -3,10 +3,8 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The <c>AdditionalToolsItemParam</c> object.</summary>
-public sealed record AdditionalToolsItemParam : SdkModel, IItem, IClearable
+public sealed record AdditionalToolsItemParam : SdkModel, IConversationInputItem, IItem, IItemRequest, IClearable
 {
-    /// <summary>The <c>id</c> field.</summary>
     [JsonPropertyName("id")]
     public string? Id { get; init; }
 
@@ -22,7 +20,7 @@ public sealed record AdditionalToolsItemParam : SdkModel, IItem, IClearable
 
     /// <summary>A list of additional tools made available at this item.</summary>
     [JsonPropertyName("tools")]
-    public required IReadOnlyList<ITool> Tools { get; init; }
+    public required IReadOnlyList<IReplayTool> Tools { get; init; }
 
     /// <summary>
     /// The fields to send as <c>null</c>, which clears them, such as <c>nameof(Id)</c>. Any other field without a

@@ -3,7 +3,6 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The <c>CreateThreadRequestToolResourcesFileSearch</c> object.</summary>
 public sealed record CreateThreadRequestToolResourcesFileSearch : SdkModel
 {
     /// <summary>

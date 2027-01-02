@@ -16,10 +16,8 @@ namespace OctridevOpenai;
 [JsonConverter(typeof(ToolChoiceAllowedModeJsonConverter))]
 public readonly record struct ToolChoiceAllowedMode(string Value)
 {
-    /// <summary>The value <c>auto</c>.</summary>
     public static ToolChoiceAllowedMode Auto { get; } = new("auto");
 
-    /// <summary>The value <c>required</c>.</summary>
     public static ToolChoiceAllowedMode Required { get; } = new("required");
 
     /// <summary>Converts a string to a <see cref="ToolChoiceAllowedMode"/>.</summary>

@@ -24,19 +24,23 @@ public class CompletionsClient
     }
 
     /// <summary>
-    /// Creates a completion from a prompt using the specified model and generation parameters. Supply <c>model</c>
-    /// and <c>prompt</c>; use <c>stream</c> to receive partial results as server-sent events instead of a single
-    /// response. The response contains generated text choices and usage statistics.
+    /// Generates a text completion from a prompt using a legacy completion model. This operation is closing down and
+    /// will be removed on September 28, 2026. Migrate new text-generation requests to <c>POST /v1/responses</c>; the
+    /// legacy <c>suffix</c> parameter has no direct equivalent.
     /// </summary>
     /// <remarks>
-    /// <para>Creates a completion for the provided prompt and parameters.</para>
-    /// <para>Returns a completion object, or a sequence of completion objects if the request is streamed.</para>
+    /// All listed base models for this legacy endpoint shut down on September 28, 2026.
+    /// <see href="https://developers.openai.com/api/docs/guides/migrate-to-responses">Migrate to Responses</see>. For
+    /// short text tasks, send <c>input</c> instead of <c>prompt</c> to <c>POST /v1/responses</c> with
+    /// <c>gpt-6-luna</c>. Read <c>output_text</c> in the SDK or handle <c>response.output_text.delta</c> events when
+    /// streaming. The legacy <c>suffix</c> parameter has no direct equivalent.
     /// </remarks>
     /// <param name="request">The parameters of the call.</param>
     /// <param name="options">Settings for this call.</param>
     /// <param name="cancellationToken">Cancels the call.</param>
     /// <returns>The <see cref="CreateCompletionResponse"/>.</returns>
     /// <exception cref="SdkException">The call failed.</exception>
+    [Obsolete("The API has deprecated this operation.")]
     public virtual Task<CreateCompletionResponse> CreateAsync(
         CreateCompletionRequest request,
         RequestOptions? options = null,
@@ -59,13 +63,18 @@ public class CompletionsClient
     }
 
     /// <summary>
-    /// Creates a completion from a prompt using the specified model and generation parameters. Supply <c>model</c>
-    /// and <c>prompt</c>; use <c>stream</c> to receive partial results as server-sent events instead of a single
-    /// response. The response contains generated text choices and usage statistics.
+    /// Generates a text completion from a prompt using a legacy completion model. This operation is closing down and
+    /// will be removed on September 28, 2026. Migrate new text-generation requests to <c>POST /v1/responses</c>; the
+    /// legacy <c>suffix</c> parameter has no direct equivalent.
     /// </summary>
     /// <remarks>
-    /// <para>Creates a completion for the provided prompt and parameters.</para>
-    /// <para>Returns a completion object, or a sequence of completion objects if the request is streamed.</para>
+    /// <para>
+    /// All listed base models for this legacy endpoint shut down on September 28, 2026.
+    /// <see href="https://developers.openai.com/api/docs/guides/migrate-to-responses">Migrate to Responses</see>. For
+    /// short text tasks, send <c>input</c> instead of <c>prompt</c> to <c>POST /v1/responses</c> with
+    /// <c>gpt-6-luna</c>. Read <c>output_text</c> in the SDK or handle <c>response.output_text.delta</c> events when
+    /// streaming. The legacy <c>suffix</c> parameter has no direct equivalent.
+    /// </para>
     /// <para>The request is sent when the reading starts, and the connection closes when it stops.</para>
     /// </remarks>
     /// <param name="request">The parameters of the call.</param>
@@ -73,6 +82,7 @@ public class CompletionsClient
     /// <param name="cancellationToken">Cancels the call.</param>
     /// <returns>What the API sends, as it arrives.</returns>
     /// <exception cref="SdkException">The call failed.</exception>
+    [Obsolete("The API has deprecated this operation.")]
     public virtual IAsyncEnumerable<CreateCompletionResponse> CreateStreamAsync(
         CreateCompletionRequest request,
         RequestOptions? options = null,
@@ -91,7 +101,7 @@ public class CompletionsClient
                     { SdkJsonContext.Default.ErrorResponse, "400", "401", "404", "429", "500", "503" },
                 },
             },
-            EventStream.Events(SdkJsonContext.Default.CreateCompletionResponse),
+            EventStream.EventsOrError(SdkJsonContext.Default.CreateCompletionResponse),
             options,
             cancellationToken);
     }

@@ -3,22 +3,25 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The <c>AudioTranscription</c> object.</summary>
 public sealed record AudioTranscription : SdkModel
 {
     /// <summary>
-    /// The model to use for transcription. Current options are <c>whisper-1</c>, <c>gpt-transcribe</c>,
-    /// <c>gpt-live-transcribe</c>, <c>gpt-4o-mini-transcribe</c>, <c>gpt-4o-mini-transcribe-2025-12-15</c>,
-    /// <c>gpt-4o-transcribe</c>, <c>gpt-4o-transcribe-diarize</c>, and <c>gpt-realtime-whisper</c>. Use
-    /// <c>gpt-4o-transcribe-diarize</c> when you need diarization with speaker labels.
+    /// Use <c>gpt-live-transcribe</c> for
+    /// <see href="https://developers.openai.com/api/docs/guides/realtime-transcription">live transcription</see>.
+    /// This model does not support voice activity detection (VAD). To update a transcription session over WebSocket,
+    /// send <c>session.update</c> with <c>session.type</c> set to <c>transcription</c>. Set
+    /// <c>session.audio.input.transcription</c> to the model and language configuration and
+    /// <c>session.audio.input.turn_detection</c> to <c>null</c>. If you omit <c>turn_detection</c>, models that
+    /// support VAD keep the current setting. Switching to <c>gpt-live-transcribe</c> disables VAD even when you omit
+    /// the field. Use <c>gpt-transcribe</c> for committed audio over WebSocket. The legacy Whisper 1 and GPT-4o
+    /// transcription models are scheduled to shut down on February 26, 2027.
     /// </summary>
     [JsonPropertyName("model")]
     public string? Model { get; init; }
 
     /// <summary>
-    /// The language of the input audio. Supplying the input language in
-    /// <see href="https://en.wikipedia.org/wiki/List_of_ISO_639-1_codes">ISO-639-1</see> (e.g. <c>en</c>) format will
-    /// improve accuracy and latency.
+    /// An ISO-639-1 language code for models that accept a single hint. For <c>gpt-transcribe</c> and
+    /// <c>gpt-live-transcribe</c>, use <c>languages</c> instead. Do not send both fields.
     /// </summary>
     [JsonPropertyName("language")]
     public string? Language { get; init; }
@@ -39,11 +42,10 @@ public sealed record AudioTranscription : SdkModel
     public IReadOnlyList<string>? Keywords { get; init; }
 
     /// <summary>
-    /// An optional text to guide the model's style or continue a previous audio segment. For <c>whisper-1</c>, the
-    /// <see href="https://developers.openai.com/api/docs/guides/speech-to-text#prompting">prompt is a list of
-    /// keywords</see>. For <c>gpt-4o-transcribe</c> models (excluding <c>gpt-4o-transcribe-diarize</c>), the prompt
-    /// is a free text string, for example "expect words related to technology". Prompt is not supported with
-    /// <c>gpt-realtime-whisper</c> in GA Realtime sessions.
+    /// Provide context about the recording, such as its topic or setting, for <c>gpt-live-transcribe</c> or
+    /// <c>gpt-transcribe</c>. Use <c>keywords</c> for specific terms. The <c>gpt-realtime-whisper</c> model does not
+    /// support prompts. For legacy <c>whisper-1</c> requests, supply a
+    /// <see href="https://developers.openai.com/api/docs/guides/speech-to-text#prompting">list of keywords</see>.
     /// </summary>
     [JsonPropertyName("prompt")]
     public string? Prompt { get; init; }

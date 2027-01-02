@@ -3,7 +3,6 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The <c>TranscriptionSegment</c> object.</summary>
 public sealed record TranscriptionSegment : SdkModel
 {
     /// <summary>Unique identifier of the segment.</summary>

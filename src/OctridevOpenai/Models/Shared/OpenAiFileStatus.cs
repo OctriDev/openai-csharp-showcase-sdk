@@ -15,13 +15,10 @@ namespace OctridevOpenai;
 [JsonConverter(typeof(OpenAiFileStatusJsonConverter))]
 public readonly record struct OpenAiFileStatus(string Value)
 {
-    /// <summary>The value <c>uploaded</c>.</summary>
     public static OpenAiFileStatus Uploaded { get; } = new("uploaded");
 
-    /// <summary>The value <c>processed</c>.</summary>
     public static OpenAiFileStatus Processed { get; } = new("processed");
 
-    /// <summary>The value <c>error</c>.</summary>
     public static OpenAiFileStatus Error { get; } = new("error");
 
     /// <summary>Converts a string to a <see cref="OpenAiFileStatus"/>.</summary>

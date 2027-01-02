@@ -4,7 +4,16 @@
 namespace OctridevOpenai;
 
 /// <summary>A tool that runs Python code to help generate a response to a prompt.</summary>
-public sealed record BetaCodeInterpreterTool : SdkModel, IBetaTool, IBetaToolSearchOutputTool, IClearable
+public sealed record BetaCodeInterpreterTool
+    : SdkModel,
+        IBetaToolRequest,
+        IBetaToolSearchOutputTool,
+        IBetaReplayTool,
+        IBetaConfigurationToolDefinition,
+        IBetaTool,
+        IBetaToolSearchOutputToolRequest,
+        IBetaResponseContextTool,
+        IClearable
 {
     /// <summary>The type of the code interpreter tool. Always <c>code_interpreter</c>.</summary>
     [JsonPropertyName("type")]

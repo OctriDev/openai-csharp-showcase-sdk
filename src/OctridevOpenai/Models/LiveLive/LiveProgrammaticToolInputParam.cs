@@ -3,9 +3,10 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The <c>LiveProgrammaticToolInputParam</c> object.</summary>
 public sealed record LiveProgrammaticToolInputParam
     : SdkModel,
+        ILiveResponsesDelegationSettingsInputParamToolsItemRequest,
+        ILiveResponsesDelegationSettingsUpdateInputParamToolsItemRequest,
         ILiveResponsesDelegationSettingsInputParamToolsItem,
         ILiveResponsesDelegationSettingsUpdateInputParamToolsItem
 {

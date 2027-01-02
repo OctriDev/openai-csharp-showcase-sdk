@@ -5,7 +5,8 @@ namespace OctridevOpenai;
 
 /// <summary>
 /// Injects input items into an active response over a WebSocket connection. The items are validated and committed
-/// atomically. Currently, the server accepts client-owned tool outputs that resume a waiting agent.
+/// atomically. Currently, the server accepts client-owned tool outputs that resume a waiting agent. Function and
+/// custom tool outputs can include audio.
 /// </summary>
 public sealed record BetaResponseInjectEvent : SdkModel, IBetaResponsesClientEvent
 {
@@ -20,5 +21,5 @@ public sealed record BetaResponseInjectEvent : SdkModel, IBetaResponsesClientEve
 
     /// <summary>Input items to inject into the active response.</summary>
     [JsonPropertyName("input")]
-    public required IReadOnlyList<BetaInputItem> Input { get; init; }
+    public required IReadOnlyList<BetaResponseInjectEventInputItem> Input { get; init; }
 }

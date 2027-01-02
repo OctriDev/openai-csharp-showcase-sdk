@@ -12,16 +12,12 @@ namespace OctridevOpenai;
 [JsonConverter(typeof(ListFilesInVectorStoreBatchFilterJsonConverter))]
 public readonly record struct ListFilesInVectorStoreBatchFilter(string Value)
 {
-    /// <summary>The value <c>in_progress</c>.</summary>
     public static ListFilesInVectorStoreBatchFilter InProgress { get; } = new("in_progress");
 
-    /// <summary>The value <c>completed</c>.</summary>
     public static ListFilesInVectorStoreBatchFilter Completed { get; } = new("completed");
 
-    /// <summary>The value <c>failed</c>.</summary>
     public static ListFilesInVectorStoreBatchFilter Failed { get; } = new("failed");
 
-    /// <summary>The value <c>cancelled</c>.</summary>
     public static ListFilesInVectorStoreBatchFilter Cancelled { get; } = new("cancelled");
 
     /// <summary>Converts a string to a <see cref="ListFilesInVectorStoreBatchFilter"/>.</summary>

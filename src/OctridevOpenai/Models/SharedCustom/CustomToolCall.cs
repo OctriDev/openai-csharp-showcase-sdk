@@ -4,7 +4,15 @@
 namespace OctridevOpenai;
 
 /// <summary>A call to a custom tool created by the model.</summary>
-public sealed record CustomToolCall : SdkModel, IItem, IConversationItem, IOutputItem, IItemField, IClearable
+public sealed record CustomToolCall
+    : SdkModel,
+        IConversationInputItem,
+        IConversationItem,
+        IItem,
+        IOutputItem,
+        IItemRequest,
+        IItemField,
+        IClearable
 {
     /// <summary>The type of the custom tool call. Always <c>custom_tool_call</c>.</summary>
     [JsonPropertyName("type")]
@@ -19,7 +27,6 @@ public sealed record CustomToolCall : SdkModel, IItem, IConversationItem, IOutpu
     [JsonPropertyName("call_id")]
     public required string CallId { get; init; }
 
-    /// <summary>The <c>caller</c> field.</summary>
     [JsonPropertyName("caller")]
     public IToolCallCaller? Caller { get; init; }
 

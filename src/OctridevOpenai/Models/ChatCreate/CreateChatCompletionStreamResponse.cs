@@ -38,7 +38,6 @@ public sealed record CreateChatCompletionStreamResponse : SdkModel
     [JsonPropertyName("obfuscation")]
     public string? Obfuscation { get; init; }
 
-    /// <summary>The <c>service_tier</c> field.</summary>
     [JsonPropertyName("service_tier")]
     public ServiceTier? ServiceTier { get; init; }
 
@@ -70,7 +69,6 @@ public sealed record CreateChatCompletionStreamResponse : SdkModel
     [JsonPropertyName("usage")]
     public CompletionUsage? Usage { get; init; }
 
-    /// <summary>The <c>moderation</c> field.</summary>
     [JsonPropertyName("moderation")]
     public ChatCompletionModeration? Moderation { get; init; }
 }

@@ -10,15 +10,12 @@ public sealed record RealtimeSessionCreateResponseAudioInputTurnDetection : SdkM
     [JsonPropertyName("type")]
     public string? Type { get; init; }
 
-    /// <summary>The <c>threshold</c> field.</summary>
     [JsonPropertyName("threshold")]
     public double? Threshold { get; init; }
 
-    /// <summary>The <c>prefix_padding_ms</c> field.</summary>
     [JsonPropertyName("prefix_padding_ms")]
     public long? PrefixPaddingMs { get; init; }
 
-    /// <summary>The <c>silence_duration_ms</c> field.</summary>
     [JsonPropertyName("silence_duration_ms")]
     public long? SilenceDurationMs { get; init; }
 }

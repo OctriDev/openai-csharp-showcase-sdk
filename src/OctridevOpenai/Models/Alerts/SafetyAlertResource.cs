@@ -3,7 +3,6 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The <c>SafetyAlertResource</c> object.</summary>
 public sealed record SafetyAlertResource : SdkModel
 {
     /// <summary>Creates the object from the fields its initializer sets.</summary>
@@ -22,7 +21,6 @@ public sealed record SafetyAlertResource : SdkModel
         Model = null!;
     }
 
-    /// <summary>The <c>id</c> field.</summary>
     [JsonPropertyName("id")]
     [JsonRequired]
     public required string Id { get; init; }
@@ -32,22 +30,18 @@ public sealed record SafetyAlertResource : SdkModel
     [JsonRequired]
     public string Object { get; init; } = "safety.alert";
 
-    /// <summary>The <c>created_at</c> field.</summary>
     [JsonPropertyName("created_at")]
     [JsonRequired]
     public required long CreatedAt { get; init; }
 
-    /// <summary>The <c>request_id</c> field.</summary>
     [JsonPropertyName("request_id")]
     [JsonRequired]
     public required string RequestId { get; init; }
 
-    /// <summary>The <c>response_id</c> field.</summary>
     [JsonPropertyName("response_id")]
     [JsonRequired]
     public required string ResponseId { get; init; }
 
-    /// <summary>The <c>model</c> field.</summary>
     [JsonPropertyName("model")]
     [JsonRequired]
     public required string Model { get; init; }
@@ -59,17 +53,14 @@ public sealed record SafetyAlertResource : SdkModel
     [JsonRequired]
     public required bool RequestPaused { get; init; }
 
-    /// <summary>The <c>error_type</c> field.</summary>
     [JsonPropertyName("error_type")]
     [JsonRequired]
     public required SafetyAlertErrorType ErrorType { get; init; }
 
-    /// <summary>The <c>reason</c> field.</summary>
     [JsonPropertyName("reason")]
     [JsonIgnore(Condition = JsonIgnoreCondition.Never)]
     public required string? Reason { get; init; }
 
-    /// <summary>The <c>detailed_explanation</c> field.</summary>
     [JsonPropertyName("detailed_explanation")]
     public string? DetailedExplanation { get; init; }
 }

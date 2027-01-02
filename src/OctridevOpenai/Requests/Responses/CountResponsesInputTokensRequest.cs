@@ -6,15 +6,16 @@ namespace OctridevOpenai;
 /// <summary>The parameters of <see cref="ResponsesClient.CountInputTokensAsync"/>.</summary>
 public sealed record CountResponsesInputTokensRequest : IClearable
 {
-    /// <summary>The <c>model</c> field.</summary>
     [JsonPropertyName("model")]
     public string? Model { get; init; }
 
-    /// <summary>The <c>input</c> field.</summary>
+    /// <summary>Access-program settings to use when counting input tokens.</summary>
+    [JsonPropertyName("access_programs")]
+    public TokenCountAccessProgramsParam? AccessPrograms { get; init; }
+
     [JsonPropertyName("input")]
     public TokenCountsBodyInput? Input { get; init; }
 
-    /// <summary>The <c>previous_response_id</c> field.</summary>
     [JsonPropertyName("previous_response_id")]
     public string? PreviousResponseId { get; init; }
 
@@ -23,27 +24,33 @@ public sealed record CountResponsesInputTokensRequest : IClearable
     /// the <c>tool_choice</c> parameter.
     /// </summary>
     [JsonPropertyName("tools")]
-    public IReadOnlyList<ITool>? Tools { get; init; }
+    public IReadOnlyList<IResponseContextTool>? Tools { get; init; }
 
-    /// <summary>The <c>text</c> field.</summary>
     [JsonPropertyName("text")]
     public ResponseTextParam? Text { get; init; }
 
-    /// <summary>The <c>reasoning</c> field.</summary>
     [JsonPropertyName("reasoning")]
     public Reasoning? Reasoning { get; init; }
 
     /// <summary>
-    /// The truncation strategy to use for the model response. - <c>auto</c>: If the input to this Response exceeds
-    /// the model's context window size, the model will truncate the response to fit the context window by dropping
-    /// items from the beginning of the conversation. - <c>disabled</c> (default): If the input size will exceed the
-    /// context window size for a model, the request will fail with a 400 error.
+    /// <para>The truncation strategy to use for the model response.</para>
+    /// <list type="bullet">
+    /// <item><description>
+    /// <c>auto</c>: If the input to this Response exceeds the model's context window size, the model will truncate
+    /// the response to fit the context window by dropping items from the beginning of the conversation. On some
+    /// models, trimming can begin earlier because the API subtracts the model's maximum output allowance from its
+    /// input limit before counting tokens.
+    /// </description></item>
+    /// <item><description>
+    /// <c>disabled</c> (default): If the input size will exceed the context window size for a model, the request will
+    /// fail with a 400 error.
+    /// </description></item>
+    /// </list>
     /// </summary>
     [Obsolete("The API has deprecated this.")]
     [JsonPropertyName("truncation")]
     public TruncationEnum? Truncation { get; init; }
 
-    /// <summary>The <c>instructions</c> field.</summary>
     [JsonPropertyName("instructions")]
     public string? Instructions { get; init; }
 
@@ -54,15 +61,12 @@ public sealed record CountResponsesInputTokensRequest : IClearable
     [JsonPropertyName("personality")]
     public string? Personality { get; init; }
 
-    /// <summary>The <c>conversation</c> field.</summary>
     [JsonPropertyName("conversation")]
     public ConversationParam? Conversation { get; init; }
 
-    /// <summary>The <c>tool_choice</c> field.</summary>
     [JsonPropertyName("tool_choice")]
     public ToolChoiceParam? ToolChoice { get; init; }
 
-    /// <summary>The <c>parallel_tool_calls</c> field.</summary>
     [JsonPropertyName("parallel_tool_calls")]
     public bool? ParallelToolCalls { get; init; }
 

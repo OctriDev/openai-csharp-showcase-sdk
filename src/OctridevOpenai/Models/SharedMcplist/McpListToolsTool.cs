@@ -10,7 +10,6 @@ public sealed record McpListToolsTool : SdkModel, IClearable
     [JsonPropertyName("name")]
     public required string Name { get; init; }
 
-    /// <summary>The <c>description</c> field.</summary>
     [JsonPropertyName("description")]
     public string? Description { get; init; }
 
@@ -18,7 +17,6 @@ public sealed record McpListToolsTool : SdkModel, IClearable
     [JsonPropertyName("input_schema")]
     public required IReadOnlyDictionary<string, JsonNode?> InputSchema { get; init; }
 
-    /// <summary>The <c>annotations</c> field.</summary>
     [JsonPropertyName("annotations")]
     public IReadOnlyDictionary<string, JsonNode?>? Annotations { get; init; }
 

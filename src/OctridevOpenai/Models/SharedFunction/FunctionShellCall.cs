@@ -36,7 +36,6 @@ public sealed record FunctionShellCall : SdkModel, IConversationItem, IOutputIte
     [JsonRequired]
     public required string CallId { get; init; }
 
-    /// <summary>The <c>caller</c> field.</summary>
     [JsonPropertyName("caller")]
     public IToolCallCaller? Caller { get; init; }
 
@@ -52,7 +51,6 @@ public sealed record FunctionShellCall : SdkModel, IConversationItem, IOutputIte
     [JsonRequired]
     public required FunctionShellCallStatus Status { get; init; }
 
-    /// <summary>The <c>environment</c> field.</summary>
     [JsonPropertyName("environment")]
     [JsonIgnore(Condition = JsonIgnoreCondition.Never)]
     public required IFunctionShellCallEnvironment? Environment { get; init; }

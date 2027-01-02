@@ -3,27 +3,21 @@
 
 namespace OctridevOpenai;
 
-/// <summary>
-/// A user message containing input text or images, a developer or system message containing input text, or an
-/// assistant message containing output text or refusals. System messages are rendered as developer messages.
-/// </summary>
 public sealed record DecisionInputMessage : SdkModel, IDecisionInputItem, IClearable
 {
-    /// <summary>The <c>role</c> field.</summary>
-    [JsonPropertyName("role")]
-    public required DecisionInputMessageRole Role { get; init; }
+    [JsonPropertyName("type")]
+    public DecisionInputMessageType? Type { get; init; }
 
-    /// <summary>Text evidence or an ordered list of text and image parts.</summary>
+    [JsonPropertyName("role")]
+    public string? Role { get; init; }
+
+    /// <summary>A text string or an ordered list of text, image, and JSON parts.</summary>
     [JsonPropertyName("content")]
-    public required DecisionInputContent Content { get; init; }
+    public DecisionInputContent? Content { get; init; }
 
     /// <summary>The phase of an assistant message.</summary>
     [JsonPropertyName("phase")]
     public MessagePhaseParam? Phase { get; init; }
-
-    /// <summary>The <c>type</c> field.</summary>
-    [JsonPropertyName("type")]
-    public DecisionInputMessageType? Type { get; init; }
 
     /// <summary>
     /// The fields to send as <c>null</c>, which clears them, such as <c>nameof(Phase)</c>. Any other field without a

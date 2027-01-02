@@ -10,11 +10,11 @@ namespace OctridevOpenai;
 /// <remarks>
 /// Implemented by <see cref="LiveSessionUpdateParam"/>, <see cref="LiveInputAudioMuteParam"/>,
 /// <see cref="LiveInputAudioUnmuteParam"/>, <see cref="LiveOutputAudioFixturePlayParam"/>,
-/// <see cref="LiveInstructionsAppendParam"/>, <see cref="LiveThinkingAppendParam"/>,
-/// <see cref="LiveCommentaryAppendParam"/>, <see cref="LiveDecisionCreateParam"/>,
-/// <see cref="LiveDecisionItemCreateParam"/>, <see cref="LiveDecisionItemDeleteParam"/>,
-/// <see cref="LiveResponseItemCreateParam"/>, <see cref="LiveResponseCreateParam"/>, or
-/// <see cref="LiveSessionCloseParam"/>.
+/// <see cref="LiveTransportDtmfSendParam"/>, <see cref="LiveInstructionsAppendParam"/>,
+/// <see cref="LiveThinkingAppendParam"/>, <see cref="LiveCommentaryAppendParam"/>,
+/// <see cref="LiveDecisionCreateParam"/>, <see cref="LiveDecisionItemCreateParam"/>,
+/// <see cref="LiveDecisionItemDeleteParam"/>, <see cref="LiveResponseItemCreateParam"/>,
+/// <see cref="LiveResponseCreateParam"/>, or <see cref="LiveSessionCloseParam"/>.
 /// </remarks>
 [JsonConverter(typeof(LiveSidebandClientEventJsonConverter))]
 #pragma warning disable CA1040 // The interface groups the types the API may send here; they share no member.
@@ -35,6 +35,7 @@ internal sealed class LiveSidebandClientEventJsonConverter : UnionJsonConverter<
             "session.input_audio.unmute" => json.Deserialize(SdkJsonContext.Default.LiveInputAudioUnmuteParam),
             "session.output_audio.fixture.play" => json.Deserialize(
                 SdkJsonContext.Default.LiveOutputAudioFixturePlayParam),
+            "transport.dtmf.send" => json.Deserialize(SdkJsonContext.Default.LiveTransportDtmfSendParam),
             "session.instructions.append" => json.Deserialize(SdkJsonContext.Default.LiveInstructionsAppendParam),
             "session.thinking.append" => json.Deserialize(SdkJsonContext.Default.LiveThinkingAppendParam),
             "session.commentary.append" => json.Deserialize(SdkJsonContext.Default.LiveCommentaryAppendParam),

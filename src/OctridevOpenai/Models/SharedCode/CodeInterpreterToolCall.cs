@@ -6,10 +6,12 @@ namespace OctridevOpenai;
 /// <summary>A tool call to run code.</summary>
 public sealed record CodeInterpreterToolCall
     : SdkModel,
-        IItem,
+        IConversationInputItem,
         IConversationItem,
+        IItem,
         IOutputItem,
         IItemResource,
+        IItemRequest,
         IItemField
 {
     /// <summary>Creates the object from the fields its initializer sets.</summary>
@@ -50,7 +52,6 @@ public sealed record CodeInterpreterToolCall
     [JsonRequired]
     public required string ContainerId { get; init; }
 
-    /// <summary>The <c>code</c> field.</summary>
     [JsonPropertyName("code")]
     [JsonIgnore(Condition = JsonIgnoreCondition.Never)]
     public required string? Code { get; init; }

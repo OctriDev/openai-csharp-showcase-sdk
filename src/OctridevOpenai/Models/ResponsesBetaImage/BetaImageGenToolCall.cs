@@ -8,6 +8,7 @@ public sealed record BetaImageGenToolCall
     : SdkModel,
         IBetaItem,
         IBetaOutputItem,
+        IBetaItemRequest,
         IBetaItemField,
         IBetaItemResource,
         IClearable
@@ -25,7 +26,6 @@ public sealed record BetaImageGenToolCall
         Id = null!;
     }
 
-    /// <summary>The <c>agent</c> field.</summary>
     [JsonPropertyName("agent")]
     public BetaAgentTag? Agent { get; init; }
 
@@ -44,7 +44,6 @@ public sealed record BetaImageGenToolCall
     [JsonRequired]
     public required BetaImageGenToolCallStatus Status { get; init; }
 
-    /// <summary>The <c>result</c> field.</summary>
     [JsonPropertyName("result")]
     [JsonIgnore(Condition = JsonIgnoreCondition.Never)]
     public required string? Result { get; init; }
@@ -53,27 +52,24 @@ public sealed record BetaImageGenToolCall
     [JsonPropertyName("error")]
     public BetaImageGenToolCallError? Error { get; init; }
 
-    /// <summary>The <c>size</c> field.</summary>
     [JsonPropertyName("size")]
     public string? Size { get; init; }
 
-    /// <summary>The <c>quality</c> field.</summary>
     [JsonPropertyName("quality")]
     public BetaImageGenToolCallQuality? Quality { get; init; }
 
-    /// <summary>The <c>action</c> field.</summary>
     [JsonPropertyName("action")]
     public BetaImageGenActionEnum? Action { get; init; }
 
-    /// <summary>The <c>background</c> field.</summary>
     [JsonPropertyName("background")]
     public BetaImageBackground? Background { get; init; }
 
-    /// <summary>The <c>output_format</c> field.</summary>
     [JsonPropertyName("output_format")]
     public BetaImageOutputFormat? OutputFormat { get; init; }
 
-    /// <summary>The <c>revised_prompt</c> field.</summary>
+    [JsonPropertyName("svg_usage")]
+    public BetaSvgUsage? SvgUsage { get; init; }
+
     [JsonPropertyName("revised_prompt")]
     public string? RevisedPrompt { get; init; }
 

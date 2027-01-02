@@ -4,7 +4,15 @@
 namespace OctridevOpenai;
 
 /// <summary>A request for human approval of a tool invocation.</summary>
-public sealed record McpApprovalRequest : SdkModel, IItem, IConversationItem, IOutputItem, IItemResource, IItemField
+public sealed record McpApprovalRequest
+    : SdkModel,
+        IConversationInputItem,
+        IConversationItem,
+        IItem,
+        IOutputItem,
+        IItemResource,
+        IItemRequest,
+        IItemField
 {
     /// <summary>The type of the item. Always <c>mcp_approval_request</c>.</summary>
     [JsonPropertyName("type")]

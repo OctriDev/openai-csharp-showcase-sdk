@@ -10,9 +10,11 @@ public class OpenAiClient
     private readonly HttpPipeline _pipeline;
 
     /// <summary>Creates a client.</summary>
-    /// <param name="options">The credentials and settings of the client.</param>
-    public OpenAiClient(OpenAiClientOptions options)
-        : this(options, null)
+    /// <param name="options">
+    /// The credentials and settings of the client. Without a credential it reads the one in the environment.
+    /// </param>
+    public OpenAiClient(OpenAiClientOptions? options = null)
+        : this(options ?? new(), null)
     {
     }
 
@@ -64,6 +66,7 @@ public class OpenAiClient
         Uploads = new UploadsClient(_pipeline);
         VectorStores = new VectorStoresClient(_pipeline);
         Safety = new SafetyClient(_pipeline);
+        Organization = new OrganizationClient(_pipeline);
         ExternalStorage = new ExternalStorageClient(_pipeline);
         SpendLimits = new SpendLimitsClient(_pipeline);
         ContentProvenanceChecks = new ContentProvenanceChecksClient(_pipeline);
@@ -127,6 +130,7 @@ public class OpenAiClient
         Uploads = null!;
         VectorStores = null!;
         Safety = null!;
+        Organization = null!;
         ExternalStorage = null!;
         SpendLimits = null!;
         ContentProvenanceChecks = null!;
@@ -253,6 +257,9 @@ public class OpenAiClient
 
     /// <summary>The <c>safety</c> operations.</summary>
     public virtual SafetyClient Safety { get; }
+
+    /// <summary>The <c>organization</c> operations.</summary>
+    public virtual OrganizationClient Organization { get; }
 
     /// <summary>The <c>externalStorage</c> operations.</summary>
     public virtual ExternalStorageClient ExternalStorage { get; }

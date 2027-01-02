@@ -21,11 +21,18 @@ public class AssistantsClient
     }
 
     /// <summary>
-    /// Lists assistant configurations available to the authenticated user. Use <c>after</c> or <c>before</c> to
-    /// navigate the list, and <c>limit</c> and <c>order</c> to control page size and sorting. This operation is
-    /// closing down and will be removed on a date not specified here.
+    /// Lists assistants available to your account, returning a cursor-paginated collection. Use <c>limit</c> to set
+    /// the page size, <c>order</c> to sort by creation time, and <c>after</c> or <c>before</c> to navigate the list.
+    /// This operation is closing down and will be removed on August 26, 2026.
     /// </summary>
-    /// <remarks>Returns a list of assistants.</remarks>
+    /// <remarks>
+    /// <para>
+    /// The Assistants API shut down on August 26, 2026.
+    /// <see href="https://developers.openai.com/api/docs/assistants/migration">Migrate to Responses and
+    /// Conversations</see>.
+    /// </para>
+    /// <para>Historical operation — Returns a list of assistants.</para>
+    /// </remarks>
     /// <param name="request">The parameters of the call.</param>
     /// <param name="options">Settings for this call.</param>
     /// <param name="cancellationToken">Cancels the call.</param>
@@ -56,9 +63,9 @@ public class AssistantsClient
     }
 
     /// <summary>
-    /// Lists assistant configurations available to the authenticated user. Use <c>after</c> or <c>before</c> to
-    /// navigate the list, and <c>limit</c> and <c>order</c> to control page size and sorting. This operation is
-    /// closing down and will be removed on a date not specified here.
+    /// Lists assistants available to your account, returning a cursor-paginated collection. Use <c>limit</c> to set
+    /// the page size, <c>order</c> to sort by creation time, and <c>after</c> or <c>before</c> to navigate the list.
+    /// This operation is closing down and will be removed on August 26, 2026.
     /// </summary>
     /// <remarks>
     /// Follows every page, asking for the next one only when the items before it were read. Stop reading to stop
@@ -77,9 +84,9 @@ public class AssistantsClient
         Paginator.ItemsAsync(ListPagesAsync(request, options, cancellationToken), cancellationToken);
 
     /// <summary>
-    /// Lists assistant configurations available to the authenticated user. Use <c>after</c> or <c>before</c> to
-    /// navigate the list, and <c>limit</c> and <c>order</c> to control page size and sorting. This operation is
-    /// closing down and will be removed on a date not specified here.
+    /// Lists assistants available to your account, returning a cursor-paginated collection. Use <c>limit</c> to set
+    /// the page size, <c>order</c> to sort by creation time, and <c>after</c> or <c>before</c> to navigate the list.
+    /// This operation is closing down and will be removed on August 26, 2026.
     /// </summary>
     /// <remarks>
     /// Follows every page, asking for the next one only when the one before it was read. Stop reading to stop asking.
@@ -107,11 +114,18 @@ public class AssistantsClient
     }
 
     /// <summary>
-    /// Creates an assistant configuration with a model and optional instructions, tools, and response settings.
-    /// Supply <c>model</c> and add only the configuration fields you need; numeric sampling settings and text lengths
-    /// have schema limits. This operation is closing down and will be removed on a date not specified here.
+    /// Creates an assistant configured with a model and optional instructions, tools, and other settings. Provide
+    /// <c>model</c> and set any optional configuration fields you need, such as <c>tools</c>, <c>temperature</c>, or
+    /// <c>response_format</c>. This operation is closing down and will be removed on August 26, 2026.
     /// </summary>
-    /// <remarks>Create an assistant with a model and instructions.</remarks>
+    /// <remarks>
+    /// <para>
+    /// The Assistants API shut down on August 26, 2026.
+    /// <see href="https://developers.openai.com/api/docs/assistants/migration">Migrate to Responses and
+    /// Conversations</see>.
+    /// </para>
+    /// <para>Historical operation — Create an assistant with a model and instructions.</para>
+    /// </remarks>
     /// <param name="request">The parameters of the call.</param>
     /// <param name="options">Settings for this call.</param>
     /// <param name="cancellationToken">Cancels the call.</param>
@@ -137,11 +151,18 @@ public class AssistantsClient
     }
 
     /// <summary>
-    /// Retrieves an assistant configuration by its identifier. Use <c>assistant_id</c> to select the assistant whose
-    /// model, instructions, tools, and other settings you need to inspect. This operation is closing down and will be
-    /// removed on a date not specified here.
+    /// Retrieves an assistant by its identifier, including its model, instructions, tools, and configuration. Provide
+    /// the <c>assistant_id</c> for the assistant you want to inspect. This operation is closing down and will be
+    /// removed on August 26, 2026.
     /// </summary>
-    /// <remarks>Retrieves an assistant.</remarks>
+    /// <remarks>
+    /// <para>
+    /// The Assistants API shut down on August 26, 2026.
+    /// <see href="https://developers.openai.com/api/docs/assistants/migration">Migrate to Responses and
+    /// Conversations</see>.
+    /// </para>
+    /// <para>Historical operation — Retrieves an assistant.</para>
+    /// </remarks>
     /// <param name="assistantId">The ID of the assistant to retrieve.</param>
     /// <param name="options">Settings for this call.</param>
     /// <param name="cancellationToken">Cancels the call.</param>
@@ -166,11 +187,18 @@ public class AssistantsClient
     }
 
     /// <summary>
-    /// Updates an assistant's model, instructions, tools, or other configuration. Supply only the fields you want to
-    /// change; fields not included in the request are not specified for update. This operation is closing down and
-    /// will be removed on a date not specified here.
+    /// Updates the configuration of an existing assistant. Supply the <c>assistant_id</c> and any settings you want
+    /// to modify; all body fields are optional. This operation is closing down and will be removed on August 26,
+    /// 2026.
     /// </summary>
-    /// <remarks>Modifies an assistant.</remarks>
+    /// <remarks>
+    /// <para>
+    /// The Assistants API shut down on August 26, 2026.
+    /// <see href="https://developers.openai.com/api/docs/assistants/migration">Migrate to Responses and
+    /// Conversations</see>.
+    /// </para>
+    /// <para>Historical operation — Modifies an assistant.</para>
+    /// </remarks>
     /// <param name="assistantId">The ID of the assistant to modify.</param>
     /// <param name="request">The parameters of the call.</param>
     /// <param name="options">Settings for this call.</param>
@@ -199,11 +227,17 @@ public class AssistantsClient
     }
 
     /// <summary>
-    /// Deletes an assistant configuration identified by <c>assistant_id</c>. Use this operation when the assistant is
-    /// no longer needed; the response confirms the deletion. This operation is closing down and will be removed on a
-    /// date not specified here.
+    /// Deletes an assistant by its identifier. Provide the <c>assistant_id</c> of the assistant to remove. This
+    /// operation is closing down and will be removed on August 26, 2026.
     /// </summary>
-    /// <remarks>Delete an assistant.</remarks>
+    /// <remarks>
+    /// <para>
+    /// The Assistants API shut down on August 26, 2026.
+    /// <see href="https://developers.openai.com/api/docs/assistants/migration">Migrate to Responses and
+    /// Conversations</see>.
+    /// </para>
+    /// <para>Historical operation — Delete an assistant.</para>
+    /// </remarks>
     /// <param name="assistantId">The ID of the assistant to delete.</param>
     /// <param name="options">Settings for this call.</param>
     /// <param name="cancellationToken">Cancels the call.</param>
@@ -228,16 +262,24 @@ public class AssistantsClient
     }
 
     /// <summary>
-    /// Creates a thread that can contain messages and resources for assistant tools. Provide <c>messages</c> to seed
-    /// the thread, or <c>tool_resources</c> to make files or vector stores available to tools. You can also attach
-    /// structured <c>metadata</c> to the thread.
+    /// Creates a thread, optionally preloaded with messages, metadata, and tool resources. Supply <c>messages</c> to
+    /// start the thread with content; each message requires a <c>role</c> and <c>content</c>. This operation is
+    /// closing down and will be removed on August 26, 2026.
     /// </summary>
-    /// <remarks>Create a thread.</remarks>
+    /// <remarks>
+    /// <para>
+    /// The Assistants API shut down on August 26, 2026.
+    /// <see href="https://developers.openai.com/api/docs/assistants/migration">Migrate to Responses and
+    /// Conversations</see>.
+    /// </para>
+    /// <para>Historical operation — Create a thread.</para>
+    /// </remarks>
     /// <param name="request">The parameters of the call.</param>
     /// <param name="options">Settings for this call.</param>
     /// <param name="cancellationToken">Cancels the call.</param>
     /// <returns>The <see cref="ThreadObject"/>.</returns>
     /// <exception cref="SdkException">The call failed.</exception>
+    [Obsolete("The API has deprecated this operation.")]
     public virtual Task<ThreadObject> CreateThreadAsync(
         CreateThreadRequest? request = null,
         RequestOptions? options = null,
@@ -256,16 +298,24 @@ public class AssistantsClient
     }
 
     /// <summary>
-    /// Creates a thread and starts an assistant run in one request. Supply <c>assistant_id</c> and optionally
-    /// configure the thread, model, tools, sampling, and token limits; <c>stream</c> returns run events as
-    /// server-sent events. The run can remain queued or in progress, so check its status to track completion.
+    /// Creates a thread and starts an assistant run in a single request. Supply <c>assistant_id</c> and optionally
+    /// configure the thread, model, instructions, tools, token limits, and generation settings. This operation is
+    /// closing down and will be removed on August 26, 2026.
     /// </summary>
-    /// <remarks>Create a thread and run it in one request.</remarks>
+    /// <remarks>
+    /// <para>
+    /// The Assistants API shut down on August 26, 2026.
+    /// <see href="https://developers.openai.com/api/docs/assistants/migration">Migrate to Responses and
+    /// Conversations</see>.
+    /// </para>
+    /// <para>Historical operation — Create a thread and run it in one request.</para>
+    /// </remarks>
     /// <param name="request">The parameters of the call.</param>
     /// <param name="options">Settings for this call.</param>
     /// <param name="cancellationToken">Cancels the call.</param>
     /// <returns>The <see cref="RunObject"/>.</returns>
     /// <exception cref="SdkException">The call failed.</exception>
+    [Obsolete("The API has deprecated this operation.")]
     public virtual Task<RunObject> CreateThreadAndRunAsync(
         CreateThreadAndRunRequest request,
         RequestOptions? options = null,
@@ -285,12 +335,17 @@ public class AssistantsClient
     }
 
     /// <summary>
-    /// Creates a thread and starts an assistant run in one request. Supply <c>assistant_id</c> and optionally
-    /// configure the thread, model, tools, sampling, and token limits; <c>stream</c> returns run events as
-    /// server-sent events. The run can remain queued or in progress, so check its status to track completion.
+    /// Creates a thread and starts an assistant run in a single request. Supply <c>assistant_id</c> and optionally
+    /// configure the thread, model, instructions, tools, token limits, and generation settings. This operation is
+    /// closing down and will be removed on August 26, 2026.
     /// </summary>
     /// <remarks>
-    /// <para>Create a thread and run it in one request.</para>
+    /// <para>
+    /// The Assistants API shut down on August 26, 2026.
+    /// <see href="https://developers.openai.com/api/docs/assistants/migration">Migrate to Responses and
+    /// Conversations</see>.
+    /// </para>
+    /// <para>Historical operation — Create a thread and run it in one request.</para>
     /// <para>The request is sent when the reading starts, and the connection closes when it stops.</para>
     /// </remarks>
     /// <param name="request">The parameters of the call.</param>
@@ -298,6 +353,7 @@ public class AssistantsClient
     /// <param name="cancellationToken">Cancels the call.</param>
     /// <returns>What the API sends, as it arrives.</returns>
     /// <exception cref="SdkException">The call failed.</exception>
+    [Obsolete("The API has deprecated this operation.")]
     public virtual IAsyncEnumerable<AssistantStreamEvent> CreateThreadAndRunStreamAsync(
         CreateThreadAndRunRequest request,
         RequestOptions? options = null,
@@ -313,21 +369,30 @@ public class AssistantsClient
                 Accept = "text/event-stream",
                 ErrorTypes = new ErrorTypes { { SdkJsonContext.Default.ErrorResponse, "429" } },
             },
-            EventStream.Events(SdkJsonContext.Default.AssistantStreamEvent),
+            EventStream.EventsOrError(SdkJsonContext.Default.AssistantStreamEvent),
             options,
             cancellationToken);
     }
 
     /// <summary>
-    /// Retrieves a thread and its associated details. Use the thread's identifier to fetch its creation timestamp,
-    /// tool resources, and metadata.
+    /// Retrieves a thread by its identifier, including its creation timestamp, metadata, and tool resources. Use
+    /// <c>thread_id</c> to select the thread to retrieve. This operation is closing down and will be removed on
+    /// August 26, 2026.
     /// </summary>
-    /// <remarks>Retrieves a thread.</remarks>
+    /// <remarks>
+    /// <para>
+    /// The Assistants API shut down on August 26, 2026.
+    /// <see href="https://developers.openai.com/api/docs/assistants/migration">Migrate to Responses and
+    /// Conversations</see>.
+    /// </para>
+    /// <para>Historical operation — Retrieves a thread.</para>
+    /// </remarks>
     /// <param name="threadId">The ID of the thread to retrieve.</param>
     /// <param name="options">Settings for this call.</param>
     /// <param name="cancellationToken">Cancels the call.</param>
     /// <returns>The <see cref="ThreadObject"/>.</returns>
     /// <exception cref="SdkException">The call failed.</exception>
+    [Obsolete("The API has deprecated this operation.")]
     public virtual Task<ThreadObject> GetThreadAsync(
         string threadId,
         RequestOptions? options = null,
@@ -346,17 +411,24 @@ public class AssistantsClient
     }
 
     /// <summary>
-    /// Updates the configurable details of a thread. Supply <c>metadata</c> to attach structured key-value pairs, or
-    /// <c>tool_resources</c> to provide resources for the assistant's tools. The thread identifier selects which
-    /// thread to update.
+    /// Updates a thread's metadata and tool resources. Use <c>thread_id</c> to select the thread and provide the
+    /// settings to update in the request body. This operation is closing down and will be removed on August 26, 2026.
     /// </summary>
-    /// <remarks>Modifies a thread.</remarks>
+    /// <remarks>
+    /// <para>
+    /// The Assistants API shut down on August 26, 2026.
+    /// <see href="https://developers.openai.com/api/docs/assistants/migration">Migrate to Responses and
+    /// Conversations</see>.
+    /// </para>
+    /// <para>Historical operation — Modifies a thread.</para>
+    /// </remarks>
     /// <param name="threadId">The ID of the thread to modify. Only the <c>metadata</c> can be modified.</param>
     /// <param name="request">The parameters of the call.</param>
     /// <param name="options">Settings for this call.</param>
     /// <param name="cancellationToken">Cancels the call.</param>
     /// <returns>The <see cref="ThreadObject"/>.</returns>
     /// <exception cref="SdkException">The call failed.</exception>
+    [Obsolete("The API has deprecated this operation.")]
     public virtual Task<ThreadObject> ModifyThreadAsync(
         string threadId,
         ModifyThreadRequest request,
@@ -378,15 +450,23 @@ public class AssistantsClient
     }
 
     /// <summary>
-    /// Deletes a thread. Use the thread's identifier to select the thread to remove; the response confirms the
-    /// deletion.
+    /// Deletes a thread by its identifier. Use <c>thread_id</c> to select the thread to remove. This operation is
+    /// closing down and will be removed on August 26, 2026.
     /// </summary>
-    /// <remarks>Delete a thread.</remarks>
+    /// <remarks>
+    /// <para>
+    /// The Assistants API shut down on August 26, 2026.
+    /// <see href="https://developers.openai.com/api/docs/assistants/migration">Migrate to Responses and
+    /// Conversations</see>.
+    /// </para>
+    /// <para>Historical operation — Delete a thread.</para>
+    /// </remarks>
     /// <param name="threadId">The ID of the thread to delete.</param>
     /// <param name="options">Settings for this call.</param>
     /// <param name="cancellationToken">Cancels the call.</param>
     /// <returns>The <see cref="DeleteThreadResponse"/>.</returns>
     /// <exception cref="SdkException">The call failed.</exception>
+    [Obsolete("The API has deprecated this operation.")]
     public virtual Task<DeleteThreadResponse> DeleteThreadAsync(
         string threadId,
         RequestOptions? options = null,
@@ -405,11 +485,18 @@ public class AssistantsClient
     }
 
     /// <summary>
-    /// Lists messages belonging to a thread. Use <c>run_id</c> to filter by the run that generated the messages and
-    /// <c>order</c> to control their creation-time order. Use <c>after</c> or <c>before</c> cursors to navigate the
-    /// results.
+    /// Lists messages belonging to a thread, with options to filter by run, set the sort order, and navigate the
+    /// results using cursors. Use <c>limit</c>, <c>order</c>, <c>after</c>, and <c>before</c> to control the returned
+    /// page. This operation is closing down and will be removed on August 26, 2026.
     /// </summary>
-    /// <remarks>Returns a list of messages for a given thread.</remarks>
+    /// <remarks>
+    /// <para>
+    /// The Assistants API shut down on August 26, 2026.
+    /// <see href="https://developers.openai.com/api/docs/assistants/migration">Migrate to Responses and
+    /// Conversations</see>.
+    /// </para>
+    /// <para>Historical operation — Returns a list of messages for a given thread.</para>
+    /// </remarks>
     /// <param name="threadId">
     /// The ID of the <see href="https://developers.openai.com/api/docs/assistants/migration">thread</see> the
     /// messages belong to.
@@ -419,6 +506,7 @@ public class AssistantsClient
     /// <param name="cancellationToken">Cancels the call.</param>
     /// <returns>The <see cref="ListMessagesResponse"/>.</returns>
     /// <exception cref="SdkException">The call failed.</exception>
+    [Obsolete("The API has deprecated this operation.")]
     public virtual Task<ListMessagesResponse> ListMessagesAsync(
         string threadId,
         ListMessagesRequest? request = null,
@@ -446,9 +534,9 @@ public class AssistantsClient
     }
 
     /// <summary>
-    /// Lists messages belonging to a thread. Use <c>run_id</c> to filter by the run that generated the messages and
-    /// <c>order</c> to control their creation-time order. Use <c>after</c> or <c>before</c> cursors to navigate the
-    /// results.
+    /// Lists messages belonging to a thread, with options to filter by run, set the sort order, and navigate the
+    /// results using cursors. Use <c>limit</c>, <c>order</c>, <c>after</c>, and <c>before</c> to control the returned
+    /// page. This operation is closing down and will be removed on August 26, 2026.
     /// </summary>
     /// <remarks>
     /// Follows every page, asking for the next one only when the items before it were read. Stop reading to stop
@@ -463,6 +551,7 @@ public class AssistantsClient
     /// <param name="cancellationToken">Cancels the call.</param>
     /// <returns>The items of every page, in order.</returns>
     /// <exception cref="SdkException">The call failed.</exception>
+    [Obsolete("The API has deprecated this operation.")]
     public virtual IAsyncEnumerable<MessageObject> ListMessagesAutoPagingAsync(
         string threadId,
         ListMessagesRequest? request = null,
@@ -471,9 +560,9 @@ public class AssistantsClient
         Paginator.ItemsAsync(ListMessagesPagesAsync(threadId, request, options, cancellationToken), cancellationToken);
 
     /// <summary>
-    /// Lists messages belonging to a thread. Use <c>run_id</c> to filter by the run that generated the messages and
-    /// <c>order</c> to control their creation-time order. Use <c>after</c> or <c>before</c> cursors to navigate the
-    /// results.
+    /// Lists messages belonging to a thread, with options to filter by run, set the sort order, and navigate the
+    /// results using cursors. Use <c>limit</c>, <c>order</c>, <c>after</c>, and <c>before</c> to control the returned
+    /// page. This operation is closing down and will be removed on August 26, 2026.
     /// </summary>
     /// <remarks>
     /// Follows every page, asking for the next one only when the one before it was read. Stop reading to stop asking.
@@ -487,6 +576,7 @@ public class AssistantsClient
     /// <param name="cancellationToken">Cancels the call.</param>
     /// <returns>The pages, in order.</returns>
     /// <exception cref="SdkException">The call failed.</exception>
+    [Obsolete("The API has deprecated this operation.")]
     public virtual IAsyncEnumerable<SdkPage<ListMessagesResponse, MessageObject>> ListMessagesPagesAsync(
         string threadId,
         ListMessagesRequest? request = null,
@@ -506,11 +596,18 @@ public class AssistantsClient
     }
 
     /// <summary>
-    /// Creates a message in a thread. Provide the message <c>role</c> and <c>content</c>, and optionally include file
-    /// attachments or metadata. Use this operation to add a user or assistant message to an existing conversation
-    /// thread.
+    /// Creates a message in a thread, with optional file attachments and metadata. Provide <c>role</c> and
+    /// <c>content</c>; use <c>user</c> for user-generated messages or <c>assistant</c> to insert an assistant
+    /// message. This operation is closing down and will be removed on August 26, 2026.
     /// </summary>
-    /// <remarks>Create a message.</remarks>
+    /// <remarks>
+    /// <para>
+    /// The Assistants API shut down on August 26, 2026.
+    /// <see href="https://developers.openai.com/api/docs/assistants/migration">Migrate to Responses and
+    /// Conversations</see>.
+    /// </para>
+    /// <para>Historical operation — Create a message.</para>
+    /// </remarks>
     /// <param name="threadId">
     /// The ID of the <see href="https://developers.openai.com/api/docs/assistants/migration">thread</see> to create a
     /// message for.
@@ -520,6 +617,7 @@ public class AssistantsClient
     /// <param name="cancellationToken">Cancels the call.</param>
     /// <returns>The <see cref="MessageObject"/>.</returns>
     /// <exception cref="SdkException">The call failed.</exception>
+    [Obsolete("The API has deprecated this operation.")]
     public virtual Task<MessageObject> CreateMessageAsync(
         string threadId,
         CreateMessageRequest request,
@@ -541,10 +639,18 @@ public class AssistantsClient
     }
 
     /// <summary>
-    /// Retrieves a message from a thread. Provide both identifiers to select the thread and the message whose role,
-    /// content, status, and associated details you need.
+    /// Retrieves a message from a thread, including its role, content, status, and attachments. Use <c>thread_id</c>
+    /// and <c>message_id</c> to identify the message. This operation is closing down and will be removed on August
+    /// 26, 2026.
     /// </summary>
-    /// <remarks>Retrieve a message.</remarks>
+    /// <remarks>
+    /// <para>
+    /// The Assistants API shut down on August 26, 2026.
+    /// <see href="https://developers.openai.com/api/docs/assistants/migration">Migrate to Responses and
+    /// Conversations</see>.
+    /// </para>
+    /// <para>Historical operation — Retrieve a message.</para>
+    /// </remarks>
     /// <param name="threadId">
     /// The ID of the <see href="https://developers.openai.com/api/docs/assistants/migration">thread</see> to which
     /// this message belongs.
@@ -554,6 +660,7 @@ public class AssistantsClient
     /// <param name="cancellationToken">Cancels the call.</param>
     /// <returns>The <see cref="MessageObject"/>.</returns>
     /// <exception cref="SdkException">The call failed.</exception>
+    [Obsolete("The API has deprecated this operation.")]
     public virtual Task<MessageObject> GetMessageAsync(
         string threadId,
         string messageId,
@@ -577,11 +684,18 @@ public class AssistantsClient
     }
 
     /// <summary>
-    /// Updates the metadata attached to a message in a thread. Provide the thread and message identifiers to select
-    /// the message, then supply metadata key-value pairs to change. Use this operation when you need to update
-    /// message metadata without changing its content.
+    /// Updates metadata on a message in a thread. Use <c>thread_id</c> and <c>message_id</c> to identify the message,
+    /// and provide the metadata key-value pairs to attach. This operation is closing down and will be removed on
+    /// August 26, 2026.
     /// </summary>
-    /// <remarks>Modifies a message.</remarks>
+    /// <remarks>
+    /// <para>
+    /// The Assistants API shut down on August 26, 2026.
+    /// <see href="https://developers.openai.com/api/docs/assistants/migration">Migrate to Responses and
+    /// Conversations</see>.
+    /// </para>
+    /// <para>Historical operation — Modifies a message.</para>
+    /// </remarks>
     /// <param name="threadId">The ID of the thread to which this message belongs.</param>
     /// <param name="messageId">The ID of the message to modify.</param>
     /// <param name="request">The parameters of the call.</param>
@@ -589,6 +703,7 @@ public class AssistantsClient
     /// <param name="cancellationToken">Cancels the call.</param>
     /// <returns>The <see cref="MessageObject"/>.</returns>
     /// <exception cref="SdkException">The call failed.</exception>
+    [Obsolete("The API has deprecated this operation.")]
     public virtual Task<MessageObject> ModifyMessageAsync(
         string threadId,
         string messageId,
@@ -615,16 +730,24 @@ public class AssistantsClient
     }
 
     /// <summary>
-    /// Deletes a message from a thread. Provide both identifiers to select the thread and the message to remove; the
-    /// response confirms the deletion.
+    /// Deletes a message from a thread. Use <c>thread_id</c> and <c>message_id</c> to identify the thread and the
+    /// message to remove. This operation is closing down and will be removed on August 26, 2026.
     /// </summary>
-    /// <remarks>Deletes a message.</remarks>
+    /// <remarks>
+    /// <para>
+    /// The Assistants API shut down on August 26, 2026.
+    /// <see href="https://developers.openai.com/api/docs/assistants/migration">Migrate to Responses and
+    /// Conversations</see>.
+    /// </para>
+    /// <para>Historical operation — Deletes a message.</para>
+    /// </remarks>
     /// <param name="threadId">The ID of the thread to which this message belongs.</param>
     /// <param name="messageId">The ID of the message to delete.</param>
     /// <param name="options">Settings for this call.</param>
     /// <param name="cancellationToken">Cancels the call.</param>
     /// <returns>The <see cref="DeleteMessageResponse"/>.</returns>
     /// <exception cref="SdkException">The call failed.</exception>
+    [Obsolete("The API has deprecated this operation.")]
     public virtual Task<DeleteMessageResponse> DeleteMessageAsync(
         string threadId,
         string messageId,
@@ -648,17 +771,25 @@ public class AssistantsClient
     }
 
     /// <summary>
-    /// Lists runs belonging to a thread. Use <c>order</c> to sort runs by creation time and <c>after</c> or
-    /// <c>before</c> to navigate through the results. The returned run statuses show whether each run is queued,
-    /// active, completed, or in another state.
+    /// Lists runs belonging to a thread. Use <c>limit</c>, <c>order</c>, <c>after</c>, and <c>before</c> to control
+    /// the page size, sort order, and cursor position. The Assistants API shut down on August 26, 2026; migrate to
+    /// Responses and Conversations.
     /// </summary>
-    /// <remarks>Returns a list of runs belonging to a thread.</remarks>
+    /// <remarks>
+    /// <para>
+    /// The Assistants API shut down on August 26, 2026.
+    /// <see href="https://developers.openai.com/api/docs/assistants/migration">Migrate to Responses and
+    /// Conversations</see>.
+    /// </para>
+    /// <para>Historical operation — Returns a list of runs belonging to a thread.</para>
+    /// </remarks>
     /// <param name="threadId">The ID of the thread the run belongs to.</param>
     /// <param name="request">The parameters of the call.</param>
     /// <param name="options">Settings for this call.</param>
     /// <param name="cancellationToken">Cancels the call.</param>
     /// <returns>The <see cref="ListRunsResponse"/>.</returns>
     /// <exception cref="SdkException">The call failed.</exception>
+    [Obsolete("The API has deprecated this operation.")]
     public virtual Task<ListRunsResponse> ListRunsAsync(
         string threadId,
         ListRunsRequest? request = null,
@@ -685,9 +816,9 @@ public class AssistantsClient
     }
 
     /// <summary>
-    /// Lists runs belonging to a thread. Use <c>order</c> to sort runs by creation time and <c>after</c> or
-    /// <c>before</c> to navigate through the results. The returned run statuses show whether each run is queued,
-    /// active, completed, or in another state.
+    /// Lists runs belonging to a thread. Use <c>limit</c>, <c>order</c>, <c>after</c>, and <c>before</c> to control
+    /// the page size, sort order, and cursor position. The Assistants API shut down on August 26, 2026; migrate to
+    /// Responses and Conversations.
     /// </summary>
     /// <remarks>
     /// Follows every page, asking for the next one only when the items before it were read. Stop reading to stop
@@ -699,6 +830,7 @@ public class AssistantsClient
     /// <param name="cancellationToken">Cancels the call.</param>
     /// <returns>The items of every page, in order.</returns>
     /// <exception cref="SdkException">The call failed.</exception>
+    [Obsolete("The API has deprecated this operation.")]
     public virtual IAsyncEnumerable<RunObject> ListRunsAutoPagingAsync(
         string threadId,
         ListRunsRequest? request = null,
@@ -707,9 +839,9 @@ public class AssistantsClient
         Paginator.ItemsAsync(ListRunsPagesAsync(threadId, request, options, cancellationToken), cancellationToken);
 
     /// <summary>
-    /// Lists runs belonging to a thread. Use <c>order</c> to sort runs by creation time and <c>after</c> or
-    /// <c>before</c> to navigate through the results. The returned run statuses show whether each run is queued,
-    /// active, completed, or in another state.
+    /// Lists runs belonging to a thread. Use <c>limit</c>, <c>order</c>, <c>after</c>, and <c>before</c> to control
+    /// the page size, sort order, and cursor position. The Assistants API shut down on August 26, 2026; migrate to
+    /// Responses and Conversations.
     /// </summary>
     /// <remarks>
     /// Follows every page, asking for the next one only when the one before it was read. Stop reading to stop asking.
@@ -720,6 +852,7 @@ public class AssistantsClient
     /// <param name="cancellationToken">Cancels the call.</param>
     /// <returns>The pages, in order.</returns>
     /// <exception cref="SdkException">The call failed.</exception>
+    [Obsolete("The API has deprecated this operation.")]
     public virtual IAsyncEnumerable<SdkPage<ListRunsResponse, RunObject>> ListRunsPagesAsync(
         string threadId,
         ListRunsRequest? request = null,
@@ -739,17 +872,25 @@ public class AssistantsClient
     }
 
     /// <summary>
-    /// Creates a run on a thread using the specified assistant. Supply <c>assistant_id</c> and optionally override
-    /// the assistant’s model, instructions, tools, or generation settings for this run. If the run requires tool
-    /// outputs, submit them with POST /threads/{thread_id}/runs/{run_id}/submit_tool_outputs.
+    /// Creates a run for a thread using the specified assistant. Supply <c>assistant_id</c> and optionally configure
+    /// instructions, tools, sampling, or additional messages for this run. The Assistants API shut down on August 26,
+    /// 2026; migrate to Responses and Conversations.
     /// </summary>
-    /// <remarks>Create a run.</remarks>
+    /// <remarks>
+    /// <para>
+    /// The Assistants API shut down on August 26, 2026.
+    /// <see href="https://developers.openai.com/api/docs/assistants/migration">Migrate to Responses and
+    /// Conversations</see>.
+    /// </para>
+    /// <para>Historical operation — Create a run.</para>
+    /// </remarks>
     /// <param name="threadId">The ID of the thread to run.</param>
     /// <param name="request">The parameters of the call.</param>
     /// <param name="options">Settings for this call.</param>
     /// <param name="cancellationToken">Cancels the call.</param>
     /// <returns>The <see cref="RunObject"/>.</returns>
     /// <exception cref="SdkException">The call failed.</exception>
+    [Obsolete("The API has deprecated this operation.")]
     public virtual Task<RunObject> CreateRunAsync(
         string threadId,
         CreateRunRequestModel request,
@@ -773,12 +914,17 @@ public class AssistantsClient
     }
 
     /// <summary>
-    /// Creates a run on a thread using the specified assistant. Supply <c>assistant_id</c> and optionally override
-    /// the assistant’s model, instructions, tools, or generation settings for this run. If the run requires tool
-    /// outputs, submit them with POST /threads/{thread_id}/runs/{run_id}/submit_tool_outputs.
+    /// Creates a run for a thread using the specified assistant. Supply <c>assistant_id</c> and optionally configure
+    /// instructions, tools, sampling, or additional messages for this run. The Assistants API shut down on August 26,
+    /// 2026; migrate to Responses and Conversations.
     /// </summary>
     /// <remarks>
-    /// <para>Create a run.</para>
+    /// <para>
+    /// The Assistants API shut down on August 26, 2026.
+    /// <see href="https://developers.openai.com/api/docs/assistants/migration">Migrate to Responses and
+    /// Conversations</see>.
+    /// </para>
+    /// <para>Historical operation — Create a run.</para>
     /// <para>The request is sent when the reading starts, and the connection closes when it stops.</para>
     /// </remarks>
     /// <param name="threadId">The ID of the thread to run.</param>
@@ -787,6 +933,7 @@ public class AssistantsClient
     /// <param name="cancellationToken">Cancels the call.</param>
     /// <returns>What the API sends, as it arrives.</returns>
     /// <exception cref="SdkException">The call failed.</exception>
+    [Obsolete("The API has deprecated this operation.")]
     public virtual IAsyncEnumerable<AssistantStreamEvent> CreateRunStreamAsync(
         string threadId,
         CreateRunRequestModel request,
@@ -806,16 +953,24 @@ public class AssistantsClient
                 Accept = "text/event-stream",
                 ErrorTypes = new ErrorTypes { { SdkJsonContext.Default.ErrorResponse, "429" } },
             },
-            EventStream.Events(SdkJsonContext.Default.AssistantStreamEvent),
+            EventStream.EventsOrError(SdkJsonContext.Default.AssistantStreamEvent),
             options,
             cancellationToken);
     }
 
     /// <summary>
-    /// Retrieves a run associated with a thread. Use the thread and run IDs to inspect the run’s current status,
-    /// timestamps, and any required action or error.
+    /// Retrieves a run associated with a thread. Use the thread and run IDs to identify the run and inspect its
+    /// current status and execution details. The Assistants API shut down on August 26, 2026; migrate to Responses
+    /// and Conversations.
     /// </summary>
-    /// <remarks>Retrieves a run.</remarks>
+    /// <remarks>
+    /// <para>
+    /// The Assistants API shut down on August 26, 2026.
+    /// <see href="https://developers.openai.com/api/docs/assistants/migration">Migrate to Responses and
+    /// Conversations</see>.
+    /// </para>
+    /// <para>Historical operation — Retrieves a run.</para>
+    /// </remarks>
     /// <param name="threadId">
     /// The ID of the <see href="https://developers.openai.com/api/docs/assistants/migration">thread</see> that was
     /// run.
@@ -825,6 +980,7 @@ public class AssistantsClient
     /// <param name="cancellationToken">Cancels the call.</param>
     /// <returns>The <see cref="RunObject"/>.</returns>
     /// <exception cref="SdkException">The call failed.</exception>
+    [Obsolete("The API has deprecated this operation.")]
     public virtual Task<RunObject> GetRunAsync(
         string threadId,
         string runId,
@@ -847,10 +1003,18 @@ public class AssistantsClient
     }
 
     /// <summary>
-    /// Updates the metadata attached to a run. Send the key-value pairs you want associated with the run; the
-    /// metadata object supports up to 16 pairs, with string values and keys of up to 64 characters.
+    /// Updates the metadata attached to a run. Send the metadata object to replace the run's current metadata; keys
+    /// can be up to 64 characters and values up to 512 characters. The Assistants API shut down on August 26, 2026;
+    /// migrate to Responses and Conversations.
     /// </summary>
-    /// <remarks>Modifies a run.</remarks>
+    /// <remarks>
+    /// <para>
+    /// The Assistants API shut down on August 26, 2026.
+    /// <see href="https://developers.openai.com/api/docs/assistants/migration">Migrate to Responses and
+    /// Conversations</see>.
+    /// </para>
+    /// <para>Historical operation — Modifies a run.</para>
+    /// </remarks>
     /// <param name="threadId">
     /// The ID of the <see href="https://developers.openai.com/api/docs/assistants/migration">thread</see> that was
     /// run.
@@ -861,6 +1025,7 @@ public class AssistantsClient
     /// <param name="cancellationToken">Cancels the call.</param>
     /// <returns>The <see cref="RunObject"/>.</returns>
     /// <exception cref="SdkException">The call failed.</exception>
+    [Obsolete("The API has deprecated this operation.")]
     public virtual Task<RunObject> ModifyRunAsync(
         string threadId,
         string runId,
@@ -886,16 +1051,25 @@ public class AssistantsClient
     }
 
     /// <summary>
-    /// Cancels a run that is in progress on a thread. Use this operation when you need to stop the run before it
-    /// completes; the returned run object reports its current status.
+    /// Cancels a run that is currently in progress. Provide the thread and run IDs to identify the run; runs in other
+    /// states cannot be cancelled through this operation. The Assistants API shut down on August 26, 2026; migrate to
+    /// Responses and Conversations.
     /// </summary>
-    /// <remarks>Cancels a run that is <c>in_progress</c>.</remarks>
+    /// <remarks>
+    /// <para>
+    /// The Assistants API shut down on August 26, 2026.
+    /// <see href="https://developers.openai.com/api/docs/assistants/migration">Migrate to Responses and
+    /// Conversations</see>.
+    /// </para>
+    /// <para>Historical operation — Cancels a run that is <c>in_progress</c>.</para>
+    /// </remarks>
     /// <param name="threadId">The ID of the thread to which this run belongs.</param>
     /// <param name="runId">The ID of the run to cancel.</param>
     /// <param name="options">Settings for this call.</param>
     /// <param name="cancellationToken">Cancels the call.</param>
     /// <returns>The <see cref="RunObject"/>.</returns>
     /// <exception cref="SdkException">The call failed.</exception>
+    [Obsolete("The API has deprecated this operation.")]
     public virtual Task<RunObject> CancelRunAsync(
         string threadId,
         string runId,
@@ -919,10 +1093,18 @@ public class AssistantsClient
     }
 
     /// <summary>
-    /// Lists the steps belonging to a run on a thread. Use cursor parameters to page through the steps, and set
-    /// <c>order</c> to control their order by creation time.
+    /// Lists the execution steps belonging to a run. Use <c>limit</c>, <c>order</c>, <c>after</c>, and <c>before</c>
+    /// to control the page size, sort order, and cursor position; <c>include[]</c> can request file search result
+    /// content. The Assistants API shut down on August 26, 2026; migrate to Responses and Conversations.
     /// </summary>
-    /// <remarks>Returns a list of run steps belonging to a run.</remarks>
+    /// <remarks>
+    /// <para>
+    /// The Assistants API shut down on August 26, 2026.
+    /// <see href="https://developers.openai.com/api/docs/assistants/migration">Migrate to Responses and
+    /// Conversations</see>.
+    /// </para>
+    /// <para>Historical operation — Returns a list of run steps belonging to a run.</para>
+    /// </remarks>
     /// <param name="threadId">The ID of the thread the run and run steps belong to.</param>
     /// <param name="runId">The ID of the run the run steps belong to.</param>
     /// <param name="request">The parameters of the call.</param>
@@ -930,6 +1112,7 @@ public class AssistantsClient
     /// <param name="cancellationToken">Cancels the call.</param>
     /// <returns>The <see cref="ListRunStepsResponse"/>.</returns>
     /// <exception cref="SdkException">The call failed.</exception>
+    [Obsolete("The API has deprecated this operation.")]
     public virtual Task<ListRunStepsResponse> ListRunStepsAsync(
         string threadId,
         string runId,
@@ -962,8 +1145,9 @@ public class AssistantsClient
     }
 
     /// <summary>
-    /// Lists the steps belonging to a run on a thread. Use cursor parameters to page through the steps, and set
-    /// <c>order</c> to control their order by creation time.
+    /// Lists the execution steps belonging to a run. Use <c>limit</c>, <c>order</c>, <c>after</c>, and <c>before</c>
+    /// to control the page size, sort order, and cursor position; <c>include[]</c> can request file search result
+    /// content. The Assistants API shut down on August 26, 2026; migrate to Responses and Conversations.
     /// </summary>
     /// <remarks>
     /// Follows every page, asking for the next one only when the items before it were read. Stop reading to stop
@@ -976,6 +1160,7 @@ public class AssistantsClient
     /// <param name="cancellationToken">Cancels the call.</param>
     /// <returns>The items of every page, in order.</returns>
     /// <exception cref="SdkException">The call failed.</exception>
+    [Obsolete("The API has deprecated this operation.")]
     public virtual IAsyncEnumerable<RunStepObject> ListRunStepsAutoPagingAsync(
         string threadId,
         string runId,
@@ -987,8 +1172,9 @@ public class AssistantsClient
             cancellationToken);
 
     /// <summary>
-    /// Lists the steps belonging to a run on a thread. Use cursor parameters to page through the steps, and set
-    /// <c>order</c> to control their order by creation time.
+    /// Lists the execution steps belonging to a run. Use <c>limit</c>, <c>order</c>, <c>after</c>, and <c>before</c>
+    /// to control the page size, sort order, and cursor position; <c>include[]</c> can request file search result
+    /// content. The Assistants API shut down on August 26, 2026; migrate to Responses and Conversations.
     /// </summary>
     /// <remarks>
     /// Follows every page, asking for the next one only when the one before it was read. Stop reading to stop asking.
@@ -1000,6 +1186,7 @@ public class AssistantsClient
     /// <param name="cancellationToken">Cancels the call.</param>
     /// <returns>The pages, in order.</returns>
     /// <exception cref="SdkException">The call failed.</exception>
+    [Obsolete("The API has deprecated this operation.")]
     public virtual IAsyncEnumerable<SdkPage<ListRunStepsResponse, RunStepObject>> ListRunStepsPagesAsync(
         string threadId,
         string runId,
@@ -1021,10 +1208,18 @@ public class AssistantsClient
     }
 
     /// <summary>
-    /// Retrieves a specific step from a run on a thread. Use <c>include[]</c> to request file search result content
-    /// when the step contains file search tool calls.
+    /// Retrieves an execution step from a run. Use the thread, run, and step IDs to identify the step, and include
+    /// file search result content with <c>include[]</c> when needed. The Assistants API shut down on August 26, 2026;
+    /// migrate to Responses and Conversations.
     /// </summary>
-    /// <remarks>Retrieves a run step.</remarks>
+    /// <remarks>
+    /// <para>
+    /// The Assistants API shut down on August 26, 2026.
+    /// <see href="https://developers.openai.com/api/docs/assistants/migration">Migrate to Responses and
+    /// Conversations</see>.
+    /// </para>
+    /// <para>Historical operation — Retrieves a run step.</para>
+    /// </remarks>
     /// <param name="threadId">The ID of the thread to which the run and run step belongs.</param>
     /// <param name="runId">The ID of the run to which the run step belongs.</param>
     /// <param name="stepId">The ID of the run step to retrieve.</param>
@@ -1033,6 +1228,7 @@ public class AssistantsClient
     /// <param name="cancellationToken">Cancels the call.</param>
     /// <returns>The <see cref="RunStepObject"/>.</returns>
     /// <exception cref="SdkException">The call failed.</exception>
+    [Obsolete("The API has deprecated this operation.")]
     public virtual Task<RunStepObject> GetRunStepAsync(
         string threadId,
         string runId,
@@ -1060,13 +1256,21 @@ public class AssistantsClient
     }
 
     /// <summary>
-    /// Submits tool outputs for a run that is waiting for tool results. Provide the outputs for all completed tool
-    /// calls in one request so the run can continue. Set <c>stream</c> to receive run events as server-sent events.
+    /// Submits completed tool call outputs to a run that is waiting for tool results. Submit every output in one
+    /// request, using the tool call IDs from the run's required action. The Assistants API shut down on August 26,
+    /// 2026; migrate to Responses and Conversations.
     /// </summary>
     /// <remarks>
-    /// When a run has the <c>status: "requires_action"</c> and <c>required_action.type</c> is
+    /// <para>
+    /// The Assistants API shut down on August 26, 2026.
+    /// <see href="https://developers.openai.com/api/docs/assistants/migration">Migrate to Responses and
+    /// Conversations</see>.
+    /// </para>
+    /// <para>
+    /// Historical operation — When a run has the <c>status: "requires_action"</c> and <c>required_action.type</c> is
     /// <c>submit_tool_outputs</c>, this endpoint can be used to submit the outputs from the tool calls once they're
     /// all completed. All outputs must be submitted in a single request.
+    /// </para>
     /// </remarks>
     /// <param name="threadId">
     /// The ID of the <see href="https://developers.openai.com/api/docs/assistants/migration">thread</see> to which
@@ -1078,6 +1282,7 @@ public class AssistantsClient
     /// <param name="cancellationToken">Cancels the call.</param>
     /// <returns>The <see cref="RunObject"/>.</returns>
     /// <exception cref="SdkException">The call failed.</exception>
+    [Obsolete("The API has deprecated this operation.")]
     public virtual Task<RunObject> SubmitToolOutputsToRunAsync(
         string threadId,
         string runId,
@@ -1104,12 +1309,18 @@ public class AssistantsClient
     }
 
     /// <summary>
-    /// Submits tool outputs for a run that is waiting for tool results. Provide the outputs for all completed tool
-    /// calls in one request so the run can continue. Set <c>stream</c> to receive run events as server-sent events.
+    /// Submits completed tool call outputs to a run that is waiting for tool results. Submit every output in one
+    /// request, using the tool call IDs from the run's required action. The Assistants API shut down on August 26,
+    /// 2026; migrate to Responses and Conversations.
     /// </summary>
     /// <remarks>
     /// <para>
-    /// When a run has the <c>status: "requires_action"</c> and <c>required_action.type</c> is
+    /// The Assistants API shut down on August 26, 2026.
+    /// <see href="https://developers.openai.com/api/docs/assistants/migration">Migrate to Responses and
+    /// Conversations</see>.
+    /// </para>
+    /// <para>
+    /// Historical operation — When a run has the <c>status: "requires_action"</c> and <c>required_action.type</c> is
     /// <c>submit_tool_outputs</c>, this endpoint can be used to submit the outputs from the tool calls once they're
     /// all completed. All outputs must be submitted in a single request.
     /// </para>
@@ -1125,6 +1336,7 @@ public class AssistantsClient
     /// <param name="cancellationToken">Cancels the call.</param>
     /// <returns>What the API sends, as it arrives.</returns>
     /// <exception cref="SdkException">The call failed.</exception>
+    [Obsolete("The API has deprecated this operation.")]
     public virtual IAsyncEnumerable<AssistantStreamEvent> SubmitToolOutputsToRunStreamAsync(
         string threadId,
         string runId,
@@ -1147,7 +1359,7 @@ public class AssistantsClient
                 Accept = "text/event-stream",
                 ErrorTypes = new ErrorTypes { { SdkJsonContext.Default.ErrorResponse, "429" } },
             },
-            EventStream.Events(SdkJsonContext.Default.AssistantStreamEvent),
+            EventStream.EventsOrError(SdkJsonContext.Default.AssistantStreamEvent),
             options,
             cancellationToken);
     }

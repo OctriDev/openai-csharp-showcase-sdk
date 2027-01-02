@@ -3,7 +3,6 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The <c>AgentSessionConnectPayloadResource</c> object.</summary>
 public sealed record AgentSessionConnectPayloadResource : SdkModel
 {
     /// <summary>The URL used to connect the self-hosted environment.</summary>

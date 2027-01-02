@@ -14,7 +14,7 @@ public sealed record RealtimeConversationItemFunctionCallOutput : SdkModel, IRea
     /// Identifier for the API object being returned - always <c>realtime.item</c>. Optional when creating a new item.
     /// </summary>
     [JsonPropertyName("object")]
-    public RealtimeConversationItemFunctionCallOutputObject? Object { get; init; }
+    public string? Object { get; init; }
 
     /// <summary>The type of the item. Always <c>function_call_output</c>.</summary>
     [JsonPropertyName("type")]

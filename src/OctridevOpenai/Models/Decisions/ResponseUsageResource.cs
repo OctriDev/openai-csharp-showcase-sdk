@@ -3,26 +3,20 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The <c>ResponseUsageResource</c> object.</summary>
 public sealed record ResponseUsageResource : SdkModel
 {
-    /// <summary>The <c>input_tokens</c> field.</summary>
     [JsonPropertyName("input_tokens")]
     public required long InputTokens { get; init; }
 
-    /// <summary>The <c>input_tokens_details</c> field.</summary>
     [JsonPropertyName("input_tokens_details")]
     public required InputTokensDetailsResource InputTokensDetails { get; init; }
 
-    /// <summary>The <c>output_tokens</c> field.</summary>
     [JsonPropertyName("output_tokens")]
     public required long OutputTokens { get; init; }
 
-    /// <summary>The <c>output_tokens_details</c> field.</summary>
     [JsonPropertyName("output_tokens_details")]
     public required OutputTokensDetailsResource OutputTokensDetails { get; init; }
 
-    /// <summary>The <c>total_tokens</c> field.</summary>
     [JsonPropertyName("total_tokens")]
     public required long TotalTokens { get; init; }
 }

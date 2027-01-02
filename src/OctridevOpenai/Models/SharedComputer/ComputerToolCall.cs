@@ -8,7 +8,15 @@ namespace OctridevOpenai;
 /// <see href="https://developers.openai.com/api/docs/guides/tools-computer-use">computer use guide</see> for more
 /// information.
 /// </summary>
-public sealed record ComputerToolCall : SdkModel, IItem, IConversationItem, IOutputItem, IItemResource, IItemField
+public sealed record ComputerToolCall
+    : SdkModel,
+        IConversationInputItem,
+        IConversationItem,
+        IItem,
+        IOutputItem,
+        IItemResource,
+        IItemRequest,
+        IItemField
 {
     /// <summary>The type of the computer call. Always <c>computer_call</c>.</summary>
     [JsonPropertyName("type")]
@@ -23,7 +31,6 @@ public sealed record ComputerToolCall : SdkModel, IItem, IConversationItem, IOut
     [JsonPropertyName("call_id")]
     public required string CallId { get; init; }
 
-    /// <summary>The <c>action</c> field.</summary>
     [JsonPropertyName("action")]
     public IComputerAction? Action { get; init; }
 

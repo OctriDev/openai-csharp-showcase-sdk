@@ -3,7 +3,6 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The <c>vectorStores</c> operations of the API.</summary>
 /// <remarks>Reached through <see cref="OpenAiClient"/>, and safe to share between threads.</remarks>
 public class VectorStoresClient
 {
@@ -21,9 +20,9 @@ public class VectorStoresClient
     }
 
     /// <summary>
-    /// Lists vector stores, which are collections of processed files that you can use with the <c>file_search</c>
-    /// tool. Use the cursor parameters to move forward or backward through the results, and set <c>order</c> to
-    /// control sorting by creation time.
+    /// Lists vector stores, which are collections of processed files available to the <c>file_search</c> tool. Use
+    /// <c>after</c> or <c>before</c> to navigate the list and <c>limit</c> and <c>order</c> to control the page size
+    /// and sort direction.
     /// </summary>
     /// <remarks>Returns a list of vector stores.</remarks>
     /// <param name="request">The parameters of the call.</param>
@@ -55,9 +54,9 @@ public class VectorStoresClient
     }
 
     /// <summary>
-    /// Lists vector stores, which are collections of processed files that you can use with the <c>file_search</c>
-    /// tool. Use the cursor parameters to move forward or backward through the results, and set <c>order</c> to
-    /// control sorting by creation time.
+    /// Lists vector stores, which are collections of processed files available to the <c>file_search</c> tool. Use
+    /// <c>after</c> or <c>before</c> to navigate the list and <c>limit</c> and <c>order</c> to control the page size
+    /// and sort direction.
     /// </summary>
     /// <remarks>
     /// Follows every page, asking for the next one only when the items before it were read. Stop reading to stop
@@ -75,9 +74,9 @@ public class VectorStoresClient
         Paginator.ItemsAsync(ListPagesAsync(request, options, cancellationToken), cancellationToken);
 
     /// <summary>
-    /// Lists vector stores, which are collections of processed files that you can use with the <c>file_search</c>
-    /// tool. Use the cursor parameters to move forward or backward through the results, and set <c>order</c> to
-    /// control sorting by creation time.
+    /// Lists vector stores, which are collections of processed files available to the <c>file_search</c> tool. Use
+    /// <c>after</c> or <c>before</c> to navigate the list and <c>limit</c> and <c>order</c> to control the page size
+    /// and sort direction.
     /// </summary>
     /// <remarks>
     /// Follows every page, asking for the next one only when the one before it was read. Stop reading to stop asking.
@@ -104,9 +103,10 @@ public class VectorStoresClient
     }
 
     /// <summary>
-    /// Creates a vector store to collect processed files for use with the <c>file_search</c> tool. Supply
-    /// <c>file_ids</c> to add files at creation, and optionally set a name, description, expiration policy, chunking
-    /// strategy, or metadata.
+    /// Creates a vector store for processed files that can be used by the <c>file_search</c> tool. Supply
+    /// <c>file_ids</c> to add files during creation, and use <c>name</c>, <c>description</c>, <c>metadata</c>, or
+    /// <c>expires_after</c> to configure the store. The response includes the new vector store and its processing
+    /// status.
     /// </summary>
     /// <remarks>Create a vector store.</remarks>
     /// <param name="request">The parameters of the call.</param>
@@ -133,8 +133,8 @@ public class VectorStoresClient
     }
 
     /// <summary>
-    /// Retrieves a vector store by its ID. Use this operation to inspect the store's status, file counts, usage,
-    /// expiration details, and metadata.
+    /// Retrieves a vector store by its ID. Use the <c>vector_store_id</c> path parameter to identify the store whose
+    /// status, file counts, and other details you need.
     /// </summary>
     /// <remarks>Retrieves a vector store.</remarks>
     /// <param name="vectorStoreId">The ID of the vector store to retrieve.</param>
@@ -160,8 +160,8 @@ public class VectorStoresClient
     }
 
     /// <summary>
-    /// Updates a vector store's name, expiration policy, or metadata. Provide only the properties you want to change;
-    /// omitted properties are not part of the update.
+    /// Updates a vector store's name, metadata, or expiration policy. Send only the properties you want to change,
+    /// and use <c>vector_store_id</c> to select the store. The response contains the updated vector store object.
     /// </summary>
     /// <remarks>Modifies a vector store.</remarks>
     /// <param name="vectorStoreId">The ID of the vector store to modify.</param>
@@ -191,8 +191,8 @@ public class VectorStoresClient
     }
 
     /// <summary>
-    /// Deletes a vector store. Use this operation when you no longer need the store or its associated collection of
-    /// processed files.
+    /// Deletes a vector store. Use the <c>vector_store_id</c> path parameter to identify the store to remove. The
+    /// response confirms whether the store was deleted.
     /// </summary>
     /// <remarks>Delete a vector store.</remarks>
     /// <param name="vectorStoreId">The ID of the vector store to delete.</param>
@@ -218,9 +218,9 @@ public class VectorStoresClient
     }
 
     /// <summary>
-    /// Creates a batch to attach files to a vector store for processing. Provide <c>file_ids</c> or <c>files</c>, and
-    /// optionally set a shared chunking strategy or shared attributes when using <c>file_ids</c>. Use per-file
-    /// settings in <c>files</c> when different files need different attributes or chunking strategies.
+    /// Creates a file batch to attach files to a vector store. Provide either <c>file_ids</c> for a shared batch
+    /// configuration or <c>files</c> to set attributes or chunking options for individual files. The response
+    /// includes the batch status and file counts so you can track processing.
     /// </summary>
     /// <remarks>Create a vector store file batch.</remarks>
     /// <param name="vectorStoreId">The ID of the vector store for which to create a File Batch.</param>
@@ -255,8 +255,9 @@ public class VectorStoresClient
     }
 
     /// <summary>
-    /// Retrieves a file batch associated with a vector store. Use the batch status and file counts to check the
-    /// progress and outcome of file processing.
+    /// Retrieves a file batch belonging to a vector store. Provide both <c>vector_store_id</c> and <c>batch_id</c> to
+    /// identify the batch and its parent store. The response includes the batch status and counts for files in each
+    /// processing state.
     /// </summary>
     /// <remarks>Retrieves a vector store file batch.</remarks>
     /// <param name="vectorStoreId">The ID of the vector store that the file batch belongs to.</param>
@@ -288,8 +289,9 @@ public class VectorStoresClient
     }
 
     /// <summary>
-    /// Attempts to stop processing files in a vector store file batch as soon as possible. Check the returned batch
-    /// status to see whether processing has been cancelled.
+    /// Cancels processing of a file batch in a vector store as soon as possible. Identify the batch with
+    /// <c>vector_store_id</c> and <c>batch_id</c>. The response returns the batch's current status and file counts;
+    /// cancellation is an attempt to stop processing, not a guarantee that processing has not already finished.
     /// </summary>
     /// <remarks>
     /// Cancel a vector store file batch. This attempts to cancel the processing of files in this batch as soon as
@@ -324,8 +326,8 @@ public class VectorStoresClient
     }
 
     /// <summary>
-    /// Lists the files in a vector store file batch. Use <c>filter</c> to limit results by processing status and the
-    /// cursor parameters to navigate through the batch's files.
+    /// Lists files attached to a specific vector store file batch. Use <c>filter</c> to narrow results by file status
+    /// and <c>after</c> or <c>before</c> to navigate the list; results are ordered by creation time.
     /// </summary>
     /// <remarks>Returns a list of vector store files in a batch.</remarks>
     /// <param name="vectorStoreId">The ID of the vector store that the files belong to.</param>
@@ -367,8 +369,8 @@ public class VectorStoresClient
     }
 
     /// <summary>
-    /// Lists the files in a vector store file batch. Use <c>filter</c> to limit results by processing status and the
-    /// cursor parameters to navigate through the batch's files.
+    /// Lists files attached to a specific vector store file batch. Use <c>filter</c> to narrow results by file status
+    /// and <c>after</c> or <c>before</c> to navigate the list; results are ordered by creation time.
     /// </summary>
     /// <remarks>
     /// Follows every page, asking for the next one only when the items before it were read. Stop reading to stop
@@ -392,8 +394,8 @@ public class VectorStoresClient
             cancellationToken);
 
     /// <summary>
-    /// Lists the files in a vector store file batch. Use <c>filter</c> to limit results by processing status and the
-    /// cursor parameters to navigate through the batch's files.
+    /// Lists files attached to a specific vector store file batch. Use <c>filter</c> to narrow results by file status
+    /// and <c>after</c> or <c>before</c> to navigate the list; results are ordered by creation time.
     /// </summary>
     /// <remarks>
     /// Follows every page, asking for the next one only when the one before it was read. Stop reading to stop asking.
@@ -426,8 +428,8 @@ public class VectorStoresClient
     }
 
     /// <summary>
-    /// Lists files attached to a vector store, with pagination and an optional status filter. Use <c>after</c> or
-    /// <c>before</c> to navigate the list, and <c>filter</c> to select files by processing status.
+    /// Lists files attached to a specific vector store. Use <c>filter</c> to narrow results by file status and
+    /// <c>after</c> or <c>before</c> to navigate the list; results are ordered by creation time.
     /// </summary>
     /// <remarks>Returns a list of vector store files.</remarks>
     /// <param name="vectorStoreId">The ID of the vector store that the files belong to.</param>
@@ -465,8 +467,8 @@ public class VectorStoresClient
     }
 
     /// <summary>
-    /// Lists files attached to a vector store, with pagination and an optional status filter. Use <c>after</c> or
-    /// <c>before</c> to navigate the list, and <c>filter</c> to select files by processing status.
+    /// Lists files attached to a specific vector store. Use <c>filter</c> to narrow results by file status and
+    /// <c>after</c> or <c>before</c> to navigate the list; results are ordered by creation time.
     /// </summary>
     /// <remarks>
     /// Follows every page, asking for the next one only when the items before it were read. Stop reading to stop
@@ -488,8 +490,8 @@ public class VectorStoresClient
             cancellationToken);
 
     /// <summary>
-    /// Lists files attached to a vector store, with pagination and an optional status filter. Use <c>after</c> or
-    /// <c>before</c> to navigate the list, and <c>filter</c> to select files by processing status.
+    /// Lists files attached to a specific vector store. Use <c>filter</c> to narrow results by file status and
+    /// <c>after</c> or <c>before</c> to navigate the list; results are ordered by creation time.
     /// </summary>
     /// <remarks>
     /// Follows every page, asking for the next one only when the one before it was read. Stop reading to stop asking.
@@ -519,9 +521,9 @@ public class VectorStoresClient
     }
 
     /// <summary>
-    /// Creates an attachment between a file and a vector store. Supply the file's <c>file_id</c> and optionally
-    /// configure <c>chunking_strategy</c> or attach <c>attributes</c>; use file batches for multi-file ingestion. The
-    /// response includes the attached file's processing status.
+    /// Creates a vector store file by attaching an existing File to a vector store. Supply <c>file_id</c> and
+    /// optionally configure <c>attributes</c> or a <c>chunking_strategy</c>. The response includes the file's
+    /// processing status; a <c>completed</c> status indicates that the file is ready for use.
     /// </summary>
     /// <remarks>
     /// Create a vector store file by attaching a
@@ -560,8 +562,8 @@ public class VectorStoresClient
     }
 
     /// <summary>
-    /// Retrieves a file attachment and its processing details from a vector store. Use <c>vector_store_id</c> and
-    /// <c>file_id</c> to identify the attachment whose status and configuration you need.
+    /// Retrieves a file association from a vector store. Use the returned status to check whether file processing is
+    /// complete; a <c>completed</c> status means the file is ready for use.
     /// </summary>
     /// <remarks>Retrieves a vector store file.</remarks>
     /// <param name="vectorStoreId">The ID of the vector store that the file belongs to.</param>
@@ -593,8 +595,9 @@ public class VectorStoresClient
     }
 
     /// <summary>
-    /// Deletes a file attachment from a vector store without deleting the underlying file. Use the file deletion
-    /// operation separately if you also need to delete the file itself.
+    /// Removes a file association from a vector store without deleting the underlying File. Use this operation to
+    /// detach a file while keeping it available through the Files API. To delete the File itself, use the file
+    /// deletion operation.
     /// </summary>
     /// <remarks>
     /// Delete a vector store file. This will remove the file from the vector store but the file itself will not be
@@ -634,8 +637,8 @@ public class VectorStoresClient
     }
 
     /// <summary>
-    /// Updates the attributes attached to a file in a vector store. Supply <c>attributes</c> to replace the file's
-    /// attribute set, or use <c>null</c> to clear it.
+    /// Updates the attributes of a file attached to a vector store. Send <c>attributes</c> as a key-value object or
+    /// null to specify the new attribute value. The response returns the updated vector store file object.
     /// </summary>
     /// <remarks>Update attributes on a vector store file.</remarks>
     /// <param name="vectorStoreId">The ID of the vector store the file belongs to.</param>
@@ -674,9 +677,8 @@ public class VectorStoresClient
     }
 
     /// <summary>
-    /// Retrieves parsed content from a file attached to a vector store. Use <c>vector_store_id</c> and <c>file_id</c>
-    /// to identify the file, then follow <c>next_page</c> when <c>has_more</c> indicates that additional content
-    /// pages are available.
+    /// Retrieves the parsed content of a file attached to a vector store. Use the <c>next_page</c> value to request
+    /// subsequent content pages when <c>has_more</c> is true. The file content must be ready before you retrieve it.
     /// </summary>
     /// <remarks>Retrieve the parsed contents of a vector store file.</remarks>
     /// <param name="vectorStoreId">The ID of the vector store.</param>
@@ -708,9 +710,9 @@ public class VectorStoresClient
     }
 
     /// <summary>
-    /// Searches a vector store for relevant file chunks using one or more queries and optional file-attribute
-    /// filters. Set <c>max_num_results</c> to control the result count and <c>ranking_options</c> to configure
-    /// ranking; use <c>next_page</c> to continue when more results are available.
+    /// Searches a vector store for relevant file-content chunks using a text query and optional file-attribute
+    /// filters. Supply <c>query</c> as a string or a non-empty array of strings, and use <c>max_num_results</c> or
+    /// <c>ranking_options</c> to adjust the results.
     /// </summary>
     /// <remarks>Search a vector store for relevant chunks based on a query and file attributes filter.</remarks>
     /// <param name="vectorStoreId">The ID of the vector store to search.</param>

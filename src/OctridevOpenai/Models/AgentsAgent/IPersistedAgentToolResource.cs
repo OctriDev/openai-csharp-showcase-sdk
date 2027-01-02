@@ -8,7 +8,9 @@ namespace OctridevOpenai;
 /// Implemented by <see cref="PersistedAgentToolResourceFunction"/>,
 /// <see cref="PersistedAgentToolResourceToolSearch"/>,
 /// <see cref="PersistedAgentToolResourceProgrammaticToolCalling"/>, <see cref="PersistedAgentToolResourceMcp"/>,
-/// <see cref="PersistedAgentToolResourceWebSearch"/>, or <see cref="PersistedAgentToolResourceComputerUse"/>.
+/// <see cref="PersistedAgentToolResourceWebSearch"/>, <see cref="PersistedAgentToolResourceComputerUse"/>,
+/// <see cref="PersistedAgentToolResourceAutomations"/>, <see cref="PersistedAgentToolResourceMemory"/>, or
+/// <see cref="PersistedAgentToolResourceHistory"/>.
 /// </remarks>
 [JsonConverter(typeof(PersistedAgentToolResourceJsonConverter))]
 #pragma warning disable CA1040 // The interface groups the types the API may send here; they share no member.
@@ -31,6 +33,9 @@ internal sealed class PersistedAgentToolResourceJsonConverter : UnionJsonConvert
             "mcp" => json.Deserialize(SdkJsonContext.Default.PersistedAgentToolResourceMcp),
             "web_search" => json.Deserialize(SdkJsonContext.Default.PersistedAgentToolResourceWebSearch),
             "computer_use" => json.Deserialize(SdkJsonContext.Default.PersistedAgentToolResourceComputerUse),
+            "automations" => json.Deserialize(SdkJsonContext.Default.PersistedAgentToolResourceAutomations),
+            "memory" => json.Deserialize(SdkJsonContext.Default.PersistedAgentToolResourceMemory),
+            "history" => json.Deserialize(SdkJsonContext.Default.PersistedAgentToolResourceHistory),
             _ => new UnknownPersistedAgentToolResource(UnionReader.Unknown(json)),
         };
 }

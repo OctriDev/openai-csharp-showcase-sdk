@@ -3,7 +3,6 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The <c>ContainerFileCitationParam</c> object.</summary>
 public sealed record ContainerFileCitationParam : SdkModel
 {
     /// <summary>The citation type. Always <c>container_file_citation</c>.</summary>

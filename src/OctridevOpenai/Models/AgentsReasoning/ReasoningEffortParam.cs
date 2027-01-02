@@ -3,7 +3,10 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The amount of reasoning effort the model should use.</summary>
+/// <summary>
+/// The amount of reasoning effort the model should use. Use <c>persistent</c> on supported models in V2 sessions
+/// to keep working without a fixed reasoning budget. This mode does not set a deadline.
+/// </summary>
 /// <remarks>
 /// The API may add values, so any string converts to this type and a value this version does not name is kept as
 /// received.
@@ -12,26 +15,21 @@ namespace OctridevOpenai;
 [JsonConverter(typeof(ReasoningEffortParamJsonConverter))]
 public readonly record struct ReasoningEffortParam(string Value)
 {
-    /// <summary>The value <c>none</c>.</summary>
     public static ReasoningEffortParam None { get; } = new("none");
 
-    /// <summary>The value <c>minimal</c>.</summary>
     public static ReasoningEffortParam Minimal { get; } = new("minimal");
 
-    /// <summary>The value <c>low</c>.</summary>
     public static ReasoningEffortParam Low { get; } = new("low");
 
-    /// <summary>The value <c>medium</c>.</summary>
     public static ReasoningEffortParam Medium { get; } = new("medium");
 
-    /// <summary>The value <c>high</c>.</summary>
     public static ReasoningEffortParam High { get; } = new("high");
 
-    /// <summary>The value <c>xhigh</c>.</summary>
     public static ReasoningEffortParam Xhigh { get; } = new("xhigh");
 
-    /// <summary>The value <c>max</c>.</summary>
     public static ReasoningEffortParam Max { get; } = new("max");
+
+    public static ReasoningEffortParam Persistent { get; } = new("persistent");
 
     /// <summary>Converts a string to a <see cref="ReasoningEffortParam"/>.</summary>
     public static implicit operator ReasoningEffortParam(string value) => new(value);

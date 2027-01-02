@@ -12,19 +12,14 @@ namespace OctridevOpenai;
 [JsonConverter(typeof(WebSearchCallStatusJsonConverter))]
 public readonly record struct WebSearchCallStatus(string Value)
 {
-    /// <summary>The value <c>in_progress</c>.</summary>
     public static WebSearchCallStatus InProgress { get; } = new("in_progress");
 
-    /// <summary>The value <c>searching</c>.</summary>
     public static WebSearchCallStatus Searching { get; } = new("searching");
 
-    /// <summary>The value <c>completed</c>.</summary>
     public static WebSearchCallStatus Completed { get; } = new("completed");
 
-    /// <summary>The value <c>failed</c>.</summary>
     public static WebSearchCallStatus Failed { get; } = new("failed");
 
-    /// <summary>The value <c>incomplete</c>.</summary>
     public static WebSearchCallStatus Incomplete { get; } = new("incomplete");
 
     /// <summary>Converts a string to a <see cref="WebSearchCallStatus"/>.</summary>

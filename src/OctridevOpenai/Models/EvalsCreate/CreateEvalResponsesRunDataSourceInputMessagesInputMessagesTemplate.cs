@@ -3,7 +3,6 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The <c>CreateEvalResponsesRunDataSourceInputMessagesInputMessagesTemplate</c> object.</summary>
 public sealed record CreateEvalResponsesRunDataSourceInputMessagesInputMessagesTemplate
     : SdkModel,
         ICreateEvalResponsesRunDataSourceInputMessages

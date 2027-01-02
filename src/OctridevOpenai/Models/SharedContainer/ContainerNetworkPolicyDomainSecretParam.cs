@@ -3,7 +3,6 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The <c>ContainerNetworkPolicyDomainSecretParam</c> object.</summary>
 public sealed record ContainerNetworkPolicyDomainSecretParam : SdkModel
 {
     /// <summary>The domain associated with the secret.</summary>

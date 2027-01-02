@@ -10,7 +10,6 @@ public sealed record BetaModerationParam : SdkModel, IClearable
     [JsonPropertyName("model")]
     public required string Model { get; init; }
 
-    /// <summary>The <c>policy</c> field.</summary>
     [JsonPropertyName("policy")]
     public BetaModerationPolicyParam? Policy { get; init; }
 

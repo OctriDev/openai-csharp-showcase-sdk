@@ -15,19 +15,14 @@ namespace OctridevOpenai;
 [JsonConverter(typeof(CreateTranslationRequestResponseFormatJsonConverter))]
 public readonly record struct CreateTranslationRequestResponseFormat(string Value)
 {
-    /// <summary>The value <c>json</c>.</summary>
     public static CreateTranslationRequestResponseFormat Json { get; } = new("json");
 
-    /// <summary>The value <c>text</c>.</summary>
     public static CreateTranslationRequestResponseFormat Text { get; } = new("text");
 
-    /// <summary>The value <c>srt</c>.</summary>
     public static CreateTranslationRequestResponseFormat Srt { get; } = new("srt");
 
-    /// <summary>The value <c>verbose_json</c>.</summary>
     public static CreateTranslationRequestResponseFormat VerboseJson { get; } = new("verbose_json");
 
-    /// <summary>The value <c>vtt</c>.</summary>
     public static CreateTranslationRequestResponseFormat Vtt { get; } = new("vtt");
 
     /// <summary>Converts a string to a <see cref="CreateTranslationRequestResponseFormat"/>.</summary>

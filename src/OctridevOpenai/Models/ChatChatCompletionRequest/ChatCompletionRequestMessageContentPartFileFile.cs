@@ -3,7 +3,6 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The <c>ChatCompletionRequestMessageContentPartFileFile</c> object.</summary>
 public sealed record ChatCompletionRequestMessageContentPartFileFile : SdkModel
 {
     /// <summary>The name of the file, used when passing the file to the model as a string.</summary>

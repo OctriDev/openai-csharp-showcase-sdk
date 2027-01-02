@@ -3,20 +3,26 @@
 
 namespace OctridevOpenai;
 
-/// <summary>
-/// Startup configuration for accepting an incoming Live SIP call. Follow the
-/// <see href="https://developers.openai.com/api/docs/guides/live-prompting">Live prompting guide</see> when
-/// writing frontend and backend instructions.
-/// </summary>
+/// <summary>Model and startup configuration for the Live session that answers the incoming SIP call.</summary>
 public sealed record LiveCallAcceptSession : SdkModel, IClearable
 {
     /// <summary>The Live model to use for the accepted call.</summary>
     [JsonPropertyName("model")]
     public required string Model { get; init; }
 
-    /// <summary>The <c>instructions</c> field.</summary>
+    [JsonPropertyName("safety_identifier")]
+    public string? SafetyIdentifier { get; init; }
+
     [JsonPropertyName("instructions")]
     public string? Instructions { get; init; }
+
+    /// <summary>
+    /// How readily the model starts speaking during a pause. Defaults to <c>medium</c>. With <c>low</c>, the model
+    /// gives the caller more time to continue speaking. With <c>high</c>, the model may reply sooner or interrupt a
+    /// caller who pauses to think. Immutable after startup.
+    /// </summary>
+    [JsonPropertyName("speech_eagerness")]
+    public LiveSpeechEagerness? SpeechEagerness { get; init; }
 
     /// <summary>
     /// Startup audio output configuration. SIP negotiates the media format; audio.format is only accepted for primary
@@ -30,7 +36,7 @@ public sealed record LiveCallAcceptSession : SdkModel, IClearable
     /// or <c>decisions</c> to delegate to the corresponding API.
     /// </summary>
     [JsonPropertyName("delegation")]
-    public IDelegation? Delegation { get; init; }
+    public IDelegationRequest? Delegation { get; init; }
 
     /// <summary>
     /// At most one Decisions trigger per transcript event type. Triggers run independently of delegation. On update,
@@ -58,7 +64,7 @@ public sealed record LiveCallAcceptSession : SdkModel, IClearable
     public string Type { get; } = "live";
 
     /// <summary>
-    /// The fields to send as <c>null</c>, which clears them, such as <c>nameof(Instructions)</c>. Any other field
+    /// The fields to send as <c>null</c>, which clears them, such as <c>nameof(SafetyIdentifier)</c>. Any other field
     /// without a value is left out.
     /// </summary>
     [JsonIgnore]
@@ -66,6 +72,7 @@ public sealed record LiveCallAcceptSession : SdkModel, IClearable
 
     IReadOnlyList<ClearableField> IClearable.ClearableFields =>
     [
+        new(nameof(SafetyIdentifier), "safety_identifier", SafetyIdentifier),
         new(nameof(Instructions), "instructions", Instructions),
         new(nameof(Delegation), "delegation", Delegation),
     ];

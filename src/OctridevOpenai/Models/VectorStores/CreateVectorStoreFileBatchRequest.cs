@@ -3,7 +3,6 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The <c>CreateVectorStoreFileBatchRequest</c> object.</summary>
 public sealed record CreateVectorStoreFileBatchRequest : SdkModel, IClearable
 {
     /// <summary>

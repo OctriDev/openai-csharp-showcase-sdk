@@ -6,10 +6,12 @@ namespace OctridevOpenai;
 /// <summary>A list of tools available on an MCP server.</summary>
 public sealed record McpListTools
     : SdkModel,
-        IItem,
+        IConversationInputItem,
         IConversationItem,
+        IItem,
         IOutputItem,
         IItemResource,
+        IItemRequest,
         IItemField,
         IClearable
 {
@@ -30,7 +32,6 @@ public sealed record McpListTools
     [JsonPropertyName("tools")]
     public required IReadOnlyList<McpListToolsTool> Tools { get; init; }
 
-    /// <summary>The <c>error</c> field.</summary>
     [JsonPropertyName("error")]
     public string? Error { get; init; }
 

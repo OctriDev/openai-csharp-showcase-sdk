@@ -8,23 +8,22 @@ namespace OctridevOpenai;
 /// policy and reference model.
 /// </summary>
 /// <remarks>
-/// Read <see cref="SdkUnion.Value"/> with a type pattern: it is <see cref="FineTuneDpoHyperparametersBetaAuto"/>
-/// or <c>double</c>, or a <see cref="JsonElement"/> when the API sends something else.
+/// Read <see cref="SdkUnion.Value"/> with a type pattern: it is <c>string</c> or <c>double</c>, or a
+/// <see cref="JsonElement"/> when the API sends something else.
 /// </remarks>
 [JsonConverter(typeof(FineTuneDpoHyperparametersBetaJsonConverter))]
 public sealed class FineTuneDpoHyperparametersBeta : SdkUnion
 {
-    /// <summary>Holds a <c>FineTuneDpoHyperparametersBetaAuto</c>.</summary>
-    public FineTuneDpoHyperparametersBeta(FineTuneDpoHyperparametersBetaAuto value) => Value = value;
+    /// <summary>Holds a <c>string</c>.</summary>
+    public FineTuneDpoHyperparametersBeta(string value) => Value = value;
 
     /// <summary>Holds a <c>double</c>.</summary>
     public FineTuneDpoHyperparametersBeta(double value) => Value = value;
 
     internal FineTuneDpoHyperparametersBeta(JsonElement value) => Value = value;
 
-    /// <summary>Converts a <c>FineTuneDpoHyperparametersBetaAuto</c>.</summary>
-    public static implicit operator FineTuneDpoHyperparametersBeta(FineTuneDpoHyperparametersBetaAuto value) =>
-        new(value);
+    /// <summary>Converts a <c>string</c>.</summary>
+    public static implicit operator FineTuneDpoHyperparametersBeta(string value) => new(value);
 
     /// <summary>Converts a <c>double</c>.</summary>
     public static implicit operator FineTuneDpoHyperparametersBeta(double value) => new(value);
@@ -35,7 +34,7 @@ internal sealed class FineTuneDpoHyperparametersBetaJsonConverter : UnionJsonCon
     protected override FineTuneDpoHyperparametersBeta? Read(JsonElement json) =>
         Match(json) switch
         {
-            FineTuneDpoHyperparametersBetaAuto item1 => new(item1),
+            string item1 => new(item1),
             double item2 => new(item2),
             _ => new(UnionReader.Unknown(json)),
         };
@@ -47,8 +46,8 @@ internal sealed class FineTuneDpoHyperparametersBetaJsonConverter : UnionJsonCon
     {
         switch (value.Value)
         {
-            case FineTuneDpoHyperparametersBetaAuto item1:
-                JsonSerializer.Serialize(writer, item1, SdkJsonContext.Default.FineTuneDpoHyperparametersBetaAuto);
+            case string item1:
+                JsonSerializer.Serialize(writer, item1, SdkJsonContext.Default.String);
                 break;
             case double item2:
                 JsonSerializer.Serialize(writer, item2, SdkJsonContext.Default.Double);
@@ -62,9 +61,7 @@ internal sealed class FineTuneDpoHyperparametersBetaJsonConverter : UnionJsonCon
     private static object? Match(JsonElement json) =>
         json.ValueKind switch
         {
-            JsonValueKind.String => UnionReader.FirstMatch(
-                json,
-                SdkJsonContext.Default.FineTuneDpoHyperparametersBetaAuto),
+            JsonValueKind.String => UnionReader.FirstMatch(json, SdkJsonContext.Default.String),
             JsonValueKind.Number => UnionReader.FirstMatch(json, SdkJsonContext.Default.Double),
             _ => null,
         };

@@ -4,7 +4,7 @@
 namespace OctridevOpenai;
 
 /// <summary>The resolved configuration for creating and coordinating subagents.</summary>
-public sealed record MultiAgentConfigResource : SdkModel
+public sealed record MultiAgentConfigResource : SdkModel, IBetaSessionAgentParamMultiAgent
 {
     /// <summary>Creates the object from the fields its initializer sets.</summary>
     public MultiAgentConfigResource()

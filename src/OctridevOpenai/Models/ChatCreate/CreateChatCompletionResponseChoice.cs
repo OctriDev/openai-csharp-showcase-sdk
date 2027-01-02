@@ -3,7 +3,6 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The <c>CreateChatCompletionResponseChoice</c> object.</summary>
 public sealed record CreateChatCompletionResponseChoice : SdkModel
 {
     /// <summary>Creates the object from the fields its initializer sets.</summary>

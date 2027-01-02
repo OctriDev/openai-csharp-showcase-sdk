@@ -14,7 +14,6 @@ public sealed record ResponseSteerRequiredInputRequiredShellToolCallOutput : Sdk
     [JsonRequired]
     public string Type { get; init; } = "shell_call_output";
 
-    /// <summary>The <c>call_id</c> field.</summary>
     [JsonPropertyName("call_id")]
     public required string CallId { get; init; }
 }

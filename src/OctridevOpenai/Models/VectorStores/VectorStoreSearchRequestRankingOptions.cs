@@ -10,7 +10,6 @@ public sealed record VectorStoreSearchRequestRankingOptions : SdkModel
     [JsonPropertyName("ranker")]
     public VectorStoreSearchRequestRankingOptionsRanker? Ranker { get; init; }
 
-    /// <summary>The <c>score_threshold</c> field.</summary>
     [JsonPropertyName("score_threshold")]
     public double? ScoreThreshold { get; init; }
 }

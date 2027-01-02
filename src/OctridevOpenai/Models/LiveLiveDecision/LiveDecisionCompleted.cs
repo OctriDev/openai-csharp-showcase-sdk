@@ -3,7 +3,6 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The <c>LiveDecisionCompleted</c> object.</summary>
 public sealed record LiveDecisionCompleted : SdkModel
 {
     /// <summary>Always <c>decision.completed</c>.</summary>

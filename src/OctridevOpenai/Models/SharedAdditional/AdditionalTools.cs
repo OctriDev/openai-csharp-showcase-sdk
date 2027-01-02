@@ -3,7 +3,6 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The <c>AdditionalTools</c> object.</summary>
 public sealed record AdditionalTools : SdkModel, IConversationItem, IOutputItem, IItemResource, IItemField
 {
     /// <summary>The type of the item. Always <c>additional_tools</c>.</summary>
@@ -21,5 +20,5 @@ public sealed record AdditionalTools : SdkModel, IConversationItem, IOutputItem,
 
     /// <summary>The additional tool definitions made available at this item.</summary>
     [JsonPropertyName("tools")]
-    public required IReadOnlyList<ITool> Tools { get; init; }
+    public required IReadOnlyList<IReplayTool> Tools { get; init; }
 }

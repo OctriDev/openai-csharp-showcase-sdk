@@ -3,14 +3,11 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The <c>ListPaginatedFineTuningJobsResponse</c> object.</summary>
 public sealed record ListPaginatedFineTuningJobsResponse : SdkModel
 {
-    /// <summary>The <c>data</c> field.</summary>
     [JsonPropertyName("data")]
     public required IReadOnlyList<FineTuningJob> Data { get; init; }
 
-    /// <summary>The <c>has_more</c> field.</summary>
     [JsonPropertyName("has_more")]
     public required bool HasMore { get; init; }
 

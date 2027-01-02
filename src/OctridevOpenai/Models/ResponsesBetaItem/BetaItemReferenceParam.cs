@@ -6,13 +6,11 @@ namespace OctridevOpenai;
 /// <summary>An internal identifier for an item to reference.</summary>
 public sealed record BetaItemReferenceParam : SdkModel, IClearable
 {
-    /// <summary>The <c>agent</c> field.</summary>
     [JsonPropertyName("agent")]
     public BetaAgentTagParam? Agent { get; init; }
 
-    /// <summary>The <c>type</c> field.</summary>
     [JsonPropertyName("type")]
-    public BetaItemReferenceParamType? Type { get; init; }
+    public string? Type { get; init; }
 
     /// <summary>The ID of the item to reference.</summary>
     [JsonPropertyName("id")]

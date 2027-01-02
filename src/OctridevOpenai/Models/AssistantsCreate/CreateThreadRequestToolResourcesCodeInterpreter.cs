@@ -3,7 +3,6 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The <c>CreateThreadRequestToolResourcesCodeInterpreter</c> object.</summary>
 public sealed record CreateThreadRequestToolResourcesCodeInterpreter : SdkModel
 {
     /// <summary>

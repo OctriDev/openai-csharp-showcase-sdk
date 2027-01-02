@@ -3,10 +3,8 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The <c>ListFineTuningJobCheckpointsResponse</c> object.</summary>
 public sealed record ListFineTuningJobCheckpointsResponse : SdkModel
 {
-    /// <summary>The <c>data</c> field.</summary>
     [JsonPropertyName("data")]
     public required IReadOnlyList<FineTuningJobCheckpoint> Data { get; init; }
 
@@ -15,15 +13,12 @@ public sealed record ListFineTuningJobCheckpointsResponse : SdkModel
     [JsonRequired]
     public string Object { get; init; } = "list";
 
-    /// <summary>The <c>first_id</c> field.</summary>
     [JsonPropertyName("first_id")]
     public string? FirstId { get; init; }
 
-    /// <summary>The <c>last_id</c> field.</summary>
     [JsonPropertyName("last_id")]
     public string? LastId { get; init; }
 
-    /// <summary>The <c>has_more</c> field.</summary>
     [JsonPropertyName("has_more")]
     public required bool HasMore { get; init; }
 }

@@ -3,7 +3,6 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The <c>CreateAssistantRequest</c> object.</summary>
 public sealed record CreateAssistantRequest : SdkModel, IClearable
 {
     /// <summary>
@@ -15,19 +14,15 @@ public sealed record CreateAssistantRequest : SdkModel, IClearable
     [JsonPropertyName("model")]
     public required CreateAssistantRequestModel Model { get; init; }
 
-    /// <summary>The <c>name</c> field.</summary>
     [JsonPropertyName("name")]
     public string? Name { get; init; }
 
-    /// <summary>The <c>description</c> field.</summary>
     [JsonPropertyName("description")]
     public string? Description { get; init; }
 
-    /// <summary>The <c>instructions</c> field.</summary>
     [JsonPropertyName("instructions")]
     public string? Instructions { get; init; }
 
-    /// <summary>The <c>reasoning_effort</c> field.</summary>
     [JsonPropertyName("reasoning_effort")]
     public ReasoningEffort? ReasoningEffort { get; init; }
 
@@ -49,7 +44,7 @@ public sealed record CreateAssistantRequest : SdkModel, IClearable
     /// <summary>
     /// <para>
     /// Set of 16 key-value pairs that can be attached to an object. This can be useful for storing additional
-    /// information about the object in a structured format, and querying for objects via API or the dashboard.
+    /// information about the object in a structured format.
     /// </para>
     /// <para>
     /// Keys are strings with a maximum length of 64 characters. Values are strings with a maximum length of 512
@@ -59,15 +54,12 @@ public sealed record CreateAssistantRequest : SdkModel, IClearable
     [JsonPropertyName("metadata")]
     public IReadOnlyDictionary<string, string>? Metadata { get; init; }
 
-    /// <summary>The <c>temperature</c> field.</summary>
     [JsonPropertyName("temperature")]
     public double? Temperature { get; init; }
 
-    /// <summary>The <c>top_p</c> field.</summary>
     [JsonPropertyName("top_p")]
     public double? TopP { get; init; }
 
-    /// <summary>The <c>response_format</c> field.</summary>
     [JsonPropertyName("response_format")]
     public AssistantsApiResponseFormatOption? ResponseFormat { get; init; }
 

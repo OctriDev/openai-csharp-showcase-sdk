@@ -27,7 +27,6 @@ public sealed record RealtimeTranslationServerEventSessionOutputTranscriptDelta
     [JsonPropertyName("delta")]
     public required string Delta { get; init; }
 
-    /// <summary>The <c>elapsed_ms</c> field.</summary>
     [JsonPropertyName("elapsed_ms")]
     public long? ElapsedMs { get; init; }
 }

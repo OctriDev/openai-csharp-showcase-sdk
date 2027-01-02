@@ -3,10 +3,8 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The <c>RealtimeTranscriptionSessionCreateResponseGaAudioInput</c> object.</summary>
 public sealed record RealtimeTranscriptionSessionCreateResponseGaAudioInput : SdkModel
 {
-    /// <summary>The <c>format</c> field.</summary>
     [JsonPropertyName("format")]
     public IRealtimeAudioFormats? Format { get; init; }
 
@@ -19,8 +17,8 @@ public sealed record RealtimeTranscriptionSessionCreateResponseGaAudioInput : Sd
     public RealtimeTranscriptionSessionCreateResponseGaAudioInputNoiseReduction? NoiseReduction { get; init; }
 
     /// <summary>
-    /// Configuration for turn detection. For <c>gpt-realtime-whisper</c>, this must be <c>null</c>; VAD is not
-    /// supported.
+    /// Turn detection settings. This field is <c>null</c> for <c>gpt-live-transcribe</c> and
+    /// <c>gpt-realtime-whisper</c> because these models do not support voice activity detection.
     /// </summary>
     [JsonPropertyName("turn_detection")]
     public RealtimeTranscriptionSessionCreateResponseGaAudioInputTurnDetection? TurnDetection { get; init; }

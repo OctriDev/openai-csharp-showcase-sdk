@@ -4,7 +4,8 @@
 namespace OctridevOpenai;
 
 /// <summary>
-/// One of <see cref="InputTextContent"/>, <see cref="InputImageContent"/>, or <see cref="InputFileContent"/>.
+/// One of <see cref="InputTextContent"/>, <see cref="InputImageContent"/>, <see cref="InputFileContent"/>, or
+/// <see cref="ToolAudioContent"/>.
 /// </summary>
 [JsonConverter(typeof(FunctionAndCustomToolCallOutputJsonConverter))]
 #pragma warning disable CA1040 // The interface groups the types the API may send here; they share no member.
@@ -25,6 +26,7 @@ internal sealed class FunctionAndCustomToolCallOutputJsonConverter
     protected override IFunctionAndCustomToolCallOutput? Read(JsonElement json) =>
         UnionReader.Tag(json, "type") switch
         {
+            "input_audio" => json.Deserialize(SdkJsonContext.Default.ToolAudioContent),
             "input_text" => json.Deserialize(SdkJsonContext.Default.InputTextContent),
             "input_image" => json.Deserialize(SdkJsonContext.Default.InputImageContent),
             "input_file" => json.Deserialize(SdkJsonContext.Default.InputFileContent),

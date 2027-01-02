@@ -4,8 +4,11 @@
 namespace OctridevOpenai;
 
 /// <summary>The parameters of <see cref="ProjectsClient.UpdateApiKeyAsync"/>.</summary>
-public sealed record UpdateProjectApiKeyRequest
+public sealed record UpdateProjectApiKeyRequest : IClearable
 {
+    [JsonPropertyName("spend_limit")]
+    public UpdateProjectKeySpendLimitParams? SpendLimit { get; init; }
+
     /// <summary>
     /// Number of seconds from this request until the API key expires. Must comply with the organization and project
     /// expiry policies. Expired keys cannot be updated. Retrying resets the expiry relative to the new request. Omit
@@ -21,6 +24,23 @@ public sealed record UpdateProjectApiKeyRequest
     /// </summary>
     [JsonPropertyName("scopes")]
     public IReadOnlyList<string>? Scopes { get; init; }
+
+    /// <summary>
+    /// The fields to send as <c>null</c>, which clears them, such as <c>nameof(SpendLimit)</c>. Any other field
+    /// without a value is left out.
+    /// </summary>
+    [JsonIgnore]
+    public IReadOnlyCollection<string> Clear { get; init; } = [];
+
+    IReadOnlyList<ClearableField> IClearable.ClearableFields =>
+    [
+        new(nameof(SpendLimit), "spend_limit", SpendLimit),
+    ];
+
+    [JsonInclude]
+    [JsonExtensionData]
+    [JsonPropertyName("$extraFields")]
+    internal IDictionary<string, JsonElement>? SdkExtraFields => this.WithNulls(null);
 
     internal void Validate()
     {

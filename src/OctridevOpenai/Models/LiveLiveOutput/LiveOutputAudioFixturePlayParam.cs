@@ -17,7 +17,6 @@ public sealed record LiveOutputAudioFixturePlayParam
         ILiveForkClientEvent,
         ILiveSidebandClientEvent
 {
-    /// <summary>The <c>event_id</c> field.</summary>
     [JsonPropertyName("event_id")]
     public string? EventId { get; init; }
 

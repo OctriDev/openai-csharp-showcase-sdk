@@ -3,7 +3,6 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The <c>ComputerToolCallOutputResource</c> object.</summary>
 public sealed record ComputerToolCallOutputResource
     : SdkModel,
         IConversationItem,

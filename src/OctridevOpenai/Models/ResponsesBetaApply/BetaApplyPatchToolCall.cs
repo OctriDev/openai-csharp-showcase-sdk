@@ -23,7 +23,6 @@ public sealed record BetaApplyPatchToolCall : SdkModel, IBetaOutputItem, IBetaIt
     [JsonPropertyName("call_id")]
     public required string CallId { get; init; }
 
-    /// <summary>The <c>caller</c> field.</summary>
     [JsonPropertyName("caller")]
     public IBetaToolCallCaller? Caller { get; init; }
 

@@ -15,7 +15,6 @@ public sealed record BetaResponseSteerRequiredInputRequiredApplyPatchToolCallOut
     [JsonRequired]
     public string Type { get; init; } = "apply_patch_call_output";
 
-    /// <summary>The <c>call_id</c> field.</summary>
     [JsonPropertyName("call_id")]
     public required string CallId { get; init; }
 }

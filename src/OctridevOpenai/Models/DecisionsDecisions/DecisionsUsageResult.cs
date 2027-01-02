@@ -6,7 +6,6 @@ namespace OctridevOpenai;
 /// <summary>The aggregated Decisions API usage details of the specific time bucket.</summary>
 public sealed record DecisionsUsageResult : SdkModel
 {
-    /// <summary>The <c>api_source</c> field.</summary>
     [JsonPropertyName("api_source")]
     public DecisionsUsageApiSource? ApiSource { get; init; }
 
@@ -22,19 +21,18 @@ public sealed record DecisionsUsageResult : SdkModel
     [JsonPropertyName("input_tokens")]
     public required long InputTokens { get; init; }
 
-    /// <summary>The <c>input_cached_tokens</c> field.</summary>
     [JsonPropertyName("input_cached_tokens")]
     public long? InputCachedTokens { get; init; }
 
-    /// <summary>The <c>input_cache_write_tokens</c> field.</summary>
     [JsonPropertyName("input_cache_write_tokens")]
     public long? InputCacheWriteTokens { get; init; }
 
-    /// <summary>The <c>input_cache_write_12h_tokens</c> field.</summary>
+    [JsonPropertyName("input_cache_write_30m_tokens")]
+    public long? InputCacheWrite30mTokens { get; init; }
+
     [JsonPropertyName("input_cache_write_12h_tokens")]
     public long? InputCacheWrite12hTokens { get; init; }
 
-    /// <summary>The <c>input_uncached_tokens</c> field.</summary>
     [JsonPropertyName("input_uncached_tokens")]
     public long? InputUncachedTokens { get; init; }
 
@@ -45,39 +43,30 @@ public sealed record DecisionsUsageResult : SdkModel
     [JsonPropertyName("output_tokens")]
     public required long OutputTokens { get; init; }
 
-    /// <summary>The <c>input_text_tokens</c> field.</summary>
     [JsonPropertyName("input_text_tokens")]
     public long? InputTextTokens { get; init; }
 
-    /// <summary>The <c>output_text_tokens</c> field.</summary>
     [JsonPropertyName("output_text_tokens")]
     public long? OutputTextTokens { get; init; }
 
-    /// <summary>The <c>input_cached_text_tokens</c> field.</summary>
     [JsonPropertyName("input_cached_text_tokens")]
     public long? InputCachedTextTokens { get; init; }
 
-    /// <summary>The <c>input_audio_tokens</c> field.</summary>
     [JsonPropertyName("input_audio_tokens")]
     public long? InputAudioTokens { get; init; }
 
-    /// <summary>The <c>input_cached_audio_tokens</c> field.</summary>
     [JsonPropertyName("input_cached_audio_tokens")]
     public long? InputCachedAudioTokens { get; init; }
 
-    /// <summary>The <c>output_audio_tokens</c> field.</summary>
     [JsonPropertyName("output_audio_tokens")]
     public long? OutputAudioTokens { get; init; }
 
-    /// <summary>The <c>input_image_tokens</c> field.</summary>
     [JsonPropertyName("input_image_tokens")]
     public long? InputImageTokens { get; init; }
 
-    /// <summary>The <c>input_cached_image_tokens</c> field.</summary>
     [JsonPropertyName("input_cached_image_tokens")]
     public long? InputCachedImageTokens { get; init; }
 
-    /// <summary>The <c>output_image_tokens</c> field.</summary>
     [JsonPropertyName("output_image_tokens")]
     public long? OutputImageTokens { get; init; }
 
@@ -85,27 +74,21 @@ public sealed record DecisionsUsageResult : SdkModel
     [JsonPropertyName("num_model_requests")]
     public required long NumModelRequests { get; init; }
 
-    /// <summary>The <c>project_id</c> field.</summary>
     [JsonPropertyName("project_id")]
     public string? ProjectId { get; init; }
 
-    /// <summary>The <c>user_id</c> field.</summary>
     [JsonPropertyName("user_id")]
     public string? UserId { get; init; }
 
-    /// <summary>The <c>api_key_id</c> field.</summary>
     [JsonPropertyName("api_key_id")]
     public string? ApiKeyId { get; init; }
 
-    /// <summary>The <c>model</c> field.</summary>
     [JsonPropertyName("model")]
     public string? Model { get; init; }
 
-    /// <summary>The <c>batch</c> field.</summary>
     [JsonPropertyName("batch")]
     public bool? Batch { get; init; }
 
-    /// <summary>The <c>service_tier</c> field.</summary>
     [JsonPropertyName("service_tier")]
     public string? ServiceTier { get; init; }
 }

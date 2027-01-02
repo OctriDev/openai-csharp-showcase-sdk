@@ -12,16 +12,12 @@ namespace OctridevOpenai;
 [JsonConverter(typeof(UsageAudioTranscriptionsGroupByJsonConverter))]
 public readonly record struct UsageAudioTranscriptionsGroupBy(string Value)
 {
-    /// <summary>The value <c>project_id</c>.</summary>
     public static UsageAudioTranscriptionsGroupBy ProjectId { get; } = new("project_id");
 
-    /// <summary>The value <c>user_id</c>.</summary>
     public static UsageAudioTranscriptionsGroupBy UserId { get; } = new("user_id");
 
-    /// <summary>The value <c>api_key_id</c>.</summary>
     public static UsageAudioTranscriptionsGroupBy ApiKeyId { get; } = new("api_key_id");
 
-    /// <summary>The value <c>model</c>.</summary>
     public static UsageAudioTranscriptionsGroupBy Model { get; } = new("model");
 
     /// <summary>Converts a string to a <see cref="UsageAudioTranscriptionsGroupBy"/>.</summary>

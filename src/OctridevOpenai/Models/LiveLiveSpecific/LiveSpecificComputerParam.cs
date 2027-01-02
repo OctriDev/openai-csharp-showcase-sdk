@@ -3,7 +3,6 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The <c>LiveSpecificComputerParam</c> object.</summary>
 public sealed record LiveSpecificComputerParam : SdkModel, ILiveAllowedToolsChoiceParamToolsItem
 {
     /// <summary>The tool to call. Always <c>computer</c>.</summary>

@@ -3,7 +3,7 @@
 
 namespace OctridevOpenai;
 
-/// <summary>A skill installed from the Skills API.</summary>
+/// <summary>A skill installed by reference.</summary>
 public sealed record HostedSkillResourceSkillReference : SdkModel, IHostedSkillResource
 {
     /// <summary>The type of the object. Always <c>skill_reference</c>.</summary>

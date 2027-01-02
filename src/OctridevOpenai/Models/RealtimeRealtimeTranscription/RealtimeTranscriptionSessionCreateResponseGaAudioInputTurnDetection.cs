@@ -4,8 +4,8 @@
 namespace OctridevOpenai;
 
 /// <summary>
-/// Configuration for turn detection. For <c>gpt-realtime-whisper</c>, this must be <c>null</c>; VAD is not
-/// supported.
+/// Turn detection settings. This field is <c>null</c> for <c>gpt-live-transcribe</c> and
+/// <c>gpt-realtime-whisper</c> because these models do not support voice activity detection.
 /// </summary>
 public sealed record RealtimeTranscriptionSessionCreateResponseGaAudioInputTurnDetection : SdkModel
 {

@@ -12,10 +12,8 @@ namespace OctridevOpenai;
 [JsonConverter(typeof(FileSearchRankerJsonConverter))]
 public readonly record struct FileSearchRanker(string Value)
 {
-    /// <summary>The value <c>auto</c>.</summary>
     public static FileSearchRanker Auto { get; } = new("auto");
 
-    /// <summary>The value <c>default_2024_08_21</c>.</summary>
     public static FileSearchRanker Default20240821 { get; } = new("default_2024_08_21");
 
     /// <summary>Converts a string to a <see cref="FileSearchRanker"/>.</summary>

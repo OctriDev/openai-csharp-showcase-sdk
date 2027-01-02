@@ -16,11 +16,7 @@ public sealed record LiveDecisionEvent : SdkModel, ILiveServerEvent2, ILiveSideb
 
     [JsonConstructor]
     [System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
-    internal LiveDecisionEvent(
-        string? delegationId,
-        string? triggerId,
-        LiveDecisionEventSourceEventType? sourceEventType,
-        string? sourceEventId)
+    internal LiveDecisionEvent(string? delegationId, string? triggerId, string? sourceEventType, string? sourceEventId)
     {
         DelegationId = delegationId;
         TriggerId = triggerId;
@@ -40,27 +36,22 @@ public sealed record LiveDecisionEvent : SdkModel, ILiveServerEvent2, ILiveSideb
     [JsonRequired]
     public required string EventId { get; init; }
 
-    /// <summary>The <c>delegation_id</c> field.</summary>
     [JsonPropertyName("delegation_id")]
     [JsonIgnore(Condition = JsonIgnoreCondition.Never)]
     public required string? DelegationId { get; init; }
 
-    /// <summary>The <c>trigger_id</c> field.</summary>
     [JsonPropertyName("trigger_id")]
     [JsonIgnore(Condition = JsonIgnoreCondition.Never)]
     public required string? TriggerId { get; init; }
 
-    /// <summary>The <c>source_event_type</c> field.</summary>
     [JsonPropertyName("source_event_type")]
     [JsonIgnore(Condition = JsonIgnoreCondition.Never)]
-    public required LiveDecisionEventSourceEventType? SourceEventType { get; init; }
+    public required string? SourceEventType { get; init; }
 
-    /// <summary>The <c>source_event_id</c> field.</summary>
     [JsonPropertyName("source_event_id")]
     [JsonIgnore(Condition = JsonIgnoreCondition.Never)]
     public required string? SourceEventId { get; init; }
 
-    /// <summary>The <c>event</c> field.</summary>
     [JsonPropertyName("event")]
     [JsonRequired]
     public required LiveDecisionCompleted Event { get; init; }

@@ -31,7 +31,7 @@ public sealed record RealtimeBetaResponseCreateParams : SdkModel
     /// <c>coral</c>, <c>echo</c>, <c>sage</c>, <c>shimmer</c>, <c>verse</c>, <c>marin</c>, and <c>cedar</c>. You may
     /// also provide a custom voice object with an <c>id</c>, for example <c>{ "id": "voice_1234" }</c>. Voice cannot
     /// be changed during the session once the model has responded with audio at least once. Custom voices must be
-    /// created from audio samples.
+    /// created from audio samples. Voices created from text prompts are supported only in Live.
     /// </summary>
     [JsonPropertyName("voice")]
     public VoiceIdsOrCustomVoice? Voice { get; init; }
@@ -76,7 +76,7 @@ public sealed record RealtimeBetaResponseCreateParams : SdkModel
     /// <summary>
     /// <para>
     /// Set of 16 key-value pairs that can be attached to an object. This can be useful for storing additional
-    /// information about the object in a structured format, and querying for objects via API or the dashboard.
+    /// information about the object in a structured format.
     /// </para>
     /// <para>
     /// Keys are strings with a maximum length of 64 characters. Values are strings with a maximum length of 512
@@ -87,10 +87,14 @@ public sealed record RealtimeBetaResponseCreateParams : SdkModel
     public IReadOnlyDictionary<string, string>? Metadata { get; init; }
 
     /// <summary>
-    /// Reference to a prompt template and its variables.
-    /// <see href="https://developers.openai.com/api/docs/guides/text?api-mode=responses#version-prompts-in-code">Learn
-    /// more</see>.
+    /// <para>Reference to a prompt template and its variables.</para>
+    /// <para>
+    /// This field is deprecated in favor of
+    /// <see href="https://developers.openai.com/api/docs/guides/prompting/migrate-from-prompt-object">prompts in
+    /// application code</see>. OpenAI scheduled the shutdown of saved prompts for November 30, 2026.
+    /// </para>
     /// </summary>
+    [Obsolete("The API has deprecated this.")]
     [JsonPropertyName("prompt")]
     public Prompt? Prompt { get; init; }
 

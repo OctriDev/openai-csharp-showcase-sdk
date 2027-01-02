@@ -10,25 +10,29 @@ namespace OctridevOpenai;
 public sealed record Reasoning : SdkModel, IClearable
 {
     /// <summary>
-    /// <para>Controls the reasoning execution mode for the request.</para>
+    /// <para>
+    /// Controls the reasoning execution mode for the request. Some models support only <c>standard</c>. With those
+    /// models, omit <c>reasoning.mode</c> to use the default. See
+    /// <see href="https://developers.openai.com/api/docs/guides/reasoning#reasoning-mode">reasoning modes</see>.
+    /// </para>
     /// <para>When returned on a response, this is the effective execution mode.</para>
     /// </summary>
     [JsonPropertyName("mode")]
     public string? Mode { get; init; }
 
-    /// <summary>The <c>effort</c> field.</summary>
     [JsonPropertyName("effort")]
     public ReasoningEffort? Effort { get; init; }
 
-    /// <summary>The <c>summary</c> field.</summary>
+    /// <summary>Experimental reasoning capabilities.</summary>
+    [JsonPropertyName("experimental")]
+    public ExperimentalReasoningParam? Experimental { get; init; }
+
     [JsonPropertyName("summary")]
     public ReasoningSummary? Summary { get; init; }
 
-    /// <summary>The <c>context</c> field.</summary>
     [JsonPropertyName("context")]
     public ReasoningContext? Context { get; init; }
 
-    /// <summary>The <c>generate_summary</c> field.</summary>
     [JsonPropertyName("generate_summary")]
     public ReasoningGenerateSummary? GenerateSummary { get; init; }
 

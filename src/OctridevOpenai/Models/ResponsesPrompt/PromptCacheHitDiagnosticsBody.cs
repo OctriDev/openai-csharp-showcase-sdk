@@ -3,7 +3,6 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The <c>PromptCacheHitDiagnosticsBody</c> object.</summary>
 public sealed record PromptCacheHitDiagnosticsBody : SdkModel, IPromptCacheDiagnostics
 {
     /// <summary>Always <c>cache_hit</c>.</summary>

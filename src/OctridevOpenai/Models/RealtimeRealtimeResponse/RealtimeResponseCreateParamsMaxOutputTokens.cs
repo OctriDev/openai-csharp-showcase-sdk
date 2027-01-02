@@ -9,9 +9,8 @@ namespace OctridevOpenai;
 /// Defaults to <c>inf</c>.
 /// </summary>
 /// <remarks>
-/// Read <see cref="SdkUnion.Value"/> with a type pattern: it is <c>long</c> or
-/// <see cref="RealtimeResponseCreateParamsMaxOutputTokensInf"/>, or a <see cref="JsonElement"/> when the API
-/// sends something else.
+/// Read <see cref="SdkUnion.Value"/> with a type pattern: it is <c>long</c> or <c>string</c>, or a
+/// <see cref="JsonElement"/> when the API sends something else.
 /// </remarks>
 [JsonConverter(typeof(RealtimeResponseCreateParamsMaxOutputTokensJsonConverter))]
 public sealed class RealtimeResponseCreateParamsMaxOutputTokens : SdkUnion
@@ -19,19 +18,16 @@ public sealed class RealtimeResponseCreateParamsMaxOutputTokens : SdkUnion
     /// <summary>Holds a <c>long</c>.</summary>
     public RealtimeResponseCreateParamsMaxOutputTokens(long value) => Value = value;
 
-    /// <summary>Holds a <c>RealtimeResponseCreateParamsMaxOutputTokensInf</c>.</summary>
-    public RealtimeResponseCreateParamsMaxOutputTokens(RealtimeResponseCreateParamsMaxOutputTokensInf value) =>
-        Value = value;
+    /// <summary>Holds a <c>string</c>.</summary>
+    public RealtimeResponseCreateParamsMaxOutputTokens(string value) => Value = value;
 
     internal RealtimeResponseCreateParamsMaxOutputTokens(JsonElement value) => Value = value;
 
     /// <summary>Converts a <c>long</c>.</summary>
     public static implicit operator RealtimeResponseCreateParamsMaxOutputTokens(long value) => new(value);
 
-    /// <summary>Converts a <c>RealtimeResponseCreateParamsMaxOutputTokensInf</c>.</summary>
-    public static implicit operator RealtimeResponseCreateParamsMaxOutputTokens(
-        RealtimeResponseCreateParamsMaxOutputTokensInf value) =>
-        new(value);
+    /// <summary>Converts a <c>string</c>.</summary>
+    public static implicit operator RealtimeResponseCreateParamsMaxOutputTokens(string value) => new(value);
 }
 
 internal sealed class RealtimeResponseCreateParamsMaxOutputTokensJsonConverter
@@ -41,7 +37,7 @@ internal sealed class RealtimeResponseCreateParamsMaxOutputTokensJsonConverter
         Match(json) switch
         {
             long item1 => new(item1),
-            RealtimeResponseCreateParamsMaxOutputTokensInf item2 => new(item2),
+            string item2 => new(item2),
             _ => new(UnionReader.Unknown(json)),
         };
 
@@ -55,11 +51,8 @@ internal sealed class RealtimeResponseCreateParamsMaxOutputTokensJsonConverter
             case long item1:
                 JsonSerializer.Serialize(writer, item1, SdkJsonContext.Default.Int64);
                 break;
-            case RealtimeResponseCreateParamsMaxOutputTokensInf item2:
-                JsonSerializer.Serialize(
-                    writer,
-                    item2,
-                    SdkJsonContext.Default.RealtimeResponseCreateParamsMaxOutputTokensInf);
+            case string item2:
+                JsonSerializer.Serialize(writer, item2, SdkJsonContext.Default.String);
                 break;
             case JsonElement unknown:
                 unknown.WriteTo(writer);
@@ -71,9 +64,7 @@ internal sealed class RealtimeResponseCreateParamsMaxOutputTokensJsonConverter
         json.ValueKind switch
         {
             JsonValueKind.Number => UnionReader.FirstMatch(json, SdkJsonContext.Default.Int64),
-            JsonValueKind.String => UnionReader.FirstMatch(
-                json,
-                SdkJsonContext.Default.RealtimeResponseCreateParamsMaxOutputTokensInf),
+            JsonValueKind.String => UnionReader.FirstMatch(json, SdkJsonContext.Default.String),
             _ => null,
         };
 }

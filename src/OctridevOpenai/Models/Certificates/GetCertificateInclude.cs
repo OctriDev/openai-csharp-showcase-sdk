@@ -12,7 +12,6 @@ namespace OctridevOpenai;
 [JsonConverter(typeof(GetCertificateIncludeJsonConverter))]
 public readonly record struct GetCertificateInclude(string Value)
 {
-    /// <summary>The value <c>content</c>.</summary>
     public static GetCertificateInclude Content { get; } = new("content");
 
     /// <summary>Converts a string to a <see cref="GetCertificateInclude"/>.</summary>

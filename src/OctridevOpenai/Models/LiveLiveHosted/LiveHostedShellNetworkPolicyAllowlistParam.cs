@@ -3,7 +3,6 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The <c>LiveHostedShellNetworkPolicyAllowlistParam</c> object.</summary>
 public sealed record LiveHostedShellNetworkPolicyAllowlistParam
     : SdkModel,
         ILiveHostedShellContainerAutoParamNetworkPolicy

@@ -9,10 +9,15 @@ namespace OctridevOpenai;
 /// </summary>
 public sealed record McpTool
     : SdkModel,
-        IToolSearchOutputTool,
+        IToolSearchOutputToolRequest,
+        IReplayTool,
+        IConfigurationToolDefinition,
         ITool,
+        IToolRequest,
         IRealtimeSessionCreateRequestGaToolsItem,
         IRealtimeSessionCreateResponseGaToolsItem,
+        IToolSearchOutputTool,
+        IResponseContextTool,
         IRealtimeResponseCreateParamsToolsItem,
         IClearable
 {
@@ -80,7 +85,6 @@ public sealed record McpTool
     [JsonPropertyName("headers")]
     public IReadOnlyDictionary<string, string>? Headers { get; init; }
 
-    /// <summary>The <c>allowed_tools</c> field.</summary>
     [JsonPropertyName("allowed_tools")]
     public McpToolAllowedTools? AllowedTools { get; init; }
 

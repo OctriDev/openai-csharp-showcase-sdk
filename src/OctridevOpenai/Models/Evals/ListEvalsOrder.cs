@@ -12,10 +12,8 @@ namespace OctridevOpenai;
 [JsonConverter(typeof(ListEvalsOrderJsonConverter))]
 public readonly record struct ListEvalsOrder(string Value)
 {
-    /// <summary>The value <c>asc</c>.</summary>
     public static ListEvalsOrder Asc { get; } = new("asc");
 
-    /// <summary>The value <c>desc</c>.</summary>
     public static ListEvalsOrder Desc { get; } = new("desc");
 
     /// <summary>Converts a string to a <see cref="ListEvalsOrder"/>.</summary>

@@ -3,7 +3,6 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The <c>DeleteContainerResponse</c> object.</summary>
 public sealed record DeleteContainerResponse : SdkModel
 {
     /// <summary>Always <c>container.deleted</c>.</summary>
@@ -11,11 +10,9 @@ public sealed record DeleteContainerResponse : SdkModel
     [JsonRequired]
     public string Object { get; init; } = "container.deleted";
 
-    /// <summary>The <c>deleted</c> field.</summary>
     [JsonPropertyName("deleted")]
     public required bool Deleted { get; init; }
 
-    /// <summary>The <c>id</c> field.</summary>
     [JsonPropertyName("id")]
     public required string Id { get; init; }
 }

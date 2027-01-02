@@ -3,7 +3,6 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The <c>CreateTranscriptionResponseJsonLogprob</c> object.</summary>
 public sealed record CreateTranscriptionResponseJsonLogprob : SdkModel
 {
     /// <summary>The token in the transcription.</summary>

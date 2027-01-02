@@ -3,7 +3,6 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The <c>RunStepDeltaStepDetailsToolCallsCodeOutputImageObject</c> object.</summary>
 public sealed record RunStepDeltaStepDetailsToolCallsCodeOutputImageObject
     : SdkModel,
         IRunStepDeltaStepDetailsToolCallsCodeObjectCodeInterpreterOutputsItem
@@ -17,7 +16,6 @@ public sealed record RunStepDeltaStepDetailsToolCallsCodeOutputImageObject
     [JsonRequired]
     public string Type { get; init; } = "image";
 
-    /// <summary>The <c>image</c> field.</summary>
     [JsonPropertyName("image")]
     public RunStepDeltaStepDetailsToolCallsCodeOutputImageObjectImage? Image { get; init; }
 }

@@ -15,8 +15,8 @@ public sealed record OpenAiClientOptions
     /// <summary>The URL requests are sent to.</summary>
     public Uri? BaseUrl { get; init; }
 
-    /// <summary>How long each attempt may take, 30 seconds unless set.</summary>
-    public TimeSpan Timeout { get; init; } = TimeSpan.FromSeconds(30);
+    /// <summary>How long each attempt may take, 600 seconds unless set.</summary>
+    public TimeSpan Timeout { get; init; } = TimeSpan.FromSeconds(600);
 
     /// <summary>When and how often to retry.</summary>
     public RetryOptions Retry { get; init; } = new();

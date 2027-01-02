@@ -4,43 +4,80 @@
 namespace OctridevOpenai;
 
 /// <summary>A tool that generates images using the GPT image models.</summary>
-public sealed record BetaImageGenTool : SdkModel, IBetaTool, IBetaToolSearchOutputTool, IClearable
+public sealed record BetaImageGenTool
+    : SdkModel,
+        IBetaToolRequest,
+        IBetaToolSearchOutputTool,
+        IBetaReplayTool,
+        IBetaConfigurationToolDefinition,
+        IBetaTool,
+        IBetaToolSearchOutputToolRequest,
+        IBetaResponseContextTool,
+        IClearable
 {
     /// <summary>The type of the image generation tool. Always <c>image_generation</c>.</summary>
     [JsonPropertyName("type")]
     [JsonRequired]
     public string Type { get; init; } = "image_generation";
 
-    /// <summary>The <c>model</c> field.</summary>
     [JsonPropertyName("model")]
     public string? Model { get; init; }
 
     /// <summary>
-    /// The quality of the generated image. The GPT image models support <c>low</c>, <c>medium</c>, and <c>high</c>.
-    /// <c>gpt-image-2.5-sunburst</c> and <c>gpt-image-2.5-flare</c>, including their <c>2026-09-08</c> snapshots,
-    /// also support <c>xhigh</c> and <c>max</c>. Default: <c>auto</c>.
+    /// Computation spent planning the image, independently of rendering quality. Overrides the outer response's
+    /// <c>reasoning.effort</c> for image generation. When omitted, inherits a supported outer reasoning effort or
+    /// uses the image model's configured default. For SVG output, controls the reference image, not the SVG author's
+    /// reasoning.
+    /// </summary>
+    [JsonPropertyName("complexity")]
+    public BetaImageGenToolComplexity? Complexity { get; init; }
+
+    /// <summary>
+    /// Output quality defaults to <c>auto</c>. Choose <c>low</c>, <c>medium</c>, or <c>high</c>. GPT Image 2.6 and
+    /// 2.5 Sunburst and Flare also support <c>xhigh</c> and <c>max</c>.
     /// </summary>
     [JsonPropertyName("quality")]
     public BetaImageGenToolQuality? Quality { get; init; }
 
     /// <summary>
-    /// The size of the generated images. For <c>gpt-image-2</c>, <c>gpt-image-2-2026-04-21</c>,
-    /// <c>gpt-image-2.5-sunburst</c>, <c>gpt-image-2.5-sunburst-2026-09-08</c>, <c>gpt-image-2.5-flare</c>, and
-    /// <c>gpt-image-2.5-flare-2026-09-08</c>, arbitrary resolutions are supported as <c>WIDTHxHEIGHT</c> strings, for
-    /// example <c>1536x864</c>. Width and height must both be divisible by 16 and the requested aspect ratio must be
-    /// between 1:3 and 3:1. Resolutions above <c>2560x1440</c> are experimental, and the maximum supported resolution
-    /// is <c>3840x2160</c>. The requested size must also satisfy the model's current pixel and edge limits. The
-    /// standard sizes <c>1024x1024</c>, <c>1536x1024</c>, and <c>1024x1536</c> are supported by the GPT image models;
-    /// <c>auto</c> is supported for models that allow automatic sizing.
+    /// Use <c>auto</c> (default) or a standard size such as <c>1024x1024</c>, <c>1536x1024</c> or <c>1024x1536</c>.
+    /// Sunburst and Flare also support custom <c>WIDTHxHEIGHT</c> sizes such as <c>1536x864</c>. The deprecated
+    /// <c>gpt-image-2</c> and <c>gpt-image-2-2026-04-21</c> models support custom sizes until their scheduled
+    /// shutdown on February 10, 2027. Both edges must be multiples of 16 and at most 3840 pixels. The aspect ratio
+    /// must be between 1:3 and 3:1, with 655,360 to 8,294,400 pixels in total. For GPT Image 2.5, resolutions above
+    /// <c>2560x1440</c> are experimental.
     /// </summary>
     [JsonPropertyName("size")]
     public string? Size { get; init; }
 
     /// <summary>
-    /// The output format of the generated image. One of <c>png</c>, <c>webp</c>, or <c>jpeg</c>. Default: <c>png</c>.
+    /// The output format of the generated image. One of <c>png</c>, <c>webp</c>, <c>jpeg</c>, <c>gif</c>, or
+    /// <c>svg</c>. Default: <c>png</c>. GIF and SVG output require a model that supports the selected format. GIF
+    /// output does not support partial image streaming (<c>partial_images</c> greater than <c>0</c>),
+    /// <c>input_image_mask</c>, or custom <c>output_compression</c>. Responses lifecycle events can still be streamed
+    /// for GIF output.
     /// </summary>
     [JsonPropertyName("output_format")]
     public BetaImageGenToolOutputFormat? OutputFormat { get; init; }
+
+    /// <summary>Number of GIF frames. Requires <c>output_format</c> to be <c>gif</c>. Default: 9.</summary>
+    [JsonPropertyName("frame_count")]
+    public long? FrameCount { get; init; }
+
+    /// <summary>
+    /// Duration of each GIF frame in milliseconds, rounded to 10 ms. Requires <c>output_format</c> to be <c>gif</c>.
+    /// Default: 200.
+    /// </summary>
+    [JsonPropertyName("frame_duration_ms")]
+    public long? FrameDurationMs { get; init; }
+
+    /// <summary>
+    /// SVG author model settings. Requires <c>output_format</c> to be <c>svg</c>. When SVG model selection is
+    /// enabled, omitting this object uses the outer response model. Otherwise, the default SVG author is used and
+    /// explicit model overrides are unavailable.
+    /// </summary>
+    [JsonPropertyName("svg")]
+    public BetaSvgParam? Svg { get; init; }
 
     /// <summary>Compression level for the output image. Default: 100.</summary>
     [JsonPropertyName("output_compression")]
@@ -51,16 +88,13 @@ public sealed record BetaImageGenTool : SdkModel, IBetaTool, IBetaToolSearchOutp
     public BetaImageGenToolModeration? Moderation { get; init; }
 
     /// <summary>
-    /// Set the background of the generated image. One of <c>transparent</c>, <c>opaque</c>, or <c>auto</c>.
-    /// <c>gpt-image-2.5-sunburst</c> and <c>gpt-image-2.5-flare</c>, including their <c>2026-09-08</c> snapshots,
-    /// support <c>opaque</c> and <c>transparent</c> backgrounds. Transparent backgrounds are available for supported
-    /// GPT Image models. For <c>gpt-image-2</c> and <c>gpt-image-2-2026-04-21</c>, this support is in preview. When
-    /// using <c>transparent</c>, set the output format to <c>png</c> or <c>webp</c>. Default: <c>auto</c>.
+    /// Choose <c>auto</c> (default), <c>opaque</c> or <c>transparent</c>. For transparent backgrounds, use a
+    /// supported model such as GPT Image 2.6 Sunburst or Flare and set <c>output_format</c> to <c>png</c> or
+    /// <c>webp</c>.
     /// </summary>
     [JsonPropertyName("background")]
     public BetaImageGenToolBackground? Background { get; init; }
 
-    /// <summary>The <c>input_fidelity</c> field.</summary>
     [JsonPropertyName("input_fidelity")]
     public BetaInputFidelity? InputFidelity { get; init; }
 

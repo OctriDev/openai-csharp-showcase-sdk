@@ -7,6 +7,16 @@ namespace OctridevOpenai;
 public sealed record CreateAgentRequest : IClearable
 {
     /// <summary>
+    /// The default environment for new sessions. Omit it to choose an environment at session creation.
+    /// </summary>
+    [JsonPropertyName("default_environment")]
+    public IAgentEnvironmentParam? DefaultEnvironment { get; init; }
+
+    /// <summary>Experimental agent settings. All experimental features default to disabled.</summary>
+    [JsonPropertyName("experimental")]
+    public ExperimentalConfigParam? Experimental { get; init; }
+
+    /// <summary>
     /// Up to 16 string key-value pairs, with keys up to 64 and values up to 512 characters. Omission or null defaults
     /// to an empty map.
     /// </summary>
@@ -53,15 +63,20 @@ public sealed record CreateAgentRequest : IClearable
     [JsonPropertyName("multi_agent")]
     public MultiAgentConfigCurrentParam? MultiAgent { get; init; }
 
+    /// <summary>Context compaction settings.</summary>
+    [JsonPropertyName("compaction")]
+    public CompactionParam? Compaction { get; init; }
+
     /// <summary>
-    /// The fields to send as <c>null</c>, which clears them, such as <c>nameof(Metadata)</c>. Any other field without
-    /// a value is left out.
+    /// The fields to send as <c>null</c>, which clears them, such as <c>nameof(DefaultEnvironment)</c>. Any other
+    /// field without a value is left out.
     /// </summary>
     [JsonIgnore]
     public IReadOnlyCollection<string> Clear { get; init; } = [];
 
     IReadOnlyList<ClearableField> IClearable.ClearableFields =>
     [
+        new(nameof(DefaultEnvironment), "default_environment", DefaultEnvironment),
         new(nameof(Metadata), "metadata", Metadata),
         new(nameof(Name), "name", Name),
         new(nameof(Reasoning), "reasoning", Reasoning),
@@ -70,6 +85,7 @@ public sealed record CreateAgentRequest : IClearable
         new(nameof(Instructions), "instructions", Instructions),
         new(nameof(Tools), "tools", Tools),
         new(nameof(MultiAgent), "multi_agent", MultiAgent),
+        new(nameof(Compaction), "compaction", Compaction),
     ];
 
     [JsonInclude]

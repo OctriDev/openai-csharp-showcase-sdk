@@ -12,13 +12,10 @@ namespace OctridevOpenai;
 [JsonConverter(typeof(BetaSearchContextSizeJsonConverter))]
 public readonly record struct BetaSearchContextSize(string Value)
 {
-    /// <summary>The value <c>low</c>.</summary>
     public static BetaSearchContextSize Low { get; } = new("low");
 
-    /// <summary>The value <c>medium</c>.</summary>
     public static BetaSearchContextSize Medium { get; } = new("medium");
 
-    /// <summary>The value <c>high</c>.</summary>
     public static BetaSearchContextSize High { get; } = new("high");
 
     /// <summary>Converts a string to a <see cref="BetaSearchContextSize"/>.</summary>

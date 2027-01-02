@@ -12,13 +12,10 @@ namespace OctridevOpenai;
 [JsonConverter(typeof(ComputerCallOutputStatusJsonConverter))]
 public readonly record struct ComputerCallOutputStatus(string Value)
 {
-    /// <summary>The value <c>completed</c>.</summary>
     public static ComputerCallOutputStatus Completed { get; } = new("completed");
 
-    /// <summary>The value <c>incomplete</c>.</summary>
     public static ComputerCallOutputStatus Incomplete { get; } = new("incomplete");
 
-    /// <summary>The value <c>failed</c>.</summary>
     public static ComputerCallOutputStatus Failed { get; } = new("failed");
 
     /// <summary>Converts a string to a <see cref="ComputerCallOutputStatus"/>.</summary>

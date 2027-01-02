@@ -5,26 +5,22 @@ namespace OctridevOpenai;
 
 /// <summary>Number of evaluation samples to generate per training step.</summary>
 /// <remarks>
-/// Read <see cref="SdkUnion.Value"/> with a type pattern: it is
-/// <see cref="FineTuneReinforcementHyperparametersEvalSamplesAuto"/> or <c>long</c>, or a
+/// Read <see cref="SdkUnion.Value"/> with a type pattern: it is <c>string</c> or <c>long</c>, or a
 /// <see cref="JsonElement"/> when the API sends something else.
 /// </remarks>
 [JsonConverter(typeof(FineTuneReinforcementHyperparametersEvalSamplesJsonConverter))]
 public sealed class FineTuneReinforcementHyperparametersEvalSamples : SdkUnion
 {
-    /// <summary>Holds a <c>FineTuneReinforcementHyperparametersEvalSamplesAuto</c>.</summary>
-    public FineTuneReinforcementHyperparametersEvalSamples(FineTuneReinforcementHyperparametersEvalSamplesAuto value) =>
-        Value = value;
+    /// <summary>Holds a <c>string</c>.</summary>
+    public FineTuneReinforcementHyperparametersEvalSamples(string value) => Value = value;
 
     /// <summary>Holds a <c>long</c>.</summary>
     public FineTuneReinforcementHyperparametersEvalSamples(long value) => Value = value;
 
     internal FineTuneReinforcementHyperparametersEvalSamples(JsonElement value) => Value = value;
 
-    /// <summary>Converts a <c>FineTuneReinforcementHyperparametersEvalSamplesAuto</c>.</summary>
-    public static implicit operator FineTuneReinforcementHyperparametersEvalSamples(
-        FineTuneReinforcementHyperparametersEvalSamplesAuto value) =>
-        new(value);
+    /// <summary>Converts a <c>string</c>.</summary>
+    public static implicit operator FineTuneReinforcementHyperparametersEvalSamples(string value) => new(value);
 
     /// <summary>Converts a <c>long</c>.</summary>
     public static implicit operator FineTuneReinforcementHyperparametersEvalSamples(long value) => new(value);
@@ -36,7 +32,7 @@ internal sealed class FineTuneReinforcementHyperparametersEvalSamplesJsonConvert
     protected override FineTuneReinforcementHyperparametersEvalSamples? Read(JsonElement json) =>
         Match(json) switch
         {
-            FineTuneReinforcementHyperparametersEvalSamplesAuto item1 => new(item1),
+            string item1 => new(item1),
             long item2 => new(item2),
             _ => new(UnionReader.Unknown(json)),
         };
@@ -48,11 +44,8 @@ internal sealed class FineTuneReinforcementHyperparametersEvalSamplesJsonConvert
     {
         switch (value.Value)
         {
-            case FineTuneReinforcementHyperparametersEvalSamplesAuto item1:
-                JsonSerializer.Serialize(
-                    writer,
-                    item1,
-                    SdkJsonContext.Default.FineTuneReinforcementHyperparametersEvalSamplesAuto);
+            case string item1:
+                JsonSerializer.Serialize(writer, item1, SdkJsonContext.Default.String);
                 break;
             case long item2:
                 JsonSerializer.Serialize(writer, item2, SdkJsonContext.Default.Int64);
@@ -66,9 +59,7 @@ internal sealed class FineTuneReinforcementHyperparametersEvalSamplesJsonConvert
     private static object? Match(JsonElement json) =>
         json.ValueKind switch
         {
-            JsonValueKind.String => UnionReader.FirstMatch(
-                json,
-                SdkJsonContext.Default.FineTuneReinforcementHyperparametersEvalSamplesAuto),
+            JsonValueKind.String => UnionReader.FirstMatch(json, SdkJsonContext.Default.String),
             JsonValueKind.Number => UnionReader.FirstMatch(json, SdkJsonContext.Default.Int64),
             _ => null,
         };

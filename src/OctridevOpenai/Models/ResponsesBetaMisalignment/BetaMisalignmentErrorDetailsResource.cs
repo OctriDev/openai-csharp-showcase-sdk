@@ -3,10 +3,8 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The <c>BetaMisalignmentErrorDetailsResource</c> object.</summary>
 public sealed record BetaMisalignmentErrorDetailsResource : SdkModel
 {
-    /// <summary>The <c>review_target</c> field.</summary>
     [JsonPropertyName("review_target")]
     public string? ReviewTarget { get; init; }
 

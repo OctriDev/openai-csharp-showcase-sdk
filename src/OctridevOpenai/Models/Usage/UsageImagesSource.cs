@@ -12,13 +12,10 @@ namespace OctridevOpenai;
 [JsonConverter(typeof(UsageImagesSourceJsonConverter))]
 public readonly record struct UsageImagesSource(string Value)
 {
-    /// <summary>The value <c>image.generation</c>.</summary>
     public static UsageImagesSource ImageGeneration { get; } = new("image.generation");
 
-    /// <summary>The value <c>image.edit</c>.</summary>
     public static UsageImagesSource ImageEdit { get; } = new("image.edit");
 
-    /// <summary>The value <c>image.variation</c>.</summary>
     public static UsageImagesSource ImageVariation { get; } = new("image.variation");
 
     /// <summary>Converts a string to a <see cref="UsageImagesSource"/>.</summary>

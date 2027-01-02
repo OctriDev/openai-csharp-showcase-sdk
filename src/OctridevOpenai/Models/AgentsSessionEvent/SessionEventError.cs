@@ -22,4 +22,8 @@ public sealed record SessionEventError : SdkModel, ISessionEvent
     /// <summary>The error that occurred.</summary>
     [JsonPropertyName("error")]
     public required SessionErrorResource Error { get; init; }
+
+    /// <summary>Random alphanumeric padding. Present when stream obfuscation is enabled.</summary>
+    [JsonPropertyName("obfuscation")]
+    public string? Obfuscation { get; init; }
 }

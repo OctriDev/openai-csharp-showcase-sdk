@@ -4,9 +4,8 @@
 namespace OctridevOpenai;
 
 /// <summary>The streamed output emitted by an apply patch tool call.</summary>
-public sealed record BetaApplyPatchToolCallOutputItemParam : SdkModel, IBetaItem, IClearable
+public sealed record BetaApplyPatchToolCallOutputItemParam : SdkModel, IBetaItem, IBetaItemRequest, IClearable
 {
-    /// <summary>The <c>agent</c> field.</summary>
     [JsonPropertyName("agent")]
     public BetaAgentTagParam? Agent { get; init; }
 
@@ -15,7 +14,6 @@ public sealed record BetaApplyPatchToolCallOutputItemParam : SdkModel, IBetaItem
     [JsonRequired]
     public string Type { get; init; } = "apply_patch_call_output";
 
-    /// <summary>The <c>id</c> field.</summary>
     [JsonPropertyName("id")]
     public string? Id { get; init; }
 
@@ -23,7 +21,6 @@ public sealed record BetaApplyPatchToolCallOutputItemParam : SdkModel, IBetaItem
     [JsonPropertyName("call_id")]
     public required string CallId { get; init; }
 
-    /// <summary>The <c>caller</c> field.</summary>
     [JsonPropertyName("caller")]
     public IBetaToolCallCallerParam? Caller { get; init; }
 
@@ -31,7 +28,6 @@ public sealed record BetaApplyPatchToolCallOutputItemParam : SdkModel, IBetaItem
     [JsonPropertyName("status")]
     public required BetaApplyPatchCallOutputStatusParam Status { get; init; }
 
-    /// <summary>The <c>output</c> field.</summary>
     [JsonPropertyName("output")]
     public string? Output { get; init; }
 

@@ -12,10 +12,8 @@ namespace OctridevOpenai;
 [JsonConverter(typeof(ChatCompletionModalityJsonConverter))]
 public readonly record struct ChatCompletionModality(string Value)
 {
-    /// <summary>The value <c>text</c>.</summary>
     public static ChatCompletionModality Text { get; } = new("text");
 
-    /// <summary>The value <c>audio</c>.</summary>
     public static ChatCompletionModality Audio { get; } = new("audio");
 
     /// <summary>Converts a string to a <see cref="ChatCompletionModality"/>.</summary>

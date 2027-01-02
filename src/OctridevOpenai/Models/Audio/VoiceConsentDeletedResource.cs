@@ -3,7 +3,6 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The <c>VoiceConsentDeletedResource</c> object.</summary>
 public sealed record VoiceConsentDeletedResource : SdkModel
 {
     /// <summary>The consent recording identifier.</summary>
@@ -15,7 +14,6 @@ public sealed record VoiceConsentDeletedResource : SdkModel
     [JsonRequired]
     public string Object { get; init; } = "audio.voice_consent";
 
-    /// <summary>The <c>deleted</c> field.</summary>
     [JsonPropertyName("deleted")]
     public required bool Deleted { get; init; }
 }

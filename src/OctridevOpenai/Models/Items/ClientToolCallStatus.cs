@@ -12,10 +12,8 @@ namespace OctridevOpenai;
 [JsonConverter(typeof(ClientToolCallStatusJsonConverter))]
 public readonly record struct ClientToolCallStatus(string Value)
 {
-    /// <summary>The value <c>in_progress</c>.</summary>
     public static ClientToolCallStatus InProgress { get; } = new("in_progress");
 
-    /// <summary>The value <c>completed</c>.</summary>
     public static ClientToolCallStatus Completed { get; } = new("completed");
 
     /// <summary>Converts a string to a <see cref="ClientToolCallStatus"/>.</summary>

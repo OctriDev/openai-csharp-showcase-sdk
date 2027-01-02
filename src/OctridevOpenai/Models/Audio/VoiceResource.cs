@@ -3,7 +3,9 @@
 
 namespace OctridevOpenai;
 
-/// <summary>A custom voice that can be used for audio output.</summary>
+/// <summary>
+/// A custom voice that can be used for audio output. Voices created from text prompts are supported only in Live.
+/// </summary>
 public sealed record VoiceResource : SdkModel
 {
     /// <summary>The object type, which is always <c>audio.voice</c>.</summary>
@@ -17,8 +19,14 @@ public sealed record VoiceResource : SdkModel
 
     /// <summary>How the voice was created.</summary>
     [JsonPropertyName("type")]
-    [JsonRequired]
-    public string Type { get; init; } = "audio_sample";
+    public required VoiceResourceType Type { get; init; }
+
+    /// <summary>
+    /// The original text prompt used to create the voice. Present for prompt-generated voices with a stored prompt;
+    /// omitted for audio-sample voices and older voices without a stored prompt.
+    /// </summary>
+    [JsonPropertyName("prompt")]
+    public string? Prompt { get; init; }
 
     /// <summary>The name of the voice.</summary>
     [JsonPropertyName("name")]

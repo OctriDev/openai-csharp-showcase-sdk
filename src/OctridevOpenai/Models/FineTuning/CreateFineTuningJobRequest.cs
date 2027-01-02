@@ -3,13 +3,13 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The <c>CreateFineTuningJobRequest</c> object.</summary>
 public sealed record CreateFineTuningJobRequest : SdkModel, IClearable
 {
     /// <summary>
-    /// The name of the model to fine-tune. You can select one of the
-    /// <see href="https://developers.openai.com/api/docs/guides/model-optimization#fine-tuning-methods">supported
-    /// models</see>.
+    /// The base model of a historical or restricted-access fine-tuning job. Self-serve training ended on December 15,
+    /// 2026. See the
+    /// <see href="https://developers.openai.com/api/docs/deprecations#update-to-openais-self-serve-fine-tuning">fine-tuning
+    /// timeline</see>.
     /// </summary>
     [JsonPropertyName("model")]
     public required string Model { get; init; }
@@ -54,7 +54,7 @@ public sealed record CreateFineTuningJobRequest : SdkModel, IClearable
     /// <para>A string of up to 64 characters that will be added to your fine-tuned model name.</para>
     /// <para>
     /// For example, a <c>suffix</c> of "custom-model-name" would produce a model name like
-    /// <c>ft:gpt-4o-mini:openai:custom-model-name:7p4lURel</c>.
+    /// <c>ft:gpt-4.1-mini-2025-04-14:openai:custom-model-name:7p4lURel</c>.
     /// </para>
     /// </summary>
     [JsonPropertyName("suffix")]
@@ -96,7 +96,7 @@ public sealed record CreateFineTuningJobRequest : SdkModel, IClearable
     /// <summary>
     /// <para>
     /// Set of 16 key-value pairs that can be attached to an object. This can be useful for storing additional
-    /// information about the object in a structured format, and querying for objects via API or the dashboard.
+    /// information about the object in a structured format.
     /// </para>
     /// <para>
     /// Keys are strings with a maximum length of 64 characters. Values are strings with a maximum length of 512

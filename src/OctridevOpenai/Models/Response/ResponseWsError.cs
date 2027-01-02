@@ -21,11 +21,11 @@ public sealed record ResponseWsError : SdkModel, IResponsesServerEvent
 
     /// <summary>Details about the error.</summary>
     [JsonPropertyName("error")]
-    public required ErrorPayload Error { get; init; }
+    public required ResponseWsErrorError Error { get; init; }
 
     /// <summary>
-    /// The WebSocket lane that emitted this event. This field is present when the originating <c>response.create</c>
-    /// event supplied a <c>stream_id</c>.
+    /// The WebSocket lane that emitted this event. This field is present when the originating client event supplied a
+    /// <c>stream_id</c>.
     /// </summary>
     [JsonPropertyName("stream_id")]
     public string? StreamId { get; init; }

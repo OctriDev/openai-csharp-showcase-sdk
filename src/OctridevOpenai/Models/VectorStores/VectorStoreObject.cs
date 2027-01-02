@@ -49,7 +49,6 @@ public sealed record VectorStoreObject : SdkModel
     [JsonRequired]
     public required long UsageBytes { get; init; }
 
-    /// <summary>The <c>file_counts</c> field.</summary>
     [JsonPropertyName("file_counts")]
     [JsonRequired]
     public required VectorStoreObjectFileCounts FileCounts { get; init; }
@@ -66,11 +65,9 @@ public sealed record VectorStoreObject : SdkModel
     [JsonPropertyName("expires_after")]
     public VectorStoreExpirationAfter? ExpiresAfter { get; init; }
 
-    /// <summary>The <c>expires_at</c> field.</summary>
     [JsonPropertyName("expires_at")]
     public long? ExpiresAt { get; init; }
 
-    /// <summary>The <c>last_active_at</c> field.</summary>
     [JsonPropertyName("last_active_at")]
     [JsonIgnore(Condition = JsonIgnoreCondition.Never)]
     public required long? LastActiveAt { get; init; }
@@ -78,7 +75,7 @@ public sealed record VectorStoreObject : SdkModel
     /// <summary>
     /// <para>
     /// Set of 16 key-value pairs that can be attached to an object. This can be useful for storing additional
-    /// information about the object in a structured format, and querying for objects via API or the dashboard.
+    /// information about the object in a structured format.
     /// </para>
     /// <para>
     /// Keys are strings with a maximum length of 64 characters. Values are strings with a maximum length of 512

@@ -12,10 +12,8 @@ namespace OctridevOpenai;
 [JsonConverter(typeof(LiveDecisionTriggerInputParamEventTypeJsonConverter))]
 public readonly record struct LiveDecisionTriggerInputParamEventType(string Value)
 {
-    /// <summary>The value <c>session.input_transcript.delta</c>.</summary>
     public static LiveDecisionTriggerInputParamEventType SessionInputTranscriptDelta { get; } = new("session.input_transcript.delta");
 
-    /// <summary>The value <c>session.output_transcript.delta</c>.</summary>
     public static LiveDecisionTriggerInputParamEventType SessionOutputTranscriptDelta { get; } = new("session.output_transcript.delta");
 
     /// <summary>Converts a string to a <see cref="LiveDecisionTriggerInputParamEventType"/>.</summary>

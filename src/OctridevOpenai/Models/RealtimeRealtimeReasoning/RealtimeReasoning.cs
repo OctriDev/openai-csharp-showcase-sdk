@@ -3,11 +3,11 @@
 
 namespace OctridevOpenai;
 
-/// <summary>Configuration for reasoning-capable Realtime models such as <c>gpt-realtime-2</c>.</summary>
+/// <summary>Configuration for reasoning-capable Realtime models such as <c>gpt-realtime-2.1</c>.</summary>
 public sealed record RealtimeReasoning : SdkModel
 {
     /// <summary>
-    /// Constrains effort on reasoning for reasoning-capable Realtime models such as <c>gpt-realtime-2</c>.
+    /// Constrains effort on reasoning for reasoning-capable Realtime models such as <c>gpt-realtime-2.1</c>.
     /// </summary>
     [JsonPropertyName("effort")]
     public RealtimeReasoningEffort? Effort { get; init; }

@@ -21,15 +21,24 @@ public class EvalsClient
     }
 
     /// <summary>
-    /// Lists evaluations for a project. Use <c>after</c> to continue from a previous result and set <c>order</c> and
-    /// <c>order_by</c> to control how evaluations are sorted.
+    /// List evaluations for a project. The Evals API shut down on November 30, 2026.
+    /// <see href="https://developers.openai.com/cookbook/examples/evaluation/moving-from-openai-evals-to-promptfoo">Migrate
+    /// to Promptfoo</see>.
     /// </summary>
-    /// <remarks>List evaluations for a project.</remarks>
+    /// <remarks>
+    /// <para>List evaluations for a project.</para>
+    /// <para>
+    /// The Evals API shut down on November 30, 2026.
+    /// <see href="https://developers.openai.com/cookbook/examples/evaluation/moving-from-openai-evals-to-promptfoo">Migrate
+    /// to Promptfoo</see>.
+    /// </para>
+    /// </remarks>
     /// <param name="request">The parameters of the call.</param>
     /// <param name="options">Settings for this call.</param>
     /// <param name="cancellationToken">Cancels the call.</param>
     /// <returns>A list of evals</returns>
     /// <exception cref="SdkException">The call failed.</exception>
+    [Obsolete("The API has deprecated this operation.")]
     public virtual Task<EvalList> ListAsync(
         ListEvalsRequest? request = null,
         RequestOptions? options = null,
@@ -54,8 +63,9 @@ public class EvalsClient
     }
 
     /// <summary>
-    /// Lists evaluations for a project. Use <c>after</c> to continue from a previous result and set <c>order</c> and
-    /// <c>order_by</c> to control how evaluations are sorted.
+    /// List evaluations for a project. The Evals API shut down on November 30, 2026.
+    /// <see href="https://developers.openai.com/cookbook/examples/evaluation/moving-from-openai-evals-to-promptfoo">Migrate
+    /// to Promptfoo</see>.
     /// </summary>
     /// <remarks>
     /// Follows every page, asking for the next one only when the items before it were read. Stop reading to stop
@@ -66,6 +76,7 @@ public class EvalsClient
     /// <param name="cancellationToken">Cancels the call.</param>
     /// <returns>The items of every page, in order.</returns>
     /// <exception cref="SdkException">The call failed.</exception>
+    [Obsolete("The API has deprecated this operation.")]
     public virtual IAsyncEnumerable<Eval> ListAutoPagingAsync(
         ListEvalsRequest? request = null,
         RequestOptions? options = null,
@@ -73,8 +84,9 @@ public class EvalsClient
         Paginator.ItemsAsync(ListPagesAsync(request, options, cancellationToken), cancellationToken);
 
     /// <summary>
-    /// Lists evaluations for a project. Use <c>after</c> to continue from a previous result and set <c>order</c> and
-    /// <c>order_by</c> to control how evaluations are sorted.
+    /// List evaluations for a project. The Evals API shut down on November 30, 2026.
+    /// <see href="https://developers.openai.com/cookbook/examples/evaluation/moving-from-openai-evals-to-promptfoo">Migrate
+    /// to Promptfoo</see>.
     /// </summary>
     /// <remarks>
     /// Follows every page, asking for the next one only when the one before it was read. Stop reading to stop asking.
@@ -84,6 +96,7 @@ public class EvalsClient
     /// <param name="cancellationToken">Cancels the call.</param>
     /// <returns>The pages, in order.</returns>
     /// <exception cref="SdkException">The call failed.</exception>
+    [Obsolete("The API has deprecated this operation.")]
     public virtual IAsyncEnumerable<SdkPage<EvalList, Eval>> ListPagesAsync(
         ListEvalsRequest? request = null,
         RequestOptions? options = null,
@@ -101,23 +114,31 @@ public class EvalsClient
     }
 
     /// <summary>
-    /// Creates an evaluation with a data source configuration and testing criteria for assessing model performance.
-    /// Supply <c>data_source_config</c> to define the evaluation data and <c>testing_criteria</c> to specify the
-    /// graders; <c>name</c> and <c>metadata</c> are optional. Run the evaluation against models and model
-    /// configurations by creating an evaluation run.
+    /// Creates an evaluation definition that you can use to test model performance with configured data sources and
+    /// testing criteria. Provide <c>data_source_config</c> to define the evaluation data schema and
+    /// <c>testing_criteria</c> to specify its graders; you can add a name and metadata. This operation is closing
+    /// down and will be removed on November 30, 2026.
     /// </summary>
     /// <remarks>
+    /// <para>
     /// Create the structure of an evaluation that can be used to test a model's performance. An evaluation is a set
     /// of testing criteria and the config for a data source, which dictates the schema of the data used in the
     /// evaluation. After creating an evaluation, you can run it on different models and model parameters. We support
     /// several types of graders and datasources. For more information, see the
     /// <see href="https://developers.openai.com/api/docs/guides/evals">Evals guide</see>.
+    /// </para>
+    /// <para>
+    /// The Evals API shut down on November 30, 2026.
+    /// <see href="https://developers.openai.com/cookbook/examples/evaluation/moving-from-openai-evals-to-promptfoo">Migrate
+    /// to Promptfoo</see>.
+    /// </para>
     /// </remarks>
     /// <param name="request">The parameters of the call.</param>
     /// <param name="options">Settings for this call.</param>
     /// <param name="cancellationToken">Cancels the call.</param>
     /// <returns>The <see cref="Eval"/>.</returns>
     /// <exception cref="SdkException">The call failed.</exception>
+    [Obsolete("The API has deprecated this operation.")]
     public virtual Task<Eval> CreateAsync(
         CreateEvalRequest request,
         RequestOptions? options = null,
@@ -137,15 +158,24 @@ public class EvalsClient
     }
 
     /// <summary>
-    /// Retrieves an evaluation by its identifier. Use this endpoint to inspect the evaluation's name, data source
-    /// configuration, and testing criteria before creating a run or updating the evaluation.
+    /// Get an evaluation by ID. The Evals API shut down on November 30, 2026.
+    /// <see href="https://developers.openai.com/cookbook/examples/evaluation/moving-from-openai-evals-to-promptfoo">Migrate
+    /// to Promptfoo</see>.
     /// </summary>
-    /// <remarks>Get an evaluation by ID.</remarks>
+    /// <remarks>
+    /// <para>Get an evaluation by ID.</para>
+    /// <para>
+    /// The Evals API shut down on November 30, 2026.
+    /// <see href="https://developers.openai.com/cookbook/examples/evaluation/moving-from-openai-evals-to-promptfoo">Migrate
+    /// to Promptfoo</see>.
+    /// </para>
+    /// </remarks>
     /// <param name="evalId">The ID of the evaluation to retrieve.</param>
     /// <param name="options">Settings for this call.</param>
     /// <param name="cancellationToken">Cancels the call.</param>
     /// <returns>The evaluation</returns>
     /// <exception cref="SdkException">The call failed.</exception>
+    [Obsolete("The API has deprecated this operation.")]
     public virtual Task<Eval> GetAsync(
         string evalId,
         RequestOptions? options = null,
@@ -164,16 +194,24 @@ public class EvalsClient
     }
 
     /// <summary>
-    /// Updates an evaluation's name or metadata. Supply either or both fields to change the corresponding evaluation
-    /// properties; the request does not replace the data source configuration or testing criteria.
+    /// Updates the name or metadata of an existing evaluation. Supply either or both fields to change the
+    /// corresponding evaluation properties. This operation is closing down and will be removed on November 30, 2026.
     /// </summary>
-    /// <remarks>Update certain properties of an evaluation.</remarks>
+    /// <remarks>
+    /// <para>Update certain properties of an evaluation.</para>
+    /// <para>
+    /// The Evals API shut down on November 30, 2026.
+    /// <see href="https://developers.openai.com/cookbook/examples/evaluation/moving-from-openai-evals-to-promptfoo">Migrate
+    /// to Promptfoo</see>.
+    /// </para>
+    /// </remarks>
     /// <param name="evalId">The ID of the evaluation to update.</param>
     /// <param name="request">The parameters of the call.</param>
     /// <param name="options">Settings for this call.</param>
     /// <param name="cancellationToken">Cancels the call.</param>
     /// <returns>The updated evaluation</returns>
     /// <exception cref="SdkException">The call failed.</exception>
+    [Obsolete("The API has deprecated this operation.")]
     public virtual Task<Eval> UpdateAsync(
         string evalId,
         UpdateEvalRequest request,
@@ -195,15 +233,24 @@ public class EvalsClient
     }
 
     /// <summary>
-    /// Deletes an evaluation. Use this operation to remove an evaluation that you no longer need; deletion is
-    /// unavailable while the evaluation has unfinished runs.
+    /// Delete an evaluation. The Evals API shut down on November 30, 2026.
+    /// <see href="https://developers.openai.com/cookbook/examples/evaluation/moving-from-openai-evals-to-promptfoo">Migrate
+    /// to Promptfoo</see>.
     /// </summary>
-    /// <remarks>Delete an evaluation.</remarks>
+    /// <remarks>
+    /// <para>Delete an evaluation.</para>
+    /// <para>
+    /// The Evals API shut down on November 30, 2026.
+    /// <see href="https://developers.openai.com/cookbook/examples/evaluation/moving-from-openai-evals-to-promptfoo">Migrate
+    /// to Promptfoo</see>.
+    /// </para>
+    /// </remarks>
     /// <param name="evalId">The ID of the evaluation to delete.</param>
     /// <param name="options">Settings for this call.</param>
     /// <param name="cancellationToken">Cancels the call.</param>
     /// <returns>Successfully deleted the evaluation.</returns>
     /// <exception cref="SdkException">The call failed.</exception>
+    [Obsolete("The API has deprecated this operation.")]
     public virtual Task<DeleteEvalResponse> DeleteAsync(
         string evalId,
         RequestOptions? options = null,
@@ -222,17 +269,25 @@ public class EvalsClient
     }
 
     /// <summary>
-    /// Lists runs for a specified evaluation, with optional cursor pagination, ordering, and status filtering. Use
-    /// <c>after</c> to continue from a run in a previous response, and use <c>status</c> to limit results to runs in
-    /// a particular state.
+    /// Get a list of runs for an evaluation. The Evals API shut down on November 30, 2026.
+    /// <see href="https://developers.openai.com/cookbook/examples/evaluation/moving-from-openai-evals-to-promptfoo">Migrate
+    /// to Promptfoo</see>.
     /// </summary>
-    /// <remarks>Get a list of runs for an evaluation.</remarks>
+    /// <remarks>
+    /// <para>Get a list of runs for an evaluation.</para>
+    /// <para>
+    /// The Evals API shut down on November 30, 2026.
+    /// <see href="https://developers.openai.com/cookbook/examples/evaluation/moving-from-openai-evals-to-promptfoo">Migrate
+    /// to Promptfoo</see>.
+    /// </para>
+    /// </remarks>
     /// <param name="evalId">The ID of the evaluation to retrieve runs for.</param>
     /// <param name="request">The parameters of the call.</param>
     /// <param name="options">Settings for this call.</param>
     /// <param name="cancellationToken">Cancels the call.</param>
     /// <returns>A list of runs for the evaluation</returns>
     /// <exception cref="SdkException">The call failed.</exception>
+    [Obsolete("The API has deprecated this operation.")]
     public virtual Task<EvalRunList> GetRunsAsync(
         string evalId,
         GetEvalRunsRequest? request = null,
@@ -259,9 +314,9 @@ public class EvalsClient
     }
 
     /// <summary>
-    /// Lists runs for a specified evaluation, with optional cursor pagination, ordering, and status filtering. Use
-    /// <c>after</c> to continue from a run in a previous response, and use <c>status</c> to limit results to runs in
-    /// a particular state.
+    /// Get a list of runs for an evaluation. The Evals API shut down on November 30, 2026.
+    /// <see href="https://developers.openai.com/cookbook/examples/evaluation/moving-from-openai-evals-to-promptfoo">Migrate
+    /// to Promptfoo</see>.
     /// </summary>
     /// <remarks>
     /// Follows every page, asking for the next one only when the items before it were read. Stop reading to stop
@@ -273,6 +328,7 @@ public class EvalsClient
     /// <param name="cancellationToken">Cancels the call.</param>
     /// <returns>The items of every page, in order.</returns>
     /// <exception cref="SdkException">The call failed.</exception>
+    [Obsolete("The API has deprecated this operation.")]
     public virtual IAsyncEnumerable<EvalRun> GetRunsAutoPagingAsync(
         string evalId,
         GetEvalRunsRequest? request = null,
@@ -281,9 +337,9 @@ public class EvalsClient
         Paginator.ItemsAsync(GetRunsPagesAsync(evalId, request, options, cancellationToken), cancellationToken);
 
     /// <summary>
-    /// Lists runs for a specified evaluation, with optional cursor pagination, ordering, and status filtering. Use
-    /// <c>after</c> to continue from a run in a previous response, and use <c>status</c> to limit results to runs in
-    /// a particular state.
+    /// Get a list of runs for an evaluation. The Evals API shut down on November 30, 2026.
+    /// <see href="https://developers.openai.com/cookbook/examples/evaluation/moving-from-openai-evals-to-promptfoo">Migrate
+    /// to Promptfoo</see>.
     /// </summary>
     /// <remarks>
     /// Follows every page, asking for the next one only when the one before it was read. Stop reading to stop asking.
@@ -294,6 +350,7 @@ public class EvalsClient
     /// <param name="cancellationToken">Cancels the call.</param>
     /// <returns>The pages, in order.</returns>
     /// <exception cref="SdkException">The call failed.</exception>
+    [Obsolete("The API has deprecated this operation.")]
     public virtual IAsyncEnumerable<SdkPage<EvalRunList, EvalRun>> GetRunsPagesAsync(
         string evalId,
         GetEvalRunsRequest? request = null,
@@ -313,13 +370,20 @@ public class EvalsClient
     }
 
     /// <summary>
-    /// Creates and starts a run for an evaluation using a specified data source and model configuration. The run's
-    /// data source is validated against the schema defined by the evaluation; provide <c>data_source</c> in one of
-    /// the supported formats. Use the returned run identifier to monitor the evaluation run.
+    /// Creates and starts a run for an evaluation using a specified data source and model configuration. Provide
+    /// <c>data_source</c> with a source configuration that matches the schema defined by the evaluation; you can also
+    /// set a run name and metadata. This operation is closing down and will be removed on November 30, 2026.
     /// </summary>
     /// <remarks>
+    /// <para>
     /// Kicks off a new run for a given evaluation, specifying the data source, and what model configuration to use to
     /// test. The datasource will be validated against the schema specified in the config of the evaluation.
+    /// </para>
+    /// <para>
+    /// The Evals API shut down on November 30, 2026.
+    /// <see href="https://developers.openai.com/cookbook/examples/evaluation/moving-from-openai-evals-to-promptfoo">Migrate
+    /// to Promptfoo</see>.
+    /// </para>
     /// </remarks>
     /// <param name="evalId">The ID of the evaluation to create a run for.</param>
     /// <param name="request">The parameters of the call.</param>
@@ -327,6 +391,7 @@ public class EvalsClient
     /// <param name="cancellationToken">Cancels the call.</param>
     /// <returns>Successfully created a run for the evaluation</returns>
     /// <exception cref="SdkException">The call failed.</exception>
+    [Obsolete("The API has deprecated this operation.")]
     public virtual Task<EvalRun> CreateRunAsync(
         string evalId,
         CreateEvalRunRequest request,
@@ -348,16 +413,25 @@ public class EvalsClient
     }
 
     /// <summary>
-    /// Retrieves a specific run for an evaluation. Use this endpoint to inspect the run's status, results, report
-    /// URL, and usage details after creating or canceling a run.
+    /// Get an evaluation run by ID. The Evals API shut down on November 30, 2026.
+    /// <see href="https://developers.openai.com/cookbook/examples/evaluation/moving-from-openai-evals-to-promptfoo">Migrate
+    /// to Promptfoo</see>.
     /// </summary>
-    /// <remarks>Get an evaluation run by ID.</remarks>
+    /// <remarks>
+    /// <para>Get an evaluation run by ID.</para>
+    /// <para>
+    /// The Evals API shut down on November 30, 2026.
+    /// <see href="https://developers.openai.com/cookbook/examples/evaluation/moving-from-openai-evals-to-promptfoo">Migrate
+    /// to Promptfoo</see>.
+    /// </para>
+    /// </remarks>
     /// <param name="evalId">The ID of the evaluation to retrieve runs for.</param>
     /// <param name="runId">The ID of the run to retrieve.</param>
     /// <param name="options">Settings for this call.</param>
     /// <param name="cancellationToken">Cancels the call.</param>
     /// <returns>The evaluation run</returns>
     /// <exception cref="SdkException">The call failed.</exception>
+    [Obsolete("The API has deprecated this operation.")]
     public virtual Task<EvalRun> GetRunAsync(
         string evalId,
         string runId,
@@ -380,16 +454,25 @@ public class EvalsClient
     }
 
     /// <summary>
-    /// Deletes a run from an evaluation. Use this endpoint to remove a finished run; a run cannot be deleted while it
-    /// is still in progress.
+    /// Delete an eval run. The Evals API shut down on November 30, 2026.
+    /// <see href="https://developers.openai.com/cookbook/examples/evaluation/moving-from-openai-evals-to-promptfoo">Migrate
+    /// to Promptfoo</see>.
     /// </summary>
-    /// <remarks>Delete an eval run.</remarks>
+    /// <remarks>
+    /// <para>Delete an eval run.</para>
+    /// <para>
+    /// The Evals API shut down on November 30, 2026.
+    /// <see href="https://developers.openai.com/cookbook/examples/evaluation/moving-from-openai-evals-to-promptfoo">Migrate
+    /// to Promptfoo</see>.
+    /// </para>
+    /// </remarks>
     /// <param name="evalId">The ID of the evaluation to delete the run from.</param>
     /// <param name="runId">The ID of the run to delete.</param>
     /// <param name="options">Settings for this call.</param>
     /// <param name="cancellationToken">Cancels the call.</param>
     /// <returns>Successfully deleted the eval run</returns>
     /// <exception cref="SdkException">The call failed.</exception>
+    [Obsolete("The API has deprecated this operation.")]
     public virtual Task<DeleteEvalRunResponse> DeleteRunAsync(
         string evalId,
         string runId,
@@ -412,16 +495,25 @@ public class EvalsClient
     }
 
     /// <summary>
-    /// Cancels an ongoing evaluation run. Use this endpoint to stop a run that is still in progress; the response
-    /// contains the canceled run object.
+    /// Cancel an ongoing evaluation run. The Evals API shut down on November 30, 2026.
+    /// <see href="https://developers.openai.com/cookbook/examples/evaluation/moving-from-openai-evals-to-promptfoo">Migrate
+    /// to Promptfoo</see>.
     /// </summary>
-    /// <remarks>Cancel an ongoing evaluation run.</remarks>
+    /// <remarks>
+    /// <para>Cancel an ongoing evaluation run.</para>
+    /// <para>
+    /// The Evals API shut down on November 30, 2026.
+    /// <see href="https://developers.openai.com/cookbook/examples/evaluation/moving-from-openai-evals-to-promptfoo">Migrate
+    /// to Promptfoo</see>.
+    /// </para>
+    /// </remarks>
     /// <param name="evalId">The ID of the evaluation whose run you want to cancel.</param>
     /// <param name="runId">The ID of the run to cancel.</param>
     /// <param name="options">Settings for this call.</param>
     /// <param name="cancellationToken">Cancels the call.</param>
     /// <returns>The canceled eval run object</returns>
     /// <exception cref="SdkException">The call failed.</exception>
+    [Obsolete("The API has deprecated this operation.")]
     public virtual Task<EvalRun> CancelRunAsync(
         string evalId,
         string runId,
@@ -444,11 +536,18 @@ public class EvalsClient
     }
 
     /// <summary>
-    /// Lists output items for a specific evaluation run, with optional cursor pagination, status filtering, and
-    /// timestamp ordering. Use <c>after</c> to continue from a previous response and <c>status</c> to view only
-    /// passing or failing output items.
+    /// Get a list of output items for an evaluation run. The Evals API shut down on November 30, 2026.
+    /// <see href="https://developers.openai.com/cookbook/examples/evaluation/moving-from-openai-evals-to-promptfoo">Migrate
+    /// to Promptfoo</see>.
     /// </summary>
-    /// <remarks>Get a list of output items for an evaluation run.</remarks>
+    /// <remarks>
+    /// <para>Get a list of output items for an evaluation run.</para>
+    /// <para>
+    /// The Evals API shut down on November 30, 2026.
+    /// <see href="https://developers.openai.com/cookbook/examples/evaluation/moving-from-openai-evals-to-promptfoo">Migrate
+    /// to Promptfoo</see>.
+    /// </para>
+    /// </remarks>
     /// <param name="evalId">The ID of the evaluation to retrieve runs for.</param>
     /// <param name="runId">The ID of the run to retrieve output items for.</param>
     /// <param name="request">The parameters of the call.</param>
@@ -456,6 +555,7 @@ public class EvalsClient
     /// <param name="cancellationToken">Cancels the call.</param>
     /// <returns>A list of output items for the evaluation run</returns>
     /// <exception cref="SdkException">The call failed.</exception>
+    [Obsolete("The API has deprecated this operation.")]
     public virtual Task<EvalRunOutputItemList> GetRunOutputItemsAsync(
         string evalId,
         string runId,
@@ -487,9 +587,9 @@ public class EvalsClient
     }
 
     /// <summary>
-    /// Lists output items for a specific evaluation run, with optional cursor pagination, status filtering, and
-    /// timestamp ordering. Use <c>after</c> to continue from a previous response and <c>status</c> to view only
-    /// passing or failing output items.
+    /// Get a list of output items for an evaluation run. The Evals API shut down on November 30, 2026.
+    /// <see href="https://developers.openai.com/cookbook/examples/evaluation/moving-from-openai-evals-to-promptfoo">Migrate
+    /// to Promptfoo</see>.
     /// </summary>
     /// <remarks>
     /// Follows every page, asking for the next one only when the items before it were read. Stop reading to stop
@@ -502,6 +602,7 @@ public class EvalsClient
     /// <param name="cancellationToken">Cancels the call.</param>
     /// <returns>The items of every page, in order.</returns>
     /// <exception cref="SdkException">The call failed.</exception>
+    [Obsolete("The API has deprecated this operation.")]
     public virtual IAsyncEnumerable<EvalRunOutputItem> GetRunOutputItemsAutoPagingAsync(
         string evalId,
         string runId,
@@ -513,9 +614,9 @@ public class EvalsClient
             cancellationToken);
 
     /// <summary>
-    /// Lists output items for a specific evaluation run, with optional cursor pagination, status filtering, and
-    /// timestamp ordering. Use <c>after</c> to continue from a previous response and <c>status</c> to view only
-    /// passing or failing output items.
+    /// Get a list of output items for an evaluation run. The Evals API shut down on November 30, 2026.
+    /// <see href="https://developers.openai.com/cookbook/examples/evaluation/moving-from-openai-evals-to-promptfoo">Migrate
+    /// to Promptfoo</see>.
     /// </summary>
     /// <remarks>
     /// Follows every page, asking for the next one only when the one before it was read. Stop reading to stop asking.
@@ -527,6 +628,7 @@ public class EvalsClient
     /// <param name="cancellationToken">Cancels the call.</param>
     /// <returns>The pages, in order.</returns>
     /// <exception cref="SdkException">The call failed.</exception>
+    [Obsolete("The API has deprecated this operation.")]
     public virtual IAsyncEnumerable<SdkPage<EvalRunOutputItemList, EvalRunOutputItem>> GetRunOutputItemsPagesAsync(
         string evalId,
         string runId,
@@ -548,10 +650,18 @@ public class EvalsClient
     }
 
     /// <summary>
-    /// Retrieves a specific output item from an evaluation run. Use <c>eval_id</c>, <c>run_id</c>, and
-    /// <c>output_item_id</c> to identify the evaluation, run, and item whose grader results and sample you need.
+    /// Get an evaluation run output item by ID. The Evals API shut down on November 30, 2026.
+    /// <see href="https://developers.openai.com/cookbook/examples/evaluation/moving-from-openai-evals-to-promptfoo">Migrate
+    /// to Promptfoo</see>.
     /// </summary>
-    /// <remarks>Get an evaluation run output item by ID.</remarks>
+    /// <remarks>
+    /// <para>Get an evaluation run output item by ID.</para>
+    /// <para>
+    /// The Evals API shut down on November 30, 2026.
+    /// <see href="https://developers.openai.com/cookbook/examples/evaluation/moving-from-openai-evals-to-promptfoo">Migrate
+    /// to Promptfoo</see>.
+    /// </para>
+    /// </remarks>
     /// <param name="evalId">The ID of the evaluation to retrieve runs for.</param>
     /// <param name="runId">The ID of the run to retrieve.</param>
     /// <param name="outputItemId">The ID of the output item to retrieve.</param>
@@ -559,6 +669,7 @@ public class EvalsClient
     /// <param name="cancellationToken">Cancels the call.</param>
     /// <returns>The evaluation run output item</returns>
     /// <exception cref="SdkException">The call failed.</exception>
+    [Obsolete("The API has deprecated this operation.")]
     public virtual Task<EvalRunOutputItem> GetRunOutputItemAsync(
         string evalId,
         string runId,

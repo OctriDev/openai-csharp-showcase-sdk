@@ -3,7 +3,6 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The <c>BetaFunctionToolCallResource</c> object.</summary>
 public sealed record BetaFunctionToolCallResource : SdkModel, IBetaItemResource
 {
     /// <summary>The agent that produced this item.</summary>
@@ -23,7 +22,6 @@ public sealed record BetaFunctionToolCallResource : SdkModel, IBetaItemResource
     [JsonPropertyName("call_id")]
     public required string CallId { get; init; }
 
-    /// <summary>The <c>caller</c> field.</summary>
     [JsonPropertyName("caller")]
     public IBetaToolCallCaller? Caller { get; init; }
 

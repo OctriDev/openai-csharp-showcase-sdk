@@ -13,7 +13,6 @@ public sealed record LiveDecisionCreateParam
         ILiveForkClientEvent,
         ILiveSidebandClientEvent
 {
-    /// <summary>The <c>event_id</c> field.</summary>
     [JsonPropertyName("event_id")]
     public required string EventId { get; init; }
 

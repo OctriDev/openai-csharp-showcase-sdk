@@ -21,8 +21,9 @@ public class ConversationsClient
     }
 
     /// <summary>
-    /// Adds items to a conversation. Supply up to 20 items in <c>items</c>; a compaction trigger, if included, must
-    /// be the final item in the request.
+    /// Creates items in a conversation, including messages and other supported conversation item types. Supply the
+    /// items in <c>items</c>, and use <c>include</c> to request supported additional output data. You can add up to
+    /// 20 items in one request.
     /// </summary>
     /// <remarks>Create items in a conversation with the given ID.</remarks>
     /// <param name="conversationId">The ID of the conversation to add the item to.</param>
@@ -56,8 +57,8 @@ public class ConversationsClient
     }
 
     /// <summary>
-    /// Lists the items in a conversation. Use <c>after</c> to continue from an item ID, <c>limit</c> to control the
-    /// number of results, and <c>order</c> to choose the direction of the results.
+    /// Lists items in a conversation. Use <c>order</c> to choose the item order and <c>include</c> to request
+    /// supported additional output data. Use <c>after</c> with an item ID to continue listing from a previous result.
     /// </summary>
     /// <remarks>List all items for a conversation with the given ID.</remarks>
     /// <param name="conversationId">The ID of the conversation to list items for.</param>
@@ -94,8 +95,8 @@ public class ConversationsClient
     }
 
     /// <summary>
-    /// Lists the items in a conversation. Use <c>after</c> to continue from an item ID, <c>limit</c> to control the
-    /// number of results, and <c>order</c> to choose the direction of the results.
+    /// Lists items in a conversation. Use <c>order</c> to choose the item order and <c>include</c> to request
+    /// supported additional output data. Use <c>after</c> with an item ID to continue listing from a previous result.
     /// </summary>
     /// <remarks>
     /// Follows every page, asking for the next one only when the items before it were read. Stop reading to stop
@@ -117,8 +118,8 @@ public class ConversationsClient
             cancellationToken);
 
     /// <summary>
-    /// Lists the items in a conversation. Use <c>after</c> to continue from an item ID, <c>limit</c> to control the
-    /// number of results, and <c>order</c> to choose the direction of the results.
+    /// Lists items in a conversation. Use <c>order</c> to choose the item order and <c>include</c> to request
+    /// supported additional output data. Use <c>after</c> with an item ID to continue listing from a previous result.
     /// </summary>
     /// <remarks>
     /// Follows every page, asking for the next one only when the one before it was read. Stop reading to stop asking.
@@ -148,8 +149,9 @@ public class ConversationsClient
     }
 
     /// <summary>
-    /// Retrieves a single item from a conversation. Use <c>conversation_id</c> and <c>item_id</c> to identify the
-    /// conversation and the item you want to inspect.
+    /// Retrieves one item from a conversation. Use <c>conversation_id</c> and <c>item_id</c> to identify the item,
+    /// and use <c>include</c> to request supported additional output data. The response contains the requested
+    /// conversation item.
     /// </summary>
     /// <remarks>Get a single item from a conversation with the given IDs.</remarks>
     /// <param name="conversationId">The ID of the conversation that contains the item.</param>
@@ -184,8 +186,8 @@ public class ConversationsClient
     }
 
     /// <summary>
-    /// Deletes an item from a conversation. Use <c>conversation_id</c> and <c>item_id</c> to identify the item to
-    /// remove.
+    /// Deletes an item from a conversation. Use <c>conversation_id</c> and <c>item_id</c> to identify the
+    /// conversation-item pair to remove. The response returns the conversation object.
     /// </summary>
     /// <remarks>Delete an item from a conversation with the given IDs.</remarks>
     /// <param name="conversationId">The ID of the conversation that contains the item.</param>
@@ -217,8 +219,9 @@ public class ConversationsClient
     }
 
     /// <summary>
-    /// Creates a conversation that can include metadata and initial context items. Use <c>items</c> to seed the
-    /// conversation with up to 20 items; metadata can store additional key-value information.
+    /// Creates a conversation with optional initial context items, metadata, and a safety identifier. Use
+    /// <c>items</c> to seed the conversation with up to 20 items and <c>safety_identifier</c> to provide a stable
+    /// identifier for safety monitoring.
     /// </summary>
     /// <remarks>Create a conversation.</remarks>
     /// <param name="request">The parameters of the call.</param>
@@ -247,8 +250,8 @@ public class ConversationsClient
     }
 
     /// <summary>
-    /// Retrieves a conversation by its identifier. Use <c>conversation_id</c> to get the conversation's metadata and
-    /// creation time.
+    /// Retrieves a conversation by its identifier. Use <c>conversation_id</c> to identify the conversation you want
+    /// to inspect, and use the returned metadata and creation time to understand its current record.
     /// </summary>
     /// <remarks>Get a conversation</remarks>
     /// <param name="conversationId">The ID of the conversation to retrieve.</param>
@@ -297,8 +300,8 @@ public class ConversationsClient
     }
 
     /// <summary>
-    /// Updates the metadata associated with a conversation. Supply the complete <c>metadata</c> value to replace the
-    /// conversation's existing metadata, or use <c>null</c> to clear it.
+    /// Updates the metadata attached to a conversation. Send <c>metadata</c> to replace the conversation's metadata
+    /// with an object or clear it with null; you can omit the request body when no update is needed.
     /// </summary>
     /// <remarks>Update a conversation</remarks>
     /// <param name="conversationId">The ID of the conversation to update.</param>

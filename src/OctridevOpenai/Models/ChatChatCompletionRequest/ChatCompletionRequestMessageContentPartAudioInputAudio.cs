@@ -3,7 +3,6 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The <c>ChatCompletionRequestMessageContentPartAudioInputAudio</c> object.</summary>
 public sealed record ChatCompletionRequestMessageContentPartAudioInputAudio : SdkModel
 {
     /// <summary>Base64 encoded audio data.</summary>

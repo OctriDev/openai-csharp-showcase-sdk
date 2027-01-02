@@ -3,7 +3,6 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The <c>users</c> operations of the API.</summary>
 /// <remarks>Reached through <see cref="OpenAiClient"/>, and safe to share between threads.</remarks>
 public class UsersClient
 {
@@ -21,9 +20,9 @@ public class UsersClient
     }
 
     /// <summary>
-    /// Lists users in the organization. Use <c>emails</c> to filter the list by email address and <c>limit</c> and
-    /// <c>after</c> to control the page of results. The response includes pagination fields to help you retrieve
-    /// additional users.
+    /// Lists users in the organization. Set <c>limit</c> to control the page size, use <c>after</c> to continue from
+    /// a cursor, or provide <c>emails</c> to filter the results. The response includes pagination identifiers and
+    /// indicates whether more users are available.
     /// </summary>
     /// <remarks>Lists all of the users in the organization.</remarks>
     /// <param name="request">The parameters of the call.</param>
@@ -59,9 +58,9 @@ public class UsersClient
     }
 
     /// <summary>
-    /// Lists users in the organization. Use <c>emails</c> to filter the list by email address and <c>limit</c> and
-    /// <c>after</c> to control the page of results. The response includes pagination fields to help you retrieve
-    /// additional users.
+    /// Lists users in the organization. Set <c>limit</c> to control the page size, use <c>after</c> to continue from
+    /// a cursor, or provide <c>emails</c> to filter the results. The response includes pagination identifiers and
+    /// indicates whether more users are available.
     /// </summary>
     /// <remarks>
     /// Follows every page, asking for the next one only when the items before it were read. Stop reading to stop
@@ -79,9 +78,9 @@ public class UsersClient
         Paginator.ItemsAsync(ListPagesAsync(request, options, cancellationToken), cancellationToken);
 
     /// <summary>
-    /// Lists users in the organization. Use <c>emails</c> to filter the list by email address and <c>limit</c> and
-    /// <c>after</c> to control the page of results. The response includes pagination fields to help you retrieve
-    /// additional users.
+    /// Lists users in the organization. Set <c>limit</c> to control the page size, use <c>after</c> to continue from
+    /// a cursor, or provide <c>emails</c> to filter the results. The response includes pagination identifiers and
+    /// indicates whether more users are available.
     /// </summary>
     /// <remarks>
     /// Follows every page, asking for the next one only when the one before it was read. Stop reading to stop asking.
@@ -108,8 +107,8 @@ public class UsersClient
     }
 
     /// <summary>
-    /// Retrieves a user from the organization by their identifier. Use this operation to view the user's organization
-    /// role, account details, and associated user metadata.
+    /// Retrieves a user in the organization by their identifier. Supply the <c>user_id</c> of the user whose details
+    /// you need. The response includes the user's organization metadata and associated projects when included.
     /// </summary>
     /// <remarks>Retrieves a user by their identifier.</remarks>
     /// <param name="userId">The ID of the user.</param>
@@ -140,9 +139,9 @@ public class UsersClient
     }
 
     /// <summary>
-    /// Updates a user's role or metadata in the organization. Supply the body fields you want to change, such as
-    /// <c>role</c>, <c>role_id</c>, <c>technical_level</c>, or <c>developer_persona</c>. The response contains the
-    /// updated organization user.
+    /// Updates a user's role and related metadata in the organization. Supply the <c>user_id</c> of the user to
+    /// update and the applicable role or metadata fields in the request body. The response contains the updated user
+    /// object.
     /// </summary>
     /// <remarks>Modifies a user's role in the organization.</remarks>
     /// <param name="userId">The ID of the user.</param>
@@ -172,8 +171,8 @@ public class UsersClient
     }
 
     /// <summary>
-    /// Deletes a user from the organization. Use this operation to remove a user who is no longer part of the
-    /// organization. The response confirms deletion and includes the user's ID.
+    /// Deletes a user from the organization. Supply the <c>user_id</c> of the user to remove. The user must be
+    /// removable in their current state, and the authenticated user must have permission to delete them.
     /// </summary>
     /// <remarks>Deletes a user from the organization.</remarks>
     /// <param name="userId">The ID of the user.</param>

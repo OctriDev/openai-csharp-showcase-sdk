@@ -3,7 +3,6 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The <c>BetaUrlCitationParam</c> object.</summary>
 public sealed record BetaUrlCitationParam : SdkModel, IBetaOutputTextContentParamAnnotationsItem
 {
     /// <summary>The citation type. Always <c>url_citation</c>.</summary>

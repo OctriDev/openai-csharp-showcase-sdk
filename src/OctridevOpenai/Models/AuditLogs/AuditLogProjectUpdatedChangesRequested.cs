@@ -3,7 +3,12 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The payload used to update the project.</summary>
+/// <summary>
+/// The payload used to update the project. For Daybreak access changes made in the dashboard,
+/// <c>daybreak_blue_enabled</c> and <c>daybreak_red_enabled</c> are the new boolean settings. Enabling Daybreak
+/// Red also enables Daybreak Blue. Compare each value with the same field in the event's <c>previous</c> object
+/// to see what changed.
+/// </summary>
 public sealed record AuditLogProjectUpdatedChangesRequested : SdkModel
 {
     /// <summary>The title of the project as seen on the dashboard.</summary>

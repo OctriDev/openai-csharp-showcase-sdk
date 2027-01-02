@@ -15,31 +15,22 @@ namespace OctridevOpenai;
 [JsonConverter(typeof(RunObjectStatusJsonConverter))]
 public readonly record struct RunObjectStatus(string Value)
 {
-    /// <summary>The value <c>queued</c>.</summary>
     public static RunObjectStatus Queued { get; } = new("queued");
 
-    /// <summary>The value <c>in_progress</c>.</summary>
     public static RunObjectStatus InProgress { get; } = new("in_progress");
 
-    /// <summary>The value <c>requires_action</c>.</summary>
     public static RunObjectStatus RequiresAction { get; } = new("requires_action");
 
-    /// <summary>The value <c>cancelling</c>.</summary>
     public static RunObjectStatus Cancelling { get; } = new("cancelling");
 
-    /// <summary>The value <c>cancelled</c>.</summary>
     public static RunObjectStatus Cancelled { get; } = new("cancelled");
 
-    /// <summary>The value <c>failed</c>.</summary>
     public static RunObjectStatus Failed { get; } = new("failed");
 
-    /// <summary>The value <c>completed</c>.</summary>
     public static RunObjectStatus Completed { get; } = new("completed");
 
-    /// <summary>The value <c>incomplete</c>.</summary>
     public static RunObjectStatus Incomplete { get; } = new("incomplete");
 
-    /// <summary>The value <c>expired</c>.</summary>
     public static RunObjectStatus Expired { get; } = new("expired");
 
     /// <summary>Converts a string to a <see cref="RunObjectStatus"/>.</summary>

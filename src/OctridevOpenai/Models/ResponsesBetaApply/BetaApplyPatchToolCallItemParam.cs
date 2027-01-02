@@ -4,9 +4,8 @@
 namespace OctridevOpenai;
 
 /// <summary>A tool call representing a request to create, delete, or update files using diff patches.</summary>
-public sealed record BetaApplyPatchToolCallItemParam : SdkModel, IBetaItem, IClearable
+public sealed record BetaApplyPatchToolCallItemParam : SdkModel, IBetaItem, IBetaItemRequest, IClearable
 {
-    /// <summary>The <c>agent</c> field.</summary>
     [JsonPropertyName("agent")]
     public BetaAgentTagParam? Agent { get; init; }
 
@@ -15,7 +14,6 @@ public sealed record BetaApplyPatchToolCallItemParam : SdkModel, IBetaItem, ICle
     [JsonRequired]
     public string Type { get; init; } = "apply_patch_call";
 
-    /// <summary>The <c>id</c> field.</summary>
     [JsonPropertyName("id")]
     public string? Id { get; init; }
 
@@ -23,7 +21,6 @@ public sealed record BetaApplyPatchToolCallItemParam : SdkModel, IBetaItem, ICle
     [JsonPropertyName("call_id")]
     public required string CallId { get; init; }
 
-    /// <summary>The <c>caller</c> field.</summary>
     [JsonPropertyName("caller")]
     public IBetaToolCallCallerParam? Caller { get; init; }
 

@@ -15,13 +15,10 @@ namespace OctridevOpenai;
 [JsonConverter(typeof(RealtimeConversationItemWithReferenceRoleJsonConverter))]
 public readonly record struct RealtimeConversationItemWithReferenceRole(string Value)
 {
-    /// <summary>The value <c>user</c>.</summary>
     public static RealtimeConversationItemWithReferenceRole User { get; } = new("user");
 
-    /// <summary>The value <c>assistant</c>.</summary>
     public static RealtimeConversationItemWithReferenceRole Assistant { get; } = new("assistant");
 
-    /// <summary>The value <c>system</c>.</summary>
     public static RealtimeConversationItemWithReferenceRole System { get; } = new("system");
 
     /// <summary>Converts a string to a <see cref="RealtimeConversationItemWithReferenceRole"/>.</summary>

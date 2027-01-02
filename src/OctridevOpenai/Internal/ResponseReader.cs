@@ -46,6 +46,12 @@ internal static class ResponseReader
         return encoding.GetString(body);
     }
 
+    /// <summary>Whether a reply that may be JSON or text is text.</summary>
+    public static bool IsText(HttpResponseMessage response) =>
+        response.Content.Headers.ContentType?.MediaType is { } type
+        && type.StartsWith("text/", StringComparison.OrdinalIgnoreCase)
+        && !type.EndsWith("json", StringComparison.OrdinalIgnoreCase);
+
     public static Task<Stream> StreamAsync(HttpResponseMessage response, CancellationToken cancellationToken)
     {
 #if NET
@@ -158,6 +164,15 @@ internal static class ResponseReader
         }
     }
 
+    /// <summary>Throws for an event that holds an <c>error</c> object.</summary>
+    public static void ThrowIfError(string text, HttpResponseMessage response)
+    {
+        if (text.Contains("\"error\"") && Field(Parse(text), "error") is JsonObject)
+        {
+            throw StreamError(text, response);
+        }
+    }
+
     private static SdkApiException StreamError(string text, HttpResponseMessage response)
     {
         var headers = Headers(response);
@@ -223,7 +238,11 @@ internal static class ResponseReader
         };
     }
 
-    public static SdkHttpException Error(HttpResponseMessage response, byte[] body, ErrorTypes errorTypes)
+    public static SdkHttpException Error(
+        HttpResponseMessage response,
+        byte[] body,
+        ErrorTypes errorTypes,
+        string? advice = null)
     {
         var headers = Headers(response);
         var text = Encoding.UTF8.GetString(body);
@@ -233,6 +252,11 @@ internal static class ResponseReader
         if ((json is null ? Text(text, response) : Detail(json)) is { } detail)
         {
             message += $": {detail}";
+        }
+
+        if (advice is not null)
+        {
+            message = $"{message.TrimEnd('.')}. {advice}";
         }
 
         var failure = new HttpFailure(

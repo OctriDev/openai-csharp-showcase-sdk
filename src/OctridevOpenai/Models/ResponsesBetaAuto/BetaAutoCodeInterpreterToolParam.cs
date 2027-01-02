@@ -17,7 +17,6 @@ public sealed record BetaAutoCodeInterpreterToolParam : SdkModel, IClearable
     [JsonPropertyName("file_ids")]
     public IReadOnlyList<string>? FileIds { get; init; }
 
-    /// <summary>The <c>memory_limit</c> field.</summary>
     [JsonPropertyName("memory_limit")]
     public BetaContainerMemoryLimit? MemoryLimit { get; init; }
 

@@ -12,10 +12,8 @@ namespace OctridevOpenai;
 [JsonConverter(typeof(SearchContentTypeJsonConverter))]
 public readonly record struct SearchContentType(string Value)
 {
-    /// <summary>The value <c>text</c>.</summary>
     public static SearchContentType Text { get; } = new("text");
 
-    /// <summary>The value <c>image</c>.</summary>
     public static SearchContentType Image { get; } = new("image");
 
     /// <summary>Converts a string to a <see cref="SearchContentType"/>.</summary>

@@ -6,9 +6,7 @@ namespace OctridevOpenai;
 /// <summary>Controls whether the assistant message is trained against (0 or 1)</summary>
 public enum FineTuneChatCompletionRequestAssistantMessageWeight
 {
-    /// <summary>The value <c>0</c>.</summary>
     Value0 = 0,
 
-    /// <summary>The value <c>1</c>.</summary>
     Value1 = 1,
 }

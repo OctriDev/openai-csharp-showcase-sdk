@@ -12,10 +12,8 @@ namespace OctridevOpenai;
 [JsonConverter(typeof(ListFineTuningCheckpointPermissionsOrderJsonConverter))]
 public readonly record struct ListFineTuningCheckpointPermissionsOrder(string Value)
 {
-    /// <summary>The value <c>ascending</c>.</summary>
     public static ListFineTuningCheckpointPermissionsOrder Ascending { get; } = new("ascending");
 
-    /// <summary>The value <c>descending</c>.</summary>
     public static ListFineTuningCheckpointPermissionsOrder Descending { get; } = new("descending");
 
     /// <summary>Converts a string to a <see cref="ListFineTuningCheckpointPermissionsOrder"/>.</summary>

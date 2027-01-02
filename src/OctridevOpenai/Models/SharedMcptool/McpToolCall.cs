@@ -6,10 +6,12 @@ namespace OctridevOpenai;
 /// <summary>An invocation of a tool on an MCP server.</summary>
 public sealed record McpToolCall
     : SdkModel,
-        IItem,
+        IConversationInputItem,
         IConversationItem,
+        IItem,
         IOutputItem,
         IItemResource,
+        IItemRequest,
         IItemField,
         IClearable
 {
@@ -34,7 +36,6 @@ public sealed record McpToolCall
     [JsonPropertyName("arguments")]
     public required string Arguments { get; init; }
 
-    /// <summary>The <c>output</c> field.</summary>
     [JsonPropertyName("output")]
     public string? Output { get; init; }
 
@@ -49,7 +50,6 @@ public sealed record McpToolCall
     [JsonPropertyName("status")]
     public McpToolCallStatus? Status { get; init; }
 
-    /// <summary>The <c>approval_request_id</c> field.</summary>
     [JsonPropertyName("approval_request_id")]
     public string? ApprovalRequestId { get; init; }
 

@@ -12,13 +12,10 @@ namespace OctridevOpenai;
 [JsonConverter(typeof(UsageAudioSpeechesBucketWidthJsonConverter))]
 public readonly record struct UsageAudioSpeechesBucketWidth(string Value)
 {
-    /// <summary>The value <c>1m</c>.</summary>
     public static UsageAudioSpeechesBucketWidth Value1m { get; } = new("1m");
 
-    /// <summary>The value <c>1h</c>.</summary>
     public static UsageAudioSpeechesBucketWidth Value1h { get; } = new("1h");
 
-    /// <summary>The value <c>1d</c>.</summary>
     public static UsageAudioSpeechesBucketWidth Value1d { get; } = new("1d");
 
     /// <summary>Converts a string to a <see cref="UsageAudioSpeechesBucketWidth"/>.</summary>

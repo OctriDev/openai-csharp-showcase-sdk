@@ -3,14 +3,11 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The <c>InputTokensDetailsResource</c> object.</summary>
 public sealed record InputTokensDetailsResource : SdkModel
 {
-    /// <summary>The <c>cached_tokens</c> field.</summary>
     [JsonPropertyName("cached_tokens")]
     public required long CachedTokens { get; init; }
 
-    /// <summary>The <c>cache_write_tokens</c> field.</summary>
     [JsonPropertyName("cache_write_tokens")]
     public required long CacheWriteTokens { get; init; }
 }

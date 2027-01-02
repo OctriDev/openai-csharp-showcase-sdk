@@ -3,10 +3,8 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The <c>DecisionsUsageErrorResponse</c> object.</summary>
 public sealed record DecisionsUsageErrorResponse : SdkModel
 {
-    /// <summary>The <c>error</c> field.</summary>
     [JsonPropertyName("error")]
     public required DecisionsUsageErrorDetails Error { get; init; }
 }

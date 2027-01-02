@@ -3,7 +3,6 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The <c>AuditLogIpAllowlistConfigActivatedConfig</c> object.</summary>
 public sealed record AuditLogIpAllowlistConfigActivatedConfig : SdkModel
 {
     /// <summary>The ID of the IP allowlist configuration.</summary>

@@ -4,13 +4,17 @@
 namespace OctridevOpenai;
 
 /// <summary>The output of a function tool call.</summary>
-public sealed record FunctionCallOutputItemParam : SdkModel, IItem, IResponseSteerInputItem, IClearable
+public sealed record FunctionCallOutputItemParam
+    : SdkModel,
+        IConversationInputItem,
+        IItem,
+        IItemRequest,
+        IResponseSteerInputItem,
+        IClearable
 {
-    /// <summary>The <c>id</c> field.</summary>
     [JsonPropertyName("id")]
     public string? Id { get; init; }
 
-    /// <summary>The <c>call_id</c> field.</summary>
     [JsonPropertyName("call_id")]
     public string? CallId { get; init; }
 
@@ -23,19 +27,15 @@ public sealed record FunctionCallOutputItemParam : SdkModel, IItem, IResponseSte
     [JsonPropertyName("output")]
     public required FunctionCallOutputItemParamOutput Output { get; init; }
 
-    /// <summary>The <c>name</c> field.</summary>
     [JsonPropertyName("name")]
     public string? Name { get; init; }
 
-    /// <summary>The <c>namespace</c> field.</summary>
     [JsonPropertyName("namespace")]
     public string? Namespace { get; init; }
 
-    /// <summary>The <c>caller</c> field.</summary>
     [JsonPropertyName("caller")]
     public IToolCallCallerParam? Caller { get; init; }
 
-    /// <summary>The <c>status</c> field.</summary>
     [JsonPropertyName("status")]
     public FunctionCallItemStatus? Status { get; init; }
 

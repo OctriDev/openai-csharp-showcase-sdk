@@ -13,9 +13,10 @@ namespace OctridevOpenai;
 /// <see cref="BetaMultiAgentCallOutputItemParam"/>, <see cref="BetaToolSearchCallItemParam"/>,
 /// <see cref="BetaToolSearchOutputItemParam"/>, <see cref="BetaAdditionalToolsItemParam"/>,
 /// <see cref="BetaResponseConfigurationUpdateItemParam"/>, <see cref="BetaReasoningItem"/>,
+/// <see cref="BetaReasoningDeadlineItemParam"/>, <see cref="BetaCurrentTimeReminderItemParam"/>,
+/// <see cref="BetaClockCallItemParam"/>, <see cref="BetaClockCallOutputItemParam"/>,
 /// <see cref="BetaCompactionSummaryItemParam"/>, <see cref="BetaImageGenToolCall"/>,
-/// <see cref="BetaCodeInterpreterToolCall"/>, <see cref="BetaLocalShellToolCall"/>,
-/// <see cref="BetaLocalShellToolCallOutput"/>, <see cref="BetaFunctionShellCallItemParam"/>,
+/// <see cref="BetaCodeInterpreterToolCall"/>, <see cref="BetaFunctionShellCallItemParam"/>,
 /// <see cref="BetaFunctionShellCallOutputItemParam"/>, <see cref="BetaApplyPatchToolCallItemParam"/>,
 /// <see cref="BetaApplyPatchToolCallOutputItemParam"/>, <see cref="BetaMcpListTools"/>,
 /// <see cref="BetaMcpApprovalRequest"/>, <see cref="BetaMcpApprovalResponse"/>, <see cref="BetaMcpToolCall"/>,
@@ -49,11 +50,13 @@ internal sealed class BetaItemJsonConverter : UnionJsonConverter<IBetaItem>
             "additional_tools" => json.Deserialize(SdkJsonContext.Default.BetaAdditionalToolsItemParam),
             "configuration_update" => json.Deserialize(SdkJsonContext.Default.BetaResponseConfigurationUpdateItemParam),
             "reasoning" => json.Deserialize(SdkJsonContext.Default.BetaReasoningItem),
+            "reasoning_deadline" => json.Deserialize(SdkJsonContext.Default.BetaReasoningDeadlineItemParam),
+            "current_time_reminder" => json.Deserialize(SdkJsonContext.Default.BetaCurrentTimeReminderItemParam),
+            "clock_call" => json.Deserialize(SdkJsonContext.Default.BetaClockCallItemParam),
+            "clock_call_output" => json.Deserialize(SdkJsonContext.Default.BetaClockCallOutputItemParam),
             "compaction" => json.Deserialize(SdkJsonContext.Default.BetaCompactionSummaryItemParam),
             "image_generation_call" => json.Deserialize(SdkJsonContext.Default.BetaImageGenToolCall),
             "code_interpreter_call" => json.Deserialize(SdkJsonContext.Default.BetaCodeInterpreterToolCall),
-            "local_shell_call" => json.Deserialize(SdkJsonContext.Default.BetaLocalShellToolCall),
-            "local_shell_call_output" => json.Deserialize(SdkJsonContext.Default.BetaLocalShellToolCallOutput),
             "shell_call" => json.Deserialize(SdkJsonContext.Default.BetaFunctionShellCallItemParam),
             "shell_call_output" => json.Deserialize(SdkJsonContext.Default.BetaFunctionShellCallOutputItemParam),
             "apply_patch_call" => json.Deserialize(SdkJsonContext.Default.BetaApplyPatchToolCallItemParam),
@@ -62,7 +65,6 @@ internal sealed class BetaItemJsonConverter : UnionJsonConverter<IBetaItem>
             "mcp_approval_request" => json.Deserialize(SdkJsonContext.Default.BetaMcpApprovalRequest),
             "mcp_approval_response" => json.Deserialize(SdkJsonContext.Default.BetaMcpApprovalResponse),
             "mcp_call" => json.Deserialize(SdkJsonContext.Default.BetaMcpToolCall),
-            "custom_tool_call_output" => json.Deserialize(SdkJsonContext.Default.BetaCustomToolCallOutput),
             "custom_tool_call" => json.Deserialize(SdkJsonContext.Default.BetaCustomToolCall),
             "message" =>
                 UnionReader.BestMatch<IBetaItem>(
@@ -70,6 +72,7 @@ internal sealed class BetaItemJsonConverter : UnionJsonConverter<IBetaItem>
                     SdkJsonContext.Default.BetaInputMessage,
                     SdkJsonContext.Default.BetaOutputMessage)
                 ?? new UnknownBetaItem(UnionReader.Unknown(json)),
+            "custom_tool_call_output" => json.Deserialize(SdkJsonContext.Default.BetaCustomToolCallOutput),
             _ => new UnknownBetaItem(UnionReader.Unknown(json)),
         };
 }

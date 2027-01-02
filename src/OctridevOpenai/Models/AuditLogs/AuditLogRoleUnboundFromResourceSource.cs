@@ -12,19 +12,14 @@ namespace OctridevOpenai;
 [JsonConverter(typeof(AuditLogRoleUnboundFromResourceSourceJsonConverter))]
 public readonly record struct AuditLogRoleUnboundFromResourceSource(string Value)
 {
-    /// <summary>The value <c>role_toggle</c>.</summary>
     public static AuditLogRoleUnboundFromResourceSource RoleToggle { get; } = new("role_toggle");
 
-    /// <summary>The value <c>role_connector_update</c>.</summary>
     public static AuditLogRoleUnboundFromResourceSource RoleConnectorUpdate { get; } = new("role_connector_update");
 
-    /// <summary>The value <c>role_delete</c>.</summary>
     public static AuditLogRoleUnboundFromResourceSource RoleDelete { get; } = new("role_delete");
 
-    /// <summary>The value <c>workspace_permissions</c>.</summary>
     public static AuditLogRoleUnboundFromResourceSource WorkspacePermissions { get; } = new("workspace_permissions");
 
-    /// <summary>The value <c>connector_publish</c>.</summary>
     public static AuditLogRoleUnboundFromResourceSource ConnectorPublish { get; } = new("connector_publish");
 
     /// <summary>Converts a string to a <see cref="AuditLogRoleUnboundFromResourceSource"/>.</summary>

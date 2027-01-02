@@ -12,7 +12,6 @@ namespace OctridevOpenai;
 [JsonConverter(typeof(UsageVectorStoresGroupByJsonConverter))]
 public readonly record struct UsageVectorStoresGroupBy(string Value)
 {
-    /// <summary>The value <c>project_id</c>.</summary>
     public static UsageVectorStoresGroupBy ProjectId { get; } = new("project_id");
 
     /// <summary>Converts a string to a <see cref="UsageVectorStoresGroupBy"/>.</summary>

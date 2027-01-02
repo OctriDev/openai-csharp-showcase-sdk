@@ -20,17 +20,14 @@ public sealed record BetaFunctionShellAction : SdkModel
         Commands = null!;
     }
 
-    /// <summary>The <c>commands</c> field.</summary>
     [JsonPropertyName("commands")]
     [JsonRequired]
     public required IReadOnlyList<string> Commands { get; init; }
 
-    /// <summary>The <c>timeout_ms</c> field.</summary>
     [JsonPropertyName("timeout_ms")]
     [JsonIgnore(Condition = JsonIgnoreCondition.Never)]
     public required long? TimeoutMs { get; init; }
 
-    /// <summary>The <c>max_output_length</c> field.</summary>
     [JsonPropertyName("max_output_length")]
     [JsonIgnore(Condition = JsonIgnoreCondition.Never)]
     public required long? MaxOutputLength { get; init; }

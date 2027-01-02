@@ -3,7 +3,6 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The <c>EvalJsonlFileIdSource</c> object.</summary>
 public sealed record EvalJsonlFileIdSource
     : SdkModel,
         ICreateEvalJsonlRunDataSourceSource,

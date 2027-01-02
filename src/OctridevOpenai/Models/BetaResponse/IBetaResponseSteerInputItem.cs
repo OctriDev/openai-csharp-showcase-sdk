@@ -4,8 +4,12 @@
 namespace OctridevOpenai;
 
 /// <summary>
-/// One of <see cref="BetaUserMessageItemParam"/> or <see cref="BetaFunctionCallOutputItemParam"/>.
+/// <c>response.steer</c> currently accepts only user messages. The function output variant is reserved for future
+/// use. Send tool results, including audio, with <c>response.create</c>.
 /// </summary>
+/// <remarks>
+/// Implemented by <see cref="BetaUserMessageItemParam"/> or <see cref="BetaFunctionCallOutputItemParam"/>.
+/// </remarks>
 [JsonConverter(typeof(BetaResponseSteerInputItemJsonConverter))]
 #pragma warning disable CA1040 // The interface groups the types the API may send here; they share no member.
 public interface IBetaResponseSteerInputItem;

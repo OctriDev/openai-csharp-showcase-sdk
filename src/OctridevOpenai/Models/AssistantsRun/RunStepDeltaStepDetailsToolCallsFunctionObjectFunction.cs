@@ -14,7 +14,6 @@ public sealed record RunStepDeltaStepDetailsToolCallsFunctionObjectFunction : Sd
     [JsonPropertyName("arguments")]
     public string? Arguments { get; init; }
 
-    /// <summary>The <c>output</c> field.</summary>
     [JsonPropertyName("output")]
     public string? Output { get; init; }
 }

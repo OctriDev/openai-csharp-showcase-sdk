@@ -3,7 +3,6 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The <c>AssistantToolsFunction</c> object.</summary>
 public sealed record AssistantToolsFunction
     : SdkModel,
         IAssistantObjectToolsItem,
@@ -18,7 +17,6 @@ public sealed record AssistantToolsFunction
     [JsonRequired]
     public string Type { get; init; } = "function";
 
-    /// <summary>The <c>function</c> field.</summary>
     [JsonPropertyName("function")]
     public required FunctionObject Function { get; init; }
 }

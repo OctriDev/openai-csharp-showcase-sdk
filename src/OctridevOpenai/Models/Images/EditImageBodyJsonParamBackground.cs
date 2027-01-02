@@ -12,13 +12,10 @@ namespace OctridevOpenai;
 [JsonConverter(typeof(EditImageBodyJsonParamBackgroundJsonConverter))]
 public readonly record struct EditImageBodyJsonParamBackground(string Value)
 {
-    /// <summary>The value <c>transparent</c>.</summary>
     public static EditImageBodyJsonParamBackground Transparent { get; } = new("transparent");
 
-    /// <summary>The value <c>opaque</c>.</summary>
     public static EditImageBodyJsonParamBackground Opaque { get; } = new("opaque");
 
-    /// <summary>The value <c>auto</c>.</summary>
     public static EditImageBodyJsonParamBackground Auto { get; } = new("auto");
 
     /// <summary>Converts a string to a <see cref="EditImageBodyJsonParamBackground"/>.</summary>

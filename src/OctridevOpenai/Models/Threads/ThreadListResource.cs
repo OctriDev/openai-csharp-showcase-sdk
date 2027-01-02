@@ -30,12 +30,10 @@ public sealed record ThreadListResource : SdkModel
     [JsonRequired]
     public required IReadOnlyList<ThreadResource> Data { get; init; }
 
-    /// <summary>The <c>first_id</c> field.</summary>
     [JsonPropertyName("first_id")]
     [JsonIgnore(Condition = JsonIgnoreCondition.Never)]
     public required string? FirstId { get; init; }
 
-    /// <summary>The <c>last_id</c> field.</summary>
     [JsonPropertyName("last_id")]
     [JsonIgnore(Condition = JsonIgnoreCondition.Never)]
     public required string? LastId { get; init; }

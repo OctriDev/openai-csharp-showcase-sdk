@@ -3,7 +3,6 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The <c>FunctionToolCallResource</c> object.</summary>
 public sealed record FunctionToolCallResource : SdkModel, IConversationItem, IItemResource
 {
     /// <summary>The unique ID of the function tool call.</summary>
@@ -19,7 +18,6 @@ public sealed record FunctionToolCallResource : SdkModel, IConversationItem, IIt
     [JsonPropertyName("call_id")]
     public required string CallId { get; init; }
 
-    /// <summary>The <c>caller</c> field.</summary>
     [JsonPropertyName("caller")]
     public IToolCallCaller? Caller { get; init; }
 

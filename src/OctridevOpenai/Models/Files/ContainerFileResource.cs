@@ -3,7 +3,6 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The <c>ContainerFileResource</c> object.</summary>
 public sealed record ContainerFileResource : SdkModel
 {
     /// <summary>Unique identifier for the file.</summary>

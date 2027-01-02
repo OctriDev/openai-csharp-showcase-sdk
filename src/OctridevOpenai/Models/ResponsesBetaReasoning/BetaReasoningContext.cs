@@ -19,13 +19,10 @@ namespace OctridevOpenai;
 [JsonConverter(typeof(BetaReasoningContextJsonConverter))]
 public readonly record struct BetaReasoningContext(string Value)
 {
-    /// <summary>The value <c>auto</c>.</summary>
     public static BetaReasoningContext Auto { get; } = new("auto");
 
-    /// <summary>The value <c>current_turn</c>.</summary>
     public static BetaReasoningContext CurrentTurn { get; } = new("current_turn");
 
-    /// <summary>The value <c>all_turns</c>.</summary>
     public static BetaReasoningContext AllTurns { get; } = new("all_turns");
 
     /// <summary>Converts a string to a <see cref="BetaReasoningContext"/>.</summary>

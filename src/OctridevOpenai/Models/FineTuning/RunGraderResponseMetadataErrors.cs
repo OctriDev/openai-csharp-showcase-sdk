@@ -3,7 +3,6 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The <c>RunGraderResponseMetadataErrors</c> object.</summary>
 public sealed record RunGraderResponseMetadataErrors : SdkModel
 {
     /// <summary>Creates the object from the fields its initializer sets.</summary>
@@ -23,72 +22,58 @@ public sealed record RunGraderResponseMetadataErrors : SdkModel
         ModelGraderServerErrorDetails = modelGraderServerErrorDetails;
     }
 
-    /// <summary>The <c>formula_parse_error</c> field.</summary>
     [JsonPropertyName("formula_parse_error")]
     [JsonRequired]
     public required bool FormulaParseError { get; init; }
 
-    /// <summary>The <c>sample_parse_error</c> field.</summary>
     [JsonPropertyName("sample_parse_error")]
     [JsonRequired]
     public required bool SampleParseError { get; init; }
 
-    /// <summary>The <c>truncated_observation_error</c> field.</summary>
     [JsonPropertyName("truncated_observation_error")]
     [JsonRequired]
     public required bool TruncatedObservationError { get; init; }
 
-    /// <summary>The <c>unresponsive_reward_error</c> field.</summary>
     [JsonPropertyName("unresponsive_reward_error")]
     [JsonRequired]
     public required bool UnresponsiveRewardError { get; init; }
 
-    /// <summary>The <c>invalid_variable_error</c> field.</summary>
     [JsonPropertyName("invalid_variable_error")]
     [JsonRequired]
     public required bool InvalidVariableError { get; init; }
 
-    /// <summary>The <c>other_error</c> field.</summary>
     [JsonPropertyName("other_error")]
     [JsonRequired]
     public required bool OtherError { get; init; }
 
-    /// <summary>The <c>python_grader_server_error</c> field.</summary>
     [JsonPropertyName("python_grader_server_error")]
     [JsonRequired]
     public required bool PythonGraderServerError { get; init; }
 
-    /// <summary>The <c>python_grader_server_error_type</c> field.</summary>
     [JsonPropertyName("python_grader_server_error_type")]
     [JsonIgnore(Condition = JsonIgnoreCondition.Never)]
     public required string? PythonGraderServerErrorType { get; init; }
 
-    /// <summary>The <c>python_grader_runtime_error</c> field.</summary>
     [JsonPropertyName("python_grader_runtime_error")]
     [JsonRequired]
     public required bool PythonGraderRuntimeError { get; init; }
 
-    /// <summary>The <c>python_grader_runtime_error_details</c> field.</summary>
     [JsonPropertyName("python_grader_runtime_error_details")]
     [JsonIgnore(Condition = JsonIgnoreCondition.Never)]
     public required string? PythonGraderRuntimeErrorDetails { get; init; }
 
-    /// <summary>The <c>model_grader_server_error</c> field.</summary>
     [JsonPropertyName("model_grader_server_error")]
     [JsonRequired]
     public required bool ModelGraderServerError { get; init; }
 
-    /// <summary>The <c>model_grader_refusal_error</c> field.</summary>
     [JsonPropertyName("model_grader_refusal_error")]
     [JsonRequired]
     public required bool ModelGraderRefusalError { get; init; }
 
-    /// <summary>The <c>model_grader_parse_error</c> field.</summary>
     [JsonPropertyName("model_grader_parse_error")]
     [JsonRequired]
     public required bool ModelGraderParseError { get; init; }
 
-    /// <summary>The <c>model_grader_server_error_details</c> field.</summary>
     [JsonPropertyName("model_grader_server_error_details")]
     [JsonIgnore(Condition = JsonIgnoreCondition.Never)]
     public required string? ModelGraderServerErrorDetails { get; init; }

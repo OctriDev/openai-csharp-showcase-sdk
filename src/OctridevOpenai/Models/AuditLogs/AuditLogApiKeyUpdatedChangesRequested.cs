@@ -9,4 +9,8 @@ public sealed record AuditLogApiKeyUpdatedChangesRequested : SdkModel
     /// <summary>A list of scopes allowed for the API key, e.g. <c>["api.model.request"]</c></summary>
     [JsonPropertyName("scopes")]
     public IReadOnlyList<string>? Scopes { get; init; }
+
+    /// <summary>Number of seconds from the update request until the API key expires.</summary>
+    [JsonPropertyName("expires_in_seconds")]
+    public long? ExpiresInSeconds { get; init; }
 }

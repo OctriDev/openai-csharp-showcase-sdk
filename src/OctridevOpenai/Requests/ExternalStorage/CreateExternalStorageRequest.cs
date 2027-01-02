@@ -6,11 +6,9 @@ namespace OctridevOpenai;
 /// <summary>The parameters of <see cref="ExternalStorageClient.CreateAsync"/>.</summary>
 public sealed record CreateExternalStorageRequest
 {
-    /// <summary>The <c>project_id</c> field.</summary>
     [JsonPropertyName("project_id")]
     public required string ProjectId { get; init; }
 
-    /// <summary>The <c>provider</c> field.</summary>
     [JsonPropertyName("provider")]
     public required ICreateExternalStorageBodyProvider Provider { get; init; }
 }

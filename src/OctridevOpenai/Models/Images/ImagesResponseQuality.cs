@@ -15,19 +15,14 @@ namespace OctridevOpenai;
 [JsonConverter(typeof(ImagesResponseQualityJsonConverter))]
 public readonly record struct ImagesResponseQuality(string Value)
 {
-    /// <summary>The value <c>low</c>.</summary>
     public static ImagesResponseQuality Low { get; } = new("low");
 
-    /// <summary>The value <c>medium</c>.</summary>
     public static ImagesResponseQuality Medium { get; } = new("medium");
 
-    /// <summary>The value <c>high</c>.</summary>
     public static ImagesResponseQuality High { get; } = new("high");
 
-    /// <summary>The value <c>xhigh</c>.</summary>
     public static ImagesResponseQuality Xhigh { get; } = new("xhigh");
 
-    /// <summary>The value <c>max</c>.</summary>
     public static ImagesResponseQuality Max { get; } = new("max");
 
     /// <summary>Converts a string to a <see cref="ImagesResponseQuality"/>.</summary>

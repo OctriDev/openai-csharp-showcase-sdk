@@ -24,15 +24,12 @@ public sealed record MessageDeltaContentTextAnnotationsFileCitationObject
     [JsonPropertyName("text")]
     public string? Text { get; init; }
 
-    /// <summary>The <c>file_citation</c> field.</summary>
     [JsonPropertyName("file_citation")]
     public MessageDeltaContentTextAnnotationsFileCitationObjectFileCitation? FileCitation { get; init; }
 
-    /// <summary>The <c>start_index</c> field.</summary>
     [JsonPropertyName("start_index")]
     public long? StartIndex { get; init; }
 
-    /// <summary>The <c>end_index</c> field.</summary>
     [JsonPropertyName("end_index")]
     public long? EndIndex { get; init; }
 }

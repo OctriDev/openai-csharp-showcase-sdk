@@ -3,14 +3,11 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The <c>ToolSearchCallItemParam</c> object.</summary>
-public sealed record ToolSearchCallItemParam : SdkModel, IItem, IClearable
+public sealed record ToolSearchCallItemParam : SdkModel, IConversationInputItem, IItem, IItemRequest, IClearable
 {
-    /// <summary>The <c>id</c> field.</summary>
     [JsonPropertyName("id")]
     public string? Id { get; init; }
 
-    /// <summary>The <c>call_id</c> field.</summary>
     [JsonPropertyName("call_id")]
     public string? CallId { get; init; }
 
@@ -27,7 +24,6 @@ public sealed record ToolSearchCallItemParam : SdkModel, IItem, IClearable
     [JsonPropertyName("arguments")]
     public required IReadOnlyDictionary<string, JsonNode?> Arguments { get; init; }
 
-    /// <summary>The <c>status</c> field.</summary>
     [JsonPropertyName("status")]
     public FunctionCallItemStatus? Status { get; init; }
 

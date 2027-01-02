@@ -3,7 +3,6 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The <c>AssistantsNamedToolChoiceFunction</c> object.</summary>
 public sealed record AssistantsNamedToolChoiceFunction : SdkModel
 {
     /// <summary>The name of the function to call.</summary>

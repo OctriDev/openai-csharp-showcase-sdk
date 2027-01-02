@@ -6,7 +6,7 @@ namespace OctridevOpenai;
 /// <summary>
 /// Represents a verbose json transcription response returned by model, based on the provided input.
 /// </summary>
-public sealed record CreateTranscriptionResponseVerboseJson : SdkModel, ICreateTranscriptionResponse
+public sealed record CreateTranscriptionResponseVerboseJson : SdkModel
 {
     /// <summary>The language of the input audio.</summary>
     [JsonPropertyName("language")]

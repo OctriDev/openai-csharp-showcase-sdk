@@ -12,6 +12,7 @@ public sealed record BetaFileSearchToolCall
     : SdkModel,
         IBetaItem,
         IBetaOutputItem,
+        IBetaItemRequest,
         IBetaItemField,
         IBetaItemResource,
         IClearable

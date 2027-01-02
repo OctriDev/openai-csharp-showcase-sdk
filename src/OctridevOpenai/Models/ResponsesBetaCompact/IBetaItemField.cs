@@ -14,12 +14,12 @@ namespace OctridevOpenai;
 /// <see cref="BetaFileSearchToolCall"/>, <see cref="BetaWebSearchToolCall"/>, <see cref="BetaImageGenToolCall"/>,
 /// <see cref="BetaComputerToolCall"/>, <see cref="BetaComputerToolCallOutputResource"/>,
 /// <see cref="BetaReasoningItem"/>, <see cref="BetaCompactionBody"/>, <see cref="BetaCodeInterpreterToolCall"/>,
-/// <see cref="BetaLocalShellToolCall"/>, <see cref="BetaLocalShellToolCallOutput"/>,
 /// <see cref="BetaFunctionShellCall"/>, <see cref="BetaFunctionShellCallOutput"/>,
 /// <see cref="BetaApplyPatchToolCall"/>, <see cref="BetaApplyPatchToolCallOutput"/>,
 /// <see cref="BetaMcpListTools"/>, <see cref="BetaMcpApprovalRequest"/>,
 /// <see cref="BetaMcpApprovalResponseResource"/>, <see cref="BetaMcpToolCall"/>,
-/// <see cref="BetaCustomToolCall"/>, or <see cref="BetaCustomToolCallOutput"/>.
+/// <see cref="BetaCustomToolCall"/>, <see cref="BetaCustomToolCallOutput"/>, or
+/// <see cref="BetaResponseConfigurationUpdate"/>.
 /// </remarks>
 [JsonConverter(typeof(BetaItemFieldJsonConverter))]
 #pragma warning disable CA1040 // The interface groups the types the API may send here; they share no member.
@@ -54,8 +54,6 @@ internal sealed class BetaItemFieldJsonConverter : UnionJsonConverter<IBetaItemF
             "reasoning" => json.Deserialize(SdkJsonContext.Default.BetaReasoningItem),
             "compaction" => json.Deserialize(SdkJsonContext.Default.BetaCompactionBody),
             "code_interpreter_call" => json.Deserialize(SdkJsonContext.Default.BetaCodeInterpreterToolCall),
-            "local_shell_call" => json.Deserialize(SdkJsonContext.Default.BetaLocalShellToolCall),
-            "local_shell_call_output" => json.Deserialize(SdkJsonContext.Default.BetaLocalShellToolCallOutput),
             "shell_call" => json.Deserialize(SdkJsonContext.Default.BetaFunctionShellCall),
             "shell_call_output" => json.Deserialize(SdkJsonContext.Default.BetaFunctionShellCallOutput),
             "apply_patch_call" => json.Deserialize(SdkJsonContext.Default.BetaApplyPatchToolCall),
@@ -66,6 +64,7 @@ internal sealed class BetaItemFieldJsonConverter : UnionJsonConverter<IBetaItemF
             "mcp_call" => json.Deserialize(SdkJsonContext.Default.BetaMcpToolCall),
             "custom_tool_call" => json.Deserialize(SdkJsonContext.Default.BetaCustomToolCall),
             "custom_tool_call_output" => json.Deserialize(SdkJsonContext.Default.BetaCustomToolCallOutput),
+            "configuration_update" => json.Deserialize(SdkJsonContext.Default.BetaResponseConfigurationUpdate),
             _ => new UnknownBetaItemField(UnionReader.Unknown(json)),
         };
 }

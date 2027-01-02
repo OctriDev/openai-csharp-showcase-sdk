@@ -7,7 +7,7 @@ namespace OctridevOpenai;
 /// Represents a diarized transcription response returned by the model, including the combined transcript and
 /// speaker-segment annotations.
 /// </summary>
-public sealed record CreateTranscriptionResponseDiarizedJson : SdkModel, ICreateTranscriptionResponse
+public sealed record CreateTranscriptionResponseDiarizedJson : SdkModel
 {
     /// <summary>The type of task that was run. Always <c>transcribe</c>.</summary>
     [JsonPropertyName("task")]

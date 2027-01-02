@@ -8,13 +8,11 @@ namespace OctridevOpenai;
 /// <see href="https://developers.openai.com/api/reference/resources/responses/methods/compact">v1/responses/compact
 /// API</see>.
 /// </summary>
-public sealed record BetaCompactionSummaryItemParam : SdkModel, IBetaItem, IClearable
+public sealed record BetaCompactionSummaryItemParam : SdkModel, IBetaItem, IBetaItemRequest, IClearable
 {
-    /// <summary>The <c>agent</c> field.</summary>
     [JsonPropertyName("agent")]
     public BetaAgentTagParam? Agent { get; init; }
 
-    /// <summary>The <c>id</c> field.</summary>
     [JsonPropertyName("id")]
     public string? Id { get; init; }
 

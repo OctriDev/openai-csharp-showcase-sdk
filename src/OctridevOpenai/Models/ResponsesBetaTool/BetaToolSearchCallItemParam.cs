@@ -3,18 +3,14 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The <c>BetaToolSearchCallItemParam</c> object.</summary>
-public sealed record BetaToolSearchCallItemParam : SdkModel, IBetaItem, IClearable
+public sealed record BetaToolSearchCallItemParam : SdkModel, IBetaItem, IBetaItemRequest, IClearable
 {
-    /// <summary>The <c>agent</c> field.</summary>
     [JsonPropertyName("agent")]
     public BetaAgentTagParam? Agent { get; init; }
 
-    /// <summary>The <c>id</c> field.</summary>
     [JsonPropertyName("id")]
     public string? Id { get; init; }
 
-    /// <summary>The <c>call_id</c> field.</summary>
     [JsonPropertyName("call_id")]
     public string? CallId { get; init; }
 
@@ -31,7 +27,6 @@ public sealed record BetaToolSearchCallItemParam : SdkModel, IBetaItem, IClearab
     [JsonPropertyName("arguments")]
     public required IReadOnlyDictionary<string, JsonNode?> Arguments { get; init; }
 
-    /// <summary>The <c>status</c> field.</summary>
     [JsonPropertyName("status")]
     public BetaFunctionCallItemStatus? Status { get; init; }
 

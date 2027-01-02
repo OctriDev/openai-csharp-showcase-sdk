@@ -18,7 +18,6 @@ public sealed record MessageDeltaContentImageFileObject : SdkModel, IMessageDelt
     [JsonRequired]
     public string Type { get; init; } = "image_file";
 
-    /// <summary>The <c>image_file</c> field.</summary>
     [JsonPropertyName("image_file")]
     public MessageDeltaContentImageFileObjectImageFile? ImageFile { get; init; }
 }

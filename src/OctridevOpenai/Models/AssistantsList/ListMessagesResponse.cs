@@ -3,26 +3,20 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The <c>ListMessagesResponse</c> object.</summary>
 public sealed record ListMessagesResponse : SdkModel
 {
-    /// <summary>The <c>object</c> field.</summary>
     [JsonPropertyName("object")]
     public required string Object { get; init; }
 
-    /// <summary>The <c>data</c> field.</summary>
     [JsonPropertyName("data")]
     public required IReadOnlyList<MessageObject> Data { get; init; }
 
-    /// <summary>The <c>first_id</c> field.</summary>
     [JsonPropertyName("first_id")]
     public required string FirstId { get; init; }
 
-    /// <summary>The <c>last_id</c> field.</summary>
     [JsonPropertyName("last_id")]
     public required string LastId { get; init; }
 
-    /// <summary>The <c>has_more</c> field.</summary>
     [JsonPropertyName("has_more")]
     public required bool HasMore { get; init; }
 }

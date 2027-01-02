@@ -3,7 +3,6 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The <c>spendAlerts</c> operations of the API.</summary>
 /// <remarks>Reached through <see cref="OpenAiClient"/>, and safe to share between threads.</remarks>
 public class SpendAlertsClient
 {
@@ -21,9 +20,8 @@ public class SpendAlertsClient
     }
 
     /// <summary>
-    /// Lists spend alerts configured for a project, with cursor-based pagination. Use <c>limit</c> to set the page
-    /// size, <c>order</c> to choose the sort direction, and <c>after</c> or <c>before</c> to move through the
-    /// results.
+    /// Lists spend alerts configured for a project. Use <c>after</c> or <c>before</c> to navigate between pages, and
+    /// <c>order</c> to choose the sort direction. The response includes alert records and pagination cursors.
     /// </summary>
     /// <remarks>Lists project spend alerts.</remarks>
     /// <param name="projectId">The ID of the project to inspect.</param>
@@ -66,9 +64,8 @@ public class SpendAlertsClient
     }
 
     /// <summary>
-    /// Lists spend alerts configured for a project, with cursor-based pagination. Use <c>limit</c> to set the page
-    /// size, <c>order</c> to choose the sort direction, and <c>after</c> or <c>before</c> to move through the
-    /// results.
+    /// Lists spend alerts configured for a project. Use <c>after</c> or <c>before</c> to navigate between pages, and
+    /// <c>order</c> to choose the sort direction. The response includes alert records and pagination cursors.
     /// </summary>
     /// <remarks>
     /// Follows every page, asking for the next one only when the items before it were read. Stop reading to stop
@@ -88,9 +85,8 @@ public class SpendAlertsClient
         Paginator.ItemsAsync(ListPagesAsync(projectId, request, options, cancellationToken), cancellationToken);
 
     /// <summary>
-    /// Lists spend alerts configured for a project, with cursor-based pagination. Use <c>limit</c> to set the page
-    /// size, <c>order</c> to choose the sort direction, and <c>after</c> or <c>before</c> to move through the
-    /// results.
+    /// Lists spend alerts configured for a project. Use <c>after</c> or <c>before</c> to navigate between pages, and
+    /// <c>order</c> to choose the sort direction. The response includes alert records and pagination cursors.
     /// </summary>
     /// <remarks>
     /// Follows every page, asking for the next one only when the one before it was read. Stop reading to stop asking.
@@ -121,8 +117,9 @@ public class SpendAlertsClient
     }
 
     /// <summary>
-    /// Creates a spend alert for a project to notify recipients when spending reaches a threshold. Provide the
-    /// threshold in cents, the currency and evaluation interval, and email notification settings.
+    /// Creates a spend alert for a project to monitor spending against a threshold. Provide the threshold, currency,
+    /// evaluation interval, and email notification settings; the supported currency is USD and the interval is
+    /// monthly. The response contains the created alert and its identifier.
     /// </summary>
     /// <remarks>Creates a project spend alert.</remarks>
     /// <param name="projectId">The ID of the project to update.</param>
@@ -160,8 +157,8 @@ public class SpendAlertsClient
     }
 
     /// <summary>
-    /// Retrieves a spend alert configured for a project. Use the project and alert identifiers to inspect its
-    /// threshold, currency, evaluation interval, and notification channel.
+    /// Retrieves a spend alert configured for a project. Use the project and alert identifiers to select the alert
+    /// whose threshold and notification settings you need.
     /// </summary>
     /// <remarks>Retrieves a project spend alert.</remarks>
     /// <param name="projectId">The ID of the project.</param>
@@ -199,7 +196,7 @@ public class SpendAlertsClient
 
     /// <summary>
     /// Updates a spend alert configured for a project. Provide the alert's threshold, currency, evaluation interval,
-    /// and notification channel in the request body.
+    /// and notification channel in the update request. The response contains the updated alert configuration.
     /// </summary>
     /// <remarks>Updates a project spend alert.</remarks>
     /// <param name="projectId">The ID of the project to update.</param>
@@ -241,8 +238,8 @@ public class SpendAlertsClient
     }
 
     /// <summary>
-    /// Deletes a spend alert from a project. Use the project and alert identifiers to select the alert to remove,
-    /// then check the deletion confirmation in the response.
+    /// Deletes a spend alert from a project. Provide the project and alert identifiers to select the alert to remove.
+    /// The response confirms deletion and identifies the deleted alert.
     /// </summary>
     /// <remarks>Deletes a project spend alert.</remarks>
     /// <param name="projectId">The ID of the project to update.</param>
@@ -279,9 +276,8 @@ public class SpendAlertsClient
     }
 
     /// <summary>
-    /// Lists spend alerts configured for the organization. Use <c>limit</c> and <c>order</c> to control the result
-    /// page, and use <c>after</c> or <c>before</c> to navigate from a spend alert in a previous response. The
-    /// response includes cursor IDs and a <c>has_more</c> flag for pagination.
+    /// Lists organization spend alerts in a cursor-paginated collection. Use <c>after</c> to fetch the next page or
+    /// <c>before</c> to fetch the previous page, and use <c>limit</c> and <c>order</c> to control the results.
     /// </summary>
     /// <remarks>Lists organization spend alerts.</remarks>
     /// <param name="request">The parameters of the call.</param>
@@ -319,9 +315,8 @@ public class SpendAlertsClient
     }
 
     /// <summary>
-    /// Lists spend alerts configured for the organization. Use <c>limit</c> and <c>order</c> to control the result
-    /// page, and use <c>after</c> or <c>before</c> to navigate from a spend alert in a previous response. The
-    /// response includes cursor IDs and a <c>has_more</c> flag for pagination.
+    /// Lists organization spend alerts in a cursor-paginated collection. Use <c>after</c> to fetch the next page or
+    /// <c>before</c> to fetch the previous page, and use <c>limit</c> and <c>order</c> to control the results.
     /// </summary>
     /// <remarks>
     /// Follows every page, asking for the next one only when the items before it were read. Stop reading to stop
@@ -339,9 +334,8 @@ public class SpendAlertsClient
         Paginator.ItemsAsync(ListOrganizationPagesAsync(request, options, cancellationToken), cancellationToken);
 
     /// <summary>
-    /// Lists spend alerts configured for the organization. Use <c>limit</c> and <c>order</c> to control the result
-    /// page, and use <c>after</c> or <c>before</c> to navigate from a spend alert in a previous response. The
-    /// response includes cursor IDs and a <c>has_more</c> flag for pagination.
+    /// Lists organization spend alerts in a cursor-paginated collection. Use <c>after</c> to fetch the next page or
+    /// <c>before</c> to fetch the previous page, and use <c>limit</c> and <c>order</c> to control the results.
     /// </summary>
     /// <remarks>
     /// Follows every page, asking for the next one only when the one before it was read. Stop reading to stop asking.
@@ -369,9 +363,8 @@ public class SpendAlertsClient
     }
 
     /// <summary>
-    /// Creates a spend alert at the organization level. Set <c>threshold_amount</c> in cents and configure the
-    /// monthly evaluation interval and email notification recipients. The response includes the created alert and its
-    /// identifier.
+    /// Creates a spend alert for the organization. Supply the threshold amount, currency, evaluation interval, and
+    /// email notification settings; the alert uses USD and a monthly interval.
     /// </summary>
     /// <remarks>Creates an organization spend alert.</remarks>
     /// <param name="request">The parameters of the call.</param>
@@ -404,8 +397,8 @@ public class SpendAlertsClient
     }
 
     /// <summary>
-    /// Retrieves a spend alert configured at the organization level. Use <c>alert_id</c> to identify the alert whose
-    /// threshold and notification settings you want to view.
+    /// Retrieves a specific spend alert configured at the organization level. Supply the alert's <c>alert_id</c> to
+    /// fetch its threshold, currency, evaluation interval, and notification settings.
     /// </summary>
     /// <remarks>Retrieves an organization spend alert.</remarks>
     /// <param name="alertId">The ID of the spend alert to retrieve.</param>
@@ -436,9 +429,8 @@ public class SpendAlertsClient
     }
 
     /// <summary>
-    /// Updates a spend alert configured at the organization level. Provide the threshold, currency, evaluation
-    /// interval, and email notification settings for the alert. The response contains the updated alert
-    /// configuration.
+    /// Updates a spend alert configured at the organization level. Provide the alert's threshold amount, currency,
+    /// evaluation interval, and notification settings in the request body.
     /// </summary>
     /// <remarks>Updates an organization spend alert.</remarks>
     /// <param name="alertId">The ID of the spend alert to update.</param>
@@ -474,8 +466,8 @@ public class SpendAlertsClient
     }
 
     /// <summary>
-    /// Deletes a spend alert configured at the organization level. Use <c>alert_id</c> to identify the alert to
-    /// remove; the response confirms whether it was deleted.
+    /// Deletes a specific spend alert from the organization. Supply the alert's <c>alert_id</c> to identify which
+    /// organization spend alert to remove.
     /// </summary>
     /// <remarks>Deletes an organization spend alert.</remarks>
     /// <param name="alertId">The ID of the spend alert to delete.</param>

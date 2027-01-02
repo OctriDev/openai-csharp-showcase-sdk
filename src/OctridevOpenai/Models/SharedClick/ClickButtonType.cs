@@ -12,19 +12,14 @@ namespace OctridevOpenai;
 [JsonConverter(typeof(ClickButtonTypeJsonConverter))]
 public readonly record struct ClickButtonType(string Value)
 {
-    /// <summary>The value <c>left</c>.</summary>
     public static ClickButtonType Left { get; } = new("left");
 
-    /// <summary>The value <c>right</c>.</summary>
     public static ClickButtonType Right { get; } = new("right");
 
-    /// <summary>The value <c>wheel</c>.</summary>
     public static ClickButtonType Wheel { get; } = new("wheel");
 
-    /// <summary>The value <c>back</c>.</summary>
     public static ClickButtonType Back { get; } = new("back");
 
-    /// <summary>The value <c>forward</c>.</summary>
     public static ClickButtonType Forward { get; } = new("forward");
 
     /// <summary>Converts a string to a <see cref="ClickButtonType"/>.</summary>

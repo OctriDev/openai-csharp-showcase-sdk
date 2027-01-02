@@ -37,7 +37,6 @@ public sealed record BetaMessage : SdkModel, IBetaItemField
     [JsonPropertyName("content")]
     public required IReadOnlyList<IBetaMessageContentItem> Content { get; init; }
 
-    /// <summary>The <c>phase</c> field.</summary>
     [JsonPropertyName("phase")]
     public BetaMessagePhase2? Phase { get; init; }
 }

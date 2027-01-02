@@ -20,7 +20,7 @@ public sealed record WebhookResponseCancelled : SdkModel
 
     /// <summary>The object of the event. Always <c>event</c>.</summary>
     [JsonPropertyName("object")]
-    public WebhookResponseCancelledObject? Object { get; init; }
+    public string? Object { get; init; }
 
     /// <summary>The type of the event. Always <c>response.cancelled</c>.</summary>
     [JsonPropertyName("type")]

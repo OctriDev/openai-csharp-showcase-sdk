@@ -12,10 +12,8 @@ namespace OctridevOpenai;
 [JsonConverter(typeof(BetaToolSearchExecutionTypeJsonConverter))]
 public readonly record struct BetaToolSearchExecutionType(string Value)
 {
-    /// <summary>The value <c>server</c>.</summary>
     public static BetaToolSearchExecutionType Server { get; } = new("server");
 
-    /// <summary>The value <c>client</c>.</summary>
     public static BetaToolSearchExecutionType Client { get; } = new("client");
 
     /// <summary>Converts a string to a <see cref="BetaToolSearchExecutionType"/>.</summary>

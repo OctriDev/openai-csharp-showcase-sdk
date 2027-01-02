@@ -3,22 +3,17 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The <c>CreateCompletionResponseChoiceLogprobs</c> object.</summary>
 public sealed record CreateCompletionResponseChoiceLogprobs : SdkModel
 {
-    /// <summary>The <c>text_offset</c> field.</summary>
     [JsonPropertyName("text_offset")]
     public IReadOnlyList<long>? TextOffset { get; init; }
 
-    /// <summary>The <c>token_logprobs</c> field.</summary>
     [JsonPropertyName("token_logprobs")]
     public IReadOnlyList<double>? TokenLogprobs { get; init; }
 
-    /// <summary>The <c>tokens</c> field.</summary>
     [JsonPropertyName("tokens")]
     public IReadOnlyList<string>? Tokens { get; init; }
 
-    /// <summary>The <c>top_logprobs</c> field.</summary>
     [JsonPropertyName("top_logprobs")]
     public IReadOnlyList<IReadOnlyDictionary<string, double>>? TopLogprobs { get; init; }
 }

@@ -21,7 +21,6 @@ public sealed record GraderLabelModel : SdkModel, IEvalTestingCriteriaItem, IGra
     [JsonPropertyName("model")]
     public required string Model { get; init; }
 
-    /// <summary>The <c>input</c> field.</summary>
     [JsonPropertyName("input")]
     public required IReadOnlyList<EvalItem> Input { get; init; }
 

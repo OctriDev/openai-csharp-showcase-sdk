@@ -27,13 +27,10 @@ namespace OctridevOpenai;
 [JsonConverter(typeof(CertificateObjectJsonConverter))]
 public readonly record struct CertificateObject(string Value)
 {
-    /// <summary>The value <c>certificate</c>.</summary>
     public static CertificateObject Certificate { get; } = new("certificate");
 
-    /// <summary>The value <c>organization.certificate</c>.</summary>
     public static CertificateObject OrganizationCertificate { get; } = new("organization.certificate");
 
-    /// <summary>The value <c>organization.project.certificate</c>.</summary>
     public static CertificateObject OrganizationProjectCertificate { get; } = new("organization.project.certificate");
 
     /// <summary>Converts a string to a <see cref="CertificateObject"/>.</summary>

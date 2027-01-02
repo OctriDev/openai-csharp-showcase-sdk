@@ -6,23 +6,18 @@ namespace OctridevOpenai;
 /// <summary>The sampling parameters for the model.</summary>
 public sealed record GraderScoreModelSamplingParams : SdkModel, IClearable
 {
-    /// <summary>The <c>seed</c> field.</summary>
     [JsonPropertyName("seed")]
     public long? Seed { get; init; }
 
-    /// <summary>The <c>top_p</c> field.</summary>
     [JsonPropertyName("top_p")]
     public double? TopP { get; init; }
 
-    /// <summary>The <c>temperature</c> field.</summary>
     [JsonPropertyName("temperature")]
     public double? Temperature { get; init; }
 
-    /// <summary>The <c>max_completions_tokens</c> field.</summary>
     [JsonPropertyName("max_completions_tokens")]
     public long? MaxCompletionsTokens { get; init; }
 
-    /// <summary>The <c>reasoning_effort</c> field.</summary>
     [JsonPropertyName("reasoning_effort")]
     public ReasoningEffort? ReasoningEffort { get; init; }
 

@@ -3,7 +3,6 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The <c>LocalEnvironmentParam</c> object.</summary>
 public sealed record LocalEnvironmentParam
     : SdkModel,
         IFunctionShellToolParamEnvironment,

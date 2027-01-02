@@ -14,7 +14,6 @@ public sealed record ErrorEvent : SdkModel
     [JsonRequired]
     public string Event { get; init; } = "error";
 
-    /// <summary>The <c>data</c> field.</summary>
     [JsonPropertyName("data")]
     public required Error Data { get; init; }
 }

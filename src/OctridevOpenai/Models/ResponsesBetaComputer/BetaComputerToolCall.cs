@@ -12,6 +12,7 @@ public sealed record BetaComputerToolCall
     : SdkModel,
         IBetaItem,
         IBetaOutputItem,
+        IBetaItemRequest,
         IBetaItemField,
         IBetaItemResource,
         IClearable
@@ -33,7 +34,6 @@ public sealed record BetaComputerToolCall
     [JsonPropertyName("call_id")]
     public required string CallId { get; init; }
 
-    /// <summary>The <c>action</c> field.</summary>
     [JsonPropertyName("action")]
     public IBetaComputerAction? Action { get; init; }
 

@@ -12,22 +12,16 @@ namespace OctridevOpenai;
 [JsonConverter(typeof(ChatCompletionRoleJsonConverter))]
 public readonly record struct ChatCompletionRole(string Value)
 {
-    /// <summary>The value <c>developer</c>.</summary>
     public static ChatCompletionRole Developer { get; } = new("developer");
 
-    /// <summary>The value <c>system</c>.</summary>
     public static ChatCompletionRole System { get; } = new("system");
 
-    /// <summary>The value <c>user</c>.</summary>
     public static ChatCompletionRole User { get; } = new("user");
 
-    /// <summary>The value <c>assistant</c>.</summary>
     public static ChatCompletionRole Assistant { get; } = new("assistant");
 
-    /// <summary>The value <c>tool</c>.</summary>
     public static ChatCompletionRole Tool { get; } = new("tool");
 
-    /// <summary>The value <c>function</c>.</summary>
     public static ChatCompletionRole Function { get; } = new("function");
 
     /// <summary>Converts a string to a <see cref="ChatCompletionRole"/>.</summary>

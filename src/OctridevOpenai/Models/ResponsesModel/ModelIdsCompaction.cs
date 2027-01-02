@@ -4,10 +4,16 @@
 namespace OctridevOpenai;
 
 /// <summary>
-/// Model ID used to generate the response, like <c>gpt-6-astra</c>. OpenAI offers a wide range of models with
+/// <para>
+/// Model ID used to generate the response, like <c>gpt-6.3-astra</c>. OpenAI offers a wide range of models with
 /// different capabilities, performance characteristics, and price points. Refer to the
 /// <see href="https://developers.openai.com/api/docs/models">model guide</see> to browse and compare available
 /// models.
+/// </para>
+/// <para>
+/// For <see href="https://developers.openai.com/api/docs/guides/daybreak">Daybreak</see>, use an explicit model
+/// ID approved for your project.
+/// </para>
 /// </summary>
 /// <remarks>
 /// Read <see cref="SdkUnion.Value"/> with a type pattern: it is <see cref="ModelIdsResponses"/> or <c>string</c>,

@@ -12,16 +12,12 @@ namespace OctridevOpenai;
 [JsonConverter(typeof(ImageGenToolCallStatusJsonConverter))]
 public readonly record struct ImageGenToolCallStatus(string Value)
 {
-    /// <summary>The value <c>in_progress</c>.</summary>
     public static ImageGenToolCallStatus InProgress { get; } = new("in_progress");
 
-    /// <summary>The value <c>completed</c>.</summary>
     public static ImageGenToolCallStatus Completed { get; } = new("completed");
 
-    /// <summary>The value <c>generating</c>.</summary>
     public static ImageGenToolCallStatus Generating { get; } = new("generating");
 
-    /// <summary>The value <c>failed</c>.</summary>
     public static ImageGenToolCallStatus Failed { get; } = new("failed");
 
     /// <summary>Converts a string to a <see cref="ImageGenToolCallStatus"/>.</summary>

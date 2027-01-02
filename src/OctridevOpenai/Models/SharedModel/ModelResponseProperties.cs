@@ -3,13 +3,12 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The <c>ModelResponseProperties</c> object.</summary>
 public sealed record ModelResponseProperties : SdkModel
 {
     /// <summary>
     /// <para>
     /// Set of 16 key-value pairs that can be attached to an object. This can be useful for storing additional
-    /// information about the object in a structured format, and querying for objects via API or the dashboard.
+    /// information about the object in a structured format.
     /// </para>
     /// <para>
     /// Keys are strings with a maximum length of 64 characters. Values are strings with a maximum length of 512
@@ -19,15 +18,12 @@ public sealed record ModelResponseProperties : SdkModel
     [JsonPropertyName("metadata")]
     public IReadOnlyDictionary<string, string>? Metadata { get; init; }
 
-    /// <summary>The <c>top_logprobs</c> field.</summary>
     [JsonPropertyName("top_logprobs")]
     public long? TopLogprobs { get; init; }
 
-    /// <summary>The <c>temperature</c> field.</summary>
     [JsonPropertyName("temperature")]
     public double? Temperature { get; init; }
 
-    /// <summary>The <c>top_p</c> field.</summary>
     [JsonPropertyName("top_p")]
     public double? TopP { get; init; }
 
@@ -43,15 +39,12 @@ public sealed record ModelResponseProperties : SdkModel
     [JsonPropertyName("user")]
     public string? User { get; init; }
 
-    /// <summary>The <c>safety_identifier</c> field.</summary>
     [JsonPropertyName("safety_identifier")]
     public string? SafetyIdentifier { get; init; }
 
-    /// <summary>The <c>prompt_cache_key</c> field.</summary>
     [JsonPropertyName("prompt_cache_key")]
     public string? PromptCacheKey { get; init; }
 
-    /// <summary>The <c>prompt_cache_retention</c> field.</summary>
     [Obsolete("The API has deprecated this.")]
     [JsonPropertyName("prompt_cache_retention")]
     public ModelResponsePropertiesPromptCacheRetention? PromptCacheRetention { get; init; }

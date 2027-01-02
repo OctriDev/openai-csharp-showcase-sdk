@@ -3,12 +3,11 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The <c>RealtimeSessionCreateRequestTool</c> object.</summary>
 public sealed record RealtimeSessionCreateRequestTool : SdkModel
 {
     /// <summary>The type of the tool, i.e. <c>function</c>.</summary>
     [JsonPropertyName("type")]
-    public RealtimeSessionCreateRequestToolType? Type { get; init; }
+    public string? Type { get; init; }
 
     /// <summary>The name of the function.</summary>
     [JsonPropertyName("name")]

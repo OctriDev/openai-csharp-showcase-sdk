@@ -3,7 +3,6 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The <c>RealtimeConversationItemMessageAssistantContent</c> object.</summary>
 public sealed record RealtimeConversationItemMessageAssistantContent : SdkModel
 {
     /// <summary>

@@ -10,11 +10,9 @@ namespace OctridevOpenai;
 /// </summary>
 public sealed record ModifyThreadRequestToolResources : SdkModel
 {
-    /// <summary>The <c>code_interpreter</c> field.</summary>
     [JsonPropertyName("code_interpreter")]
     public ModifyThreadRequestToolResourcesCodeInterpreter? CodeInterpreter { get; init; }
 
-    /// <summary>The <c>file_search</c> field.</summary>
     [JsonPropertyName("file_search")]
     public ModifyThreadRequestToolResourcesFileSearch? FileSearch { get; init; }
 }

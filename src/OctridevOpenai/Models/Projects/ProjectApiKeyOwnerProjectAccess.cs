@@ -12,10 +12,8 @@ namespace OctridevOpenai;
 [JsonConverter(typeof(ProjectApiKeyOwnerProjectAccessJsonConverter))]
 public readonly record struct ProjectApiKeyOwnerProjectAccess(string Value)
 {
-    /// <summary>The value <c>active</c>.</summary>
     public static ProjectApiKeyOwnerProjectAccess Active { get; } = new("active");
 
-    /// <summary>The value <c>inactive</c>.</summary>
     public static ProjectApiKeyOwnerProjectAccess Inactive { get; } = new("inactive");
 
     /// <summary>Converts a string to a <see cref="ProjectApiKeyOwnerProjectAccess"/>.</summary>

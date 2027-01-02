@@ -3,7 +3,6 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The <c>roles</c> operations of the API.</summary>
 /// <remarks>Reached through <see cref="OpenAiClient"/>, and safe to share between threads.</remarks>
 public class RolesClient
 {
@@ -21,9 +20,9 @@ public class RolesClient
     }
 
     /// <summary>
-    /// Lists roles configured for the organization. Use <c>limit</c> to control the number of roles returned and
-    /// <c>order</c> to choose the sort direction. Continue through the results with the <c>after</c> cursor from the
-    /// previous response's <c>next</c> field.
+    /// Lists roles configured for the organization. Use <c>limit</c> to set the page size, <c>after</c> to continue
+    /// from the previous response's <c>next</c> cursor, and <c>order</c> to choose the sort direction. The response
+    /// includes a <c>next</c> cursor when another page is available.
     /// </summary>
     /// <remarks>Lists the roles configured for the organization.</remarks>
     /// <param name="request">The parameters of the call.</param>
@@ -55,9 +54,9 @@ public class RolesClient
     }
 
     /// <summary>
-    /// Lists roles configured for the organization. Use <c>limit</c> to control the number of roles returned and
-    /// <c>order</c> to choose the sort direction. Continue through the results with the <c>after</c> cursor from the
-    /// previous response's <c>next</c> field.
+    /// Lists roles configured for the organization. Use <c>limit</c> to set the page size, <c>after</c> to continue
+    /// from the previous response's <c>next</c> cursor, and <c>order</c> to choose the sort direction. The response
+    /// includes a <c>next</c> cursor when another page is available.
     /// </summary>
     /// <remarks>
     /// Follows every page, asking for the next one only when the items before it were read. Stop reading to stop
@@ -75,9 +74,9 @@ public class RolesClient
         Paginator.ItemsAsync(ListPagesAsync(request, options, cancellationToken), cancellationToken);
 
     /// <summary>
-    /// Lists roles configured for the organization. Use <c>limit</c> to control the number of roles returned and
-    /// <c>order</c> to choose the sort direction. Continue through the results with the <c>after</c> cursor from the
-    /// previous response's <c>next</c> field.
+    /// Lists roles configured for the organization. Use <c>limit</c> to set the page size, <c>after</c> to continue
+    /// from the previous response's <c>next</c> cursor, and <c>order</c> to choose the sort direction. The response
+    /// includes a <c>next</c> cursor when another page is available.
     /// </summary>
     /// <remarks>
     /// Follows every page, asking for the next one only when the one before it was read. Stop reading to stop asking.
@@ -105,9 +104,8 @@ public class RolesClient
     }
 
     /// <summary>
-    /// Creates a custom role for the organization. Provide <c>role_name</c> and <c>permissions</c>; you can also
-    /// include an optional <c>description</c>. The response includes the new role's identifier, permissions, and
-    /// resource type.
+    /// Creates a custom role for the organization. Supply a unique <c>role_name</c> and a <c>permissions</c> array
+    /// containing the permissions to grant. You can also include an optional description for the role.
     /// </summary>
     /// <remarks>Creates a custom role for the organization.</remarks>
     /// <param name="request">The parameters of the call.</param>
@@ -134,8 +132,8 @@ public class RolesClient
     }
 
     /// <summary>
-    /// Retrieves a role configured for the organization. Use <c>role_id</c> to identify the role and review its name,
-    /// permissions, and resource type.
+    /// Retrieves a role configured for the organization or project. Supply <c>role_id</c> to identify the role. The
+    /// response includes the role's name, description, permissions, resource type, and whether it is predefined.
     /// </summary>
     /// <remarks>Retrieves an organization role.</remarks>
     /// <param name="roleId">The ID of the role to retrieve.</param>
@@ -166,9 +164,8 @@ public class RolesClient
     }
 
     /// <summary>
-    /// Updates an existing organization role. Use <c>role_id</c> to identify the role and provide any of
-    /// <c>permissions</c>, <c>description</c>, or <c>role_name</c> to change those values. The response contains the
-    /// updated role details.
+    /// Updates an existing organization role. Supply <c>role_id</c> to identify the role and include any role fields
+    /// you want to change in the request body. The body can update the role name, description, or permissions.
     /// </summary>
     /// <remarks>Updates an existing organization role.</remarks>
     /// <param name="roleId">The ID of the role to update.</param>
@@ -198,8 +195,8 @@ public class RolesClient
     }
 
     /// <summary>
-    /// Deletes a custom role from the organization. Use <c>role_id</c> to identify the role to remove. The response
-    /// confirms whether the role was deleted and includes its identifier.
+    /// Deletes a custom role from the organization. Supply <c>role_id</c> to identify the role to remove. The
+    /// response confirms whether the role was deleted and includes its identifier.
     /// </summary>
     /// <remarks>Deletes a custom role from the organization.</remarks>
     /// <param name="roleId">The ID of the role to delete.</param>
@@ -225,8 +222,9 @@ public class RolesClient
     }
 
     /// <summary>
-    /// Lists the roles configured for a project in a paginated response. Use <c>limit</c> to set the page size,
-    /// <c>after</c> to continue from a cursor, and <c>order</c> to choose the sort direction.
+    /// Lists the roles configured for a project. Use <c>limit</c> to control the number of roles in the response,
+    /// <c>after</c> to continue from a previous page, and <c>order</c> to choose the sort direction. The response
+    /// provides a cursor and a <c>has_more</c> value for pagination.
     /// </summary>
     /// <remarks>Lists the roles configured for a project.</remarks>
     /// <param name="projectId">The ID of the project to inspect.</param>
@@ -261,8 +259,9 @@ public class RolesClient
     }
 
     /// <summary>
-    /// Lists the roles configured for a project in a paginated response. Use <c>limit</c> to set the page size,
-    /// <c>after</c> to continue from a cursor, and <c>order</c> to choose the sort direction.
+    /// Lists the roles configured for a project. Use <c>limit</c> to control the number of roles in the response,
+    /// <c>after</c> to continue from a previous page, and <c>order</c> to choose the sort direction. The response
+    /// provides a cursor and a <c>has_more</c> value for pagination.
     /// </summary>
     /// <remarks>
     /// Follows every page, asking for the next one only when the items before it were read. Stop reading to stop
@@ -284,8 +283,9 @@ public class RolesClient
             cancellationToken);
 
     /// <summary>
-    /// Lists the roles configured for a project in a paginated response. Use <c>limit</c> to set the page size,
-    /// <c>after</c> to continue from a cursor, and <c>order</c> to choose the sort direction.
+    /// Lists the roles configured for a project. Use <c>limit</c> to control the number of roles in the response,
+    /// <c>after</c> to continue from a previous page, and <c>order</c> to choose the sort direction. The response
+    /// provides a cursor and a <c>has_more</c> value for pagination.
     /// </summary>
     /// <remarks>
     /// Follows every page, asking for the next one only when the one before it was read. Stop reading to stop asking.
@@ -316,8 +316,9 @@ public class RolesClient
     }
 
     /// <summary>
-    /// Creates a custom role for a project with a unique name and a set of permissions. Supply <c>role_name</c> and
-    /// <c>permissions</c>; you can also provide a description for the role.
+    /// Creates a custom role for a project. Provide a unique <c>role_name</c> and the <c>permissions</c> to grant;
+    /// you can also include a <c>description</c> for the role. The response returns the created role and its project
+    /// resource type.
     /// </summary>
     /// <remarks>Creates a custom role for a project.</remarks>
     /// <param name="projectId">The ID of the project to update.</param>
@@ -347,8 +348,8 @@ public class RolesClient
     }
 
     /// <summary>
-    /// Retrieves a project role by its identifier. Use <c>project_id</c> and <c>role_id</c> to identify the project
-    /// and role whose details you need.
+    /// Retrieves a project role and its permissions. Use <c>project_id</c> and <c>role_id</c> to identify the project
+    /// role you want to inspect.
     /// </summary>
     /// <remarks>Retrieves a project role.</remarks>
     /// <param name="projectId">The ID of the project.</param>
@@ -385,8 +386,8 @@ public class RolesClient
     }
 
     /// <summary>
-    /// Updates an existing project role's name, permissions, or description. Provide the fields you want to change;
-    /// each body field can be omitted or set to null when it does not need an update.
+    /// Updates an existing project role. Send any changes through <c>role_name</c>, <c>description</c>, or
+    /// <c>permissions</c>; fields you omit are not specified for update.
     /// </summary>
     /// <remarks>Updates an existing project role.</remarks>
     /// <param name="projectId">The ID of the project to update.</param>
@@ -422,8 +423,8 @@ public class RolesClient
     }
 
     /// <summary>
-    /// Deletes a custom role from a project. Use <c>project_id</c> and <c>role_id</c> to identify the project role to
-    /// remove. A 200 response confirms deletion and identifies the deleted role.
+    /// Deletes a custom role from a project. Use <c>project_id</c> and <c>role_id</c> to identify the project and
+    /// role to remove. The response confirms whether the role was deleted and identifies the removed role.
     /// </summary>
     /// <remarks>Deletes a custom role from a project.</remarks>
     /// <param name="projectId">The ID of the project to update.</param>

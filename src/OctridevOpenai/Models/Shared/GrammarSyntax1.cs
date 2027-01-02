@@ -12,10 +12,8 @@ namespace OctridevOpenai;
 [JsonConverter(typeof(GrammarSyntax1JsonConverter))]
 public readonly record struct GrammarSyntax1(string Value)
 {
-    /// <summary>The value <c>lark</c>.</summary>
     public static GrammarSyntax1 Lark { get; } = new("lark");
 
-    /// <summary>The value <c>regex</c>.</summary>
     public static GrammarSyntax1 Regex { get; } = new("regex");
 
     /// <summary>Converts a string to a <see cref="GrammarSyntax1"/>.</summary>

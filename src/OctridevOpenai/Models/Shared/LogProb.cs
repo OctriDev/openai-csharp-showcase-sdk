@@ -6,19 +6,15 @@ namespace OctridevOpenai;
 /// <summary>The log probability of a token.</summary>
 public sealed record LogProb : SdkModel
 {
-    /// <summary>The <c>token</c> field.</summary>
     [JsonPropertyName("token")]
     public required string Token { get; init; }
 
-    /// <summary>The <c>logprob</c> field.</summary>
     [JsonPropertyName("logprob")]
     public required double Logprob { get; init; }
 
-    /// <summary>The <c>bytes</c> field.</summary>
     [JsonPropertyName("bytes")]
     public required IReadOnlyList<long> Bytes { get; init; }
 
-    /// <summary>The <c>top_logprobs</c> field.</summary>
     [JsonPropertyName("top_logprobs")]
     public required IReadOnlyList<TopLogProb> TopLogprobs { get; init; }
 }

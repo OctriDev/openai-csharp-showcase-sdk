@@ -12,10 +12,8 @@ namespace OctridevOpenai;
 [JsonConverter(typeof(GetEvalRunOutputItemsStatusJsonConverter))]
 public readonly record struct GetEvalRunOutputItemsStatus(string Value)
 {
-    /// <summary>The value <c>fail</c>.</summary>
     public static GetEvalRunOutputItemsStatus Fail { get; } = new("fail");
 
-    /// <summary>The value <c>pass</c>.</summary>
     public static GetEvalRunOutputItemsStatus Pass { get; } = new("pass");
 
     /// <summary>Converts a string to a <see cref="GetEvalRunOutputItemsStatus"/>.</summary>

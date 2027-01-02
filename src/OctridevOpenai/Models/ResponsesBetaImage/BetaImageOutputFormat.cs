@@ -12,14 +12,15 @@ namespace OctridevOpenai;
 [JsonConverter(typeof(BetaImageOutputFormatJsonConverter))]
 public readonly record struct BetaImageOutputFormat(string Value)
 {
-    /// <summary>The value <c>png</c>.</summary>
     public static BetaImageOutputFormat Png { get; } = new("png");
 
-    /// <summary>The value <c>webp</c>.</summary>
     public static BetaImageOutputFormat Webp { get; } = new("webp");
 
-    /// <summary>The value <c>jpeg</c>.</summary>
     public static BetaImageOutputFormat Jpeg { get; } = new("jpeg");
+
+    public static BetaImageOutputFormat Gif { get; } = new("gif");
+
+    public static BetaImageOutputFormat Svg { get; } = new("svg");
 
     /// <summary>Converts a string to a <see cref="BetaImageOutputFormat"/>.</summary>
     public static implicit operator BetaImageOutputFormat(string value) => new(value);

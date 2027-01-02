@@ -3,9 +3,36 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The parameters of <see cref="AudioClient.CreateVoiceAsync"/>.</summary>
+/// <summary>The parameters of <c>AudioClient.CreateVoiceAsync</c>.</summary>
 public sealed record CreateVoiceRequestModel
 {
-    /// <summary>The <c>body</c> field.</summary>
-    public required MultipartFields Body { get; init; }
+    /// <summary>Set to <c>prompt</c> to create a voice from a text description.</summary>
+    [JsonPropertyName("type")]
+    public string Type { get; } = "prompt";
+
+    /// <summary>The name of the new voice.</summary>
+    [JsonPropertyName("name")]
+    public required string Name { get; init; }
+
+    /// <summary>A description of the desired voice. Must not contain only whitespace.</summary>
+    [JsonPropertyName("prompt")]
+    public required string Prompt { get; init; }
+
+    /// <summary>
+    /// Optional text for the voice to speak during creation. If omitted, a script is generated from the prompt. Must
+    /// not be blank after trimming whitespace; scripts that are too short are rejected.
+    /// </summary>
+    [JsonPropertyName("script_hint")]
+    public string? ScriptHint { get; init; }
+
+    /// <summary>The voice creation model to use. Defaults to <c>auto</c>.</summary>
+    [JsonPropertyName("model")]
+    public string? Model { get; init; }
+
+    internal void Validate()
+    {
+        Require.Length("name", Name, minimum: 1, maximum: 256);
+        Require.Length("prompt", Prompt, minimum: 1, maximum: 2000);
+        Require.Length("script_hint", ScriptHint, minimum: 1, maximum: 2000);
+    }
 }

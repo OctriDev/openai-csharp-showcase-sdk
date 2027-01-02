@@ -7,11 +7,9 @@ namespace OctridevOpenai;
 [JsonConverter(typeof(JsonStringEnumConverter<WebSearchToolType>))]
 public enum WebSearchToolType
 {
-    /// <summary>The value <c>web_search</c>.</summary>
     [JsonStringEnumMemberName("web_search")]
     WebSearch,
 
-    /// <summary>The value <c>web_search_2025_08_26</c>.</summary>
     [JsonStringEnumMemberName("web_search_2025_08_26")]
     WebSearch20250826,
 }

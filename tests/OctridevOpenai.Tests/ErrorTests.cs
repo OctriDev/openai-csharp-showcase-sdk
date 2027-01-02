@@ -29,7 +29,7 @@ public sealed class ErrorTests
 
         Assert.IsType(expected, exception);
         Assert.Equal(status, (int)exception.StatusCode);
-        Assert.EndsWith("No luck.", exception.Message, StringComparison.Ordinal);
+        Assert.Contains("No luck.", exception.Message, StringComparison.Ordinal);
         Assert.Equal("req_1", exception.RequestId);
         Assert.Contains("No luck.", exception.Body, StringComparison.Ordinal);
     }

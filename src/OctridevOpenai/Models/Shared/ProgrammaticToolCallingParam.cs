@@ -3,8 +3,15 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The <c>ProgrammaticToolCallingParam</c> object.</summary>
-public sealed record ProgrammaticToolCallingParam : SdkModel, IToolSearchOutputTool, ITool
+public sealed record ProgrammaticToolCallingParam
+    : SdkModel,
+        IToolSearchOutputToolRequest,
+        IReplayTool,
+        IConfigurationToolDefinition,
+        ITool,
+        IToolRequest,
+        IToolSearchOutputTool,
+        IResponseContextTool
 {
     /// <summary>The type of the tool. Always <c>programmatic_tool_calling</c>.</summary>
     [JsonPropertyName("type")]

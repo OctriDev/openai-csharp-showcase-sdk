@@ -9,7 +9,7 @@ public sealed record CreateResponseRequest : IClearable
     /// <summary>
     /// <para>
     /// Set of 16 key-value pairs that can be attached to an object. This can be useful for storing additional
-    /// information about the object in a structured format, and querying for objects via API or the dashboard.
+    /// information about the object in a structured format.
     /// </para>
     /// <para>
     /// Keys are strings with a maximum length of 64 characters. Values are strings with a maximum length of 512
@@ -27,11 +27,9 @@ public sealed record CreateResponseRequest : IClearable
     [JsonPropertyName("top_logprobs")]
     public long? TopLogprobs { get; init; }
 
-    /// <summary>The <c>temperature</c> field.</summary>
     [JsonPropertyName("temperature")]
     public double? Temperature { get; init; }
 
-    /// <summary>The <c>top_p</c> field.</summary>
     [JsonPropertyName("top_p")]
     public double? TopP { get; init; }
 
@@ -47,50 +45,37 @@ public sealed record CreateResponseRequest : IClearable
     [JsonPropertyName("user")]
     public string? User { get; init; }
 
-    /// <summary>The <c>safety_identifier</c> field.</summary>
     [JsonPropertyName("safety_identifier")]
     public string? SafetyIdentifier { get; init; }
 
-    /// <summary>The <c>prompt_cache_key</c> field.</summary>
     [JsonPropertyName("prompt_cache_key")]
     public string? PromptCacheKey { get; init; }
 
-    /// <summary>The <c>prompt_cache_retention</c> field.</summary>
     [Obsolete("The API has deprecated this.")]
     [JsonPropertyName("prompt_cache_retention")]
-    public ModelResponsePropertiesPromptCacheRetention? PromptCacheRetention { get; init; }
+    public CreateResponsePromptCacheRetention? PromptCacheRetention { get; init; }
 
-    /// <summary>
-    /// Options for prompt caching. Supported for <c>gpt-5.6</c> and later models. By default, OpenAI automatically
-    /// chooses one implicit cache breakpoint. You can add explicit breakpoints to content blocks with
-    /// <c>prompt_cache_breakpoint</c>. Each request can write up to four breakpoints. For cache matching, OpenAI
-    /// considers up to the latest 80 breakpoints in the conversation, without a content-block lookback limit. Set
-    /// <c>mode</c> to <c>explicit</c> to disable the implicit breakpoint. The <c>ttl</c> defaults to <c>30m</c>,
-    /// which is currently the only supported value. See the
-    /// <see href="https://developers.openai.com/api/docs/guides/prompt-caching">prompt caching guide</see> for
-    /// current details.
-    /// </summary>
-    [JsonPropertyName("prompt_cache_options")]
-    public ResponsePromptCacheOptionsParam? PromptCacheOptions { get; init; }
-
-    /// <summary>The <c>previous_response_id</c> field.</summary>
     [JsonPropertyName("previous_response_id")]
     public string? PreviousResponseId { get; init; }
 
     /// <summary>
-    /// Model ID used to generate the response, like <c>gpt-6-astra</c>. OpenAI offers a wide range of models with
+    /// <para>
+    /// Model ID used to generate the response, like <c>gpt-6.3-astra</c>. OpenAI offers a wide range of models with
     /// different capabilities, performance characteristics, and price points. Refer to the
     /// <see href="https://developers.openai.com/api/docs/models">model guide</see> to browse and compare available
     /// models.
+    /// </para>
+    /// <para>
+    /// For <see href="https://developers.openai.com/api/docs/guides/daybreak">Daybreak</see>, use an explicit model
+    /// ID approved for your project. Set <c>access_programs.cyber</c> to match your approved access.
+    /// </para>
     /// </summary>
     [JsonPropertyName("model")]
     public ModelIdsResponses? Model { get; init; }
 
-    /// <summary>The <c>background</c> field.</summary>
     [JsonPropertyName("background")]
     public bool? Background { get; init; }
 
-    /// <summary>The <c>max_tool_calls</c> field.</summary>
     [JsonPropertyName("max_tool_calls")]
     public long? MaxToolCalls { get; init; }
 
@@ -138,7 +123,7 @@ public sealed record CreateResponseRequest : IClearable
     /// </list>
     /// </summary>
     [JsonPropertyName("tools")]
-    public IReadOnlyList<ITool>? Tools { get; init; }
+    public IReadOnlyList<IToolRequest>? Tools { get; init; }
 
     /// <summary>
     /// How the model should select which tool (or tools) to use when generating a response. See the <c>tools</c>
@@ -148,53 +133,56 @@ public sealed record CreateResponseRequest : IClearable
     public ToolChoiceParam? ToolChoice { get; init; }
 
     /// <summary>
-    /// Reference to a prompt template and its variables.
-    /// <see href="https://developers.openai.com/api/docs/guides/text?api-mode=responses#version-prompts-in-code">Learn
-    /// more</see>.
+    /// You can no longer use a saved prompt to create a response. If the API returns HTTP 400 with <c>error.code</c>
+    /// set to <c>saved_prompts_deprecated</c> and <c>error.param</c> set to <c>prompt</c>,
+    /// <see href="https://developers.openai.com/api/docs/guides/prompting/migrate-from-prompt-object">move the prompt
+    /// into your application</see>. Remove <c>prompt</c>, fill in the template variables, and send <c>model</c> and
+    /// <c>input</c> explicitly. Preserve the message roles, instructions, tools, and other settings.
     /// </summary>
+    [Obsolete("The API has deprecated this.")]
     [JsonPropertyName("prompt")]
     public Prompt? Prompt { get; init; }
+
+    /// <summary>
+    /// Options for background execution on HTTP requests. The <c>2h</c> and <c>8h</c> completion windows require
+    /// <c>background: true</c>, Standard processing, and <c>stream: false</c> or omitted.
+    /// </summary>
+    [JsonPropertyName("background_options")]
+    public BackgroundOptionsParam? BackgroundOptions { get; init; }
 
     /// <summary>Domain-specific access programs to use for this request.</summary>
     [JsonPropertyName("access_programs")]
     public AccessProgramsParam? AccessPrograms { get; init; }
 
-    /// <summary>The <c>service_tier</c> field.</summary>
+    [JsonPropertyName("storage_routing")]
+    public StorageRoutingParam? StorageRouting { get; init; }
+
+    /// <summary>Request level image options.</summary>
+    [JsonPropertyName("image")]
+    public ImageOptionsParam? Image { get; init; }
+
+    /// <summary>
+    /// Options for prompt caching. Supported for <c>gpt-5.6</c> and later models. By default, OpenAI automatically
+    /// chooses one implicit cache breakpoint. You can add explicit breakpoints to content blocks with
+    /// <c>prompt_cache_breakpoint</c>. Each request can write up to four breakpoints. For cache matching, OpenAI
+    /// considers up to the latest 80 breakpoints in the conversation, without a content-block lookback limit. Set
+    /// <c>mode</c> to <c>explicit</c> to disable the implicit breakpoint. The <c>ttl</c> defaults to <c>30m</c>.
+    /// Supported lifetimes depend on the API. See the
+    /// <see href="https://developers.openai.com/api/docs/guides/prompt-caching">prompt caching guide</see> for
+    /// current details.
+    /// </summary>
+    [JsonPropertyName("prompt_cache_options")]
+    public ResponsePromptCacheOptionsParam? PromptCacheOptions { get; init; }
+
     [JsonPropertyName("service_tier")]
     public ServiceTierResponses? ServiceTier { get; init; }
 
-    /// <summary>The <c>truncation</c> field.</summary>
     [Obsolete("The API has deprecated this.")]
     [JsonPropertyName("truncation")]
     public CreateResponseTruncation? Truncation { get; init; }
 
-    /// <summary>The <c>reasoning</c> field.</summary>
     [JsonPropertyName("reasoning")]
     public Reasoning? Reasoning { get; init; }
-
-    /// <summary>
-    /// <para>Text, image, or file inputs to the model, used to generate a response.</para>
-    /// <para>Learn more:</para>
-    /// <list type="bullet">
-    /// <item><description>
-    /// <see href="https://developers.openai.com/api/docs/guides/text">Text inputs and outputs</see>
-    /// </description></item>
-    /// <item><description>
-    /// <see href="https://developers.openai.com/api/docs/guides/images-vision">Image inputs</see>
-    /// </description></item>
-    /// <item><description>
-    /// <see href="https://developers.openai.com/api/docs/guides/file-inputs">File inputs</see>
-    /// </description></item>
-    /// <item><description>
-    /// <see href="https://developers.openai.com/api/docs/guides/conversation-state">Conversation state</see>
-    /// </description></item>
-    /// <item><description>
-    /// <see href="https://developers.openai.com/api/docs/guides/function-calling">Function calling</see>
-    /// </description></item>
-    /// </list>
-    /// </summary>
-    [JsonPropertyName("input")]
-    public InputParam? Input { get; init; }
 
     /// <summary>
     /// <para>Specify additional output data to include in the model response. Currently supported values are:</para>
@@ -229,23 +217,18 @@ public sealed record CreateResponseRequest : IClearable
     [JsonPropertyName("include")]
     public IReadOnlyList<IncludeEnum>? Include { get; init; }
 
-    /// <summary>The <c>parallel_tool_calls</c> field.</summary>
     [JsonPropertyName("parallel_tool_calls")]
     public bool? ParallelToolCalls { get; init; }
 
-    /// <summary>The <c>store</c> field.</summary>
     [JsonPropertyName("store")]
     public bool? Store { get; init; }
 
-    /// <summary>The <c>instructions</c> field.</summary>
     [JsonPropertyName("instructions")]
     public string? Instructions { get; init; }
 
-    /// <summary>The <c>moderation</c> field.</summary>
     [JsonPropertyName("moderation")]
     public ModerationParam? Moderation { get; init; }
 
-    /// <summary>The <c>stream</c> field.</summary>
     [JsonPropertyName("stream")]
     [JsonInclude]
     internal bool? Stream { get; init; }
@@ -254,7 +237,6 @@ public sealed record CreateResponseRequest : IClearable
     [JsonPropertyName("stream_options")]
     public ResponseStreamOptions? StreamOptions { get; init; }
 
-    /// <summary>The <c>conversation</c> field.</summary>
     [JsonPropertyName("conversation")]
     public ConversationParam? Conversation { get; init; }
 
@@ -262,9 +244,18 @@ public sealed record CreateResponseRequest : IClearable
     [JsonPropertyName("context_management")]
     public IReadOnlyList<ContextManagementParam>? ContextManagement { get; init; }
 
-    /// <summary>The <c>max_output_tokens</c> field.</summary>
     [JsonPropertyName("max_output_tokens")]
     public long? MaxOutputTokens { get; init; }
+
+    /// <summary>
+    /// Text, image, file, audio, or video inputs used to generate a response. You can include audio in user messages
+    /// and in function and custom tool outputs. For each <c>input_audio</c> part, supply exactly one of
+    /// <c>audio_url</c> (a base64 data URL) or <c>file_id</c> (an uploaded audio file). Remote audio URLs are not
+    /// supported. For video, set the same <c>execution</c> on <c>video_read</c> and each new
+    /// <c>input_video_reference</c>. Use <c>file_id</c> for server execution or <c>video_id</c> for client execution.
+    /// </summary>
+    [JsonPropertyName("input")]
+    public InputParam? Input { get; init; }
 
     /// <summary>
     /// The fields to send as <c>null</c>, which clears them, such as <c>nameof(Metadata)</c>. Any other field without
@@ -286,6 +277,7 @@ public sealed record CreateResponseRequest : IClearable
         new(nameof(Background), "background", Background),
         new(nameof(MaxToolCalls), "max_tool_calls", MaxToolCalls),
         new(nameof(Prompt), "prompt", Prompt),
+        new(nameof(StorageRouting), "storage_routing", StorageRouting),
         new(nameof(ServiceTier), "service_tier", ServiceTier),
         new(nameof(Truncation), "truncation", Truncation),
         new(nameof(Reasoning), "reasoning", Reasoning),

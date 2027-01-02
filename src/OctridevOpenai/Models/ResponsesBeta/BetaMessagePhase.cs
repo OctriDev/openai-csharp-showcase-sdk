@@ -5,9 +5,8 @@ namespace OctridevOpenai;
 
 /// <summary>
 /// Labels an <c>assistant</c> message as intermediate commentary (<c>commentary</c>) or the final answer
-/// (<c>final_answer</c>). For models like <c>gpt-5.3-codex</c> and beyond, when sending follow-up requests,
-/// preserve and resend phase on all assistant messages — dropping it can degrade performance. Not used for user
-/// messages.
+/// (<c>final_answer</c>). When sending follow-up requests, preserve the phase of every assistant message that
+/// includes it. Dropping the phase can degrade performance. User messages do not use this field.
 /// </summary>
 /// <remarks>
 /// The API may add values, so any string converts to this type and a value this version does not name is kept as
@@ -17,10 +16,8 @@ namespace OctridevOpenai;
 [JsonConverter(typeof(BetaMessagePhaseJsonConverter))]
 public readonly record struct BetaMessagePhase(string Value)
 {
-    /// <summary>The value <c>commentary</c>.</summary>
     public static BetaMessagePhase Commentary { get; } = new("commentary");
 
-    /// <summary>The value <c>final_answer</c>.</summary>
     public static BetaMessagePhase FinalAnswer { get; } = new("final_answer");
 
     /// <summary>Converts a string to a <see cref="BetaMessagePhase"/>.</summary>

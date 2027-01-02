@@ -5,7 +5,7 @@ namespace OctridevOpenai;
 
 /// <summary>
 /// Returned after the Live session finishes finalizing, with the close reason, final session snapshot, and
-/// cumulative audio usage. A connection closing without this event does not confirm successful finalization.
+/// cumulative Live usage. A connection closing without this event does not confirm successful finalization.
 /// </summary>
 public sealed record LiveSessionClosed : SdkModel, ILiveServerEvent2, ILiveSidebandServerEvent
 {
@@ -28,13 +28,13 @@ public sealed record LiveSessionClosed : SdkModel, ILiveServerEvent2, ILiveSideb
     /// disconnect, or <c>connection_lost</c> for an unexpected primary or upstream disconnection.
     /// </summary>
     [JsonPropertyName("reason")]
-    public required LiveSessionClosedReason Reason { get; init; }
+    public required string Reason { get; init; }
 
     /// <summary>The resolved Live session configuration and server-assigned session metadata.</summary>
     [JsonPropertyName("session")]
     public required LiveSessionResourceParam Session { get; init; }
 
-    /// <summary>The final cumulative Live audio usage after session finalization.</summary>
+    /// <summary>The final cumulative Live usage after session finalization.</summary>
     [JsonPropertyName("usage")]
     public required LiveSessionUsage Usage { get; init; }
 }

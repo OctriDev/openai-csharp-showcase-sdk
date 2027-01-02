@@ -27,12 +27,10 @@ public sealed record ComputerScreenshotContent : SdkModel, IMessageContentItem
     [JsonRequired]
     public string Type { get; init; } = "computer_screenshot";
 
-    /// <summary>The <c>image_url</c> field.</summary>
     [JsonPropertyName("image_url")]
     [JsonIgnore(Condition = JsonIgnoreCondition.Never)]
     public required string? ImageUrl { get; init; }
 
-    /// <summary>The <c>file_id</c> field.</summary>
     [JsonPropertyName("file_id")]
     [JsonIgnore(Condition = JsonIgnoreCondition.Never)]
     public required string? FileId { get; init; }
@@ -46,8 +44,8 @@ public sealed record ComputerScreenshotContent : SdkModel, IMessageContentItem
     public required ImageDetail Detail { get; init; }
 
     /// <summary>
-    /// Marks the exact end of a reusable prompt prefix. The breakpoint inherits its TTL from the request's
-    /// <c>prompt_cache_options.ttl</c>; the boundary is not rounded to a token block.
+    /// Marks the exact end of a reusable prompt prefix. When <c>ttl</c> is omitted, the breakpoint inherits the
+    /// request's <c>prompt_cache_options.ttl</c>; the boundary is not rounded to a token block.
     /// </summary>
     [JsonPropertyName("prompt_cache_breakpoint")]
     public PromptCacheBreakpointConfig? PromptCacheBreakpoint { get; init; }

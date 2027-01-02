@@ -8,8 +8,8 @@ namespace OctridevOpenai;
 /// chooses one implicit cache breakpoint. You can add explicit breakpoints to content blocks with
 /// <c>prompt_cache_breakpoint</c>. Each request can write up to four breakpoints. For cache matching, OpenAI
 /// considers up to the latest 80 breakpoints in the conversation, without a content-block lookback limit. Set
-/// <c>mode</c> to <c>explicit</c> to disable the implicit breakpoint. The <c>ttl</c> defaults to <c>30m</c>,
-/// which is currently the only supported value. See the
+/// <c>mode</c> to <c>explicit</c> to disable the implicit breakpoint. The <c>ttl</c> defaults to <c>30m</c>.
+/// Supported lifetimes depend on the API. See the
 /// <see href="https://developers.openai.com/api/docs/guides/prompt-caching">prompt caching guide</see> for
 /// current details.
 /// </summary>

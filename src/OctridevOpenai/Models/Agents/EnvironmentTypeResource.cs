@@ -12,10 +12,8 @@ namespace OctridevOpenai;
 [JsonConverter(typeof(EnvironmentTypeResourceJsonConverter))]
 public readonly record struct EnvironmentTypeResource(string Value)
 {
-    /// <summary>The value <c>openai_hosted</c>.</summary>
     public static EnvironmentTypeResource OpenaiHosted { get; } = new("openai_hosted");
 
-    /// <summary>The value <c>self_hosted</c>.</summary>
     public static EnvironmentTypeResource SelfHosted { get; } = new("self_hosted");
 
     /// <summary>Converts a string to a <see cref="EnvironmentTypeResource"/>.</summary>

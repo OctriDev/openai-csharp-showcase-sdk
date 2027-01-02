@@ -4,9 +4,8 @@
 namespace OctridevOpenai;
 
 /// <summary>Compacts the current context. Must be the final input item.</summary>
-public sealed record CompactionTriggerItemParam : SdkModel, IClearable
+public sealed record CompactionTriggerItemParam : SdkModel, IConversationInputItem, IClearable
 {
-    /// <summary>The <c>id</c> field.</summary>
     [JsonPropertyName("id")]
     public string? Id { get; init; }
 

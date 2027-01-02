@@ -4,13 +4,11 @@
 namespace OctridevOpenai;
 
 /// <summary>The streamed output items emitted by a shell tool call.</summary>
-public sealed record BetaFunctionShellCallOutputItemParam : SdkModel, IBetaItem, IClearable
+public sealed record BetaFunctionShellCallOutputItemParam : SdkModel, IBetaItem, IBetaItemRequest, IClearable
 {
-    /// <summary>The <c>agent</c> field.</summary>
     [JsonPropertyName("agent")]
     public BetaAgentTagParam? Agent { get; init; }
 
-    /// <summary>The <c>id</c> field.</summary>
     [JsonPropertyName("id")]
     public string? Id { get; init; }
 
@@ -18,7 +16,6 @@ public sealed record BetaFunctionShellCallOutputItemParam : SdkModel, IBetaItem,
     [JsonPropertyName("call_id")]
     public required string CallId { get; init; }
 
-    /// <summary>The <c>caller</c> field.</summary>
     [JsonPropertyName("caller")]
     public IBetaToolCallCallerParam? Caller { get; init; }
 
@@ -31,11 +28,9 @@ public sealed record BetaFunctionShellCallOutputItemParam : SdkModel, IBetaItem,
     [JsonPropertyName("output")]
     public required IReadOnlyList<BetaFunctionShellCallOutputContentParam> Output { get; init; }
 
-    /// <summary>The <c>status</c> field.</summary>
     [JsonPropertyName("status")]
     public BetaFunctionShellCallItemStatus? Status { get; init; }
 
-    /// <summary>The <c>max_output_length</c> field.</summary>
     [JsonPropertyName("max_output_length")]
     public long? MaxOutputLength { get; init; }
 

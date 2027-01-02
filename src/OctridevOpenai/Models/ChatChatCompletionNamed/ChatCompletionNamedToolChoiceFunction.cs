@@ -3,7 +3,6 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The <c>ChatCompletionNamedToolChoiceFunction</c> object.</summary>
 public sealed record ChatCompletionNamedToolChoiceFunction : SdkModel
 {
     /// <summary>The name of the function to call.</summary>

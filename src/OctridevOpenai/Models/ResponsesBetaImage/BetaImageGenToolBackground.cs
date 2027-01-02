@@ -4,11 +4,9 @@
 namespace OctridevOpenai;
 
 /// <summary>
-/// Set the background of the generated image. One of <c>transparent</c>, <c>opaque</c>, or <c>auto</c>.
-/// <c>gpt-image-2.5-sunburst</c> and <c>gpt-image-2.5-flare</c>, including their <c>2026-09-08</c> snapshots,
-/// support <c>opaque</c> and <c>transparent</c> backgrounds. Transparent backgrounds are available for supported
-/// GPT Image models. For <c>gpt-image-2</c> and <c>gpt-image-2-2026-04-21</c>, this support is in preview. When
-/// using <c>transparent</c>, set the output format to <c>png</c> or <c>webp</c>. Default: <c>auto</c>.
+/// Choose <c>auto</c> (default), <c>opaque</c> or <c>transparent</c>. For transparent backgrounds, use a
+/// supported model such as GPT Image 2.6 Sunburst or Flare and set <c>output_format</c> to <c>png</c> or
+/// <c>webp</c>.
 /// </summary>
 /// <remarks>
 /// The API may add values, so any string converts to this type and a value this version does not name is kept as
@@ -18,13 +16,10 @@ namespace OctridevOpenai;
 [JsonConverter(typeof(BetaImageGenToolBackgroundJsonConverter))]
 public readonly record struct BetaImageGenToolBackground(string Value)
 {
-    /// <summary>The value <c>transparent</c>.</summary>
     public static BetaImageGenToolBackground Transparent { get; } = new("transparent");
 
-    /// <summary>The value <c>opaque</c>.</summary>
     public static BetaImageGenToolBackground Opaque { get; } = new("opaque");
 
-    /// <summary>The value <c>auto</c>.</summary>
     public static BetaImageGenToolBackground Auto { get; } = new("auto");
 
     /// <summary>Converts a string to a <see cref="BetaImageGenToolBackground"/>.</summary>

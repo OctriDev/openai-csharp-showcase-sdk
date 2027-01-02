@@ -3,7 +3,6 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The <c>McpProtocolError</c> object.</summary>
 public sealed record McpProtocolError : SdkModel, IMcpToolCallError
 {
     /// <summary>Always <c>mcp_protocol_error</c>.</summary>
@@ -11,11 +10,9 @@ public sealed record McpProtocolError : SdkModel, IMcpToolCallError
     [JsonRequired]
     public string Type { get; init; } = "mcp_protocol_error";
 
-    /// <summary>The <c>code</c> field.</summary>
     [JsonPropertyName("code")]
     public required long Code { get; init; }
 
-    /// <summary>The <c>message</c> field.</summary>
     [JsonPropertyName("message")]
     public required string Message { get; init; }
 }

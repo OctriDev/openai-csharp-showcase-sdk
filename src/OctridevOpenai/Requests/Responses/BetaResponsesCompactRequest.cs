@@ -11,40 +11,53 @@ public sealed record BetaResponsesCompactRequest : IClearable
     public IReadOnlyList<BetaResponsesCompactOpenaiBeta>? OpenaiBeta { get; init; }
 
     /// <summary>
-    /// Model ID used to generate the response, like <c>gpt-6-astra</c>. OpenAI offers a wide range of models with
+    /// <para>
+    /// Model ID used to generate the response, like <c>gpt-6.3-astra</c>. OpenAI offers a wide range of models with
     /// different capabilities, performance characteristics, and price points. Refer to the
     /// <see href="https://developers.openai.com/api/docs/models">model guide</see> to browse and compare available
     /// models.
+    /// </para>
+    /// <para>
+    /// For <see href="https://developers.openai.com/api/docs/guides/daybreak">Daybreak</see>, use an explicit model
+    /// ID approved for your project.
+    /// </para>
     /// </summary>
     [JsonPropertyName("model")]
     [JsonIgnore(Condition = JsonIgnoreCondition.Never)]
     public required BetaModelIdsCompaction? Model { get; init; }
 
-    /// <summary>The <c>input</c> field.</summary>
     [JsonPropertyName("input")]
-    public BetaCompactResponseMethodPublicBodyInput? Input { get; init; }
+    public BetaInputParamRequest? Input { get; init; }
 
-    /// <summary>The <c>previous_response_id</c> field.</summary>
     [JsonPropertyName("previous_response_id")]
     public string? PreviousResponseId { get; init; }
 
-    /// <summary>The <c>instructions</c> field.</summary>
     [JsonPropertyName("instructions")]
     public string? Instructions { get; init; }
 
-    /// <summary>The <c>prompt_cache_key</c> field.</summary>
+    [JsonPropertyName("safety_identifier")]
+    public string? SafetyIdentifier { get; init; }
+
+    /// <summary>A list of tools that the model may call while generating the response.</summary>
+    [JsonPropertyName("tools")]
+    public IReadOnlyList<IBetaTool>? Tools { get; init; }
+
+    [JsonPropertyName("reasoning")]
+    public BetaReasoning? Reasoning { get; init; }
+
+    /// <summary>Request level image options.</summary>
+    [JsonPropertyName("image")]
+    public BetaImageOptionsParam? Image { get; init; }
+
     [JsonPropertyName("prompt_cache_key")]
     public string? PromptCacheKey { get; init; }
 
-    /// <summary>The <c>prompt_cache_retention</c> field.</summary>
     [JsonPropertyName("prompt_cache_retention")]
     public BetaPromptCacheRetentionEnum? PromptCacheRetention { get; init; }
 
-    /// <summary>The <c>prompt_cache_options</c> field.</summary>
     [JsonPropertyName("prompt_cache_options")]
     public BetaPromptCacheOptionsParam? PromptCacheOptions { get; init; }
 
-    /// <summary>The <c>service_tier</c> field.</summary>
     [JsonPropertyName("service_tier")]
     public BetaServiceTierEnum? ServiceTier { get; init; }
 
@@ -60,6 +73,9 @@ public sealed record BetaResponsesCompactRequest : IClearable
         new(nameof(Input), "input", Input),
         new(nameof(PreviousResponseId), "previous_response_id", PreviousResponseId),
         new(nameof(Instructions), "instructions", Instructions),
+        new(nameof(SafetyIdentifier), "safety_identifier", SafetyIdentifier),
+        new(nameof(Tools), "tools", Tools),
+        new(nameof(Reasoning), "reasoning", Reasoning),
         new(nameof(PromptCacheKey), "prompt_cache_key", PromptCacheKey),
         new(nameof(PromptCacheRetention), "prompt_cache_retention", PromptCacheRetention),
         new(nameof(PromptCacheOptions), "prompt_cache_options", PromptCacheOptions),

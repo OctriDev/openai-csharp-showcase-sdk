@@ -7,8 +7,10 @@ namespace OctridevOpenai;
 public sealed record CreateRealtimeTranscriptionSessionRequest
 {
     /// <summary>
-    /// Configuration for turn detection. Can be set to <c>null</c> to turn off. Server VAD means that the model will
-    /// detect the start and end of speech based on audio volume and respond at the end of user speech.
+    /// Set <c>turn_detection</c> to <c>null</c> to disable voice activity detection (VAD). On a session update,
+    /// omitting this field preserves the current setting for models that support VAD. Switching to
+    /// <c>gpt-live-transcribe</c> disables VAD even when you omit this field. Server VAD detects when speech starts
+    /// and stops based on audio volume.
     /// </summary>
     [JsonPropertyName("turn_detection")]
     public RealtimeTranscriptionSessionCreateRequestTurnDetection? TurnDetection { get; init; }

@@ -19,13 +19,10 @@ namespace OctridevOpenai;
 [JsonConverter(typeof(ReasoningContextJsonConverter))]
 public readonly record struct ReasoningContext(string Value)
 {
-    /// <summary>The value <c>auto</c>.</summary>
     public static ReasoningContext Auto { get; } = new("auto");
 
-    /// <summary>The value <c>current_turn</c>.</summary>
     public static ReasoningContext CurrentTurn { get; } = new("current_turn");
 
-    /// <summary>The value <c>all_turns</c>.</summary>
     public static ReasoningContext AllTurns { get; } = new("all_turns");
 
     /// <summary>Converts a string to a <see cref="ReasoningContext"/>.</summary>

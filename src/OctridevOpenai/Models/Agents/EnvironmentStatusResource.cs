@@ -12,25 +12,18 @@ namespace OctridevOpenai;
 [JsonConverter(typeof(EnvironmentStatusResourceJsonConverter))]
 public readonly record struct EnvironmentStatusResource(string Value)
 {
-    /// <summary>The value <c>pending</c>.</summary>
     public static EnvironmentStatusResource Pending { get; } = new("pending");
 
-    /// <summary>The value <c>ready</c>.</summary>
     public static EnvironmentStatusResource Ready { get; } = new("ready");
 
-    /// <summary>The value <c>connected</c>.</summary>
     public static EnvironmentStatusResource Connected { get; } = new("connected");
 
-    /// <summary>The value <c>disconnected</c>.</summary>
     public static EnvironmentStatusResource Disconnected { get; } = new("disconnected");
 
-    /// <summary>The value <c>suspended</c>.</summary>
     public static EnvironmentStatusResource Suspended { get; } = new("suspended");
 
-    /// <summary>The value <c>expired</c>.</summary>
     public static EnvironmentStatusResource Expired { get; } = new("expired");
 
-    /// <summary>The value <c>failed</c>.</summary>
     public static EnvironmentStatusResource Failed { get; } = new("failed");
 
     /// <summary>Converts a string to a <see cref="EnvironmentStatusResource"/>.</summary>

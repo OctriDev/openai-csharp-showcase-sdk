@@ -21,9 +21,9 @@ public class UploadsClient
     }
 
     /// <summary>
-    /// Creates an upload that accepts file parts before they are assembled into a usable file. Provide the filename,
-    /// purpose, byte count, and MIME type; uploads can contain up to 8 GB and expire after one hour. Add parts to the
-    /// upload, then complete it to create the file.
+    /// Creates an intermediate upload for adding file parts before completing the upload into a file. Provide the
+    /// filename, intended purpose, byte count, and MIME type; uploads can accept up to 8 GB and expire after an hour.
+    /// The upload response starts with status <c>pending</c>.
     /// </summary>
     /// <remarks>
     /// <para>
@@ -73,8 +73,9 @@ public class UploadsClient
     }
 
     /// <summary>
-    /// Cancels a pending upload so that no more parts can be added. Use this operation when you no longer intend to
-    /// complete the upload; the returned upload object has status <c>cancelled</c>.
+    /// Cancels a pending upload and prevents any further parts from being added to it. Use the upload ID to select
+    /// the upload; create a new upload if the existing one has expired. This operation returns the upload with status
+    /// <c>cancelled</c>.
     /// </summary>
     /// <remarks>
     /// <para>Cancels the Upload. No Parts may be added after an Upload is cancelled.</para>
@@ -103,9 +104,10 @@ public class UploadsClient
     }
 
     /// <summary>
-    /// Completes an upload by assembling its parts into a file that can be used on the platform. Supply the ordered
-    /// part IDs and optionally an MD5 checksum; the total uploaded bytes must match the byte count specified when
-    /// creating the upload. No more parts can be added after completion.
+    /// Completes an upload and creates a usable file from its uploaded parts. Supply <c>part_ids</c> in the order
+    /// they should be assembled, and optionally provide <c>md5</c> to verify the file contents. The uploaded byte
+    /// count must match the count specified when the upload was created; the response includes the completed upload
+    /// and its ready-to-use file.
     /// </summary>
     /// <remarks>
     /// <para>
@@ -153,9 +155,9 @@ public class UploadsClient
     }
 
     /// <summary>
-    /// Adds a chunk of file bytes as a part of an existing upload. Send the chunk in the <c>data</c> field; each part
-    /// can be at most 64 MB, and the upload can contain up to 8 GB in total. You can add parts in parallel and
-    /// specify their order when you complete the upload.
+    /// Adds a part containing a chunk of file bytes to an upload. Send the chunk in the <c>data</c> field as
+    /// multipart form data; each part can be up to 64 MB, and the upload can contain up to 8 GB in total. Add parts
+    /// in parallel if needed, then specify their intended order when completing the upload.
     /// </summary>
     /// <remarks>
     /// <para>

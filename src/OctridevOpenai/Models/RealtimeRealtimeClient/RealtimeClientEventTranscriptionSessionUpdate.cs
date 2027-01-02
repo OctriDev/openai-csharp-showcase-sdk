@@ -3,7 +3,12 @@
 
 namespace OctridevOpenai;
 
-/// <summary>Send this event to update a transcription session.</summary>
+/// <summary>
+/// The flat event below is shown for historical reference. The current Realtime WebSocket API rejects
+/// <c>transcription_session.update</c>. Send <c>session.update</c> with <c>session.type</c> set to
+/// <c>transcription</c>. Place <c>transcription</c> and <c>turn_detection</c> under <c>session.audio.input</c>.
+/// For live transcription with <c>gpt-live-transcribe</c>, set <c>turn_detection</c> to <c>null</c>.
+/// </summary>
 public sealed record RealtimeClientEventTranscriptionSessionUpdate : SdkModel
 {
     /// <summary>Optional client-generated ID used to identify this event.</summary>

@@ -12,22 +12,16 @@ namespace OctridevOpenai;
 [JsonConverter(typeof(LiveResponsesServiceTierJsonConverter))]
 public readonly record struct LiveResponsesServiceTier(string Value)
 {
-    /// <summary>The value <c>auto</c>.</summary>
     public static LiveResponsesServiceTier Auto { get; } = new("auto");
 
-    /// <summary>The value <c>default</c>.</summary>
     public static LiveResponsesServiceTier Default { get; } = new("default");
 
-    /// <summary>The value <c>fast_tier_temp_pilot</c>.</summary>
     public static LiveResponsesServiceTier FastTierTempPilot { get; } = new("fast_tier_temp_pilot");
 
-    /// <summary>The value <c>flex</c>.</summary>
     public static LiveResponsesServiceTier Flex { get; } = new("flex");
 
-    /// <summary>The value <c>priority</c>.</summary>
     public static LiveResponsesServiceTier Priority { get; } = new("priority");
 
-    /// <summary>The value <c>ultrafast</c>.</summary>
     public static LiveResponsesServiceTier Ultrafast { get; } = new("ultrafast");
 
     /// <summary>Converts a string to a <see cref="LiveResponsesServiceTier"/>.</summary>

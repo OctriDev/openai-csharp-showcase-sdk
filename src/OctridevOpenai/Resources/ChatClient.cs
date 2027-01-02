@@ -21,8 +21,9 @@ public class ChatClient
     }
 
     /// <summary>
-    /// List stored Chat Completions. Only Chat Completions that have been stored with the <c>store</c> parameter set
-    /// to <c>true</c> will be returned.
+    /// List chat completions stored with <c>store: true</c> or by default through your project's
+    /// <see href="https://developers.openai.com/api/docs/guides/your-data#v1chatcompletions">API call logging
+    /// setting</see>.
     /// </summary>
     /// <param name="request">The parameters of the call.</param>
     /// <param name="options">Settings for this call.</param>
@@ -54,8 +55,9 @@ public class ChatClient
     }
 
     /// <summary>
-    /// List stored Chat Completions. Only Chat Completions that have been stored with the <c>store</c> parameter set
-    /// to <c>true</c> will be returned.
+    /// List chat completions stored with <c>store: true</c> or by default through your project's
+    /// <see href="https://developers.openai.com/api/docs/guides/your-data#v1chatcompletions">API call logging
+    /// setting</see>.
     /// </summary>
     /// <remarks>
     /// Follows every page, asking for the next one only when the items before it were read. Stop reading to stop
@@ -73,8 +75,9 @@ public class ChatClient
         Paginator.ItemsAsync(ListCompletionsPagesAsync(request, options, cancellationToken), cancellationToken);
 
     /// <summary>
-    /// List stored Chat Completions. Only Chat Completions that have been stored with the <c>store</c> parameter set
-    /// to <c>true</c> will be returned.
+    /// List chat completions stored with <c>store: true</c> or by default through your project's
+    /// <see href="https://developers.openai.com/api/docs/guides/your-data#v1chatcompletions">API call logging
+    /// setting</see>.
     /// </summary>
     /// <remarks>
     /// Follows every page, asking for the next one only when the one before it was read. Stop reading to stop asking.
@@ -101,9 +104,9 @@ public class ChatClient
     }
 
     /// <summary>
-    /// Creates a model response for a chat conversation. Supply <c>model</c> and at least one item in
-    /// <c>messages</c>; set <c>stream</c> to receive server-sent events instead of a single response object. The
-    /// response contains completion choices and usage information when available.
+    /// Creates a model response from a chat conversation. Provide <c>model</c> and at least one message in
+    /// <c>messages</c>; use <c>stream</c> to receive server-sent events instead of a single response object. The
+    /// response contains a chat completion object or, when streaming, chat completion chunks.
     /// </summary>
     /// <remarks>
     /// <para>
@@ -165,9 +168,9 @@ public class ChatClient
     }
 
     /// <summary>
-    /// Creates a model response for a chat conversation. Supply <c>model</c> and at least one item in
-    /// <c>messages</c>; set <c>stream</c> to receive server-sent events instead of a single response object. The
-    /// response contains completion choices and usage information when available.
+    /// Creates a model response from a chat conversation. Provide <c>model</c> and at least one message in
+    /// <c>messages</c>; use <c>stream</c> to receive server-sent events instead of a single response object. The
+    /// response contains a chat completion object or, when streaming, chat completion chunks.
     /// </summary>
     /// <remarks>
     /// <para>
@@ -218,14 +221,15 @@ public class ChatClient
                     { SdkJsonContext.Default.ErrorResponse, "400", "401", "404", "429", "500", "503" },
                 },
             },
-            EventStream.Events(SdkJsonContext.Default.CreateChatCompletionStreamResponse),
+            EventStream.EventsOrError(SdkJsonContext.Default.CreateChatCompletionStreamResponse),
             options,
             cancellationToken);
     }
 
     /// <summary>
-    /// Get a stored chat completion. Only Chat Completions that have been created with the <c>store</c> parameter set
-    /// to <c>true</c> will be returned.
+    /// Get a chat completion stored with <c>store: true</c> or by default through your project's
+    /// <see href="https://developers.openai.com/api/docs/guides/your-data#v1chatcompletions">API call logging
+    /// setting</see>.
     /// </summary>
     /// <param name="completionId">The ID of the chat completion to retrieve.</param>
     /// <param name="options">Settings for this call.</param>
@@ -250,14 +254,12 @@ public class ChatClient
     }
 
     /// <summary>
-    /// Updates the metadata on a stored chat completion. The completion must have been created with <c>store</c> set
-    /// to <c>true</c>, and metadata is the only supported modification. Use this operation to attach or replace
-    /// structured key-value metadata on the completion.
+    /// Updates the metadata on a stored chat completion; metadata is the only field you can modify. Provide
+    /// <c>metadata</c> in the request body, using key-value strings or <c>null</c> to clear it. The response contains
+    /// the chat completion object with its updated metadata.
     /// </summary>
     /// <remarks>
-    /// Modify a stored chat completion. Only Chat Completions that have been created with the <c>store</c> parameter
-    /// set to <c>true</c> can be modified. Currently, the only supported modification is to update the
-    /// <c>metadata</c> field.
+    /// Update the <c>metadata</c> field of a stored chat completion. This is the only field you can modify.
     /// </remarks>
     /// <param name="completionId">The ID of the chat completion to update.</param>
     /// <param name="request">The parameters of the call.</param>
@@ -286,9 +288,10 @@ public class ChatClient
     }
 
     /// <summary>
-    /// Delete a stored chat completion. Only Chat Completions that have been created with the <c>store</c> parameter
-    /// set to <c>true</c> can be deleted.
+    /// Deletes a stored chat completion. Use <c>completion_id</c> to identify the completion to remove. The response
+    /// confirms whether it was deleted and includes its identifier.
     /// </summary>
+    /// <remarks>Delete a stored chat completion.</remarks>
     /// <param name="completionId">The ID of the chat completion to delete.</param>
     /// <param name="options">Settings for this call.</param>
     /// <param name="cancellationToken">Cancels the call.</param>
@@ -312,9 +315,11 @@ public class ChatClient
     }
 
     /// <summary>
-    /// Get the messages in a stored chat completion. Only Chat Completions that have been created with the
-    /// <c>store</c> parameter set to <c>true</c> will be returned.
+    /// Retrieves messages from a stored chat completion. Use <c>after</c> to continue from a message ID and
+    /// <c>limit</c> to control the number of messages returned; select <c>order</c> to choose timestamp sorting. The
+    /// response includes the messages and pagination identifiers.
     /// </summary>
+    /// <remarks>Get the messages in a stored chat completion.</remarks>
     /// <param name="completionId">The ID of the chat completion to retrieve messages from.</param>
     /// <param name="request">The parameters of the call.</param>
     /// <param name="options">Settings for this call.</param>
@@ -348,8 +353,9 @@ public class ChatClient
     }
 
     /// <summary>
-    /// Get the messages in a stored chat completion. Only Chat Completions that have been created with the
-    /// <c>store</c> parameter set to <c>true</c> will be returned.
+    /// Retrieves messages from a stored chat completion. Use <c>after</c> to continue from a message ID and
+    /// <c>limit</c> to control the number of messages returned; select <c>order</c> to choose timestamp sorting. The
+    /// response includes the messages and pagination identifiers.
     /// </summary>
     /// <remarks>
     /// Follows every page, asking for the next one only when the items before it were read. Stop reading to stop
@@ -371,8 +377,9 @@ public class ChatClient
             cancellationToken);
 
     /// <summary>
-    /// Get the messages in a stored chat completion. Only Chat Completions that have been created with the
-    /// <c>store</c> parameter set to <c>true</c> will be returned.
+    /// Retrieves messages from a stored chat completion. Use <c>after</c> to continue from a message ID and
+    /// <c>limit</c> to control the number of messages returned; select <c>order</c> to choose timestamp sorting. The
+    /// response includes the messages and pagination identifiers.
     /// </summary>
     /// <remarks>
     /// Follows every page, asking for the next one only when the one before it was read. Stop reading to stop asking.

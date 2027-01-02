@@ -19,12 +19,10 @@ public sealed record InferenceOptions : SdkModel
         Model = model;
     }
 
-    /// <summary>The <c>tool_choice</c> field.</summary>
     [JsonPropertyName("tool_choice")]
     [JsonIgnore(Condition = JsonIgnoreCondition.Never)]
     public required ToolChoice? ToolChoice { get; init; }
 
-    /// <summary>The <c>model</c> field.</summary>
     [JsonPropertyName("model")]
     [JsonIgnore(Condition = JsonIgnoreCondition.Never)]
     public required string? Model { get; init; }

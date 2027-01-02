@@ -12,10 +12,8 @@ namespace OctridevOpenai;
 [JsonConverter(typeof(EditImageBodyJsonParamModerationJsonConverter))]
 public readonly record struct EditImageBodyJsonParamModeration(string Value)
 {
-    /// <summary>The value <c>low</c>.</summary>
     public static EditImageBodyJsonParamModeration Low { get; } = new("low");
 
-    /// <summary>The value <c>auto</c>.</summary>
     public static EditImageBodyJsonParamModeration Auto { get; } = new("auto");
 
     /// <summary>Converts a string to a <see cref="EditImageBodyJsonParamModeration"/>.</summary>

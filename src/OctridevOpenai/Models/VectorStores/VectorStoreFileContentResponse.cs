@@ -34,7 +34,6 @@ public sealed record VectorStoreFileContentResponse : SdkModel
     [JsonRequired]
     public required bool HasMore { get; init; }
 
-    /// <summary>The <c>next_page</c> field.</summary>
     [JsonPropertyName("next_page")]
     [JsonIgnore(Condition = JsonIgnoreCondition.Never)]
     public required string? NextPage { get; init; }

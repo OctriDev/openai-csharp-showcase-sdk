@@ -6,29 +6,24 @@ namespace OctridevOpenai;
 /// <summary>
 /// Model, prompt, and tool settings for tasks delegated by the Live session to a Responses backend.
 /// </summary>
-public sealed record LiveResponsesDelegationSettingsInputParam : SdkModel, IClearable
+public sealed record LiveResponsesDelegationSettingsInputParam : SdkModel
 {
     /// <summary>The model used for server-owned Responses delegations.</summary>
     [JsonPropertyName("model")]
     public required string Model { get; init; }
 
-    /// <summary>The <c>instructions</c> field.</summary>
     [JsonPropertyName("instructions")]
     public string? Instructions { get; init; }
 
-    /// <summary>The <c>max_output_tokens</c> field.</summary>
     [JsonPropertyName("max_output_tokens")]
     public long? MaxOutputTokens { get; init; }
 
-    /// <summary>The <c>service_tier</c> field.</summary>
     [JsonPropertyName("service_tier")]
     public LiveResponsesServiceTier? ServiceTier { get; init; }
 
-    /// <summary>The <c>reasoning</c> field.</summary>
     [JsonPropertyName("reasoning")]
     public LiveDelegationReasoningInputParam? Reasoning { get; init; }
 
-    /// <summary>The <c>text</c> field.</summary>
     [JsonPropertyName("text")]
     public LiveDelegationTextInputParam? Text { get; init; }
 
@@ -44,24 +39,13 @@ public sealed record LiveResponsesDelegationSettingsInputParam : SdkModel, IClea
     [JsonPropertyName("tool_choice")]
     public LiveResponsesDelegationSettingsInputParamToolChoice? ToolChoice { get; init; }
 
-    /// <summary>The <c>parallel_tool_calls</c> field.</summary>
     [JsonPropertyName("parallel_tool_calls")]
     public bool? ParallelToolCalls { get; init; }
 
     /// <summary>
-    /// The fields to send as <c>null</c>, which clears them, such as <c>nameof(Instructions)</c>. Any other field
-    /// without a value is left out.
+    /// Whether to include audio from the most recent user turn alongside the transcript in each delegated request.
+    /// Requires a Responses model that supports audio input. Set only at session creation. Defaults to false.
     /// </summary>
-    [JsonIgnore]
-    public IReadOnlyCollection<string> Clear { get; init; } = [];
-
-    IReadOnlyList<ClearableField> IClearable.ClearableFields =>
-    [
-        new(nameof(Instructions), "instructions", Instructions),
-        new(nameof(MaxOutputTokens), "max_output_tokens", MaxOutputTokens),
-        new(nameof(ServiceTier), "service_tier", ServiceTier),
-        new(nameof(Reasoning), "reasoning", Reasoning),
-        new(nameof(Text), "text", Text),
-        new(nameof(ParallelToolCalls), "parallel_tool_calls", ParallelToolCalls),
-    ];
+    [JsonPropertyName("include_input_audio")]
+    public bool? IncludeInputAudio { get; init; }
 }

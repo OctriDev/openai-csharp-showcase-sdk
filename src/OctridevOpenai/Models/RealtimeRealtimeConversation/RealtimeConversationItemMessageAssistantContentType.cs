@@ -15,10 +15,8 @@ namespace OctridevOpenai;
 [JsonConverter(typeof(RealtimeConversationItemMessageAssistantContentTypeJsonConverter))]
 public readonly record struct RealtimeConversationItemMessageAssistantContentType(string Value)
 {
-    /// <summary>The value <c>output_text</c>.</summary>
     public static RealtimeConversationItemMessageAssistantContentType OutputText { get; } = new("output_text");
 
-    /// <summary>The value <c>output_audio</c>.</summary>
     public static RealtimeConversationItemMessageAssistantContentType OutputAudio { get; } = new("output_audio");
 
     /// <summary>Converts a string to a <see cref="RealtimeConversationItemMessageAssistantContentType"/>.</summary>

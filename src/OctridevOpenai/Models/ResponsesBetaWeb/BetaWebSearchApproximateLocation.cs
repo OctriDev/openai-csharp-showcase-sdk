@@ -8,21 +8,17 @@ public sealed record BetaWebSearchApproximateLocation : SdkModel, IClearable
 {
     /// <summary>The type of location approximation. Always <c>approximate</c>.</summary>
     [JsonPropertyName("type")]
-    public BetaWebSearchApproximateLocationType? Type { get; init; }
+    public string? Type { get; init; }
 
-    /// <summary>The <c>country</c> field.</summary>
     [JsonPropertyName("country")]
     public string? Country { get; init; }
 
-    /// <summary>The <c>region</c> field.</summary>
     [JsonPropertyName("region")]
     public string? Region { get; init; }
 
-    /// <summary>The <c>city</c> field.</summary>
     [JsonPropertyName("city")]
     public string? City { get; init; }
 
-    /// <summary>The <c>timezone</c> field.</summary>
     [JsonPropertyName("timezone")]
     public string? Timezone { get; init; }
 

@@ -3,18 +3,14 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The <c>RealtimeSessionCreateResponseAudioOutput</c> object.</summary>
 public sealed record RealtimeSessionCreateResponseAudioOutput : SdkModel
 {
-    /// <summary>The <c>format</c> field.</summary>
     [JsonPropertyName("format")]
     public IRealtimeAudioFormats? Format { get; init; }
 
-    /// <summary>The <c>voice</c> field.</summary>
     [JsonPropertyName("voice")]
     public string? Voice { get; init; }
 
-    /// <summary>The <c>speed</c> field.</summary>
     [JsonPropertyName("speed")]
     public double? Speed { get; init; }
 }

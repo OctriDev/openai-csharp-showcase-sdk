@@ -12,10 +12,8 @@ namespace OctridevOpenai;
 [JsonConverter(typeof(BetaListInputItemsOrderJsonConverter))]
 public readonly record struct BetaListInputItemsOrder(string Value)
 {
-    /// <summary>The value <c>asc</c>.</summary>
     public static BetaListInputItemsOrder Asc { get; } = new("asc");
 
-    /// <summary>The value <c>desc</c>.</summary>
     public static BetaListInputItemsOrder Desc { get; } = new("desc");
 
     /// <summary>Converts a string to a <see cref="BetaListInputItemsOrder"/>.</summary>

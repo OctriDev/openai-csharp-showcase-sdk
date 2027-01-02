@@ -12,7 +12,6 @@ namespace OctridevOpenai;
 [JsonConverter(typeof(EnvironmentTypeParamJsonConverter))]
 public readonly record struct EnvironmentTypeParam(string Value)
 {
-    /// <summary>The value <c>openai_hosted</c>.</summary>
     public static EnvironmentTypeParam OpenaiHosted { get; } = new("openai_hosted");
 
     /// <summary>Converts a string to a <see cref="EnvironmentTypeParam"/>.</summary>

@@ -20,7 +20,7 @@ public sealed record WebhookFineTuningJobSucceeded : SdkModel
 
     /// <summary>The object of the event. Always <c>event</c>.</summary>
     [JsonPropertyName("object")]
-    public WebhookFineTuningJobSucceededObject? Object { get; init; }
+    public string? Object { get; init; }
 
     /// <summary>The type of the event. Always <c>fine_tuning.job.succeeded</c>.</summary>
     [JsonPropertyName("type")]

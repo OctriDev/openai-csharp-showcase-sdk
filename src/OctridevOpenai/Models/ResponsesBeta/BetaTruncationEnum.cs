@@ -12,10 +12,8 @@ namespace OctridevOpenai;
 [JsonConverter(typeof(BetaTruncationEnumJsonConverter))]
 public readonly record struct BetaTruncationEnum(string Value)
 {
-    /// <summary>The value <c>auto</c>.</summary>
     public static BetaTruncationEnum Auto { get; } = new("auto");
 
-    /// <summary>The value <c>disabled</c>.</summary>
     public static BetaTruncationEnum Disabled { get; } = new("disabled");
 
     /// <summary>Converts a string to a <see cref="BetaTruncationEnum"/>.</summary>

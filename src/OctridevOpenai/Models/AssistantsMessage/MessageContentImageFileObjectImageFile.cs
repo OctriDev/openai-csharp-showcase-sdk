@@ -3,7 +3,6 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The <c>MessageContentImageFileObjectImageFile</c> object.</summary>
 public sealed record MessageContentImageFileObjectImageFile : SdkModel
 {
     /// <summary>

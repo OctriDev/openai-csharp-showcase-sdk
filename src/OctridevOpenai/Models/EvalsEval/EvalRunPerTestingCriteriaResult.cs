@@ -3,7 +3,6 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The <c>EvalRunPerTestingCriteriaResult</c> object.</summary>
 public sealed record EvalRunPerTestingCriteriaResult : SdkModel
 {
     /// <summary>A description of the testing criteria.</summary>

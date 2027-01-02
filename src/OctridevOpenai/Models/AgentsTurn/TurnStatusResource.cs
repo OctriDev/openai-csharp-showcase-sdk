@@ -12,22 +12,16 @@ namespace OctridevOpenai;
 [JsonConverter(typeof(TurnStatusResourceJsonConverter))]
 public readonly record struct TurnStatusResource(string Value)
 {
-    /// <summary>The value <c>queued</c>.</summary>
     public static TurnStatusResource Queued { get; } = new("queued");
 
-    /// <summary>The value <c>in_progress</c>.</summary>
     public static TurnStatusResource InProgress { get; } = new("in_progress");
 
-    /// <summary>The value <c>waiting</c>.</summary>
     public static TurnStatusResource Waiting { get; } = new("waiting");
 
-    /// <summary>The value <c>completed</c>.</summary>
     public static TurnStatusResource Completed { get; } = new("completed");
 
-    /// <summary>The value <c>failed</c>.</summary>
     public static TurnStatusResource Failed { get; } = new("failed");
 
-    /// <summary>The value <c>cancelled</c>.</summary>
     public static TurnStatusResource Cancelled { get; } = new("cancelled");
 
     /// <summary>Converts a string to a <see cref="TurnStatusResource"/>.</summary>

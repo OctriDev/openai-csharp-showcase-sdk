@@ -26,7 +26,6 @@ public sealed record LiveCommentaryAppendParam
         Content = null!;
     }
 
-    /// <summary>The <c>event_id</c> field.</summary>
     [JsonPropertyName("event_id")]
     public string? EventId { get; init; }
 
@@ -35,7 +34,6 @@ public sealed record LiveCommentaryAppendParam
     [JsonRequired]
     public string Type { get; init; } = "session.commentary.append";
 
-    /// <summary>The <c>delegation_id</c> field.</summary>
     [JsonPropertyName("delegation_id")]
     [JsonIgnore(Condition = JsonIgnoreCondition.Never)]
     public required string? DelegationId { get; init; }

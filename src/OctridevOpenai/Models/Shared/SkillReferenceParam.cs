@@ -3,7 +3,6 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The <c>SkillReferenceParam</c> object.</summary>
 public sealed record SkillReferenceParam : SdkModel, ICreateContainerBodySkillsItem, IContainerAutoParamSkillsItem
 {
     /// <summary>References a skill created with the /v1/skills endpoint.</summary>

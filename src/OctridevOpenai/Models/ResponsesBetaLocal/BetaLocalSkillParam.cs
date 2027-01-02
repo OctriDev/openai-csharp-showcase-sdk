@@ -3,7 +3,6 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The <c>BetaLocalSkillParam</c> object.</summary>
 public sealed record BetaLocalSkillParam : SdkModel
 {
     /// <summary>The name of the skill.</summary>

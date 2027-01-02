@@ -3,7 +3,6 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The <c>safety</c> operations of the API.</summary>
 /// <remarks>Reached through <see cref="OpenAiClient"/>, and safe to share between threads.</remarks>
 public class SafetyClient
 {
@@ -21,8 +20,8 @@ public class SafetyClient
     }
 
     /// <summary>
-    /// Retrieves a safety case by its identifier. Use <c>id</c> to specify the safety case you want to inspect; it
-    /// can contain at most 128 characters.
+    /// Retrieves a safety case by its identifier. Use <c>id</c> to select the case; the identifier must be no longer
+    /// than 128 characters and the case must be accessible to the caller.
     /// </summary>
     /// <remarks>Get a safety case by ID.</remarks>
     /// <param name="id">Safety case ID</param>

@@ -15,7 +15,6 @@ public sealed record MessageDeltaContentTextObject : SdkModel, IMessageDeltaObje
     [JsonRequired]
     public string Type { get; init; } = "text";
 
-    /// <summary>The <c>text</c> field.</summary>
     [JsonPropertyName("text")]
     public MessageDeltaContentTextObjectText? Text { get; init; }
 }

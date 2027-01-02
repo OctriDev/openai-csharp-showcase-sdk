@@ -4,7 +4,7 @@
 namespace OctridevOpenai;
 
 /// <summary>Multi-modal input and output contents.</summary>
-/// <remarks>Implemented by <see cref="IInputContent"/> or <see cref="IOutputContent"/>.</remarks>
+/// <remarks>Implemented by <see cref="IReturnedInputContent"/> or <see cref="IOutputContent"/>.</remarks>
 [JsonConverter(typeof(ContentJsonConverter))]
 #pragma warning disable CA1040 // The interface groups the types the API may send here; they share no member.
 public interface IContent;
@@ -22,6 +22,8 @@ internal sealed class ContentJsonConverter : UnionJsonConverter<IContent>
             "input_text" => json.Deserialize(SdkJsonContext.Default.InputTextContent),
             "input_image" => json.Deserialize(SdkJsonContext.Default.InputImageContent),
             "input_file" => json.Deserialize(SdkJsonContext.Default.InputFileContent),
+            "input_audio" => json.Deserialize(SdkJsonContext.Default.InputAudioContent),
+            "input_video_reference" => json.Deserialize(SdkJsonContext.Default.InputVideoReference),
             "output_text" => json.Deserialize(SdkJsonContext.Default.OutputTextContent),
             "refusal" => json.Deserialize(SdkJsonContext.Default.RefusalContent),
             "reasoning_text" => json.Deserialize(SdkJsonContext.Default.ReasoningTextContent),
@@ -31,6 +33,8 @@ internal sealed class ContentJsonConverter : UnionJsonConverter<IContent>
                     SdkJsonContext.Default.InputTextContent,
                     SdkJsonContext.Default.InputImageContent,
                     SdkJsonContext.Default.InputFileContent,
+                    SdkJsonContext.Default.InputAudioContent,
+                    SdkJsonContext.Default.InputVideoReference,
                     SdkJsonContext.Default.OutputTextContent,
                     SdkJsonContext.Default.RefusalContent,
                     SdkJsonContext.Default.ReasoningTextContent)

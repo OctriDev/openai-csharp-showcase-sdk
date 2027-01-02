@@ -12,26 +12,21 @@ namespace OctridevOpenai;
 [JsonConverter(typeof(UsageCompletionsGroupByJsonConverter))]
 public readonly record struct UsageCompletionsGroupBy(string Value)
 {
-    /// <summary>The value <c>project_id</c>.</summary>
     public static UsageCompletionsGroupBy ProjectId { get; } = new("project_id");
 
-    /// <summary>The value <c>user_id</c>.</summary>
     public static UsageCompletionsGroupBy UserId { get; } = new("user_id");
 
-    /// <summary>The value <c>api_key_id</c>.</summary>
     public static UsageCompletionsGroupBy ApiKeyId { get; } = new("api_key_id");
 
-    /// <summary>The value <c>model</c>.</summary>
     public static UsageCompletionsGroupBy Model { get; } = new("model");
 
-    /// <summary>The value <c>batch</c>.</summary>
     public static UsageCompletionsGroupBy Batch { get; } = new("batch");
 
-    /// <summary>The value <c>service_tier</c>.</summary>
     public static UsageCompletionsGroupBy ServiceTier { get; } = new("service_tier");
 
-    /// <summary>The value <c>api_source</c>.</summary>
     public static UsageCompletionsGroupBy ApiSource { get; } = new("api_source");
+
+    public static UsageCompletionsGroupBy CompletionWindow { get; } = new("completion_window");
 
     /// <summary>Converts a string to a <see cref="UsageCompletionsGroupBy"/>.</summary>
     public static implicit operator UsageCompletionsGroupBy(string value) => new(value);

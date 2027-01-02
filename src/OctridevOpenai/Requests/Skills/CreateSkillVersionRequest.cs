@@ -15,7 +15,8 @@ public sealed record CreateSkillVersionRequest
     public bool? Default { get; init; }
 
     /// <summary>
-    /// The media type to send the body as: <c>application/json</c> unless set, <c>multipart/form-data</c>.
+    /// The media type to send the body as. Unless set, it is <c>multipart/form-data</c> with a file and
+    /// <c>application/json</c> without one.
     /// </summary>
     [JsonIgnore]
     public string? ContentType { get; init; }

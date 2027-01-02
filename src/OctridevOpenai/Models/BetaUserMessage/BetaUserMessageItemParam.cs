@@ -3,14 +3,11 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The <c>BetaUserMessageItemParam</c> object.</summary>
 public sealed record BetaUserMessageItemParam : SdkModel, IBetaResponseSteerInputItem
 {
-    /// <summary>The <c>agent</c> field.</summary>
     [JsonPropertyName("agent")]
     public BetaAgentTagParam? Agent { get; init; }
 
-    /// <summary>The <c>id</c> field.</summary>
     [JsonPropertyName("id")]
     public string? Id { get; init; }
 
@@ -28,7 +25,6 @@ public sealed record BetaUserMessageItemParam : SdkModel, IBetaResponseSteerInpu
     [JsonPropertyName("content")]
     public required BetaUserMessageItemParamContent Content { get; init; }
 
-    /// <summary>The <c>status</c> field.</summary>
     [JsonPropertyName("status")]
     public string? Status { get; init; }
 }

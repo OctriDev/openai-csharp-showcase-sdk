@@ -4,10 +4,11 @@
 namespace OctridevOpenai;
 
 /// <summary>
-/// Configuration for input audio noise reduction. This can be set to <c>null</c> to turn off. Noise reduction
-/// filters audio added to the input audio buffer before it is sent to VAD and the model. Filtering the audio can
-/// improve VAD and turn detection accuracy (reducing false positives) and model performance by improving
-/// perception of the input audio.
+/// When you supply a <c>noise_reduction</c> object, you must set <c>type</c> to <c>near_field</c> or
+/// <c>far_field</c>. Set <c>noise_reduction</c> to <c>null</c> to turn off input audio noise reduction. Noise
+/// reduction filters audio added to the input audio buffer before it is sent to VAD and the model. Filtering the
+/// audio can improve VAD and turn detection accuracy (reducing false positives) and model performance by
+/// improving perception of the input audio.
 /// </summary>
 public sealed record RealtimeSessionCreateRequestGaAudioInputNoiseReduction : SdkModel
 {
@@ -17,4 +18,11 @@ public sealed record RealtimeSessionCreateRequestGaAudioInputNoiseReduction : Sd
     /// </summary>
     [JsonPropertyName("type")]
     public NoiseReductionType? Type { get; init; }
+
+    /// <summary>
+    /// Input noise suppression strength. Higher values apply more suppression. Defaults to 1 when noise reduction is
+    /// first enabled. Omitting strength from a session update preserves the current strength.
+    /// </summary>
+    [JsonPropertyName("strength")]
+    public double? Strength { get; init; }
 }

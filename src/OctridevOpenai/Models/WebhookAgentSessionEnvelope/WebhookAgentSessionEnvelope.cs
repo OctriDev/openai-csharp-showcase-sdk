@@ -3,7 +3,6 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The <c>WebhookAgentSessionEnvelope</c> object.</summary>
 public sealed record WebhookAgentSessionEnvelope : SdkModel
 {
     /// <summary>The unique ID of the event.</summary>

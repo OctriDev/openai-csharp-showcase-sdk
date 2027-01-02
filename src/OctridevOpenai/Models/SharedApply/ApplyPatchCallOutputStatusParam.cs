@@ -12,10 +12,8 @@ namespace OctridevOpenai;
 [JsonConverter(typeof(ApplyPatchCallOutputStatusParamJsonConverter))]
 public readonly record struct ApplyPatchCallOutputStatusParam(string Value)
 {
-    /// <summary>The value <c>completed</c>.</summary>
     public static ApplyPatchCallOutputStatusParam Completed { get; } = new("completed");
 
-    /// <summary>The value <c>failed</c>.</summary>
     public static ApplyPatchCallOutputStatusParam Failed { get; } = new("failed");
 
     /// <summary>Converts a string to a <see cref="ApplyPatchCallOutputStatusParam"/>.</summary>

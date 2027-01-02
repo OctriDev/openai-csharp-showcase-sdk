@@ -3,7 +3,6 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The <c>CodeInterpreterFileOutputFile</c> object.</summary>
 public sealed record CodeInterpreterFileOutputFile : SdkModel
 {
     /// <summary>The MIME type of the file.</summary>

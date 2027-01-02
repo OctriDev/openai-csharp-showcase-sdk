@@ -16,7 +16,6 @@ public sealed record BetaResponseSteerRequiredInputRequiredComputerToolCallOutpu
     [JsonRequired]
     public string Type { get; init; } = "computer_call_output";
 
-    /// <summary>The <c>call_id</c> field.</summary>
     [JsonPropertyName("call_id")]
     public required string CallId { get; init; }
 }

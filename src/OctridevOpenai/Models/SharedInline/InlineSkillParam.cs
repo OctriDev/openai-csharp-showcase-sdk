@@ -3,7 +3,6 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The <c>InlineSkillParam</c> object.</summary>
 public sealed record InlineSkillParam : SdkModel, ICreateContainerBodySkillsItem, IContainerAutoParamSkillsItem
 {
     /// <summary>Defines an inline skill for this request.</summary>

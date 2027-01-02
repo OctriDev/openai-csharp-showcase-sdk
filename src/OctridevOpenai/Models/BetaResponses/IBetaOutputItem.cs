@@ -8,15 +8,19 @@ namespace OctridevOpenai;
 /// <see cref="BetaFunctionToolCall"/>, <see cref="BetaFunctionToolCallOutputResource"/>,
 /// <see cref="BetaAgentMessage"/>, <see cref="BetaMultiAgentCall"/>, <see cref="BetaMultiAgentCallOutput"/>,
 /// <see cref="BetaWebSearchToolCall"/>, <see cref="BetaComputerToolCall"/>,
-/// <see cref="BetaComputerToolCallOutputResource"/>, <see cref="BetaReasoningItem"/>, <see cref="BetaProgram"/>,
-/// <see cref="BetaProgramOutput"/>, <see cref="BetaToolSearchCall"/>, <see cref="BetaToolSearchOutput"/>,
-/// <see cref="BetaAdditionalTools"/>, <see cref="BetaCompactionBody"/>, <see cref="BetaImageGenToolCall"/>,
-/// <see cref="BetaCodeInterpreterToolCall"/>, <see cref="BetaLocalShellToolCall"/>,
-/// <see cref="BetaLocalShellToolCallOutput"/>, <see cref="BetaFunctionShellCall"/>,
+/// <see cref="BetaComputerToolCallOutputResource"/>, <see cref="BetaReasoningItem"/>,
+/// <see cref="BetaReasoningDeadline"/>, <see cref="BetaCurrentTimeReminder"/>, <see cref="BetaClockCall"/>,
+/// <see cref="BetaClockCallOutput"/>, <see cref="BetaProgram"/>, <see cref="BetaProgramOutput"/>,
+/// <see cref="BetaToolSearchCall"/>, <see cref="BetaToolSearchOutput"/>, <see cref="BetaAdditionalTools"/>,
+/// <see cref="BetaCompactionBody"/>, <see cref="BetaImageGenToolCall"/>,
+/// <see cref="BetaCodeInterpreterToolCall"/>, <see cref="BetaFunctionShellCall"/>,
 /// <see cref="BetaFunctionShellCallOutput"/>, <see cref="BetaApplyPatchToolCall"/>,
 /// <see cref="BetaApplyPatchToolCallOutput"/>, <see cref="BetaMcpToolCall"/>, <see cref="BetaMcpListTools"/>,
 /// <see cref="BetaMcpApprovalRequest"/>, <see cref="BetaMcpApprovalResponseResource"/>,
-/// <see cref="BetaCustomToolCall"/>, or <see cref="BetaCustomToolCallOutputResource"/>.
+/// <see cref="BetaCustomToolCall"/>, <see cref="BetaCustomToolCallOutputResource"/>,
+/// <see cref="BetaVideoMetadataCall"/>, <see cref="BetaVideoMetadataCallOutput"/>,
+/// <see cref="BetaVideoReadCall"/>, <see cref="BetaVideoReadCallOutput"/>, or
+/// <see cref="BetaResponseConfigurationUpdate"/>.
 /// </summary>
 [JsonConverter(typeof(BetaOutputItemJsonConverter))]
 #pragma warning disable CA1040 // The interface groups the types the API may send here; they share no member.
@@ -43,6 +47,10 @@ internal sealed class BetaOutputItemJsonConverter : UnionJsonConverter<IBetaOutp
             "computer_call" => json.Deserialize(SdkJsonContext.Default.BetaComputerToolCall),
             "computer_call_output" => json.Deserialize(SdkJsonContext.Default.BetaComputerToolCallOutputResource),
             "reasoning" => json.Deserialize(SdkJsonContext.Default.BetaReasoningItem),
+            "reasoning_deadline" => json.Deserialize(SdkJsonContext.Default.BetaReasoningDeadline),
+            "current_time_reminder" => json.Deserialize(SdkJsonContext.Default.BetaCurrentTimeReminder),
+            "clock_call" => json.Deserialize(SdkJsonContext.Default.BetaClockCall),
+            "clock_call_output" => json.Deserialize(SdkJsonContext.Default.BetaClockCallOutput),
             "program" => json.Deserialize(SdkJsonContext.Default.BetaProgram),
             "program_output" => json.Deserialize(SdkJsonContext.Default.BetaProgramOutput),
             "tool_search_call" => json.Deserialize(SdkJsonContext.Default.BetaToolSearchCall),
@@ -51,8 +59,6 @@ internal sealed class BetaOutputItemJsonConverter : UnionJsonConverter<IBetaOutp
             "compaction" => json.Deserialize(SdkJsonContext.Default.BetaCompactionBody),
             "image_generation_call" => json.Deserialize(SdkJsonContext.Default.BetaImageGenToolCall),
             "code_interpreter_call" => json.Deserialize(SdkJsonContext.Default.BetaCodeInterpreterToolCall),
-            "local_shell_call" => json.Deserialize(SdkJsonContext.Default.BetaLocalShellToolCall),
-            "local_shell_call_output" => json.Deserialize(SdkJsonContext.Default.BetaLocalShellToolCallOutput),
             "shell_call" => json.Deserialize(SdkJsonContext.Default.BetaFunctionShellCall),
             "shell_call_output" => json.Deserialize(SdkJsonContext.Default.BetaFunctionShellCallOutput),
             "apply_patch_call" => json.Deserialize(SdkJsonContext.Default.BetaApplyPatchToolCall),
@@ -63,6 +69,11 @@ internal sealed class BetaOutputItemJsonConverter : UnionJsonConverter<IBetaOutp
             "mcp_approval_response" => json.Deserialize(SdkJsonContext.Default.BetaMcpApprovalResponseResource),
             "custom_tool_call" => json.Deserialize(SdkJsonContext.Default.BetaCustomToolCall),
             "custom_tool_call_output" => json.Deserialize(SdkJsonContext.Default.BetaCustomToolCallOutputResource),
+            "video_metadata_call" => json.Deserialize(SdkJsonContext.Default.BetaVideoMetadataCall),
+            "video_metadata_call_output" => json.Deserialize(SdkJsonContext.Default.BetaVideoMetadataCallOutput),
+            "video_read_call" => json.Deserialize(SdkJsonContext.Default.BetaVideoReadCall),
+            "video_read_call_output" => json.Deserialize(SdkJsonContext.Default.BetaVideoReadCallOutput),
+            "configuration_update" => json.Deserialize(SdkJsonContext.Default.BetaResponseConfigurationUpdate),
             _ => new UnknownBetaOutputItem(UnionReader.Unknown(json)),
         };
 }

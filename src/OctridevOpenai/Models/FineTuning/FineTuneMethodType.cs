@@ -12,13 +12,10 @@ namespace OctridevOpenai;
 [JsonConverter(typeof(FineTuneMethodTypeJsonConverter))]
 public readonly record struct FineTuneMethodType(string Value)
 {
-    /// <summary>The value <c>supervised</c>.</summary>
     public static FineTuneMethodType Supervised { get; } = new("supervised");
 
-    /// <summary>The value <c>dpo</c>.</summary>
     public static FineTuneMethodType Dpo { get; } = new("dpo");
 
-    /// <summary>The value <c>reinforcement</c>.</summary>
     public static FineTuneMethodType Reinforcement { get; } = new("reinforcement");
 
     /// <summary>Converts a string to a <see cref="FineTuneMethodType"/>.</summary>

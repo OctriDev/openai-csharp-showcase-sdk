@@ -31,10 +31,10 @@ public sealed record RealtimeServerEventConversationItemInputAudioTranscriptionD
     public string? Delta { get; init; }
 
     /// <summary>
-    /// The log probabilities of the transcription. These can be enabled by configurating the session with
-    /// <c>"include": ["item.input_audio_transcription.logprobs"]</c>. Each entry in the array corresponds a log
-    /// probability of which token would be selected for this chunk of transcription. This can help to identify if it
-    /// was possible there were multiple valid options for a given chunk of transcription.
+    /// The log probabilities of the transcription. These can be enabled by configuring the session with <c>"include":
+    /// ["item.input_audio_transcription.logprobs"]</c>. Each entry in the array corresponds a log probability of
+    /// which token would be selected for this chunk of transcription. This can help to identify if it was possible
+    /// there were multiple valid options for a given chunk of transcription.
     /// </summary>
     [JsonPropertyName("logprobs")]
     public IReadOnlyList<LogProbProperties>? Logprobs { get; init; }

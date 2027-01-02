@@ -3,7 +3,6 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The <c>live</c> operations of the API.</summary>
 /// <remarks>Reached through <see cref="OpenAiClient"/>, and safe to share between threads.</remarks>
 public class LiveClient
 {
@@ -26,13 +25,15 @@ public class LiveClient
     /// session configuration and
     /// <see href="https://developers.openai.com/api/docs/guides/voice-sip?api=live#place-an-outbound-call">Telephony
     /// and SIP</see> for trunk setup and call monitoring. Set transport.type to <c>webrtc</c> and supply an SDP
-    /// offer, or set it to <c>sip</c> and supply an E.164 destination and trunk credentials. Outbound SIP calling
-    /// must be enabled for your organization. Ringing is limited to 3 minutes and connected calls to 2 hours; these
-    /// limits are not configurable in the request. Returns <c>201 Created</c> after session initialization. WebRTC
-    /// responses include an SDP answer. SIP responses do not wait for the callee to answer. Attach a sideband
-    /// connection using session.id to monitor SIP call progress. Each SIP request creates a new call. If a request
-    /// times out or the connection fails, retry with caution: the original request may have succeeded, and a retry
-    /// can place another call.
+    /// offer, or set it to <c>sip</c> and supply an E.164 destination and trunk credentials. Ringing is limited to 3
+    /// minutes and connected calls to 2 hours; these limits are not configurable in the request. For video input on
+    /// supported models, add a video track alongside audio on the same WebRTC peer connection before calling
+    /// <c>createOffer()</c>. Keep H.264 enabled and pass the offer in <c>transport.sdp</c>. To start video later,
+    /// negotiate a <c>sendonly</c> video transceiver in the initial offer and attach the track with
+    /// <c>replaceTrack()</c>. Returns <c>201 Created</c> after session initialization. WebRTC responses include an
+    /// SDP answer. SIP responses do not wait for the callee to answer. Attach a sideband connection using session.id
+    /// to monitor SIP call progress. Each SIP request creates a new call. If a request times out or the connection
+    /// fails, retry with caution: the original request may have succeeded, and a retry can place another call.
     /// </summary>
     /// <remarks>
     /// <para>
@@ -44,8 +45,14 @@ public class LiveClient
     /// </para>
     /// <para>
     /// Set transport.type to <c>webrtc</c> and supply an SDP offer, or set it to <c>sip</c> and supply an E.164
-    /// destination and trunk credentials. Outbound SIP calling must be enabled for your organization. Ringing is
-    /// limited to 3 minutes and connected calls to 2 hours; these limits are not configurable in the request.
+    /// destination and trunk credentials. Ringing is limited to 3 minutes and connected calls to 2 hours; these
+    /// limits are not configurable in the request.
+    /// </para>
+    /// <para>
+    /// For video input on supported models, add a video track alongside audio on the same WebRTC peer connection
+    /// before calling <c>createOffer()</c>. Keep H.264 enabled and pass the offer in <c>transport.sdp</c>. To start
+    /// video later, negotiate a <c>sendonly</c> video transceiver in the initial offer and attach the track with
+    /// <c>replaceTrack()</c>.
     /// </para>
     /// <para>
     /// Returns <c>201 Created</c> after session initialization. WebRTC responses include an SDP answer. SIP responses
@@ -150,9 +157,9 @@ public class LiveClient
     }
 
     /// <summary>
-    /// Ends a SIP call associated with a Live session by submitting a hangup request. Use the opaque
-    /// <c>session_id</c> returned when the session was created or supplied in an incoming-call webhook, preserving
-    /// its prefix and value unchanged. A 200 response confirms that the hangup request was accepted.
+    /// Ends the SIP call associated with a Live session. Use the <c>session_id</c> returned when creating the session
+    /// or provided in an incoming-call webhook, preserving its prefix and value unchanged. A 200 response confirms
+    /// that the hangup request was accepted.
     /// </summary>
     /// <remarks>End a SIP call identified by session_id.</remarks>
     /// <param name="sessionId">
@@ -239,9 +246,9 @@ public class LiveClient
     }
 
     /// <summary>
-    /// Downloads the stored audio recording for a Live session. Use the <c>session_id</c> returned when the session
-    /// started with storage enabled. The recording is a stereo WAV file, with input audio in the left channel and
-    /// output audio in the right channel.
+    /// Downloads the recording for a stored Live session. Use the session ID returned when storage was enabled, and
+    /// provide it in the documented <c>live_</c> identifier format. The response is a stereo WAV file with input
+    /// audio in the left channel and output audio in the right channel.
     /// </summary>
     /// <remarks>Get Live session content</remarks>
     /// <param name="sessionId">

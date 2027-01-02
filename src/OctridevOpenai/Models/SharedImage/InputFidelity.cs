@@ -4,10 +4,8 @@
 namespace OctridevOpenai;
 
 /// <summary>
-/// Control how much effort the model will exert to match the style and features, especially facial features, of
-/// input images. Supports <c>high</c> and <c>low</c> on <c>gpt-image-1</c> and <c>gpt-image-1.5</c>;
-/// <c>gpt-image-1-mini</c> supports only <c>low</c>. For <c>gpt-image-2</c>, omit this parameter. Defaults to
-/// <c>low</c> on supported models.
+/// Legacy control for matching the style and features of input images. Omit this parameter for GPT Image 2 and
+/// later.
 /// </summary>
 /// <remarks>
 /// The API may add values, so any string converts to this type and a value this version does not name is kept as
@@ -17,10 +15,8 @@ namespace OctridevOpenai;
 [JsonConverter(typeof(InputFidelityJsonConverter))]
 public readonly record struct InputFidelity(string Value)
 {
-    /// <summary>The value <c>high</c>.</summary>
     public static InputFidelity High { get; } = new("high");
 
-    /// <summary>The value <c>low</c>.</summary>
     public static InputFidelity Low { get; } = new("low");
 
     /// <summary>Converts a string to a <see cref="InputFidelity"/>.</summary>

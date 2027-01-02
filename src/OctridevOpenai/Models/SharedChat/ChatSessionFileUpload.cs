@@ -24,12 +24,10 @@ public sealed record ChatSessionFileUpload : SdkModel
     [JsonRequired]
     public required bool Enabled { get; init; }
 
-    /// <summary>The <c>max_file_size</c> field.</summary>
     [JsonPropertyName("max_file_size")]
     [JsonIgnore(Condition = JsonIgnoreCondition.Never)]
     public required long? MaxFileSize { get; init; }
 
-    /// <summary>The <c>max_files</c> field.</summary>
     [JsonPropertyName("max_files")]
     [JsonIgnore(Condition = JsonIgnoreCondition.Never)]
     public required long? MaxFiles { get; init; }

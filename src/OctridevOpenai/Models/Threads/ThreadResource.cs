@@ -36,7 +36,6 @@ public sealed record ThreadResource : SdkModel
     [JsonRequired]
     public required long CreatedAt { get; init; }
 
-    /// <summary>The <c>title</c> field.</summary>
     [JsonPropertyName("title")]
     [JsonIgnore(Condition = JsonIgnoreCondition.Never)]
     public required string? Title { get; init; }

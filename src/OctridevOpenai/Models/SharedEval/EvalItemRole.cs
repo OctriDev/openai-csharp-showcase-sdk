@@ -14,16 +14,12 @@ namespace OctridevOpenai;
 [JsonConverter(typeof(EvalItemRoleJsonConverter))]
 public readonly record struct EvalItemRole(string Value)
 {
-    /// <summary>The value <c>user</c>.</summary>
     public static EvalItemRole User { get; } = new("user");
 
-    /// <summary>The value <c>assistant</c>.</summary>
     public static EvalItemRole Assistant { get; } = new("assistant");
 
-    /// <summary>The value <c>system</c>.</summary>
     public static EvalItemRole System { get; } = new("system");
 
-    /// <summary>The value <c>developer</c>.</summary>
     public static EvalItemRole Developer { get; } = new("developer");
 
     /// <summary>Converts a string to a <see cref="EvalItemRole"/>.</summary>

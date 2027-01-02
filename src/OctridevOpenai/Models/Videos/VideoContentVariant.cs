@@ -12,13 +12,10 @@ namespace OctridevOpenai;
 [JsonConverter(typeof(VideoContentVariantJsonConverter))]
 public readonly record struct VideoContentVariant(string Value)
 {
-    /// <summary>The value <c>video</c>.</summary>
     public static VideoContentVariant Video { get; } = new("video");
 
-    /// <summary>The value <c>thumbnail</c>.</summary>
     public static VideoContentVariant Thumbnail { get; } = new("thumbnail");
 
-    /// <summary>The value <c>spritesheet</c>.</summary>
     public static VideoContentVariant Spritesheet { get; } = new("spritesheet");
 
     /// <summary>Converts a string to a <see cref="VideoContentVariant"/>.</summary>

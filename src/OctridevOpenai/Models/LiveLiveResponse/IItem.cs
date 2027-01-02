@@ -10,13 +10,14 @@ namespace OctridevOpenai;
 /// <see cref="FunctionToolCall"/>, <see cref="FunctionCallOutputItemParam"/>,
 /// <see cref="ToolSearchCallItemParam"/>, <see cref="ToolSearchOutputItemParam"/>,
 /// <see cref="AdditionalToolsItemParam"/>, <see cref="ResponseConfigurationUpdateItemParam"/>,
-/// <see cref="ReasoningItem"/>, <see cref="CompactionSummaryItemParam"/>, <see cref="ImageGenToolCall"/>,
-/// <see cref="CodeInterpreterToolCall"/>, <see cref="LocalShellToolCall"/>,
-/// <see cref="LocalShellToolCallOutput"/>, <see cref="FunctionShellCallItemParam"/>,
-/// <see cref="FunctionShellCallOutputItemParam"/>, <see cref="ApplyPatchToolCallItemParam"/>,
-/// <see cref="ApplyPatchToolCallOutputItemParam"/>, <see cref="McpListTools"/>, <see cref="McpApprovalRequest"/>,
-/// <see cref="McpApprovalResponse"/>, <see cref="McpToolCall"/>, <see cref="CustomToolCallOutput"/>, or
-/// <see cref="CustomToolCall"/>.
+/// <see cref="ReasoningItem"/>, <see cref="ReasoningDeadlineItemParam"/>,
+/// <see cref="CurrentTimeReminderItemParam"/>, <see cref="ClockCallItemParam"/>,
+/// <see cref="ClockCallOutputItemParam"/>, <see cref="CompactionSummaryItemParam"/>,
+/// <see cref="ImageGenToolCall"/>, <see cref="CodeInterpreterToolCall"/>,
+/// <see cref="FunctionShellCallItemParam"/>, <see cref="FunctionShellCallOutputItemParam"/>,
+/// <see cref="ApplyPatchToolCallItemParam"/>, <see cref="ApplyPatchToolCallOutputItemParam"/>,
+/// <see cref="McpListTools"/>, <see cref="McpApprovalRequest"/>, <see cref="McpApprovalResponse"/>,
+/// <see cref="McpToolCall"/>, <see cref="CustomToolCallOutput"/>, or <see cref="CustomToolCall"/>.
 /// </remarks>
 [JsonConverter(typeof(ItemJsonConverter))]
 #pragma warning disable CA1040 // The interface groups the types the API may send here; they share no member.
@@ -43,11 +44,13 @@ internal sealed class ItemJsonConverter : UnionJsonConverter<IItem>
             "additional_tools" => json.Deserialize(SdkJsonContext.Default.AdditionalToolsItemParam),
             "configuration_update" => json.Deserialize(SdkJsonContext.Default.ResponseConfigurationUpdateItemParam),
             "reasoning" => json.Deserialize(SdkJsonContext.Default.ReasoningItem),
+            "reasoning_deadline" => json.Deserialize(SdkJsonContext.Default.ReasoningDeadlineItemParam),
+            "current_time_reminder" => json.Deserialize(SdkJsonContext.Default.CurrentTimeReminderItemParam),
+            "clock_call" => json.Deserialize(SdkJsonContext.Default.ClockCallItemParam),
+            "clock_call_output" => json.Deserialize(SdkJsonContext.Default.ClockCallOutputItemParam),
             "compaction" => json.Deserialize(SdkJsonContext.Default.CompactionSummaryItemParam),
             "image_generation_call" => json.Deserialize(SdkJsonContext.Default.ImageGenToolCall),
             "code_interpreter_call" => json.Deserialize(SdkJsonContext.Default.CodeInterpreterToolCall),
-            "local_shell_call" => json.Deserialize(SdkJsonContext.Default.LocalShellToolCall),
-            "local_shell_call_output" => json.Deserialize(SdkJsonContext.Default.LocalShellToolCallOutput),
             "shell_call" => json.Deserialize(SdkJsonContext.Default.FunctionShellCallItemParam),
             "shell_call_output" => json.Deserialize(SdkJsonContext.Default.FunctionShellCallOutputItemParam),
             "apply_patch_call" => json.Deserialize(SdkJsonContext.Default.ApplyPatchToolCallItemParam),
@@ -56,7 +59,6 @@ internal sealed class ItemJsonConverter : UnionJsonConverter<IItem>
             "mcp_approval_request" => json.Deserialize(SdkJsonContext.Default.McpApprovalRequest),
             "mcp_approval_response" => json.Deserialize(SdkJsonContext.Default.McpApprovalResponse),
             "mcp_call" => json.Deserialize(SdkJsonContext.Default.McpToolCall),
-            "custom_tool_call_output" => json.Deserialize(SdkJsonContext.Default.CustomToolCallOutput),
             "custom_tool_call" => json.Deserialize(SdkJsonContext.Default.CustomToolCall),
             "message" =>
                 UnionReader.BestMatch<IItem>(
@@ -64,6 +66,7 @@ internal sealed class ItemJsonConverter : UnionJsonConverter<IItem>
                     SdkJsonContext.Default.InputMessage,
                     SdkJsonContext.Default.OutputMessage)
                 ?? new UnknownItem(UnionReader.Unknown(json)),
+            "custom_tool_call_output" => json.Deserialize(SdkJsonContext.Default.CustomToolCallOutput),
             _ => new UnknownItem(UnionReader.Unknown(json)),
         };
 }

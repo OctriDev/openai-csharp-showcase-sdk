@@ -32,7 +32,6 @@ public sealed record FineTuningJobErrorObject : SdkModel
     [JsonRequired]
     public required string Message { get; init; }
 
-    /// <summary>The <c>param</c> field.</summary>
     [JsonPropertyName("param")]
     [JsonIgnore(Condition = JsonIgnoreCondition.Never)]
     public required string? Param { get; init; }

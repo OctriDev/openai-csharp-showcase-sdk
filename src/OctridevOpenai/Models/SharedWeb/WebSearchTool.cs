@@ -7,7 +7,16 @@ namespace OctridevOpenai;
 /// Search the Internet for sources related to the prompt. Learn more about the
 /// <see href="https://developers.openai.com/api/docs/guides/tools-web-search">web search tool</see>.
 /// </summary>
-public sealed record WebSearchTool : SdkModel, IToolSearchOutputTool, ITool, IClearable
+public sealed record WebSearchTool
+    : SdkModel,
+        IToolSearchOutputToolRequest,
+        IReplayTool,
+        IConfigurationToolDefinition,
+        ITool,
+        IToolRequest,
+        IToolSearchOutputTool,
+        IResponseContextTool,
+        IClearable
 {
     /// <summary>The type of the web search tool. One of <c>web_search</c> or <c>web_search_2025_08_26</c>.</summary>
     [JsonPropertyName("type")]
@@ -38,6 +47,14 @@ public sealed record WebSearchTool : SdkModel, IToolSearchOutputTool, ITool, ICl
     /// </summary>
     [JsonPropertyName("search_context_size")]
     public WebSearchToolSearchContextSize? SearchContextSize { get; init; }
+
+    /// <summary>The content types to include in web search results.</summary>
+    [JsonPropertyName("search_content_types")]
+    public IReadOnlyList<SearchContentType>? SearchContentTypes { get; init; }
+
+    /// <summary>Image settings applied to web search.</summary>
+    [JsonPropertyName("image_settings")]
+    public WebSearchImageSettingsParam? ImageSettings { get; init; }
 
     /// <summary>
     /// The fields to send as <c>null</c>, which clears them, such as <c>nameof(Filters)</c>. Any other field without

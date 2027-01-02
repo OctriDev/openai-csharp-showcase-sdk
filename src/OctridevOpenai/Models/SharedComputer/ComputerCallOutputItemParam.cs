@@ -4,9 +4,8 @@
 namespace OctridevOpenai;
 
 /// <summary>The output of a computer tool call.</summary>
-public sealed record ComputerCallOutputItemParam : SdkModel, IItem, IClearable
+public sealed record ComputerCallOutputItemParam : SdkModel, IConversationInputItem, IItem, IItemRequest, IClearable
 {
-    /// <summary>The <c>id</c> field.</summary>
     [JsonPropertyName("id")]
     public string? Id { get; init; }
 
@@ -27,7 +26,6 @@ public sealed record ComputerCallOutputItemParam : SdkModel, IItem, IClearable
     [JsonPropertyName("acknowledged_safety_checks")]
     public IReadOnlyList<ComputerCallSafetyCheckParam>? AcknowledgedSafetyChecks { get; init; }
 
-    /// <summary>The <c>status</c> field.</summary>
     [JsonPropertyName("status")]
     public FunctionCallItemStatus? Status { get; init; }
 

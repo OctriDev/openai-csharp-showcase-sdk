@@ -6,7 +6,7 @@ namespace OctridevOpenai;
 /// <summary>
 /// Updates to the Responses backend of an existing Live session. Omitted settings retain their current values.
 /// </summary>
-public sealed record LiveResponsesDelegationSettingsUpdateInputParam : SdkModel, IClearable
+public sealed record LiveResponsesDelegationSettingsUpdateInputParam : SdkModel
 {
     /// <summary>
     /// The Responses backend model to use for subsequent delegated requests. Omit to keep the current backend model.
@@ -14,23 +14,18 @@ public sealed record LiveResponsesDelegationSettingsUpdateInputParam : SdkModel,
     [JsonPropertyName("model")]
     public string? Model { get; init; }
 
-    /// <summary>The <c>instructions</c> field.</summary>
     [JsonPropertyName("instructions")]
     public string? Instructions { get; init; }
 
-    /// <summary>The <c>max_output_tokens</c> field.</summary>
     [JsonPropertyName("max_output_tokens")]
     public long? MaxOutputTokens { get; init; }
 
-    /// <summary>The <c>service_tier</c> field.</summary>
     [JsonPropertyName("service_tier")]
     public LiveResponsesServiceTier? ServiceTier { get; init; }
 
-    /// <summary>The <c>reasoning</c> field.</summary>
     [JsonPropertyName("reasoning")]
     public LiveDelegationReasoningInputParam? Reasoning { get; init; }
 
-    /// <summary>The <c>text</c> field.</summary>
     [JsonPropertyName("text")]
     public LiveDelegationTextInputParam? Text { get; init; }
 
@@ -46,24 +41,6 @@ public sealed record LiveResponsesDelegationSettingsUpdateInputParam : SdkModel,
     [JsonPropertyName("tool_choice")]
     public LiveResponsesDelegationSettingsUpdateInputParamToolChoice? ToolChoice { get; init; }
 
-    /// <summary>The <c>parallel_tool_calls</c> field.</summary>
     [JsonPropertyName("parallel_tool_calls")]
     public bool? ParallelToolCalls { get; init; }
-
-    /// <summary>
-    /// The fields to send as <c>null</c>, which clears them, such as <c>nameof(Instructions)</c>. Any other field
-    /// without a value is left out.
-    /// </summary>
-    [JsonIgnore]
-    public IReadOnlyCollection<string> Clear { get; init; } = [];
-
-    IReadOnlyList<ClearableField> IClearable.ClearableFields =>
-    [
-        new(nameof(Instructions), "instructions", Instructions),
-        new(nameof(MaxOutputTokens), "max_output_tokens", MaxOutputTokens),
-        new(nameof(ServiceTier), "service_tier", ServiceTier),
-        new(nameof(Reasoning), "reasoning", Reasoning),
-        new(nameof(Text), "text", Text),
-        new(nameof(ParallelToolCalls), "parallel_tool_calls", ParallelToolCalls),
-    ];
 }

@@ -3,7 +3,6 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The <c>ChatCompletionFunctions</c> object.</summary>
 [Obsolete("The API has deprecated this.")]
 public sealed record ChatCompletionFunctions : SdkModel
 {

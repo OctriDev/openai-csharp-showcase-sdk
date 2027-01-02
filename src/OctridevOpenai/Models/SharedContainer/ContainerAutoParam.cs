@@ -3,7 +3,6 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The <c>ContainerAutoParam</c> object.</summary>
 public sealed record ContainerAutoParam : SdkModel, IFunctionShellToolParamEnvironment, IClearable
 {
     /// <summary>Automatically creates a container for this request</summary>
@@ -15,7 +14,6 @@ public sealed record ContainerAutoParam : SdkModel, IFunctionShellToolParamEnvir
     [JsonPropertyName("file_ids")]
     public IReadOnlyList<string>? FileIds { get; init; }
 
-    /// <summary>The <c>memory_limit</c> field.</summary>
     [JsonPropertyName("memory_limit")]
     public ContainerMemoryLimit? MemoryLimit { get; init; }
 
@@ -23,7 +21,11 @@ public sealed record ContainerAutoParam : SdkModel, IFunctionShellToolParamEnvir
     [JsonPropertyName("network_policy")]
     public IContainerAutoParamNetworkPolicy? NetworkPolicy { get; init; }
 
-    /// <summary>An optional list of skills referenced by id or inline data.</summary>
+    /// <summary>
+    /// An optional list of skills referenced by id or inline data. Across all inline skills in this list, decoded ZIP
+    /// data must total at most 50 MiB and Base64 text must total at most 70,254,592 characters, including line
+    /// breaks. Skill references do not count toward these limits.
+    /// </summary>
     [JsonPropertyName("skills")]
     public IReadOnlyList<IContainerAutoParamSkillsItem>? Skills { get; init; }
 

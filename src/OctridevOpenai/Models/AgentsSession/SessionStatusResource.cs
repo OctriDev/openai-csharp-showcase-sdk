@@ -12,17 +12,15 @@ namespace OctridevOpenai;
 [JsonConverter(typeof(SessionStatusResourceJsonConverter))]
 public readonly record struct SessionStatusResource(string Value)
 {
-    /// <summary>The value <c>idle</c>.</summary>
     public static SessionStatusResource Idle { get; } = new("idle");
 
-    /// <summary>The value <c>in_progress</c>.</summary>
     public static SessionStatusResource InProgress { get; } = new("in_progress");
 
-    /// <summary>The value <c>requires_action</c>.</summary>
     public static SessionStatusResource RequiresAction { get; } = new("requires_action");
 
-    /// <summary>The value <c>failed</c>.</summary>
     public static SessionStatusResource Failed { get; } = new("failed");
+
+    public static SessionStatusResource BudgetReached { get; } = new("budget_reached");
 
     /// <summary>Converts a string to a <see cref="SessionStatusResource"/>.</summary>
     public static implicit operator SessionStatusResource(string value) => new(value);

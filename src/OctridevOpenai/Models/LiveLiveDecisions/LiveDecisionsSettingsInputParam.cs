@@ -3,14 +3,12 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The <c>LiveDecisionsSettingsInputParam</c> object.</summary>
 public sealed record LiveDecisionsSettingsInputParam : SdkModel
 {
     /// <summary>Native Decision API questions evaluated together, in order.</summary>
     [JsonPropertyName("questions")]
     public required IReadOnlyList<ILiveDecisionQuestion> Questions { get; init; }
 
-    /// <summary>The <c>model</c> field.</summary>
     [JsonPropertyName("model")]
     public required string Model { get; init; }
 }

@@ -3,7 +3,6 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The <c>ChatCompletionRequestMessageContentPartRefusal</c> object.</summary>
 public sealed record ChatCompletionRequestMessageContentPartRefusal
     : SdkModel,
         IChatCompletionRequestAssistantMessageContentPart

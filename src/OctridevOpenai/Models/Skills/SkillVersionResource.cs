@@ -3,7 +3,6 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The <c>SkillVersionResource</c> object.</summary>
 public sealed record SkillVersionResource : SdkModel
 {
     /// <summary>The object type, which is <c>skill.version</c>.</summary>

@@ -3,7 +3,6 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The <c>CreateEvalItemSimpleInputMessage</c> object.</summary>
 public sealed record CreateEvalItemSimpleInputMessage : SdkModel, ICreateEvalItem
 {
     /// <summary>The role of the message (e.g. "system", "assistant", "user").</summary>

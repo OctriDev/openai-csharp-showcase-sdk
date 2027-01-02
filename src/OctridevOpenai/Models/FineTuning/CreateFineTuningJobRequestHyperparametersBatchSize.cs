@@ -8,27 +8,22 @@ namespace OctridevOpenai;
 /// but with lower variance.
 /// </summary>
 /// <remarks>
-/// Read <see cref="SdkUnion.Value"/> with a type pattern: it is
-/// <see cref="CreateFineTuningJobRequestHyperparametersBatchSizeAuto"/> or <c>long</c>, or a
+/// Read <see cref="SdkUnion.Value"/> with a type pattern: it is <c>string</c> or <c>long</c>, or a
 /// <see cref="JsonElement"/> when the API sends something else.
 /// </remarks>
 [JsonConverter(typeof(CreateFineTuningJobRequestHyperparametersBatchSizeJsonConverter))]
 public sealed class CreateFineTuningJobRequestHyperparametersBatchSize : SdkUnion
 {
-    /// <summary>Holds a <c>CreateFineTuningJobRequestHyperparametersBatchSizeAuto</c>.</summary>
-    public CreateFineTuningJobRequestHyperparametersBatchSize(
-        CreateFineTuningJobRequestHyperparametersBatchSizeAuto value) =>
-        Value = value;
+    /// <summary>Holds a <c>string</c>.</summary>
+    public CreateFineTuningJobRequestHyperparametersBatchSize(string value) => Value = value;
 
     /// <summary>Holds a <c>long</c>.</summary>
     public CreateFineTuningJobRequestHyperparametersBatchSize(long value) => Value = value;
 
     internal CreateFineTuningJobRequestHyperparametersBatchSize(JsonElement value) => Value = value;
 
-    /// <summary>Converts a <c>CreateFineTuningJobRequestHyperparametersBatchSizeAuto</c>.</summary>
-    public static implicit operator CreateFineTuningJobRequestHyperparametersBatchSize(
-        CreateFineTuningJobRequestHyperparametersBatchSizeAuto value) =>
-        new(value);
+    /// <summary>Converts a <c>string</c>.</summary>
+    public static implicit operator CreateFineTuningJobRequestHyperparametersBatchSize(string value) => new(value);
 
     /// <summary>Converts a <c>long</c>.</summary>
     public static implicit operator CreateFineTuningJobRequestHyperparametersBatchSize(long value) => new(value);
@@ -40,7 +35,7 @@ internal sealed class CreateFineTuningJobRequestHyperparametersBatchSizeJsonConv
     protected override CreateFineTuningJobRequestHyperparametersBatchSize? Read(JsonElement json) =>
         Match(json) switch
         {
-            CreateFineTuningJobRequestHyperparametersBatchSizeAuto item1 => new(item1),
+            string item1 => new(item1),
             long item2 => new(item2),
             _ => new(UnionReader.Unknown(json)),
         };
@@ -52,11 +47,8 @@ internal sealed class CreateFineTuningJobRequestHyperparametersBatchSizeJsonConv
     {
         switch (value.Value)
         {
-            case CreateFineTuningJobRequestHyperparametersBatchSizeAuto item1:
-                JsonSerializer.Serialize(
-                    writer,
-                    item1,
-                    SdkJsonContext.Default.CreateFineTuningJobRequestHyperparametersBatchSizeAuto);
+            case string item1:
+                JsonSerializer.Serialize(writer, item1, SdkJsonContext.Default.String);
                 break;
             case long item2:
                 JsonSerializer.Serialize(writer, item2, SdkJsonContext.Default.Int64);
@@ -70,9 +62,7 @@ internal sealed class CreateFineTuningJobRequestHyperparametersBatchSizeJsonConv
     private static object? Match(JsonElement json) =>
         json.ValueKind switch
         {
-            JsonValueKind.String => UnionReader.FirstMatch(
-                json,
-                SdkJsonContext.Default.CreateFineTuningJobRequestHyperparametersBatchSizeAuto),
+            JsonValueKind.String => UnionReader.FirstMatch(json, SdkJsonContext.Default.String),
             JsonValueKind.Number => UnionReader.FirstMatch(json, SdkJsonContext.Default.Int64),
             _ => null,
         };

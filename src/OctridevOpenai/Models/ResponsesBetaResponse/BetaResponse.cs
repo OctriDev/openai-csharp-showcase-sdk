@@ -3,7 +3,6 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The <c>BetaResponse</c> object.</summary>
 public sealed record BetaResponse : SdkModel
 {
     /// <summary>Creates the object from the fields its initializer sets.</summary>
@@ -38,7 +37,7 @@ public sealed record BetaResponse : SdkModel
     /// <summary>
     /// <para>
     /// Set of 16 key-value pairs that can be attached to an object. This can be useful for storing additional
-    /// information about the object in a structured format, and querying for objects via API or the dashboard.
+    /// information about the object in a structured format.
     /// </para>
     /// <para>
     /// Keys are strings with a maximum length of 64 characters. Values are strings with a maximum length of 512
@@ -49,16 +48,13 @@ public sealed record BetaResponse : SdkModel
     [JsonIgnore(Condition = JsonIgnoreCondition.Never)]
     public required IReadOnlyDictionary<string, string>? Metadata { get; init; }
 
-    /// <summary>The <c>top_logprobs</c> field.</summary>
     [JsonPropertyName("top_logprobs")]
     public long? TopLogprobs { get; init; }
 
-    /// <summary>The <c>temperature</c> field.</summary>
     [JsonPropertyName("temperature")]
     [JsonIgnore(Condition = JsonIgnoreCondition.Never)]
     public required double? Temperature { get; init; }
 
-    /// <summary>The <c>top_p</c> field.</summary>
     [JsonPropertyName("top_p")]
     [JsonIgnore(Condition = JsonIgnoreCondition.Never)]
     public required double? TopP { get; init; }
@@ -75,38 +71,38 @@ public sealed record BetaResponse : SdkModel
     [JsonPropertyName("user")]
     public string? User { get; init; }
 
-    /// <summary>The <c>safety_identifier</c> field.</summary>
     [JsonPropertyName("safety_identifier")]
     public string? SafetyIdentifier { get; init; }
 
-    /// <summary>The <c>prompt_cache_key</c> field.</summary>
     [JsonPropertyName("prompt_cache_key")]
     public string? PromptCacheKey { get; init; }
 
-    /// <summary>The <c>prompt_cache_retention</c> field.</summary>
     [Obsolete("The API has deprecated this.")]
     [JsonPropertyName("prompt_cache_retention")]
     public BetaModelResponsePropertiesPromptCacheRetention? PromptCacheRetention { get; init; }
 
-    /// <summary>The <c>previous_response_id</c> field.</summary>
     [JsonPropertyName("previous_response_id")]
     public string? PreviousResponseId { get; init; }
 
     /// <summary>
-    /// Model ID used to generate the response, like <c>gpt-6-astra</c>. OpenAI offers a wide range of models with
+    /// <para>
+    /// Model ID used to generate the response, like <c>gpt-6.3-astra</c>. OpenAI offers a wide range of models with
     /// different capabilities, performance characteristics, and price points. Refer to the
     /// <see href="https://developers.openai.com/api/docs/models">model guide</see> to browse and compare available
     /// models.
+    /// </para>
+    /// <para>
+    /// For <see href="https://developers.openai.com/api/docs/guides/daybreak">Daybreak</see>, use an explicit model
+    /// ID approved for your project. Set <c>access_programs.cyber</c> to match your approved access.
+    /// </para>
     /// </summary>
     [JsonPropertyName("model")]
     [JsonRequired]
     public required BetaModelIdsResponses Model { get; init; }
 
-    /// <summary>The <c>background</c> field.</summary>
     [JsonPropertyName("background")]
     public bool? Background { get; init; }
 
-    /// <summary>The <c>max_tool_calls</c> field.</summary>
     [JsonPropertyName("max_tool_calls")]
     public long? MaxToolCalls { get; init; }
 
@@ -166,18 +162,22 @@ public sealed record BetaResponse : SdkModel
     public required BetaToolChoiceParam ToolChoice { get; init; }
 
     /// <summary>
-    /// Reference to a prompt template and its variables.
-    /// <see href="https://developers.openai.com/api/docs/guides/text?api-mode=responses#version-prompts-in-code">Learn
-    /// more</see>.
+    /// You can no longer use a saved prompt to create a response. If the API returns HTTP 400 with <c>error.code</c>
+    /// set to <c>saved_prompts_deprecated</c> and <c>error.param</c> set to <c>prompt</c>,
+    /// <see href="https://developers.openai.com/api/docs/guides/prompting/migrate-from-prompt-object">move the prompt
+    /// into your application</see>. Remove <c>prompt</c>, fill in the template variables, and send <c>model</c> and
+    /// <c>input</c> explicitly. Preserve the message roles, instructions, tools, and other settings.
     /// </summary>
+    [Obsolete("The API has deprecated this.")]
     [JsonPropertyName("prompt")]
     public BetaPrompt? Prompt { get; init; }
 
-    /// <summary>The <c>service_tier</c> field.</summary>
+    [JsonPropertyName("image")]
+    public BetaResolvedImageOptions? Image { get; init; }
+
     [JsonPropertyName("service_tier")]
     public BetaServiceTierResponses? ServiceTier { get; init; }
 
-    /// <summary>The <c>truncation</c> field.</summary>
     [JsonPropertyName("truncation")]
     public BetaResponseTruncation? Truncation { get; init; }
 
@@ -198,7 +198,6 @@ public sealed record BetaResponse : SdkModel
     [JsonPropertyName("status")]
     public BetaResponseStatus? Status { get; init; }
 
-    /// <summary>The <c>access_programs</c> field.</summary>
     [JsonPropertyName("access_programs")]
     [JsonIgnore(Condition = JsonIgnoreCondition.Never)]
     public required BetaAccessProgramsBody? AccessPrograms { get; init; }
@@ -208,7 +207,6 @@ public sealed record BetaResponse : SdkModel
     [JsonRequired]
     public required double CreatedAt { get; init; }
 
-    /// <summary>The <c>completed_at</c> field.</summary>
     [JsonPropertyName("completed_at")]
     public double? CompletedAt { get; init; }
 
@@ -221,6 +219,10 @@ public sealed record BetaResponse : SdkModel
     [JsonPropertyName("incomplete_details")]
     [JsonIgnore(Condition = JsonIgnoreCondition.Never)]
     public required BetaResponseIncompleteDetails? IncompleteDetails { get; init; }
+
+    /// <summary>Reasoning inputs withheld from the model, in input order.</summary>
+    [JsonPropertyName("input_transformations")]
+    public IReadOnlyList<BetaReasoningInputTransformation>? InputTransformations { get; init; }
 
     /// <summary>
     /// <para>An array of content items generated by the model.</para>
@@ -239,22 +241,36 @@ public sealed record BetaResponse : SdkModel
     [JsonRequired]
     public required IReadOnlyList<IBetaOutputItem> Output { get; init; }
 
-    /// <summary>The <c>reasoning</c> field.</summary>
     [JsonPropertyName("reasoning")]
-    public BetaReasoning? Reasoning { get; init; }
+    public BetaResolvedReasoning? Reasoning { get; init; }
 
-    /// <summary>The <c>instructions</c> field.</summary>
     [JsonPropertyName("instructions")]
     [JsonIgnore(Condition = JsonIgnoreCondition.Never)]
     public required BetaResponseInstructions? Instructions { get; init; }
 
-    /// <summary>The <c>output_text</c> field.</summary>
     [JsonPropertyName("output_text")]
     public string? OutputText { get; init; }
 
-    /// <summary>The <c>usage</c> field.</summary>
     [JsonPropertyName("usage")]
     public BetaResponseUsage? Usage { get; init; }
+
+    /// <summary>
+    /// <para>
+    /// Usage reported by hosted tools, separate from base model <c>usage</c>. The field can be omitted when tool
+    /// usage is unavailable. When present, tool families with no recorded usage have zero counts.
+    /// </para>
+    /// <para>
+    /// <c>image_gen</c> sums available token counts across image generation calls. Calls with missing or incomplete
+    /// usage records may be skipped. Output token details and cached input counts can be omitted. An omitted cache
+    /// count means cache usage is unknown.
+    /// </para>
+    /// <para>
+    /// <c>web_search.num_requests</c> counts billable searches. Discounted searches and actions such as opening a
+    /// page are excluded. Use billing records to reconcile final charges.
+    /// </para>
+    /// </summary>
+    [JsonPropertyName("tool_usage")]
+    public BetaResponseToolUsage? ToolUsage { get; init; }
 
     /// <summary>
     /// The prompt-caching options that were applied to the response. Supported for <c>gpt-5.6</c> and later models.
@@ -266,7 +282,6 @@ public sealed record BetaResponse : SdkModel
     [JsonPropertyName("prompt_cache_diagnostics")]
     public IBetaPromptCacheDiagnostics? PromptCacheDiagnostics { get; init; }
 
-    /// <summary>The <c>moderation</c> field.</summary>
     [JsonPropertyName("moderation")]
     public BetaModeration? Moderation { get; init; }
 
@@ -275,11 +290,9 @@ public sealed record BetaResponse : SdkModel
     [JsonRequired]
     public required bool ParallelToolCalls { get; init; }
 
-    /// <summary>The <c>conversation</c> field.</summary>
     [JsonPropertyName("conversation")]
     public BetaResponseConversation? Conversation { get; init; }
 
-    /// <summary>The <c>max_output_tokens</c> field.</summary>
     [JsonPropertyName("max_output_tokens")]
     public long? MaxOutputTokens { get; init; }
 }

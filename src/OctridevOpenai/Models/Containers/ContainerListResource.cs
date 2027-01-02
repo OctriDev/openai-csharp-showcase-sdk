@@ -3,7 +3,6 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The <c>ContainerListResource</c> object.</summary>
 public sealed record ContainerListResource : SdkModel
 {
     /// <summary>The type of object returned, must be 'list'.</summary>

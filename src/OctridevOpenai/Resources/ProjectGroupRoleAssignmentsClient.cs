@@ -3,7 +3,6 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The <c>projectGroupRoleAssignments</c> operations of the API.</summary>
 /// <remarks>Reached through <see cref="OpenAiClient"/>, and safe to share between threads.</remarks>
 public class ProjectGroupRoleAssignmentsClient
 {
@@ -146,8 +145,9 @@ public class ProjectGroupRoleAssignmentsClient
     }
 
     /// <summary>
-    /// Retrieves a role assigned to a group within a project. Use the project, group, and role identifiers to locate
-    /// the assignment and inspect its permissions and assignment details.
+    /// Retrieves a role assignment for a group within a project. Use <c>project_id</c>, <c>group_id</c>, and
+    /// <c>role_id</c> to identify the project, group, and role assignment to inspect. The response includes the
+    /// role's permissions and available assignment details.
     /// </summary>
     /// <remarks>Retrieves a project role assigned to a group.</remarks>
     /// <param name="projectId">The ID of the project to inspect.</param>

@@ -60,17 +60,14 @@ public sealed record VideoResource : SdkModel
     [JsonRequired]
     public required long CreatedAt { get; init; }
 
-    /// <summary>The <c>completed_at</c> field.</summary>
     [JsonPropertyName("completed_at")]
     [JsonIgnore(Condition = JsonIgnoreCondition.Never)]
     public required long? CompletedAt { get; init; }
 
-    /// <summary>The <c>expires_at</c> field.</summary>
     [JsonPropertyName("expires_at")]
     [JsonIgnore(Condition = JsonIgnoreCondition.Never)]
     public required long? ExpiresAt { get; init; }
 
-    /// <summary>The <c>prompt</c> field.</summary>
     [JsonPropertyName("prompt")]
     [JsonIgnore(Condition = JsonIgnoreCondition.Never)]
     public required string? Prompt { get; init; }
@@ -87,12 +84,10 @@ public sealed record VideoResource : SdkModel
     [JsonRequired]
     public required string Seconds { get; init; }
 
-    /// <summary>The <c>remixed_from_video_id</c> field.</summary>
     [JsonPropertyName("remixed_from_video_id")]
     [JsonIgnore(Condition = JsonIgnoreCondition.Never)]
     public required string? RemixedFromVideoId { get; init; }
 
-    /// <summary>The <c>error</c> field.</summary>
     [JsonPropertyName("error")]
     [JsonIgnore(Condition = JsonIgnoreCondition.Never)]
     public required Error2? Error { get; init; }

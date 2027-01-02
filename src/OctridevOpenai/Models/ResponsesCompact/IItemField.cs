@@ -12,12 +12,11 @@ namespace OctridevOpenai;
 /// <see cref="AdditionalTools"/>, <see cref="FunctionToolCallOutput"/>, <see cref="FileSearchToolCall"/>,
 /// <see cref="WebSearchToolCall"/>, <see cref="ImageGenToolCall"/>, <see cref="ComputerToolCall"/>,
 /// <see cref="ComputerToolCallOutputResource"/>, <see cref="ReasoningItem"/>, <see cref="CompactionBody"/>,
-/// <see cref="CodeInterpreterToolCall"/>, <see cref="LocalShellToolCall"/>,
-/// <see cref="LocalShellToolCallOutput"/>, <see cref="FunctionShellCall"/>,
-/// <see cref="FunctionShellCallOutput"/>, <see cref="ApplyPatchToolCall"/>,
-/// <see cref="ApplyPatchToolCallOutput"/>, <see cref="McpListTools"/>, <see cref="McpApprovalRequest"/>,
-/// <see cref="McpApprovalResponseResource"/>, <see cref="McpToolCall"/>, <see cref="CustomToolCall"/>, or
-/// <see cref="CustomToolCallOutput"/>.
+/// <see cref="CodeInterpreterToolCall"/>, <see cref="FunctionShellCall"/>, <see cref="FunctionShellCallOutput"/>,
+/// <see cref="ApplyPatchToolCall"/>, <see cref="ApplyPatchToolCallOutput"/>, <see cref="McpListTools"/>,
+/// <see cref="McpApprovalRequest"/>, <see cref="McpApprovalResponseResource"/>, <see cref="McpToolCall"/>,
+/// <see cref="CustomToolCall"/>, <see cref="CustomToolCallOutput"/>, or
+/// <see cref="ResponseConfigurationUpdate"/>.
 /// </remarks>
 [JsonConverter(typeof(ItemFieldJsonConverter))]
 #pragma warning disable CA1040 // The interface groups the types the API may send here; they share no member.
@@ -49,8 +48,6 @@ internal sealed class ItemFieldJsonConverter : UnionJsonConverter<IItemField>
             "reasoning" => json.Deserialize(SdkJsonContext.Default.ReasoningItem),
             "compaction" => json.Deserialize(SdkJsonContext.Default.CompactionBody),
             "code_interpreter_call" => json.Deserialize(SdkJsonContext.Default.CodeInterpreterToolCall),
-            "local_shell_call" => json.Deserialize(SdkJsonContext.Default.LocalShellToolCall),
-            "local_shell_call_output" => json.Deserialize(SdkJsonContext.Default.LocalShellToolCallOutput),
             "shell_call" => json.Deserialize(SdkJsonContext.Default.FunctionShellCall),
             "shell_call_output" => json.Deserialize(SdkJsonContext.Default.FunctionShellCallOutput),
             "apply_patch_call" => json.Deserialize(SdkJsonContext.Default.ApplyPatchToolCall),
@@ -61,6 +58,7 @@ internal sealed class ItemFieldJsonConverter : UnionJsonConverter<IItemField>
             "mcp_call" => json.Deserialize(SdkJsonContext.Default.McpToolCall),
             "custom_tool_call" => json.Deserialize(SdkJsonContext.Default.CustomToolCall),
             "custom_tool_call_output" => json.Deserialize(SdkJsonContext.Default.CustomToolCallOutput),
+            "configuration_update" => json.Deserialize(SdkJsonContext.Default.ResponseConfigurationUpdate),
             _ => new UnknownItemField(UnionReader.Unknown(json)),
         };
 }

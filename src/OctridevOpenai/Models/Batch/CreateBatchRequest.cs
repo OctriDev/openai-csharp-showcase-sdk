@@ -3,7 +3,6 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The <c>CreateBatchRequest</c> object.</summary>
 public sealed record CreateBatchRequest : SdkModel, IClearable
 {
     /// <summary>
@@ -25,9 +24,8 @@ public sealed record CreateBatchRequest : SdkModel, IClearable
     /// <summary>
     /// The endpoint to be used for all requests in the batch. Currently <c>/v1/responses</c>,
     /// <c>/v1/chat/completions</c>, <c>/v1/embeddings</c>, <c>/v1/completions</c>, <c>/v1/moderations</c>,
-    /// <c>/v1/images/generations</c>, <c>/v1/images/edits</c>, and <c>/v1/videos</c> are supported. Note that
-    /// <c>/v1/embeddings</c> batches are also restricted to a maximum of 50,000 embedding inputs across all requests
-    /// in the batch.
+    /// <c>/v1/images/generations</c>, and <c>/v1/images/edits</c> are supported. Note that <c>/v1/embeddings</c>
+    /// batches are also restricted to a maximum of 50,000 embedding inputs across all requests in the batch.
     /// </summary>
     [JsonPropertyName("endpoint")]
     public required CreateBatchRequestEndpoint Endpoint { get; init; }
@@ -41,7 +39,7 @@ public sealed record CreateBatchRequest : SdkModel, IClearable
     /// <summary>
     /// <para>
     /// Set of 16 key-value pairs that can be attached to an object. This can be useful for storing additional
-    /// information about the object in a structured format, and querying for objects via API or the dashboard.
+    /// information about the object in a structured format.
     /// </para>
     /// <para>
     /// Keys are strings with a maximum length of 64 characters. Values are strings with a maximum length of 512

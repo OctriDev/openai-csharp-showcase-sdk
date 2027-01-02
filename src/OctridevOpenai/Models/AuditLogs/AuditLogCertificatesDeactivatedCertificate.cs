@@ -3,7 +3,6 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The <c>AuditLogCertificatesDeactivatedCertificate</c> object.</summary>
 public sealed record AuditLogCertificatesDeactivatedCertificate : SdkModel
 {
     /// <summary>The certificate ID.</summary>

@@ -21,26 +21,37 @@ public class ModelsClient
     }
 
     /// <summary>
-    /// Lists currently available models and basic information about each one, including its owner and availability.
-    /// Use the list to inspect model identifiers and ownership before selecting a model for another request.
+    /// Lists the models available to your organization. Use <c>limit</c> to control the number of results and
+    /// <c>order</c> to sort by creation time; continue a listing with the previous page's <c>last_id</c> in
+    /// <c>after</c> when <c>has_more</c> is true.
     /// </summary>
-    /// <remarks>
-    /// Lists the currently available models, and provides basic information about each one such as the owner and
-    /// availability.
-    /// </remarks>
+    /// <remarks>Lists the models available to your organization.</remarks>
+    /// <param name="request">The parameters of the call.</param>
     /// <param name="options">Settings for this call.</param>
     /// <param name="cancellationToken">Cancels the call.</param>
     /// <returns>The <see cref="ListModelsResponse"/>.</returns>
     /// <exception cref="SdkException">The call failed.</exception>
     public virtual Task<ListModelsResponse> ListAsync(
+        ListModelsRequest? request = null,
         RequestOptions? options = null,
         CancellationToken cancellationToken = default)
     {
+        request?.Validate();
         return _pipeline.SendAsync(
             new SdkRequest(HttpMethod.Get, "/models")
             {
                 OperationId = "listModels",
-                ErrorTypes = new ErrorTypes { { SdkJsonContext.Default.PermissionErrorResponse, "403" } },
+                Query = new QueryParameters
+                {
+                    { "limit", request?.Limit },
+                    { "order", request?.Order },
+                    { "after", request?.After },
+                },
+                ErrorTypes = new ErrorTypes
+                {
+                    { SdkJsonContext.Default.ErrorResponse, "400" },
+                    { SdkJsonContext.Default.PermissionErrorResponse, "403" },
+                },
             },
             SdkJsonContext.Default.ListModelsResponse,
             options,
@@ -48,8 +59,58 @@ public class ModelsClient
     }
 
     /// <summary>
-    /// Retrieves information about a specific model, including its owner and permissioning details. Use the model
-    /// identifier to look up the model before referencing it in other API requests.
+    /// Lists the models available to your organization. Use <c>limit</c> to control the number of results and
+    /// <c>order</c> to sort by creation time; continue a listing with the previous page's <c>last_id</c> in
+    /// <c>after</c> when <c>has_more</c> is true.
+    /// </summary>
+    /// <remarks>
+    /// Follows every page, asking for the next one only when the items before it were read. Stop reading to stop
+    /// asking.
+    /// </remarks>
+    /// <param name="request">The parameters of the call.</param>
+    /// <param name="options">Settings for this call.</param>
+    /// <param name="cancellationToken">Cancels the call.</param>
+    /// <returns>The items of every page, in order.</returns>
+    /// <exception cref="SdkException">The call failed.</exception>
+    public virtual IAsyncEnumerable<Model> ListAutoPagingAsync(
+        ListModelsRequest? request = null,
+        RequestOptions? options = null,
+        CancellationToken cancellationToken = default) =>
+        Paginator.ItemsAsync(ListPagesAsync(request, options, cancellationToken), cancellationToken);
+
+    /// <summary>
+    /// Lists the models available to your organization. Use <c>limit</c> to control the number of results and
+    /// <c>order</c> to sort by creation time; continue a listing with the previous page's <c>last_id</c> in
+    /// <c>after</c> when <c>has_more</c> is true.
+    /// </summary>
+    /// <remarks>
+    /// Follows every page, asking for the next one only when the one before it was read. Stop reading to stop asking.
+    /// </remarks>
+    /// <param name="request">The parameters of the call.</param>
+    /// <param name="options">Settings for this call.</param>
+    /// <param name="cancellationToken">Cancels the call.</param>
+    /// <returns>The pages, in order.</returns>
+    /// <exception cref="SdkException">The call failed.</exception>
+    public virtual IAsyncEnumerable<SdkPage<ListModelsResponse, Model>> ListPagesAsync(
+        ListModelsRequest? request = null,
+        RequestOptions? options = null,
+        CancellationToken cancellationToken = default)
+    {
+        request?.Validate();
+        return Paginator.PagesAsync(
+            request ?? new ListModelsRequest(),
+            (current, token) => ListAsync(current, options, token),
+            page => page.Data,
+            current => current.After,
+            (current, page) => page.HasMore && page.LastId is { Length: > 0 } cursor
+                ? current with { After = cursor }
+                : null,
+            cancellationToken);
+    }
+
+    /// <summary>
+    /// Retrieves information about a model, including its owner and permissioning. Use the <c>model</c> identifier to
+    /// select the model whose details you need.
     /// </summary>
     /// <remarks>
     /// Retrieves a model instance, providing basic information about the model such as the owner and permissioning.
@@ -81,8 +142,8 @@ public class ModelsClient
     }
 
     /// <summary>
-    /// Deletes a fine-tuned model. The authenticated user must have the Owner role in the organization and a
-    /// credential that permits model deletion. Use <c>model</c> to identify the fine-tuned model to remove.
+    /// Deletes a fine-tuned model. Use the <c>model</c> identifier for the model to remove; deletion requires the
+    /// Owner role in your organization and a credential that permits deletion.
     /// </summary>
     /// <remarks>
     /// Delete a fine-tuned model. You must have the Owner role in your organization to delete a model.

@@ -3,7 +3,6 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The <c>projectGroups</c> operations of the API.</summary>
 /// <remarks>Reached through <see cref="OpenAiClient"/>, and safe to share between threads.</remarks>
 public class ProjectGroupsClient
 {
@@ -21,8 +20,9 @@ public class ProjectGroupsClient
     }
 
     /// <summary>
-    /// Lists the groups that have access to a project. Use <c>after</c> to continue from the last group in a previous
-    /// response, and set <c>limit</c> and <c>order</c> to control the page size and sort order.
+    /// Lists the groups that have access to a project. Use <c>after</c> to fetch the next page and <c>limit</c> to
+    /// control the number of group memberships returned; set <c>order</c> to choose the sort direction. Each result
+    /// includes the group and project identifiers and membership details.
     /// </summary>
     /// <remarks>Lists the groups that have access to a project.</remarks>
     /// <param name="projectId">The ID of the project to inspect.</param>
@@ -59,8 +59,9 @@ public class ProjectGroupsClient
     }
 
     /// <summary>
-    /// Lists the groups that have access to a project. Use <c>after</c> to continue from the last group in a previous
-    /// response, and set <c>limit</c> and <c>order</c> to control the page size and sort order.
+    /// Lists the groups that have access to a project. Use <c>after</c> to fetch the next page and <c>limit</c> to
+    /// control the number of group memberships returned; set <c>order</c> to choose the sort direction. Each result
+    /// includes the group and project identifiers and membership details.
     /// </summary>
     /// <remarks>
     /// Follows every page, asking for the next one only when the items before it were read. Stop reading to stop
@@ -80,8 +81,9 @@ public class ProjectGroupsClient
         Paginator.ItemsAsync(ListPagesAsync(projectId, request, options, cancellationToken), cancellationToken);
 
     /// <summary>
-    /// Lists the groups that have access to a project. Use <c>after</c> to continue from the last group in a previous
-    /// response, and set <c>limit</c> and <c>order</c> to control the page size and sort order.
+    /// Lists the groups that have access to a project. Use <c>after</c> to fetch the next page and <c>limit</c> to
+    /// control the number of group memberships returned; set <c>order</c> to choose the sort direction. Each result
+    /// includes the group and project identifiers and membership details.
     /// </summary>
     /// <remarks>
     /// Follows every page, asking for the next one only when the one before it was read. Stop reading to stop asking.
@@ -112,8 +114,8 @@ public class ProjectGroupsClient
     }
 
     /// <summary>
-    /// Grants a group access to a project with a specified project role. Supply the group ID and role identifier to
-    /// create the group’s project membership.
+    /// Grants a group access to a project with a specified project role. Supply <c>group_id</c> and <c>role</c> to
+    /// identify the group and the role to grant. The response includes the group’s project membership details.
     /// </summary>
     /// <remarks>Grants a group access to a project.</remarks>
     /// <param name="projectId">The ID of the project to update.</param>
@@ -150,8 +152,8 @@ public class ProjectGroupsClient
     }
 
     /// <summary>
-    /// Retrieves a group's membership details for a project. Use <c>project_id</c> and <c>group_id</c> to identify
-    /// the project and group, and <c>group_type</c> to select a group type; it defaults to <c>group</c> when omitted.
+    /// Retrieves a group’s membership details for a project. Use <c>group_type</c> to specify whether to retrieve a
+    /// standard group or a tenant group; it defaults to <c>group</c> when omitted.
     /// </summary>
     /// <remarks>Retrieves a project's group.</remarks>
     /// <param name="projectId">The ID of the project to inspect.</param>
@@ -186,8 +188,8 @@ public class ProjectGroupsClient
     }
 
     /// <summary>
-    /// Removes a group's access to a project. Use <c>project_id</c> and <c>group_id</c> to identify the project
-    /// membership to revoke. The response confirms whether the membership was removed.
+    /// Revokes a group’s access to a project. Use <c>project_id</c> and <c>group_id</c> to identify the project
+    /// membership to remove. The response confirms whether the membership was deleted.
     /// </summary>
     /// <remarks>Revokes a group's access to a project.</remarks>
     /// <param name="projectId">The ID of the project to update.</param>

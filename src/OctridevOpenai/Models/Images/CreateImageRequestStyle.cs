@@ -15,10 +15,8 @@ namespace OctridevOpenai;
 [JsonConverter(typeof(CreateImageRequestStyleJsonConverter))]
 public readonly record struct CreateImageRequestStyle(string Value)
 {
-    /// <summary>The value <c>vivid</c>.</summary>
     public static CreateImageRequestStyle Vivid { get; } = new("vivid");
 
-    /// <summary>The value <c>natural</c>.</summary>
     public static CreateImageRequestStyle Natural { get; } = new("natural");
 
     /// <summary>Converts a string to a <see cref="CreateImageRequestStyle"/>.</summary>

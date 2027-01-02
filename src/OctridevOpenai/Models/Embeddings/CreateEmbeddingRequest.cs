@@ -3,25 +3,29 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The <c>CreateEmbeddingRequest</c> object.</summary>
 public sealed record CreateEmbeddingRequest : SdkModel
 {
     /// <summary>
-    /// Input text to embed, encoded as a string or array of tokens. To embed multiple inputs in a single request,
-    /// pass an array of strings or array of token arrays. The input must not exceed the max input tokens for the
-    /// model (8192 tokens for all embedding models), cannot be an empty string, and any array must be 2048 dimensions
-    /// or less. <see href="https://cookbook.openai.com/examples/how_to_count_tokens_with_tiktoken">Example Python
-    /// code</see> for counting tokens. In addition to the per-input token limit, all embedding models enforce a
-    /// maximum of 300,000 tokens summed across all inputs in a single request.
+    /// <para>
+    /// To <see href="https://developers.openai.com/api/docs/guides/embeddings#how-to-get-embeddings">embed one
+    /// input</see>, send a nonempty string or a nonempty array of token IDs. For a batch, send 1 to 2,048 inputs.
+    /// Send strings and token arrays in separate batches. If you split a batch, keep a list of the original input
+    /// positions for each request. Use the result's <c>index</c> to look up the original position in that request's
+    /// list.
+    /// </para>
+    /// <para>
+    /// Limit each input to 8,192 tokens and the sum across all inputs to 300,000 tokens per request. See
+    /// <see href="https://cookbook.openai.com/examples/how_to_count_tokens_with_tiktoken">how to count tokens in
+    /// Python</see>.
+    /// </para>
     /// </summary>
     [JsonPropertyName("input")]
     public required CreateEmbeddingRequestInput Input { get; init; }
 
     /// <summary>
-    /// ID of the model to use. You can use the
-    /// <see href="https://developers.openai.com/api/reference/resources/models/methods/list">List models</see> API to
-    /// see all of your available models, or see our <see href="https://developers.openai.com/api/docs/models">Model
-    /// overview</see> for descriptions of them.
+    /// Use <c>text-embedding-3-small</c> for general use or <c>text-embedding-3-large</c> for higher-quality
+    /// retrieval. When changing embedding models, re-embed the corpus and queries with the same model. See the
+    /// <see href="https://developers.openai.com/api/docs/guides/embeddings">embeddings guide</see>.
     /// </summary>
     [JsonPropertyName("model")]
     public required string Model { get; init; }

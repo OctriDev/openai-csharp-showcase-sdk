@@ -12,13 +12,10 @@ namespace OctridevOpenai;
 [JsonConverter(typeof(BetaFileDetailEnumJsonConverter))]
 public readonly record struct BetaFileDetailEnum(string Value)
 {
-    /// <summary>The value <c>auto</c>.</summary>
     public static BetaFileDetailEnum Auto { get; } = new("auto");
 
-    /// <summary>The value <c>low</c>.</summary>
     public static BetaFileDetailEnum Low { get; } = new("low");
 
-    /// <summary>The value <c>high</c>.</summary>
     public static BetaFileDetailEnum High { get; } = new("high");
 
     /// <summary>Converts a string to a <see cref="BetaFileDetailEnum"/>.</summary>

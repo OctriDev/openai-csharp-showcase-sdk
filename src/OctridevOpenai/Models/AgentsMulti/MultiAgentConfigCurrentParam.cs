@@ -4,7 +4,7 @@
 namespace OctridevOpenai;
 
 /// <summary>Explicit configuration for creating and coordinating subagents.</summary>
-public sealed record MultiAgentConfigCurrentParam : SdkModel
+public sealed record MultiAgentConfigCurrentParam : SdkModel, IBetaSessionAgentParamMultiAgent
 {
     /// <summary>Whether subagent tools are enabled.</summary>
     [JsonPropertyName("enabled")]

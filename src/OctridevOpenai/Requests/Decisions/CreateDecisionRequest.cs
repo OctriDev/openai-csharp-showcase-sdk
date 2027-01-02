@@ -13,16 +13,13 @@ public sealed record CreateDecisionRequest : IClearable
     /// <summary>
     /// The input to evaluate for every question. Provide a text string or an ordered array of messages, function
     /// calls and outputs, or custom tool calls and outputs. Each tool output must identify a matching call by call
-    /// ID. User messages and tool outputs can contain text and images; developer and system messages can contain only
-    /// input text, and assistant messages can contain output text or refusals. Images can be base64 data URLs or
-    /// publicly accessible HTTP(S) URLs; at most 128 images are allowed per request. Files, audio, and item
-    /// references are not supported.
+    /// ID.
     /// </summary>
     [JsonPropertyName("input")]
     public required DecisionInput Input { get; init; }
 
     /// <summary>
-    /// Ask 1–200 questions about the input. Each question can be a predicate, choice, or score. Answers come back in
+    /// Ask 1–400 questions about the input. Each question can be a predicate, choice, or score. Answers come back in
     /// the same order.
     /// </summary>
     [JsonPropertyName("questions")]
@@ -74,7 +71,7 @@ public sealed record CreateDecisionRequest : IClearable
     internal void Validate()
     {
         Require.Length("model", Model, minimum: 0, maximum: 1048576);
-        Require.Items("questions", Questions, minimum: 1, maximum: 200);
+        Require.Items("questions", Questions, minimum: 1, maximum: 400);
         Require.Length("safety_identifier", SafetyIdentifier, minimum: 0, maximum: 128);
         Require.Length("prompt_cache_key", PromptCacheKey, minimum: 0, maximum: 64);
     }

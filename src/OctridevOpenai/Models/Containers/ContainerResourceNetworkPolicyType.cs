@@ -12,10 +12,8 @@ namespace OctridevOpenai;
 [JsonConverter(typeof(ContainerResourceNetworkPolicyTypeJsonConverter))]
 public readonly record struct ContainerResourceNetworkPolicyType(string Value)
 {
-    /// <summary>The value <c>allowlist</c>.</summary>
     public static ContainerResourceNetworkPolicyType Allowlist { get; } = new("allowlist");
 
-    /// <summary>The value <c>disabled</c>.</summary>
     public static ContainerResourceNetworkPolicyType Disabled { get; } = new("disabled");
 
     /// <summary>Converts a string to a <see cref="ContainerResourceNetworkPolicyType"/>.</summary>

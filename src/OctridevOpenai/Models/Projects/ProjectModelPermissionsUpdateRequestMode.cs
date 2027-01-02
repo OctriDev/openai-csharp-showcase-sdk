@@ -12,10 +12,8 @@ namespace OctridevOpenai;
 [JsonConverter(typeof(ProjectModelPermissionsUpdateRequestModeJsonConverter))]
 public readonly record struct ProjectModelPermissionsUpdateRequestMode(string Value)
 {
-    /// <summary>The value <c>allow_list</c>.</summary>
     public static ProjectModelPermissionsUpdateRequestMode AllowList { get; } = new("allow_list");
 
-    /// <summary>The value <c>deny_list</c>.</summary>
     public static ProjectModelPermissionsUpdateRequestMode DenyList { get; } = new("deny_list");
 
     /// <summary>Converts a string to a <see cref="ProjectModelPermissionsUpdateRequestMode"/>.</summary>

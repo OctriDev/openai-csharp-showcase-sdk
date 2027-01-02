@@ -20,7 +20,7 @@ public sealed record WebhookBatchExpired : SdkModel
 
     /// <summary>The object of the event. Always <c>event</c>.</summary>
     [JsonPropertyName("object")]
-    public WebhookBatchExpiredObject? Object { get; init; }
+    public string? Object { get; init; }
 
     /// <summary>The type of the event. Always <c>batch.expired</c>.</summary>
     [JsonPropertyName("type")]

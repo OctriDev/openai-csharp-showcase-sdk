@@ -19,5 +19,5 @@ public sealed record LiveSessionUpdateParams : SdkModel
     /// triggers.
     /// </summary>
     [JsonPropertyName("triggers")]
-    public IReadOnlyList<LiveDecisionTriggerInputParam2>? Triggers { get; init; }
+    public IReadOnlyList<LiveDecisionTriggerInputParam>? Triggers { get; init; }
 }

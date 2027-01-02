@@ -12,20 +12,19 @@ namespace OctridevOpenai;
 [JsonConverter(typeof(UsageCostsGroupByJsonConverter))]
 public readonly record struct UsageCostsGroupBy(string Value)
 {
-    /// <summary>The value <c>project_id</c>.</summary>
     public static UsageCostsGroupBy ProjectId { get; } = new("project_id");
 
-    /// <summary>The value <c>user_id</c>.</summary>
     public static UsageCostsGroupBy UserId { get; } = new("user_id");
 
-    /// <summary>The value <c>line_item</c>.</summary>
     public static UsageCostsGroupBy LineItem { get; } = new("line_item");
 
-    /// <summary>The value <c>api_key_id</c>.</summary>
     public static UsageCostsGroupBy ApiKeyId { get; } = new("api_key_id");
 
-    /// <summary>The value <c>api_source</c>.</summary>
+    public static UsageCostsGroupBy ModelFamily { get; } = new("model_family");
+
     public static UsageCostsGroupBy ApiSource { get; } = new("api_source");
+
+    public static UsageCostsGroupBy CompletionWindow { get; } = new("completion_window");
 
     /// <summary>Converts a string to a <see cref="UsageCostsGroupBy"/>.</summary>
     public static implicit operator UsageCostsGroupBy(string value) => new(value);

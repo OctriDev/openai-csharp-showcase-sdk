@@ -12,10 +12,8 @@ namespace OctridevOpenai;
 [JsonConverter(typeof(VaultStatusParamJsonConverter))]
 public readonly record struct VaultStatusParam(string Value)
 {
-    /// <summary>The value <c>active</c>.</summary>
     public static VaultStatusParam Active { get; } = new("active");
 
-    /// <summary>The value <c>archived</c>.</summary>
     public static VaultStatusParam Archived { get; } = new("archived");
 
     /// <summary>Converts a string to a <see cref="VaultStatusParam"/>.</summary>

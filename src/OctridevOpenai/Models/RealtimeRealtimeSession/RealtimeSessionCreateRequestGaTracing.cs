@@ -15,16 +15,15 @@ namespace OctridevOpenai;
 /// </para>
 /// </summary>
 /// <remarks>
-/// Read <see cref="SdkUnion.Value"/> with a type pattern: it is
-/// <see cref="RealtimeSessionCreateRequestGaTracingAuto"/> or
+/// Read <see cref="SdkUnion.Value"/> with a type pattern: it is <c>string</c> or
 /// <see cref="RealtimeSessionCreateRequestGaTracingTracingConfiguration"/>, or a <see cref="JsonElement"/> when
 /// the API sends something else.
 /// </remarks>
 [JsonConverter(typeof(RealtimeSessionCreateRequestGaTracingJsonConverter))]
 public sealed class RealtimeSessionCreateRequestGaTracing : SdkUnion
 {
-    /// <summary>Holds a <c>RealtimeSessionCreateRequestGaTracingAuto</c>.</summary>
-    public RealtimeSessionCreateRequestGaTracing(RealtimeSessionCreateRequestGaTracingAuto value) => Value = value;
+    /// <summary>Holds a <c>string</c>.</summary>
+    public RealtimeSessionCreateRequestGaTracing(string value) => Value = value;
 
     /// <summary>Holds a <c>RealtimeSessionCreateRequestGaTracingTracingConfiguration</c>.</summary>
     public RealtimeSessionCreateRequestGaTracing(RealtimeSessionCreateRequestGaTracingTracingConfiguration value) =>
@@ -32,10 +31,8 @@ public sealed class RealtimeSessionCreateRequestGaTracing : SdkUnion
 
     internal RealtimeSessionCreateRequestGaTracing(JsonElement value) => Value = value;
 
-    /// <summary>Converts a <c>RealtimeSessionCreateRequestGaTracingAuto</c>.</summary>
-    public static implicit operator RealtimeSessionCreateRequestGaTracing(
-        RealtimeSessionCreateRequestGaTracingAuto value) =>
-        new(value);
+    /// <summary>Converts a <c>string</c>.</summary>
+    public static implicit operator RealtimeSessionCreateRequestGaTracing(string value) => new(value);
 
     /// <summary>Converts a <c>RealtimeSessionCreateRequestGaTracingTracingConfiguration</c>.</summary>
     public static implicit operator RealtimeSessionCreateRequestGaTracing(
@@ -49,7 +46,7 @@ internal sealed class RealtimeSessionCreateRequestGaTracingJsonConverter
     protected override RealtimeSessionCreateRequestGaTracing? Read(JsonElement json) =>
         Match(json) switch
         {
-            RealtimeSessionCreateRequestGaTracingAuto item1 => new(item1),
+            string item1 => new(item1),
             RealtimeSessionCreateRequestGaTracingTracingConfiguration item2 => new(item2),
             _ => new(UnionReader.Unknown(json)),
         };
@@ -61,11 +58,8 @@ internal sealed class RealtimeSessionCreateRequestGaTracingJsonConverter
     {
         switch (value.Value)
         {
-            case RealtimeSessionCreateRequestGaTracingAuto item1:
-                JsonSerializer.Serialize(
-                    writer,
-                    item1,
-                    SdkJsonContext.Default.RealtimeSessionCreateRequestGaTracingAuto);
+            case string item1:
+                JsonSerializer.Serialize(writer, item1, SdkJsonContext.Default.String);
                 break;
             case RealtimeSessionCreateRequestGaTracingTracingConfiguration item2:
                 JsonSerializer.Serialize(
@@ -82,9 +76,7 @@ internal sealed class RealtimeSessionCreateRequestGaTracingJsonConverter
     private static object? Match(JsonElement json) =>
         json.ValueKind switch
         {
-            JsonValueKind.String => UnionReader.FirstMatch(
-                json,
-                SdkJsonContext.Default.RealtimeSessionCreateRequestGaTracingAuto),
+            JsonValueKind.String => UnionReader.FirstMatch(json, SdkJsonContext.Default.String),
             JsonValueKind.Object => UnionReader.BestMatch<object>(
                 json,
                 SdkJsonContext.Default.RealtimeSessionCreateRequestGaTracingTracingConfiguration),

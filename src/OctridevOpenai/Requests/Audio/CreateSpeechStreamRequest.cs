@@ -7,8 +7,9 @@ namespace OctridevOpenai;
 public sealed record CreateSpeechStreamRequest
 {
     /// <summary>
-    /// One of the available <see href="https://developers.openai.com/api/docs/guides/text-to-speech">TTS
-    /// models</see>: <c>tts-1</c>, <c>tts-1-hd</c>, <c>gpt-4o-mini-tts</c>, or <c>gpt-4o-mini-tts-2025-12-15</c>.
+    /// All Speech API models are deprecated and scheduled to shut down on January 6, 2027. Use <c>gpt-4o-mini-tts</c>
+    /// only for existing integrations. For new integrations, use <c>gpt-realtime-2.1-mini</c> on the
+    /// <see href="https://developers.openai.com/api/docs/guides/realtime">Realtime API</see>.
     /// </summary>
     [JsonPropertyName("model")]
     public required string Model { get; init; }
@@ -30,7 +31,8 @@ public sealed record CreateSpeechStreamRequest
     /// <c>verse</c>, <c>marin</c>, and <c>cedar</c>. You may also provide a custom voice object with an <c>id</c>,
     /// for example <c>{ "id": "voice_1234" }</c>. Previews of the voices are available in the
     /// <see href="https://developers.openai.com/api/docs/guides/text-to-speech#voice-options">Text to speech
-    /// guide</see>. Custom voices must be created from audio samples.
+    /// guide</see>. Custom voices must be created from audio samples. Voices created from text prompts are supported
+    /// only in Live.
     /// </summary>
     [JsonPropertyName("voice")]
     public required CreateSpeechRequestVoice Voice { get; init; }

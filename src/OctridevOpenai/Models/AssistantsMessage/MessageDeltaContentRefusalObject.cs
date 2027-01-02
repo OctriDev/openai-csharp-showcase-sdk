@@ -15,7 +15,6 @@ public sealed record MessageDeltaContentRefusalObject : SdkModel, IMessageDeltaO
     [JsonRequired]
     public string Type { get; init; } = "refusal";
 
-    /// <summary>The <c>refusal</c> field.</summary>
     [JsonPropertyName("refusal")]
     public string? Refusal { get; init; }
 }

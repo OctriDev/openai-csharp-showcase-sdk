@@ -14,9 +14,11 @@ public sealed record CreateProjectsServiceAccountApiKeyRequest : IClearable
     [JsonPropertyName("scopes")]
     public IReadOnlyList<string>? Scopes { get; init; }
 
-    /// <summary>The <c>expires_in_seconds</c> field.</summary>
     [JsonPropertyName("expires_in_seconds")]
     public long? ExpiresInSeconds { get; init; }
+
+    [JsonPropertyName("spend_limit")]
+    public CreateSpendLimitParams? SpendLimit { get; init; }
 
     /// <summary>
     /// The fields to send as <c>null</c>, which clears them, such as <c>nameof(ExpiresInSeconds)</c>. Any other field
@@ -28,6 +30,7 @@ public sealed record CreateProjectsServiceAccountApiKeyRequest : IClearable
     IReadOnlyList<ClearableField> IClearable.ClearableFields =>
     [
         new(nameof(ExpiresInSeconds), "expires_in_seconds", ExpiresInSeconds),
+        new(nameof(SpendLimit), "spend_limit", SpendLimit),
     ];
 
     [JsonInclude]

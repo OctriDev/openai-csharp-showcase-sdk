@@ -20,7 +20,7 @@ public sealed record BetaResponseInjectFailedEvent : SdkModel, IBetaResponsesSer
 
     /// <summary>The raw input items that were not committed.</summary>
     [JsonPropertyName("input")]
-    public required IReadOnlyList<BetaInputItem> Input { get; init; }
+    public required IReadOnlyList<BetaResponseInjectFailedEventInputItem> Input { get; init; }
 
     /// <summary>Information about why the input was not committed.</summary>
     [JsonPropertyName("error")]

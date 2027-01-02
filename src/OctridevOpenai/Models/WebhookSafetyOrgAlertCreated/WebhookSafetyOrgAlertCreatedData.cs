@@ -3,7 +3,6 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The <c>WebhookSafetyOrgAlertCreatedData</c> object.</summary>
 public sealed record WebhookSafetyOrgAlertCreatedData : SdkModel
 {
     /// <summary>The safety alert ID to pass to <c>GET /v1/safety/alerts/{id}</c>.</summary>

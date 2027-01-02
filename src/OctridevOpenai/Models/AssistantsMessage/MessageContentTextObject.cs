@@ -11,7 +11,6 @@ public sealed record MessageContentTextObject : SdkModel, IMessageObjectContentI
     [JsonRequired]
     public string Type { get; init; } = "text";
 
-    /// <summary>The <c>text</c> field.</summary>
     [JsonPropertyName("text")]
     public required MessageContentTextObjectText Text { get; init; }
 }

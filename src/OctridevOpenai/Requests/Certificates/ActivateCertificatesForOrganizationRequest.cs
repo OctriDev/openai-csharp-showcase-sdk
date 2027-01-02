@@ -6,7 +6,6 @@ namespace OctridevOpenai;
 /// <summary>The parameters of <see cref="CertificatesClient.ActivateForOrganizationAsync"/>.</summary>
 public sealed record ActivateCertificatesForOrganizationRequest
 {
-    /// <summary>The <c>certificate_ids</c> field.</summary>
     [JsonPropertyName("certificate_ids")]
     public required IReadOnlyList<string> CertificateIds { get; init; }
 

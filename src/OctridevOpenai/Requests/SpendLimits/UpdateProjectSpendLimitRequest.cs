@@ -4,7 +4,7 @@
 namespace OctridevOpenai;
 
 /// <summary>The parameters of <see cref="SpendLimitsClient.UpdateAsync"/>.</summary>
-public sealed record UpdateProjectSpendLimitRequest
+public sealed record UpdateProjectSpendLimitRequest : IClearable
 {
     /// <summary>The hard spend limit amount, in cents.</summary>
     [JsonPropertyName("threshold_amount")]
@@ -19,6 +19,26 @@ public sealed record UpdateProjectSpendLimitRequest
     /// </summary>
     [JsonPropertyName("interval")]
     public string Interval { get; } = "month";
+
+    [JsonPropertyName("notification_channel")]
+    public SpendLimitEmailNotificationChannelParams? NotificationChannel { get; init; }
+
+    /// <summary>
+    /// The fields to send as <c>null</c>, which clears them, such as <c>nameof(NotificationChannel)</c>. Any other
+    /// field without a value is left out.
+    /// </summary>
+    [JsonIgnore]
+    public IReadOnlyCollection<string> Clear { get; init; } = [];
+
+    IReadOnlyList<ClearableField> IClearable.ClearableFields =>
+    [
+        new(nameof(NotificationChannel), "notification_channel", NotificationChannel),
+    ];
+
+    [JsonInclude]
+    [JsonExtensionData]
+    [JsonPropertyName("$extraFields")]
+    internal IDictionary<string, JsonElement>? SdkExtraFields => this.WithNulls(null);
 
     internal void Validate()
     {

@@ -12,85 +12,66 @@ namespace OctridevOpenai;
 [JsonConverter(typeof(ProjectEventTypeEnumJsonConverter))]
 public readonly record struct ProjectEventTypeEnum(string Value)
 {
-    /// <summary>The value <c>batch.completed</c>.</summary>
+    public static ProjectEventTypeEnum HealthAlertTriggered { get; } = new("health.alert.triggered");
+
+    public static ProjectEventTypeEnum HealthAlertResolved { get; } = new("health.alert.resolved");
+
     public static ProjectEventTypeEnum BatchCompleted { get; } = new("batch.completed");
 
-    /// <summary>The value <c>batch.failed</c>.</summary>
     public static ProjectEventTypeEnum BatchFailed { get; } = new("batch.failed");
 
-    /// <summary>The value <c>batch.expired</c>.</summary>
     public static ProjectEventTypeEnum BatchExpired { get; } = new("batch.expired");
 
-    /// <summary>The value <c>batch.cancelled</c>.</summary>
     public static ProjectEventTypeEnum BatchCancelled { get; } = new("batch.cancelled");
 
-    /// <summary>The value <c>response.completed</c>.</summary>
     public static ProjectEventTypeEnum ResponseCompleted { get; } = new("response.completed");
 
-    /// <summary>The value <c>response.failed</c>.</summary>
     public static ProjectEventTypeEnum ResponseFailed { get; } = new("response.failed");
 
-    /// <summary>The value <c>response.cancelled</c>.</summary>
     public static ProjectEventTypeEnum ResponseCancelled { get; } = new("response.cancelled");
 
-    /// <summary>The value <c>response.incomplete</c>.</summary>
     public static ProjectEventTypeEnum ResponseIncomplete { get; } = new("response.incomplete");
 
-    /// <summary>The value <c>eval.run.succeeded</c>.</summary>
     public static ProjectEventTypeEnum EvalRunSucceeded { get; } = new("eval.run.succeeded");
 
-    /// <summary>The value <c>eval.run.failed</c>.</summary>
     public static ProjectEventTypeEnum EvalRunFailed { get; } = new("eval.run.failed");
 
-    /// <summary>The value <c>eval.run.canceled</c>.</summary>
     public static ProjectEventTypeEnum EvalRunCanceled { get; } = new("eval.run.canceled");
 
-    /// <summary>The value <c>fine_tuning.job.succeeded</c>.</summary>
     public static ProjectEventTypeEnum FineTuningJobSucceeded { get; } = new("fine_tuning.job.succeeded");
 
-    /// <summary>The value <c>fine_tuning.job.failed</c>.</summary>
     public static ProjectEventTypeEnum FineTuningJobFailed { get; } = new("fine_tuning.job.failed");
 
-    /// <summary>The value <c>fine_tuning.job.cancelled</c>.</summary>
     public static ProjectEventTypeEnum FineTuningJobCancelled { get; } = new("fine_tuning.job.cancelled");
 
-    /// <summary>The value <c>realtime.call.incoming</c>.</summary>
     public static ProjectEventTypeEnum RealtimeCallIncoming { get; } = new("realtime.call.incoming");
 
-    /// <summary>The value <c>video.completed</c>.</summary>
     public static ProjectEventTypeEnum VideoCompleted { get; } = new("video.completed");
 
-    /// <summary>The value <c>video.failed</c>.</summary>
     public static ProjectEventTypeEnum VideoFailed { get; } = new("video.failed");
 
-    /// <summary>The value <c>agent.environment.ready</c>.</summary>
     public static ProjectEventTypeEnum AgentEnvironmentReady { get; } = new("agent.environment.ready");
 
-    /// <summary>The value <c>agent.environment.failed</c>.</summary>
     public static ProjectEventTypeEnum AgentEnvironmentFailed { get; } = new("agent.environment.failed");
 
-    /// <summary>The value <c>agent.environment.suspended</c>.</summary>
     public static ProjectEventTypeEnum AgentEnvironmentSuspended { get; } = new("agent.environment.suspended");
 
-    /// <summary>The value <c>agent.environment.expired</c>.</summary>
     public static ProjectEventTypeEnum AgentEnvironmentExpired { get; } = new("agent.environment.expired");
 
-    /// <summary>The value <c>agent.session.created</c>.</summary>
+    public static ProjectEventTypeEnum AgentFleetFinished { get; } = new("agent.fleet.finished");
+
     public static ProjectEventTypeEnum AgentSessionCreated { get; } = new("agent.session.created");
 
-    /// <summary>The value <c>agent.session.action_required</c>.</summary>
     public static ProjectEventTypeEnum AgentSessionActionRequired { get; } = new("agent.session.action_required");
 
-    /// <summary>The value <c>agent.session.in_progress</c>.</summary>
+    public static ProjectEventTypeEnum AgentSessionAsyncActionRequested { get; } = new("agent.session.async_action_requested");
+
     public static ProjectEventTypeEnum AgentSessionInProgress { get; } = new("agent.session.in_progress");
 
-    /// <summary>The value <c>agent.session.idle</c>.</summary>
     public static ProjectEventTypeEnum AgentSessionIdle { get; } = new("agent.session.idle");
 
-    /// <summary>The value <c>agent.session.failed</c>.</summary>
     public static ProjectEventTypeEnum AgentSessionFailed { get; } = new("agent.session.failed");
 
-    /// <summary>The value <c>safety.alert.created</c>.</summary>
     public static ProjectEventTypeEnum SafetyAlertCreated { get; } = new("safety.alert.created");
 
     /// <summary>Converts a string to a <see cref="ProjectEventTypeEnum"/>.</summary>

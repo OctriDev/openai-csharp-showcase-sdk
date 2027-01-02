@@ -30,5 +30,5 @@ public sealed record EvalItem
 
     /// <summary>The type of the message input. Always <c>message</c>.</summary>
     [JsonPropertyName("type")]
-    public EvalItemType? Type { get; init; }
+    public string? Type { get; init; }
 }

@@ -3,7 +3,6 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The <c>AgentSessionCreatedPayloadResource</c> object.</summary>
 public sealed record AgentSessionCreatedPayloadResource : SdkModel
 {
     /// <summary>The ID of the session.</summary>
@@ -18,7 +17,6 @@ public sealed record AgentSessionCreatedPayloadResource : SdkModel
     [JsonPropertyName("environment_type")]
     public required string EnvironmentType { get; init; }
 
-    /// <summary>The <c>connect</c> field.</summary>
     [JsonPropertyName("connect")]
     public AgentSessionConnectPayloadResource? Connect { get; init; }
 }

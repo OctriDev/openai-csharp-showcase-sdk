@@ -40,7 +40,6 @@ public sealed record BetaFunctionShellCallOutput : SdkModel, IBetaOutputItem, IB
     [JsonRequired]
     public required string CallId { get; init; }
 
-    /// <summary>The <c>caller</c> field.</summary>
     [JsonPropertyName("caller")]
     public IBetaToolCallCaller? Caller { get; init; }
 
@@ -56,7 +55,6 @@ public sealed record BetaFunctionShellCallOutput : SdkModel, IBetaOutputItem, IB
     [JsonRequired]
     public required IReadOnlyList<BetaFunctionShellCallOutputContent> Output { get; init; }
 
-    /// <summary>The <c>max_output_length</c> field.</summary>
     [JsonPropertyName("max_output_length")]
     [JsonIgnore(Condition = JsonIgnoreCondition.Never)]
     public required long? MaxOutputLength { get; init; }

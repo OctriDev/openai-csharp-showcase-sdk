@@ -15,13 +15,10 @@ namespace OctridevOpenai;
 [JsonConverter(typeof(RealtimeConversationItemWithReferenceStatusJsonConverter))]
 public readonly record struct RealtimeConversationItemWithReferenceStatus(string Value)
 {
-    /// <summary>The value <c>completed</c>.</summary>
     public static RealtimeConversationItemWithReferenceStatus Completed { get; } = new("completed");
 
-    /// <summary>The value <c>incomplete</c>.</summary>
     public static RealtimeConversationItemWithReferenceStatus Incomplete { get; } = new("incomplete");
 
-    /// <summary>The value <c>in_progress</c>.</summary>
     public static RealtimeConversationItemWithReferenceStatus InProgress { get; } = new("in_progress");
 
     /// <summary>Converts a string to a <see cref="RealtimeConversationItemWithReferenceStatus"/>.</summary>

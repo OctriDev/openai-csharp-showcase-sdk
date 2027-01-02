@@ -11,10 +11,12 @@ namespace OctridevOpenai;
 /// </summary>
 public sealed record ReasoningItem
     : SdkModel,
-        IItem,
+        IConversationInputItem,
         IConversationItem,
+        IItem,
         IOutputItem,
         IItemResource,
+        IItemRequest,
         IItemField,
         IClearable
 {
@@ -27,7 +29,6 @@ public sealed record ReasoningItem
     [JsonPropertyName("id")]
     public required string Id { get; init; }
 
-    /// <summary>The <c>encrypted_content</c> field.</summary>
     [JsonPropertyName("encrypted_content")]
     public string? EncryptedContent { get; init; }
 

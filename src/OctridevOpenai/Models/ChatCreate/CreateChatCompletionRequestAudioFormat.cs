@@ -15,22 +15,16 @@ namespace OctridevOpenai;
 [JsonConverter(typeof(CreateChatCompletionRequestAudioFormatJsonConverter))]
 public readonly record struct CreateChatCompletionRequestAudioFormat(string Value)
 {
-    /// <summary>The value <c>wav</c>.</summary>
     public static CreateChatCompletionRequestAudioFormat Wav { get; } = new("wav");
 
-    /// <summary>The value <c>aac</c>.</summary>
     public static CreateChatCompletionRequestAudioFormat Aac { get; } = new("aac");
 
-    /// <summary>The value <c>mp3</c>.</summary>
     public static CreateChatCompletionRequestAudioFormat Mp3 { get; } = new("mp3");
 
-    /// <summary>The value <c>flac</c>.</summary>
     public static CreateChatCompletionRequestAudioFormat Flac { get; } = new("flac");
 
-    /// <summary>The value <c>opus</c>.</summary>
     public static CreateChatCompletionRequestAudioFormat Opus { get; } = new("opus");
 
-    /// <summary>The value <c>pcm16</c>.</summary>
     public static CreateChatCompletionRequestAudioFormat Pcm16 { get; } = new("pcm16");
 
     /// <summary>Converts a string to a <see cref="CreateChatCompletionRequestAudioFormat"/>.</summary>

@@ -15,10 +15,8 @@ namespace OctridevOpenai;
 [JsonConverter(typeof(RunObjectIncompleteDetailsReasonJsonConverter))]
 public readonly record struct RunObjectIncompleteDetailsReason(string Value)
 {
-    /// <summary>The value <c>max_completion_tokens</c>.</summary>
     public static RunObjectIncompleteDetailsReason MaxCompletionTokens { get; } = new("max_completion_tokens");
 
-    /// <summary>The value <c>max_prompt_tokens</c>.</summary>
     public static RunObjectIncompleteDetailsReason MaxPromptTokens { get; } = new("max_prompt_tokens");
 
     /// <summary>Converts a string to a <see cref="RunObjectIncompleteDetailsReason"/>.</summary>

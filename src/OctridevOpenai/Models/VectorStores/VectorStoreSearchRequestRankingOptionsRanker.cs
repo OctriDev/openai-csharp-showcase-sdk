@@ -12,13 +12,10 @@ namespace OctridevOpenai;
 [JsonConverter(typeof(VectorStoreSearchRequestRankingOptionsRankerJsonConverter))]
 public readonly record struct VectorStoreSearchRequestRankingOptionsRanker(string Value)
 {
-    /// <summary>The value <c>none</c>.</summary>
     public static VectorStoreSearchRequestRankingOptionsRanker None { get; } = new("none");
 
-    /// <summary>The value <c>auto</c>.</summary>
     public static VectorStoreSearchRequestRankingOptionsRanker Auto { get; } = new("auto");
 
-    /// <summary>The value <c>default-2024-11-15</c>.</summary>
     public static VectorStoreSearchRequestRankingOptionsRanker Default20241115 { get; } = new("default-2024-11-15");
 
     /// <summary>Converts a string to a <see cref="VectorStoreSearchRequestRankingOptionsRanker"/>.</summary>

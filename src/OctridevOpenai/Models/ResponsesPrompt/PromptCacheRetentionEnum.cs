@@ -12,10 +12,8 @@ namespace OctridevOpenai;
 [JsonConverter(typeof(PromptCacheRetentionEnumJsonConverter))]
 public readonly record struct PromptCacheRetentionEnum(string Value)
 {
-    /// <summary>The value <c>in_memory</c>.</summary>
     public static PromptCacheRetentionEnum InMemory { get; } = new("in_memory");
 
-    /// <summary>The value <c>24h</c>.</summary>
     public static PromptCacheRetentionEnum Value24h { get; } = new("24h");
 
     /// <summary>Converts a string to a <see cref="PromptCacheRetentionEnum"/>.</summary>

@@ -3,7 +3,6 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The <c>ComputerUseApprovalResponseParamBrowserOriginAccessParam</c> object.</summary>
 public sealed record ComputerUseApprovalResponseParamBrowserOriginAccessParam
     : SdkModel,
         IComputerUseApprovalResponseParam

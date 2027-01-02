@@ -3,26 +3,20 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The <c>ChatCompletionMessageListDataContentPart</c> object.</summary>
 public sealed record ChatCompletionMessageListDataContentPart : SdkModel
 {
-    /// <summary>The <c>type</c> field.</summary>
     [JsonPropertyName("type")]
     public required ChatCompletionMessageListDataContentPartType Type { get; init; }
 
-    /// <summary>The <c>text</c> field.</summary>
     [JsonPropertyName("text")]
     public string? Text { get; init; }
 
-    /// <summary>The <c>image_url</c> field.</summary>
     [JsonPropertyName("image_url")]
     public ChatCompletionMessageListDataContentPartImageUrl? ImageUrl { get; init; }
 
-    /// <summary>The <c>input_audio</c> field.</summary>
     [JsonPropertyName("input_audio")]
     public ChatCompletionMessageListDataContentPartInputAudio? InputAudio { get; init; }
 
-    /// <summary>The <c>file</c> field.</summary>
     [JsonPropertyName("file")]
     public ChatCompletionMessageListDataContentPartFile? File { get; init; }
 }

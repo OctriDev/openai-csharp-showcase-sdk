@@ -3,7 +3,6 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The <c>EvalRunPerModelUsage</c> object.</summary>
 public sealed record EvalRunPerModelUsage : SdkModel
 {
     /// <summary>The name of the model.</summary>

@@ -8,7 +8,7 @@ public sealed record CreateLiveRequest
 {
     /// <summary>Startup configuration for the Live session.</summary>
     [JsonPropertyName("session")]
-    public required LiveMediaSessionCreateParams Session { get; init; }
+    public required LiveMediaSessionCreateParamsRequest Session { get; init; }
 
     /// <summary>
     /// WebRTC transport with an SDP offer, or SIP transport with a destination and per-call trunk credentials.

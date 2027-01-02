@@ -12,10 +12,8 @@ namespace OctridevOpenai;
 [JsonConverter(typeof(RunStepObjectLastErrorCodeJsonConverter))]
 public readonly record struct RunStepObjectLastErrorCode(string Value)
 {
-    /// <summary>The value <c>server_error</c>.</summary>
     public static RunStepObjectLastErrorCode ServerError { get; } = new("server_error");
 
-    /// <summary>The value <c>rate_limit_exceeded</c>.</summary>
     public static RunStepObjectLastErrorCode RateLimitExceeded { get; } = new("rate_limit_exceeded");
 
     /// <summary>Converts a string to a <see cref="RunStepObjectLastErrorCode"/>.</summary>

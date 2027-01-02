@@ -31,7 +31,8 @@ public sealed record RealtimeTranscriptionSessionCreateResponseGa
     /// <para>Additional fields to include in server outputs.</para>
     /// <list type="bullet">
     /// <item><description>
-    /// <c>item.input_audio_transcription.logprobs</c>: Include logprobs for input audio transcription.
+    /// <c>item.input_audio_transcription.logprobs</c>: Include logprobs for input audio transcription on supported
+    /// models. Omit this option with <c>gpt-live-transcribe</c>.
     /// </description></item>
     /// </list>
     /// </summary>

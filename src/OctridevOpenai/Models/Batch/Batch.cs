@@ -3,10 +3,8 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The <c>Batch</c> object.</summary>
 public sealed record Batch : SdkModel
 {
-    /// <summary>The <c>id</c> field.</summary>
     [JsonPropertyName("id")]
     public required string Id { get; init; }
 
@@ -20,7 +18,7 @@ public sealed record Batch : SdkModel
     public required string Endpoint { get; init; }
 
     /// <summary>
-    /// Model ID used to process the batch, like <c>gpt-6-astra</c>. OpenAI offers a wide range of models with
+    /// Model ID used to process the batch, like <c>gpt-6.3-astra</c>. OpenAI offers a wide range of models with
     /// different capabilities, performance characteristics, and price points. Refer to the
     /// <see href="https://developers.openai.com/api/docs/models">model guide</see> to browse and compare available
     /// models.
@@ -28,7 +26,6 @@ public sealed record Batch : SdkModel
     [JsonPropertyName("model")]
     public string? Model { get; init; }
 
-    /// <summary>The <c>errors</c> field.</summary>
     [JsonPropertyName("errors")]
     public BatchErrors? Errors { get; init; }
 
@@ -102,7 +99,7 @@ public sealed record Batch : SdkModel
     /// <summary>
     /// <para>
     /// Set of 16 key-value pairs that can be attached to an object. This can be useful for storing additional
-    /// information about the object in a structured format, and querying for objects via API or the dashboard.
+    /// information about the object in a structured format.
     /// </para>
     /// <para>
     /// Keys are strings with a maximum length of 64 characters. Values are strings with a maximum length of 512

@@ -12,19 +12,14 @@ namespace OctridevOpenai;
 [JsonConverter(typeof(UsageImagesSizeJsonConverter))]
 public readonly record struct UsageImagesSize(string Value)
 {
-    /// <summary>The value <c>256x256</c>.</summary>
     public static UsageImagesSize Value256x256 { get; } = new("256x256");
 
-    /// <summary>The value <c>512x512</c>.</summary>
     public static UsageImagesSize Value512x512 { get; } = new("512x512");
 
-    /// <summary>The value <c>1024x1024</c>.</summary>
     public static UsageImagesSize Value1024x1024 { get; } = new("1024x1024");
 
-    /// <summary>The value <c>1792x1792</c>.</summary>
     public static UsageImagesSize Value1792x1792 { get; } = new("1792x1792");
 
-    /// <summary>The value <c>1024x1792</c>.</summary>
     public static UsageImagesSize Value1024x1792 { get; } = new("1024x1792");
 
     /// <summary>Converts a string to a <see cref="UsageImagesSize"/>.</summary>

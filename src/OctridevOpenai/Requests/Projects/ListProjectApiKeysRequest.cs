@@ -20,9 +20,16 @@ public sealed record ListProjectApiKeysRequest
 
     /// <summary>
     /// Filter API keys by whether the owner currently has effective access to the project. Use <c>active</c> for
-    /// owners with access, <c>inactive</c> for owners without access, or <c>any</c> for all enabled project API keys.
-    /// If omitted, the endpoint applies its existing membership-based visibility rules, which may exclude some
-    /// enabled keys.
+    /// owners with access, <c>inactive</c> for owners without access, or <c>any</c> to include retained keys whose
+    /// owners have lost access. This filter is independent of the key's <c>status</c>. If omitted, the endpoint
+    /// applies its existing membership-based visibility rules.
     /// </summary>
     public ListProjectApiKeysOwnerProjectAccess? OwnerProjectAccess { get; init; }
+
+    /// <summary>
+    /// Filter by the credential's status, independently of its owner's project access. Use <c>active</c> for enabled,
+    /// unexpired keys, <c>inactive</c> for expired, disabled, or revoked keys, or <c>all</c> for both. If omitted,
+    /// existing results and ordering are preserved, which can include expired keys.
+    /// </summary>
+    public ProjectApiKeyStatusFilter? Status { get; init; }
 }

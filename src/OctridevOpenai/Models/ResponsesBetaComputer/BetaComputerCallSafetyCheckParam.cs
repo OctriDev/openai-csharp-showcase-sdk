@@ -10,11 +10,9 @@ public sealed record BetaComputerCallSafetyCheckParam : SdkModel, IClearable
     [JsonPropertyName("id")]
     public required string Id { get; init; }
 
-    /// <summary>The <c>code</c> field.</summary>
     [JsonPropertyName("code")]
     public string? Code { get; init; }
 
-    /// <summary>The <c>message</c> field.</summary>
     [JsonPropertyName("message")]
     public string? Message { get; init; }
 

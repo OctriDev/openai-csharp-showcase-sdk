@@ -12,10 +12,8 @@ namespace OctridevOpenai;
 [JsonConverter(typeof(BetaPromptCacheModeEnumJsonConverter))]
 public readonly record struct BetaPromptCacheModeEnum(string Value)
 {
-    /// <summary>The value <c>implicit</c>.</summary>
     public static BetaPromptCacheModeEnum Implicit { get; } = new("implicit");
 
-    /// <summary>The value <c>explicit</c>.</summary>
     public static BetaPromptCacheModeEnum Explicit { get; } = new("explicit");
 
     /// <summary>Converts a string to a <see cref="BetaPromptCacheModeEnum"/>.</summary>

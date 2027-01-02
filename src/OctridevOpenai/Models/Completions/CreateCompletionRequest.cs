@@ -3,7 +3,6 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The <c>CreateCompletionRequest</c> object.</summary>
 public sealed record CreateCompletionRequest : SdkModel, IClearable
 {
     /// <summary>Creates the object from the fields its initializer sets.</summary>
@@ -20,10 +19,9 @@ public sealed record CreateCompletionRequest : SdkModel, IClearable
     }
 
     /// <summary>
-    /// ID of the model to use. You can use the
-    /// <see href="https://developers.openai.com/api/reference/resources/models/methods/list">List models</see> API to
-    /// see all of your available models, or see our <see href="https://developers.openai.com/api/docs/models">Model
-    /// overview</see> for descriptions of them.
+    /// The named base models for this legacy endpoint have shut down. Use the
+    /// <see href="https://developers.openai.com/api/docs/guides/migrate-to-responses">Responses API</see> for new
+    /// requests.
     /// </summary>
     [JsonPropertyName("model")]
     [JsonRequired]
@@ -122,7 +120,9 @@ public sealed record CreateCompletionRequest : SdkModel, IClearable
     public long? MaxTokens { get; init; }
 
     /// <summary>
-    /// <para>How many completions to generate for each prompt.</para>
+    /// <para>
+    /// How many completions to generate for each prompt. Omit <c>n</c> to generate one completion per prompt.
+    /// </para>
     /// <para>
     /// Note: Because this parameter generates many completions, it can quickly consume your token quota. Use
     /// carefully and ensure that you have reasonable settings for <c>max_tokens</c> and <c>stop</c>.
@@ -158,7 +158,10 @@ public sealed record CreateCompletionRequest : SdkModel, IClearable
     public long? Seed { get; init; }
 
     /// <summary>
-    /// <para>Not supported with latest reasoning models <c>o3</c> and <c>o4-mini</c>.</para>
+    /// <para>
+    /// Omit <c>stop</c> for models that do not support stop sequences, including <c>gpt-6.3-astra</c> and
+    /// <c>gpt-6-luna</c>.
+    /// </para>
     /// <para>
     /// Up to 4 sequences where the API will stop generating further tokens. The returned text will not contain the
     /// stop sequence.

@@ -15,11 +15,14 @@ public sealed record BetaUrlCitationBody : SdkModel, IBetaAnnotation
     [JsonPropertyName("url")]
     public required string Url { get; init; }
 
-    /// <summary>The index of the first character of the URL citation in the message.</summary>
+    /// <summary>Where the citation starts in this part's <c>text</c>. Count Unicode code points from zero.</summary>
     [JsonPropertyName("start_index")]
     public required long StartIndex { get; init; }
 
-    /// <summary>The index of the last character of the URL citation in the message.</summary>
+    /// <summary>
+    /// The position immediately after the citation in this part's <c>text</c>. Count Unicode code points from zero.
+    /// If the citation ends the part, <c>end_index</c> equals the length of <c>text</c> in code points.
+    /// </summary>
     [JsonPropertyName("end_index")]
     public required long EndIndex { get; init; }
 

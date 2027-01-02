@@ -3,18 +3,15 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The <c>FineTuneChatCompletionRequestAssistantMessage</c> object.</summary>
 public sealed record FineTuneChatCompletionRequestAssistantMessage : SdkModel
 {
     /// <summary>Controls whether the assistant message is trained against (0 or 1)</summary>
     [JsonPropertyName("weight")]
     public FineTuneChatCompletionRequestAssistantMessageWeight? Weight { get; init; }
 
-    /// <summary>The <c>content</c> field.</summary>
     [JsonPropertyName("content")]
     public ChatCompletionRequestAssistantMessageContent? Content { get; init; }
 
-    /// <summary>The <c>refusal</c> field.</summary>
     [JsonPropertyName("refusal")]
     public string? Refusal { get; init; }
 

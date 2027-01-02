@@ -23,8 +23,8 @@ public class FilesClient
     }
 
     /// <summary>
-    /// Lists uploaded files, with optional filtering, sorting, and cursor-based pagination. Use <c>purpose</c> to
-    /// filter the results, and use <c>after</c> with the last file ID from a page to retrieve the next page.
+    /// Lists uploaded files, optionally filtered by purpose. Use <c>after</c> to continue from a file ID, and
+    /// <c>limit</c> and <c>order</c> to control the results; the response includes cursor metadata.
     /// </summary>
     /// <remarks>Returns a list of files.</remarks>
     /// <param name="request">The parameters of the call.</param>
@@ -56,8 +56,8 @@ public class FilesClient
     }
 
     /// <summary>
-    /// Lists uploaded files, with optional filtering, sorting, and cursor-based pagination. Use <c>purpose</c> to
-    /// filter the results, and use <c>after</c> with the last file ID from a page to retrieve the next page.
+    /// Lists uploaded files, optionally filtered by purpose. Use <c>after</c> to continue from a file ID, and
+    /// <c>limit</c> and <c>order</c> to control the results; the response includes cursor metadata.
     /// </summary>
     /// <remarks>
     /// Follows every page, asking for the next one only when the items before it were read. Stop reading to stop
@@ -75,8 +75,8 @@ public class FilesClient
         Paginator.ItemsAsync(ListPagesAsync(request, options, cancellationToken), cancellationToken);
 
     /// <summary>
-    /// Lists uploaded files, with optional filtering, sorting, and cursor-based pagination. Use <c>purpose</c> to
-    /// filter the results, and use <c>after</c> with the last file ID from a page to retrieve the next page.
+    /// Lists uploaded files, optionally filtered by purpose. Use <c>after</c> to continue from a file ID, and
+    /// <c>limit</c> and <c>order</c> to control the results; the response includes cursor metadata.
     /// </summary>
     /// <remarks>
     /// Follows every page, asking for the next one only when the one before it was read. Stop reading to stop asking.
@@ -103,9 +103,9 @@ public class FilesClient
     }
 
     /// <summary>
-    /// Uploads a file for use across supported API endpoints. Send the file and its <c>purpose</c> as multipart form
-    /// data, and use <c>expires_after</c> when you want to set an expiration policy. File uploads are limited to 512
-    /// MB per file and 2.5 TB of storage per project.
+    /// Uploads a file for use across supported endpoints. Send the file and its <c>purpose</c> as multipart form
+    /// data; individual files can be up to 512 MB, and each project can store up to 2.5 TB. Use the returned file ID
+    /// to reference the upload in other requests.
     /// </summary>
     /// <remarks>
     /// <para>
@@ -115,18 +115,13 @@ public class FilesClient
     /// </para>
     /// <list type="bullet">
     /// <item><description>
-    /// The Assistants API supports files up to 2 million tokens and of specific file types. See the
-    /// <see href="https://developers.openai.com/api/docs/guides/tools">Assistants Tools guide</see> for details.
+    /// To use a PDF as <see href="https://developers.openai.com/api/docs/guides/file-inputs">file input</see> in the
+    /// Responses API, set <c>purpose</c> to <c>user_data</c>. Pass the returned <c>id</c> as the <c>file_id</c> of an
+    /// <c>input_file</c> content item. By default, <c>user_data</c> files persist until deleted. Set
+    /// <c>expires_after</c> to delete the file automatically after a specified interval.
     /// </description></item>
     /// <item><description>
-    /// The Fine-tuning API only supports <c>.jsonl</c> files. The input also has certain required formats for
-    /// fine-tuning
-    /// <see href="https://developers.openai.com/api/docs/guides/supervised-fine-tuning#formatting-your-data">chat</see>
-    /// or
-    /// <see href="https://developers.openai.com/api/docs/guides/supervised-fine-tuning#formatting-your-data">
-    /// completions
-    /// </see>
-    /// models.
+    /// Uploads with the legacy <c>fine-tune</c> purpose require a <c>.jsonl</c> file.
     /// </description></item>
     /// <item><description>
     /// The Batch API only supports <c>.jsonl</c> files up to 200 MB in size. The input also has a specific required
@@ -175,7 +170,8 @@ public class FilesClient
     }
 
     /// <summary>
-    /// Deletes a file and removes it from all vector stores. Use <c>file_id</c> to identify the file to remove.
+    /// Deletes a file and removes it from all vector stores. Use the file ID to identify the upload you want to
+    /// remove.
     /// </summary>
     /// <remarks>Delete a file and remove it from all vector stores.</remarks>
     /// <param name="fileId">The ID of the file to use for this request.</param>
@@ -201,8 +197,8 @@ public class FilesClient
     }
 
     /// <summary>
-    /// Retrieves metadata for a specific uploaded file. Use <c>file_id</c> to identify the file whose purpose, size,
-    /// status, and timestamps you need.
+    /// Retrieves information about a specific uploaded file. Use the file ID to look up its metadata, including its
+    /// filename, purpose, and creation time.
     /// </summary>
     /// <remarks>Returns information about a specific file.</remarks>
     /// <param name="fileId">The ID of the file to use for this request.</param>
@@ -228,8 +224,8 @@ public class FilesClient
     }
 
     /// <summary>
-    /// Retrieves the contents of a specific uploaded file. Use <c>file_id</c> to identify the file, and note that
-    /// some file purposes or account permissions do not allow downloads.
+    /// Retrieves the contents of a specific uploaded file as binary data. Use the file ID when you need to download a
+    /// file whose purpose and account permissions allow access to its contents.
     /// </summary>
     /// <remarks>Returns a response containing the contents of the specified file.</remarks>
     /// <param name="fileId">The ID of the file to use for this request.</param>

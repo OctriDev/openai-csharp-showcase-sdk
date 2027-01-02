@@ -3,14 +3,13 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The <c>DecisionInputOutputText</c> object.</summary>
-public sealed record DecisionInputOutputText : SdkModel, IDecisionInputContentPartsItem
+public sealed record DecisionInputOutputText : SdkModel, IDecisionInputAssistantContentPartsItem
 {
     /// <summary>Always <c>output_text</c>.</summary>
     [JsonPropertyName("type")]
-    public string Type { get; } = "output_text";
+    [JsonRequired]
+    public string Type { get; init; } = "output_text";
 
-    /// <summary>The <c>text</c> field.</summary>
     [JsonPropertyName("text")]
     public required string Text { get; init; }
 }

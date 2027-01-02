@@ -74,7 +74,7 @@ public sealed record RealtimeSession : SdkModel
 
     /// <summary>
     /// <para>
-    /// Configuration for turn detection, ether Server VAD or Semantic VAD. This can be set to <c>null</c> to turn
+    /// Configuration for turn detection, either Server VAD or Semantic VAD. This can be set to <c>null</c> to turn
     /// off, in which case the client must manually trigger model response.
     /// </para>
     /// <para>
@@ -89,8 +89,8 @@ public sealed record RealtimeSession : SdkModel
     /// higher latency.
     /// </para>
     /// <para>
-    /// For <c>gpt-realtime-whisper</c> transcription sessions, turn detection must be set to <c>null</c>; VAD is not
-    /// supported.
+    /// For <c>gpt-live-transcribe</c> or <c>gpt-realtime-whisper</c> transcription sessions, turn detection must be
+    /// set to <c>null</c>. These models do not support VAD.
     /// </para>
     /// </summary>
     [JsonPropertyName("turn_detection")]
@@ -154,7 +154,7 @@ public sealed record RealtimeSession : SdkModel
     [JsonPropertyName("expires_at")]
     public long? ExpiresAt { get; init; }
 
-    /// <summary>The <c>prompt</c> field.</summary>
+    [Obsolete("The API has deprecated this.")]
     [JsonPropertyName("prompt")]
     public Prompt? Prompt { get; init; }
 

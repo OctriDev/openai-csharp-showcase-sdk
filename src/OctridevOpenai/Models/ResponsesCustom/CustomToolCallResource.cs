@@ -3,7 +3,6 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The <c>CustomToolCallResource</c> object.</summary>
 public sealed record CustomToolCallResource : SdkModel, IItemResource
 {
     /// <summary>The type of the custom tool call. Always <c>custom_tool_call</c>.</summary>
@@ -19,7 +18,6 @@ public sealed record CustomToolCallResource : SdkModel, IItemResource
     [JsonPropertyName("call_id")]
     public required string CallId { get; init; }
 
-    /// <summary>The <c>caller</c> field.</summary>
     [JsonPropertyName("caller")]
     public IToolCallCaller? Caller { get; init; }
 

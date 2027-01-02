@@ -22,11 +22,18 @@ public sealed record LiveDelegationItem : SdkModel
     /// Where the Live model delegated the work: <c>client</c>, <c>responses</c>, or <c>decisions</c>.
     /// </summary>
     [JsonPropertyName("target")]
-    public required LiveDelegationItemTarget Target { get; init; }
+    public required string Target { get; init; }
 
     /// <summary>
     /// The ID of the Responses API response associated with a Responses delegation. Omitted for client delegations.
     /// </summary>
     [JsonPropertyName("response_id")]
     public string? ResponseId { get; init; }
+
+    /// <summary>
+    /// Number of camera frames sent in session.delegation.video.delta events for this client delegation. Omitted when
+    /// there are no frames.
+    /// </summary>
+    [JsonPropertyName("video_frame_count")]
+    public long? VideoFrameCount { get; init; }
 }

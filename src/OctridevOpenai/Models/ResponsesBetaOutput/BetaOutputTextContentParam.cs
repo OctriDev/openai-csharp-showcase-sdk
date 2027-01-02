@@ -3,7 +3,6 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The <c>BetaOutputTextContentParam</c> object.</summary>
 public sealed record BetaOutputTextContentParam : SdkModel
 {
     /// <summary>The content type. Always <c>output_text</c>.</summary>

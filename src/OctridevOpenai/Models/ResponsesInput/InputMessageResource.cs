@@ -3,9 +3,16 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The <c>InputMessageResource</c> object.</summary>
+/// <summary>
+/// A message input to the model with a role indicating instruction following hierarchy. Instructions given with
+/// the <c>developer</c> or <c>system</c> role take precedence over instructions given with the <c>user</c> role.
+/// </summary>
 public sealed record InputMessageResource : SdkModel, IItemResource
 {
+    /// <summary>The unique ID of the message input.</summary>
+    [JsonPropertyName("id")]
+    public required string Id { get; init; }
+
     /// <summary>The type of the message input. Always set to <c>message</c>.</summary>
     [JsonPropertyName("type")]
     [JsonRequired]
@@ -13,20 +20,15 @@ public sealed record InputMessageResource : SdkModel, IItemResource
 
     /// <summary>The role of the message input. One of <c>user</c>, <c>system</c>, or <c>developer</c>.</summary>
     [JsonPropertyName("role")]
-    public required InputMessageRole Role { get; init; }
+    public required InputMessageResourceRole Role { get; init; }
 
     /// <summary>
     /// The status of item. One of <c>in_progress</c>, <c>completed</c>, or <c>incomplete</c>. Populated when items
     /// are returned via API.
     /// </summary>
     [JsonPropertyName("status")]
-    public InputMessageStatus? Status { get; init; }
+    public InputMessageResourceStatus? Status { get; init; }
 
-    /// <summary>A list of one or many input items to the model, containing different content types.</summary>
     [JsonPropertyName("content")]
-    public required IReadOnlyList<IInputContent> Content { get; init; }
-
-    /// <summary>The unique ID of the message input.</summary>
-    [JsonPropertyName("id")]
-    public required string Id { get; init; }
+    public required IReadOnlyList<IReturnedInputContent> Content { get; init; }
 }

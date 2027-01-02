@@ -3,6 +3,14 @@
 
 // Types the compiler looks up by name, which .NET Standard 2.0 does not have.
 #if !NET
+namespace System
+{
+    internal readonly struct Index(int value, bool fromEnd = false)
+    {
+        public int GetOffset(int length) => fromEnd ? length - value : value;
+    }
+}
+
 namespace System.Runtime.CompilerServices
 {
     internal static class IsExternalInit

@@ -24,7 +24,6 @@ public sealed record WebhookAgentSessionInProgress : SdkModel
     [JsonRequired]
     public string Type { get; init; } = "agent.session.in_progress";
 
-    /// <summary>The <c>data</c> field.</summary>
     [JsonPropertyName("data")]
     public required AgentSessionEnvironmentPayloadResource Data { get; init; }
 }

@@ -3,14 +3,12 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The <c>LiveDecisionTriggerInputParam</c> object.</summary>
 public sealed record LiveDecisionTriggerInputParam : SdkModel
 {
     /// <summary>Always <c>decisions</c>.</summary>
     [JsonPropertyName("type")]
     public string Type { get; } = "decisions";
 
-    /// <summary>The <c>event_type</c> field.</summary>
     [JsonPropertyName("event_type")]
     public required LiveDecisionTriggerInputParamEventType EventType { get; init; }
 

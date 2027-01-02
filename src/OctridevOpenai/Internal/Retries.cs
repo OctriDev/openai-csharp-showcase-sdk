@@ -6,16 +6,19 @@ namespace OctridevOpenai.Internal;
 /// <summary>Decides how long to wait before a request is sent again.</summary>
 internal static class Retries
 {
-    /// <summary>
-    /// The wait after a failed attempt: what the server asks for, no longer than the longest the caller allows, or else
-    /// longer each time.
-    /// </summary>
+    /// <summary>The longest wait a server can ask for, unless the longest the caller allows is longer.</summary>
+    private static readonly TimeSpan MaxAsked = TimeSpan.FromMinutes(1);
+
+    /// <summary>The wait after a failed attempt: what the server asks for, or else longer each time.</summary>
     /// <param name="retry">The settings of the caller.</param>
     /// <param name="attempt">The number of the attempt that failed, from 1.</param>
     /// <param name="asked">The wait the server asks for, when it does.</param>
-    public static TimeSpan Wait(RetryOptions retry, int attempt, TimeSpan? asked) =>
-        asked > retry.MaxDelay ? retry.MaxDelay
-        : asked > TimeSpan.Zero ? asked.Value
+    /// <returns>
+    /// Null when the server asks for more than the SDK waits, since an earlier attempt would fail too.
+    /// </returns>
+    public static TimeSpan? Wait(RetryOptions retry, int attempt, TimeSpan? asked) =>
+        asked > retry.MaxDelay && asked > MaxAsked ? null
+        : asked > TimeSpan.Zero ? asked
         : Backoff(retry, attempt);
 
     private static TimeSpan Backoff(RetryOptions retry, int attempt)

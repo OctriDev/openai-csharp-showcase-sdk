@@ -41,7 +41,6 @@ public sealed record Attachment : SdkModel
     [JsonRequired]
     public required string MimeType { get; init; }
 
-    /// <summary>The <c>preview_url</c> field.</summary>
     [JsonPropertyName("preview_url")]
     [JsonIgnore(Condition = JsonIgnoreCondition.Never)]
     public required string? PreviewUrl { get; init; }

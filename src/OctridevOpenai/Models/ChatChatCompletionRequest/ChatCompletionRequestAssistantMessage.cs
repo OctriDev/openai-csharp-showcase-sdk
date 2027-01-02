@@ -6,11 +6,9 @@ namespace OctridevOpenai;
 /// <summary>Messages sent by the model in response to user messages.</summary>
 public sealed record ChatCompletionRequestAssistantMessage : SdkModel, IChatCompletionRequestMessage, IClearable
 {
-    /// <summary>The <c>content</c> field.</summary>
     [JsonPropertyName("content")]
     public ChatCompletionRequestAssistantMessageContent? Content { get; init; }
 
-    /// <summary>The <c>refusal</c> field.</summary>
     [JsonPropertyName("refusal")]
     public string? Refusal { get; init; }
 

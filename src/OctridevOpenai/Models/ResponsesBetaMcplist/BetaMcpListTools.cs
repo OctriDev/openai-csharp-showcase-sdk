@@ -8,6 +8,7 @@ public sealed record BetaMcpListTools
     : SdkModel,
         IBetaItem,
         IBetaOutputItem,
+        IBetaItemRequest,
         IBetaItemField,
         IBetaItemResource,
         IClearable
@@ -33,7 +34,6 @@ public sealed record BetaMcpListTools
     [JsonPropertyName("tools")]
     public required IReadOnlyList<BetaMcpListToolsTool> Tools { get; init; }
 
-    /// <summary>The <c>error</c> field.</summary>
     [JsonPropertyName("error")]
     public string? Error { get; init; }
 

@@ -3,7 +3,6 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The <c>CreateUploadRequest</c> object.</summary>
 public sealed record CreateUploadRequest : SdkModel
 {
     /// <summary>The name of the file to upload.</summary>

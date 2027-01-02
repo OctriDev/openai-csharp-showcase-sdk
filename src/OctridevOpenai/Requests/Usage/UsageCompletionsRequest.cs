@@ -36,10 +36,23 @@ public sealed record UsageCompletionsRequest
     public bool? Batch { get; init; }
 
     /// <summary>
-    /// Group the usage data by the specified fields. Support fields include <c>project_id</c>, <c>user_id</c>,
-    /// <c>api_key_id</c>, <c>model</c>, <c>batch</c>, <c>service_tier</c>, <c>api_source</c> or any combination of
-    /// them. When grouped by <c>api_source</c>, results use <c>agents_api</c> for attributed Agents API activity and
-    /// <c>unlabeled</c> for all other activity. Without source grouping, <c>api_source</c> is null.
+    /// Filter by product attribution. agents_api selects activity attributed to Agents; unlabeled selects all other
+    /// activity this endpoint reports, including missing or unknown attribution. Unlabeled does not necessarily mean
+    /// Direct API usage. Omit to include all eligible sources.
+    /// </summary>
+    public PublicUsageApiSource? ApiSource { get; init; }
+
+    /// <summary>
+    /// Group the usage data by the specified fields. Supported fields include <c>project_id</c>, <c>user_id</c>,
+    /// <c>api_key_id</c>, <c>model</c>, <c>batch</c>, <c>service_tier</c>, <c>api_source</c>,
+    /// <c>completion_window</c> or any combination of them. When grouped by <c>api_source</c>, results use
+    /// <c>agents_api</c> for attributed Agents API activity and <c>unlabeled</c> for all other activity. Without
+    /// source grouping, <c>api_source</c> is null. When grouped by <c>completion_window</c>, results use <c>2h</c>,
+    /// <c>8h</c>, or <c>unlabeled</c> when no known or applicable window is available. Without window grouping,
+    /// <c>completion_window</c> is null. Unlabeled does not imply Standard traffic. The field may be omitted when
+    /// completion-window reporting is unavailable. Completion window is separate from <c>service_tier</c>; Batch's
+    /// 24h window and legacy Flex scheduling are not included. Keep the same grouping and filters when following
+    /// <c>next_page</c>.
     /// </summary>
     public IReadOnlyList<UsageCompletionsGroupBy>? GroupBy { get; init; }
 

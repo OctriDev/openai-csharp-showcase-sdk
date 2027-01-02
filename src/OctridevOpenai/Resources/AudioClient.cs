@@ -21,13 +21,21 @@ public class AudioClient
     }
 
     /// <summary>
-    /// Generates audio from text using a selected text-to-speech model and voice. Provide <c>model</c>, <c>input</c>,
-    /// and <c>voice</c>, then choose an output format or streaming mode as needed. The response contains audio data
-    /// or streamed audio events.
+    /// Generates audio from input text using a selected voice and speech model. Provide <c>model</c>, <c>input</c>,
+    /// and <c>voice</c>, then choose an output format or streaming mode if needed. The listed Speech API models are
+    /// scheduled to shut down on January 6, 2027; use the Realtime API for new integrations.
     /// </summary>
     /// <remarks>
     /// <para>Generates audio from the input text.</para>
     /// <para>Returns the audio file content, or a stream of audio events.</para>
+    /// <para>
+    /// The <c>tts-1</c>, <c>tts-1-hd</c>, <c>gpt-4o-mini-tts</c>, <c>gpt-4o-mini-tts-2025-03-20</c>, and
+    /// <c>gpt-4o-mini-tts-2025-12-15</c> models are deprecated and scheduled to shut down on January 6, 2027. These
+    /// examples use the existing Speech API; for new integrations, migrate to <c>gpt-realtime-2.1-mini</c> through
+    /// the <see href="https://developers.openai.com/api/docs/guides/realtime">Realtime API</see>. See the
+    /// <see href="https://developers.openai.com/api/docs/deprecations">deprecation schedule</see> for migration
+    /// details.
+    /// </para>
     /// </remarks>
     /// <param name="request">The parameters of the call.</param>
     /// <param name="options">Settings for this call.</param>
@@ -56,13 +64,21 @@ public class AudioClient
     }
 
     /// <summary>
-    /// Generates audio from text using a selected text-to-speech model and voice. Provide <c>model</c>, <c>input</c>,
-    /// and <c>voice</c>, then choose an output format or streaming mode as needed. The response contains audio data
-    /// or streamed audio events.
+    /// Generates audio from input text using a selected voice and speech model. Provide <c>model</c>, <c>input</c>,
+    /// and <c>voice</c>, then choose an output format or streaming mode if needed. The listed Speech API models are
+    /// scheduled to shut down on January 6, 2027; use the Realtime API for new integrations.
     /// </summary>
     /// <remarks>
     /// <para>Generates audio from the input text.</para>
     /// <para>Returns the audio file content, or a stream of audio events.</para>
+    /// <para>
+    /// The <c>tts-1</c>, <c>tts-1-hd</c>, <c>gpt-4o-mini-tts</c>, <c>gpt-4o-mini-tts-2025-03-20</c>, and
+    /// <c>gpt-4o-mini-tts-2025-12-15</c> models are deprecated and scheduled to shut down on January 6, 2027. These
+    /// examples use the existing Speech API; for new integrations, migrate to <c>gpt-realtime-2.1-mini</c> through
+    /// the <see href="https://developers.openai.com/api/docs/guides/realtime">Realtime API</see>. See the
+    /// <see href="https://developers.openai.com/api/docs/deprecations">deprecation schedule</see> for migration
+    /// details.
+    /// </para>
     /// <para>The request is sent when the reading starts, and the connection closes when it stops.</para>
     /// </remarks>
     /// <param name="request">The parameters of the call.</param>
@@ -88,19 +104,24 @@ public class AudioClient
                     { SdkJsonContext.Default.ErrorResponse, "400", "401", "429", "500", "503" },
                 },
             },
-            EventStream.Events(SdkJsonContext.Default.ICreateSpeechResponseStreamEvent),
+            EventStream.EventsOrError(SdkJsonContext.Default.ICreateSpeechResponseStreamEvent),
             options,
             cancellationToken);
     }
 
     /// <summary>
-    /// Transcribes an audio file and returns the transcript in a selected format or as a stream of transcript events.
-    /// Provide the audio <c>file</c> and <c>model</c>, then use options such as <c>language</c>, <c>prompt</c>, or
-    /// <c>timestamp_granularities</c> to guide or shape the output. Use multipart form data and include enough file
-    /// metadata for the audio format to be identified.
+    /// Transcribes an audio file into text in the input language. Provide the audio <c>file</c> and transcription
+    /// <c>model</c>, then select a response format and optional language, speaker, or timestamp settings. Use
+    /// <c>gpt-transcribe</c> for file transcription; the legacy models used for diarization and timestamp examples
+    /// are scheduled to shut down on February 26, 2027.
     /// </summary>
     /// <remarks>
-    /// <para>Transcribes audio into the input language.</para>
+    /// <para>
+    /// Transcribes audio into the input language. Use <c>gpt-transcribe</c> for files. The legacy models used for
+    /// diarization and timestamp examples are scheduled to
+    /// <see href="https://developers.openai.com/api/docs/deprecations">shut down on February 26, 2027</see>. These
+    /// formats require the indicated legacy models.
+    /// </para>
     /// <para>
     /// Returns a transcription object in <c>json</c>, <c>diarized_json</c>, or <c>verbose_json</c> format, plain text
     /// in <c>text</c>, <c>srt</c>, or <c>vtt</c> format, or a stream of transcript events. Supported formats depend
@@ -110,9 +131,9 @@ public class AudioClient
     /// <param name="request">The parameters of the call.</param>
     /// <param name="options">Settings for this call.</param>
     /// <param name="cancellationToken">Cancels the call.</param>
-    /// <returns>The <see cref="ICreateTranscriptionResponse"/>.</returns>
+    /// <returns>The <see cref="CreateTranscriptionResponse"/>.</returns>
     /// <exception cref="SdkException">The call failed.</exception>
-    public virtual Task<ICreateTranscriptionResponse> CreateTranscriptionAsync(
+    public virtual Task<CreateTranscriptionResponse> CreateTranscriptionAsync(
         CreateTranscriptionRequestModel request,
         RequestOptions? options = null,
         CancellationToken cancellationToken = default)
@@ -140,24 +161,31 @@ public class AudioClient
                     { "known_speaker_names", request.KnownSpeakerNames },
                     { "known_speaker_references", request.KnownSpeakerReferences },
                 }),
+                Accept = "application/json, text/plain",
+                RepliesWithText = true,
                 ErrorTypes = new ErrorTypes
                 {
                     { SdkJsonContext.Default.ErrorResponse, "400", "401", "413", "429", "500", "502", "503" },
                 },
             },
-            SdkJsonContext.Default.ICreateTranscriptionResponse,
+            SdkJsonContext.Default.CreateTranscriptionResponse,
             options,
             cancellationToken);
     }
 
     /// <summary>
-    /// Transcribes an audio file and returns the transcript in a selected format or as a stream of transcript events.
-    /// Provide the audio <c>file</c> and <c>model</c>, then use options such as <c>language</c>, <c>prompt</c>, or
-    /// <c>timestamp_granularities</c> to guide or shape the output. Use multipart form data and include enough file
-    /// metadata for the audio format to be identified.
+    /// Transcribes an audio file into text in the input language. Provide the audio <c>file</c> and transcription
+    /// <c>model</c>, then select a response format and optional language, speaker, or timestamp settings. Use
+    /// <c>gpt-transcribe</c> for file transcription; the legacy models used for diarization and timestamp examples
+    /// are scheduled to shut down on February 26, 2027.
     /// </summary>
     /// <remarks>
-    /// <para>Transcribes audio into the input language.</para>
+    /// <para>
+    /// Transcribes audio into the input language. Use <c>gpt-transcribe</c> for files. The legacy models used for
+    /// diarization and timestamp examples are scheduled to
+    /// <see href="https://developers.openai.com/api/docs/deprecations">shut down on February 26, 2027</see>. These
+    /// formats require the indicated legacy models.
+    /// </para>
     /// <para>
     /// Returns a transcription object in <c>json</c>, <c>diarized_json</c>, or <c>verbose_json</c> format, plain text
     /// in <c>text</c>, <c>srt</c>, or <c>vtt</c> format, or a stream of transcript events. Supported formats depend
@@ -205,23 +233,33 @@ public class AudioClient
                     { SdkJsonContext.Default.ErrorResponse, "400", "401", "413", "429", "500", "502", "503" },
                 },
             },
-            EventStream.Events(SdkJsonContext.Default.ICreateTranscriptionResponseStreamEvent),
+            EventStream.EventsOrError(SdkJsonContext.Default.ICreateTranscriptionResponseStreamEvent),
             options,
             cancellationToken);
     }
 
     /// <summary>
-    /// Translates an audio file into English and returns the result in a selected format. Provide the <c>file</c> and
-    /// <c>model</c>, then optionally use <c>prompt</c> to guide the translation style. Send the file as multipart
-    /// form data with metadata that lets the service identify its audio format.
+    /// Translates an audio file into English using the legacy translation model. Provide the <c>file</c> and set
+    /// <c>model</c> to <c>whisper-1</c>; you can also choose an output format and add an English prompt. This
+    /// operation is closing down and will be removed on February 26, 2027; use <c>/v1/realtime/translations</c> with
+    /// <c>gpt-realtime-translate</c> for streaming translation.
     /// </summary>
-    /// <remarks>Translates audio into English.</remarks>
+    /// <remarks>
+    /// <para>Translates audio into English.</para>
+    /// <para>
+    /// This endpoint supports only <c>whisper-1</c>. The endpoint and model are deprecated and scheduled to shut down
+    /// on February 26, 2027. Migrate to <c>/v1/realtime/translations</c> with <c>gpt-realtime-translate</c> for
+    /// streaming translation. This requires a separate integration. See the
+    /// <see href="https://developers.openai.com/api/docs/deprecations">deprecation schedule</see> for details.
+    /// </para>
+    /// </remarks>
     /// <param name="request">The parameters of the call.</param>
     /// <param name="options">Settings for this call.</param>
     /// <param name="cancellationToken">Cancels the call.</param>
-    /// <returns>The <see cref="ICreateTranslationResponse"/>.</returns>
+    /// <returns>The <see cref="CreateTranslationResponse"/>.</returns>
     /// <exception cref="SdkException">The call failed.</exception>
-    public virtual Task<ICreateTranslationResponse> CreateTranslationAsync(
+    [Obsolete("The API has deprecated this operation.")]
+    public virtual Task<CreateTranslationResponse> CreateTranslationAsync(
         CreateTranslationRequestModel request,
         RequestOptions? options = null,
         CancellationToken cancellationToken = default)
@@ -239,20 +277,22 @@ public class AudioClient
                     { "response_format", request.ResponseFormat },
                     { "temperature", request.Temperature },
                 }),
+                Accept = "application/json, text/plain",
+                RepliesWithText = true,
                 ErrorTypes = new ErrorTypes
                 {
                     { SdkJsonContext.Default.ErrorResponse, "400", "401", "413", "429", "500", "502", "503" },
                 },
             },
-            SdkJsonContext.Default.ICreateTranslationResponse,
+            SdkJsonContext.Default.CreateTranslationResponse,
             options,
             cancellationToken);
     }
 
     /// <summary>
-    /// Creates a voice consent recording by uploading its audio file with a label and language tag. Provide
-    /// <c>name</c>, <c>recording</c>, and <c>language</c>, and send the recording as multipart form data in a
-    /// supported audio format. The response includes the new recording's identifier and creation timestamp.
+    /// Creates a voice consent recording by uploading an audio file and its consent phrase details. Provide
+    /// <c>name</c>, <c>recording</c>, and <c>language</c> as multipart form data; the recording must be no larger
+    /// than 10 MiB and use a supported audio MIME type.
     /// </summary>
     /// <remarks>Upload a voice consent recording.</remarks>
     /// <param name="request">The parameters of the call.</param>
@@ -284,9 +324,8 @@ public class AudioClient
     }
 
     /// <summary>
-    /// Lists voice consent recordings used to authorize creation of custom voices. Use the <c>after</c> cursor to
-    /// continue from a previous page and <c>limit</c> to control the number of records returned. The response
-    /// includes pagination cursors and indicates whether more records are available.
+    /// Lists voice consent recordings used to authorize creation of custom voices. Use <c>after</c> to continue from
+    /// a cursor and <c>limit</c> to control the number of recordings returned.
     /// </summary>
     /// <remarks>Returns a list of voice consent recordings.</remarks>
     /// <param name="request">The parameters of the call.</param>
@@ -312,9 +351,8 @@ public class AudioClient
     }
 
     /// <summary>
-    /// Lists voice consent recordings used to authorize creation of custom voices. Use the <c>after</c> cursor to
-    /// continue from a previous page and <c>limit</c> to control the number of records returned. The response
-    /// includes pagination cursors and indicates whether more records are available.
+    /// Lists voice consent recordings used to authorize creation of custom voices. Use <c>after</c> to continue from
+    /// a cursor and <c>limit</c> to control the number of recordings returned.
     /// </summary>
     /// <remarks>
     /// Follows every page, asking for the next one only when the items before it were read. Stop reading to stop
@@ -332,9 +370,8 @@ public class AudioClient
         Paginator.ItemsAsync(ListVoiceConsentsPagesAsync(request, options, cancellationToken), cancellationToken);
 
     /// <summary>
-    /// Lists voice consent recordings used to authorize creation of custom voices. Use the <c>after</c> cursor to
-    /// continue from a previous page and <c>limit</c> to control the number of records returned. The response
-    /// includes pagination cursors and indicates whether more records are available.
+    /// Lists voice consent recordings used to authorize creation of custom voices. Use <c>after</c> to continue from
+    /// a cursor and <c>limit</c> to control the number of recordings returned.
     /// </summary>
     /// <remarks>
     /// Follows every page, asking for the next one only when the one before it was read. Stop reading to stop asking.
@@ -361,8 +398,8 @@ public class AudioClient
     }
 
     /// <summary>
-    /// Retrieves a voice consent recording by its identifier. Use <c>consent_id</c> to select the recording whose
-    /// metadata you need.
+    /// Retrieves a voice consent recording used to authorize creation of a custom voice. Use <c>consent_id</c> to
+    /// identify the recording whose metadata you need.
     /// </summary>
     /// <remarks>Retrieves a voice consent recording.</remarks>
     /// <param name="consentId">The ID of the consent recording to retrieve.</param>
@@ -388,8 +425,8 @@ public class AudioClient
     }
 
     /// <summary>
-    /// Updates the metadata for a voice consent recording. Supply the required <c>name</c> field to change its label;
-    /// this operation does not update the recording itself.
+    /// Updates the metadata label of a voice consent recording. Supply the new <c>name</c> in the request body; the
+    /// recording itself is not replaced.
     /// </summary>
     /// <remarks>Updates a voice consent recording (metadata only).</remarks>
     /// <param name="consentId">The ID of the consent recording to update.</param>
@@ -419,7 +456,8 @@ public class AudioClient
     }
 
     /// <summary>
-    /// Deletes a voice consent recording. Use <c>consent_id</c> to identify the recording to remove.
+    /// Deletes a voice consent recording used to authorize creation of a custom voice. Use <c>consent_id</c> to
+    /// identify the recording to remove. The response confirms whether the recording was deleted.
     /// </summary>
     /// <remarks>Deletes a voice consent recording.</remarks>
     /// <param name="consentId">The ID of the consent recording to delete.</param>
@@ -445,23 +483,22 @@ public class AudioClient
     }
 
     /// <summary>
-    /// Creates a custom voice for audio output from an audio sample and a previously uploaded consent recording. Send
-    /// <c>name</c>, <c>audio_sample</c>, and <c>consent</c> as multipart form data; <c>type</c> defaults to
-    /// <c>audio_sample</c> when omitted. Custom voices are limited to eligible customers.
+    /// Creates a custom voice from a text prompt or from a consent recording and an audio sample. Choose <c>type:
+    /// "prompt"</c> for prompt-based creation or <c>type: "audio_sample"</c> to provide an audio file and consent
+    /// recording ID; the latter type defaults to <c>audio_sample</c> when omitted. Prompt-created voices are
+    /// supported only in Live, and the response does not include preview audio.
     /// </summary>
     /// <remarks>
+    /// <para>Creates a voice from a text prompt or from a consent recording and an audio sample.</para>
     /// <para>
-    /// Create a custom voice you can use for audio output (for example, in Text-to-Speech and the Realtime API). This
-    /// requires an audio sample and a previously uploaded consent recording.
+    /// For prompt-based creation, send <c>type: "prompt"</c> with a <c>name</c> and <c>prompt</c> as JSON or
+    /// multipart form data. For creation from an audio sample, send <c>type: "audio_sample"</c> with a <c>name</c>,
+    /// <c>audio_sample</c>, and <c>consent</c> recording ID as multipart form data. The type defaults to
+    /// <c>audio_sample</c> when omitted.
     /// </para>
     /// <para>
-    /// Send <c>name</c>, <c>audio_sample</c>, and the <c>consent</c> recording ID as multipart form data. The
-    /// optional <c>type</c> defaults to <c>audio_sample</c>.
-    /// </para>
-    /// <para>
-    /// Returns the saved voice's metadata. See the
-    /// <see href="https://developers.openai.com/api/docs/guides/text-to-speech#custom-voices">custom voices
-    /// guide</see> for requirements and best practices. Custom voices are limited to eligible customers.
+    /// Returns the saved voice's metadata. Voices created from text prompts are supported only in Live, not in
+    /// Realtime or the speech endpoint. The response does not include preview audio.
     /// </para>
     /// </remarks>
     /// <param name="request">The parameters of the call.</param>
@@ -475,6 +512,49 @@ public class AudioClient
         CancellationToken cancellationToken = default)
     {
         Require.NotNull(request, nameof(request));
+        request.Validate();
+        return _pipeline.SendAsync(
+            new SdkRequest(HttpMethod.Post, "/audio/voices")
+            {
+                OperationId = "createVoice",
+                Body = RequestBody.Json(request, SdkJsonContext.Default.CreateVoiceRequestModel),
+                ErrorTypes = new ErrorTypes { { SdkJsonContext.Default.ErrorResponse, "400", "404", "500" } },
+            },
+            SdkJsonContext.Default.VoiceResource,
+            options,
+            cancellationToken);
+    }
+
+    /// <summary>
+    /// Creates a custom voice from a text prompt or from a consent recording and an audio sample. Choose <c>type:
+    /// "prompt"</c> for prompt-based creation or <c>type: "audio_sample"</c> to provide an audio file and consent
+    /// recording ID; the latter type defaults to <c>audio_sample</c> when omitted. Prompt-created voices are
+    /// supported only in Live, and the response does not include preview audio.
+    /// </summary>
+    /// <remarks>
+    /// <para>Creates a voice from a text prompt or from a consent recording and an audio sample.</para>
+    /// <para>
+    /// For prompt-based creation, send <c>type: "prompt"</c> with a <c>name</c> and <c>prompt</c> as JSON or
+    /// multipart form data. For creation from an audio sample, send <c>type: "audio_sample"</c> with a <c>name</c>,
+    /// <c>audio_sample</c>, and <c>consent</c> recording ID as multipart form data. The type defaults to
+    /// <c>audio_sample</c> when omitted.
+    /// </para>
+    /// <para>
+    /// Returns the saved voice's metadata. Voices created from text prompts are supported only in Live, not in
+    /// Realtime or the speech endpoint. The response does not include preview audio.
+    /// </para>
+    /// </remarks>
+    /// <param name="request">The parameters of the call.</param>
+    /// <param name="options">Settings for this call.</param>
+    /// <param name="cancellationToken">Cancels the call.</param>
+    /// <returns>The <see cref="VoiceResource"/>.</returns>
+    /// <exception cref="SdkException">The call failed.</exception>
+    public virtual Task<VoiceResource> CreateVoiceAsync(
+        CreateVoiceMultipartRequest request,
+        RequestOptions? options = null,
+        CancellationToken cancellationToken = default)
+    {
+        Require.NotNull(request, nameof(request));
         return _pipeline.SendAsync(
             new SdkRequest(HttpMethod.Post, "/audio/voices")
             {
@@ -483,6 +563,44 @@ public class AudioClient
                 ErrorTypes = new ErrorTypes { { SdkJsonContext.Default.ErrorResponse, "400", "404", "500" } },
             },
             SdkJsonContext.Default.VoiceResource,
+            options,
+            cancellationToken);
+    }
+
+    /// <summary>
+    /// Deletes a voice created from a text prompt or an audio sample. Use <c>voice_id</c> to identify the voice, and
+    /// ensure you have voice write permission and access to its project. Deleting a voice does not delete its consent
+    /// recording; deleting an already deleted voice returns a 404.
+    /// </summary>
+    /// <remarks>
+    /// <para>Deletes a voice created from a text prompt or an audio sample.</para>
+    /// <para>
+    /// Requires voice write permission and access to the voice's project. Access to voices created from recordings is
+    /// limited to eligible customers. See the
+    /// <see href="https://developers.openai.com/api/docs/guides/custom-voices">custom voices guide</see>.
+    /// </para>
+    /// <para>
+    /// Deleting a voice does not delete its consent recording. Deleting an already deleted voice returns a 404 error.
+    /// </para>
+    /// </remarks>
+    /// <param name="voiceId">The ID of the voice to delete.</param>
+    /// <param name="options">Settings for this call.</param>
+    /// <param name="cancellationToken">Cancels the call.</param>
+    /// <returns>The <see cref="VoiceDeletedResource"/>.</returns>
+    /// <exception cref="SdkException">The call failed.</exception>
+    public virtual Task<VoiceDeletedResource> DeleteVoiceAsync(
+        string voiceId,
+        RequestOptions? options = null,
+        CancellationToken cancellationToken = default)
+    {
+        Require.NotNull(voiceId, nameof(voiceId));
+        return _pipeline.SendAsync(
+            new SdkRequest(HttpMethod.Delete, $"/audio/voices/{PathSegment.Encode("voice_id", voiceId)}")
+            {
+                OperationId = "deleteVoice",
+                ErrorTypes = new ErrorTypes { { SdkJsonContext.Default.ErrorResponse, "400", "404" } },
+            },
+            SdkJsonContext.Default.VoiceDeletedResource,
             options,
             cancellationToken);
     }

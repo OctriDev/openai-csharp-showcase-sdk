@@ -3,14 +3,13 @@
 
 namespace OctridevOpenai;
 
-/// <summary>Container expiration time in seconds relative to the 'anchor' time.</summary>
+/// <summary>The container expires after the specified number of minutes of inactivity.</summary>
 public sealed record CreateContainerBodyExpiresAfter : SdkModel
 {
     /// <summary>Time anchor for the expiration time. Currently only 'last_active_at' is supported.</summary>
     [JsonPropertyName("anchor")]
     public string Anchor { get; } = "last_active_at";
 
-    /// <summary>The <c>minutes</c> field.</summary>
     [JsonPropertyName("minutes")]
     public required long Minutes { get; init; }
 }

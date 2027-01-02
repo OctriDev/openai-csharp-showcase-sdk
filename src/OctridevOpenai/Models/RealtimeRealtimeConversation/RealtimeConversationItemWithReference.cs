@@ -29,7 +29,7 @@ public sealed record RealtimeConversationItemWithReference : SdkModel
 
     /// <summary>Identifier for the API object being returned - always <c>realtime.item</c>.</summary>
     [JsonPropertyName("object")]
-    public RealtimeConversationItemWithReferenceObject? Object { get; init; }
+    public string? Object { get; init; }
 
     /// <summary>
     /// The status of the item (<c>completed</c>, <c>incomplete</c>, <c>in_progress</c>). These have no effect on the

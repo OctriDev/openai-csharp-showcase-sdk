@@ -3,7 +3,6 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The <c>CreateModerationResponseResult</c> object.</summary>
 public sealed record CreateModerationResponseResult : SdkModel
 {
     /// <summary>Whether any of the below categories are flagged.</summary>

@@ -3,7 +3,6 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The <c>LiveFunctionToolChoiceParam</c> object.</summary>
 public sealed record LiveFunctionToolChoiceParam : SdkModel, ILiveAllowedToolsChoiceParamToolsItem
 {
     /// <summary>The tool to call. Always <c>function</c>.</summary>

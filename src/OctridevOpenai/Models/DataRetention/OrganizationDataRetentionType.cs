@@ -12,16 +12,12 @@ namespace OctridevOpenai;
 [JsonConverter(typeof(OrganizationDataRetentionTypeJsonConverter))]
 public readonly record struct OrganizationDataRetentionType(string Value)
 {
-    /// <summary>The value <c>zero_data_retention</c>.</summary>
     public static OrganizationDataRetentionType ZeroDataRetention { get; } = new("zero_data_retention");
 
-    /// <summary>The value <c>modified_abuse_monitoring</c>.</summary>
     public static OrganizationDataRetentionType ModifiedAbuseMonitoring { get; } = new("modified_abuse_monitoring");
 
-    /// <summary>The value <c>enhanced_zero_data_retention</c>.</summary>
     public static OrganizationDataRetentionType EnhancedZeroDataRetention { get; } = new("enhanced_zero_data_retention");
 
-    /// <summary>The value <c>enhanced_modified_abuse_monitoring</c>.</summary>
     public static OrganizationDataRetentionType EnhancedModifiedAbuseMonitoring { get; } = new("enhanced_modified_abuse_monitoring");
 
     /// <summary>Converts a string to a <see cref="OrganizationDataRetentionType"/>.</summary>

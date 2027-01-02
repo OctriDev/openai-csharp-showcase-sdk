@@ -3,7 +3,6 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The <c>SkillVersionListResource</c> object.</summary>
 public sealed record SkillVersionListResource : SdkModel
 {
     /// <summary>Creates the object from the fields its initializer sets.</summary>
@@ -30,12 +29,10 @@ public sealed record SkillVersionListResource : SdkModel
     [JsonRequired]
     public required IReadOnlyList<SkillVersionResource> Data { get; init; }
 
-    /// <summary>The <c>first_id</c> field.</summary>
     [JsonPropertyName("first_id")]
     [JsonIgnore(Condition = JsonIgnoreCondition.Never)]
     public required string? FirstId { get; init; }
 
-    /// <summary>The <c>last_id</c> field.</summary>
     [JsonPropertyName("last_id")]
     [JsonIgnore(Condition = JsonIgnoreCondition.Never)]
     public required string? LastId { get; init; }

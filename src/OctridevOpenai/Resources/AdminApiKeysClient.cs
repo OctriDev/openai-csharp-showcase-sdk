@@ -3,7 +3,6 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The <c>adminApiKeys</c> operations of the API.</summary>
 /// <remarks>Reached through <see cref="OpenAiClient"/>, and safe to share between threads.</remarks>
 public class AdminApiKeysClient
 {
@@ -21,9 +20,9 @@ public class AdminApiKeysClient
     }
 
     /// <summary>
-    /// Lists organization API keys, including keys associated with projects. Use <c>after</c> to continue from a key
-    /// ID and <c>order</c> to control creation-time sorting. The response includes pagination metadata to help you
-    /// determine whether more keys are available.
+    /// Lists organization API keys, including their identifiers, owners, and redacted values. Use <c>after</c> to
+    /// continue from a key ID and <c>order</c> to sort by creation time; the response includes pagination cursors and
+    /// a <c>has_more</c> indicator.
     /// </summary>
     /// <remarks>List organization API keys</remarks>
     /// <param name="request">The parameters of the call.</param>
@@ -59,9 +58,9 @@ public class AdminApiKeysClient
     }
 
     /// <summary>
-    /// Lists organization API keys, including keys associated with projects. Use <c>after</c> to continue from a key
-    /// ID and <c>order</c> to control creation-time sorting. The response includes pagination metadata to help you
-    /// determine whether more keys are available.
+    /// Lists organization API keys, including their identifiers, owners, and redacted values. Use <c>after</c> to
+    /// continue from a key ID and <c>order</c> to sort by creation time; the response includes pagination cursors and
+    /// a <c>has_more</c> indicator.
     /// </summary>
     /// <remarks>
     /// Follows every page, asking for the next one only when the items before it were read. Stop reading to stop
@@ -79,9 +78,9 @@ public class AdminApiKeysClient
         Paginator.ItemsAsync(ListPagesAsync(request, options, cancellationToken), cancellationToken);
 
     /// <summary>
-    /// Lists organization API keys, including keys associated with projects. Use <c>after</c> to continue from a key
-    /// ID and <c>order</c> to control creation-time sorting. The response includes pagination metadata to help you
-    /// determine whether more keys are available.
+    /// Lists organization API keys, including their identifiers, owners, and redacted values. Use <c>after</c> to
+    /// continue from a key ID and <c>order</c> to sort by creation time; the response includes pagination cursors and
+    /// a <c>has_more</c> indicator.
     /// </summary>
     /// <remarks>
     /// Follows every page, asking for the next one only when the one before it was read. Stop reading to stop asking.
@@ -108,8 +107,9 @@ public class AdminApiKeysClient
     }
 
     /// <summary>
-    /// Creates an organization admin API key. Provide a <c>name</c> and, optionally, <c>expires_in_seconds</c> to set
-    /// the key's lifetime. The response includes the key value, which is returned only once when the key is created.
+    /// Creates an admin API key for an organization. Supply a <c>name</c> and optionally set
+    /// <c>expires_in_seconds</c> to control when the key expires; the response includes the key value, which is
+    /// returned only at creation.
     /// </summary>
     /// <remarks>Create an organization admin API key</remarks>
     /// <param name="request">The parameters of the call.</param>
@@ -142,9 +142,8 @@ public class AdminApiKeysClient
     }
 
     /// <summary>
-    /// Retrieves details for an organization API key. Use <c>key_id</c> to identify the key whose metadata you need.
-    /// The response includes the redacted key value, creation and expiration timestamps, last-use time, and owner
-    /// details.
+    /// Retrieves details for a single organization API key, including its owner, creation time, expiration, and
+    /// redacted value. Supply <c>key_id</c> to select the key.
     /// </summary>
     /// <remarks>Retrieve a single organization API key</remarks>
     /// <param name="keyId">The ID of the API key.</param>
@@ -175,8 +174,8 @@ public class AdminApiKeysClient
     }
 
     /// <summary>
-    /// Deletes an organization admin API key. Use <c>key_id</c> to identify the key to remove. The response confirms
-    /// deletion with the key identifier and a <c>deleted</c> flag.
+    /// Deletes an organization admin API key. Use <c>key_id</c> to identify the key to remove; the authenticated user
+    /// must have permission to perform this operation.
     /// </summary>
     /// <remarks>Delete an organization admin API key</remarks>
     /// <param name="keyId">The ID of the API key to be deleted.</param>

@@ -12,13 +12,10 @@ namespace OctridevOpenai;
 [JsonConverter(typeof(WebSearchModeResourceJsonConverter))]
 public readonly record struct WebSearchModeResource(string Value)
 {
-    /// <summary>The value <c>disabled</c>.</summary>
     public static WebSearchModeResource Disabled { get; } = new("disabled");
 
-    /// <summary>The value <c>cached</c>.</summary>
     public static WebSearchModeResource Cached { get; } = new("cached");
 
-    /// <summary>The value <c>live</c>.</summary>
     public static WebSearchModeResource Live { get; } = new("live");
 
     /// <summary>Converts a string to a <see cref="WebSearchModeResource"/>.</summary>

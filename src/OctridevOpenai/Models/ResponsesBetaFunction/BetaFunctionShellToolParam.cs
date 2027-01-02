@@ -4,14 +4,22 @@
 namespace OctridevOpenai;
 
 /// <summary>A tool that allows the model to execute shell commands.</summary>
-public sealed record BetaFunctionShellToolParam : SdkModel, IBetaTool, IBetaToolSearchOutputTool, IClearable
+public sealed record BetaFunctionShellToolParam
+    : SdkModel,
+        IBetaToolRequest,
+        IBetaToolSearchOutputTool,
+        IBetaReplayTool,
+        IBetaConfigurationToolDefinition,
+        IBetaTool,
+        IBetaToolSearchOutputToolRequest,
+        IBetaResponseContextTool,
+        IClearable
 {
     /// <summary>The type of the shell tool. Always <c>shell</c>.</summary>
     [JsonPropertyName("type")]
     [JsonRequired]
     public string Type { get; init; } = "shell";
 
-    /// <summary>The <c>environment</c> field.</summary>
     [JsonPropertyName("environment")]
     public IBetaFunctionShellToolParamEnvironment? Environment { get; init; }
 

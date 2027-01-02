@@ -4,7 +4,7 @@
 namespace OctridevOpenai;
 
 /// <summary>Creates a voice from a consent recording and an audio sample. Requires multipart/form-data.</summary>
-public sealed record CreateVoiceFromConsentRequest : SdkModel
+public sealed record CreateVoiceFromConsentRequest : SdkModel, ICreateVoiceRequest
 {
     /// <summary>The voice creation method. Defaults to <c>audio_sample</c> when omitted.</summary>
     [JsonPropertyName("type")]

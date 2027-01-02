@@ -3,7 +3,6 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The <c>BetaSkillReferenceParam</c> object.</summary>
 public sealed record BetaSkillReferenceParam : SdkModel, IBetaContainerAutoParamSkillsItem
 {
     /// <summary>References a skill created with the /v1/skills endpoint.</summary>

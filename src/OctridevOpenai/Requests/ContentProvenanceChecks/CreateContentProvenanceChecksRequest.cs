@@ -6,6 +6,9 @@ namespace OctridevOpenai;
 /// <summary>The parameters of <see cref="ContentProvenanceChecksClient.CreateAsync"/>.</summary>
 public sealed record CreateContentProvenanceChecksRequest
 {
-    /// <summary>The image or audio file to check for supported OpenAI provenance signals.</summary>
+    /// <summary>
+    /// The image or audio file to check for supported OpenAI provenance signals. Supported image formats are PNG,
+    /// JPEG, WebP, and GIF (including animated GIFs).
+    /// </summary>
     public required FileUpload File { get; init; }
 }

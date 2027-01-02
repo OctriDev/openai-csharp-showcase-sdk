@@ -7,7 +7,15 @@ namespace OctridevOpenai;
 /// Defines a function in your own code the model can choose to call. Learn more about
 /// <see href="https://developers.openai.com/api/docs/guides/function-calling">function calling</see>.
 /// </summary>
-public sealed record BetaFunctionTool : SdkModel, IBetaTool, IBetaToolSearchOutputTool, IClearable
+public sealed record BetaFunctionTool
+    : SdkModel,
+        IBetaToolRequest,
+        IBetaToolSearchOutputTool,
+        IBetaReplayTool,
+        IBetaTool,
+        IBetaToolSearchOutputToolRequest,
+        IBetaResponseContextTool,
+        IClearable
 {
     /// <summary>Creates the object from the fields its initializer sets.</summary>
     public BetaFunctionTool()
@@ -33,11 +41,9 @@ public sealed record BetaFunctionTool : SdkModel, IBetaTool, IBetaToolSearchOutp
     [JsonRequired]
     public required string Name { get; init; }
 
-    /// <summary>The <c>async</c> field.</summary>
     [JsonPropertyName("async")]
     public bool? Async { get; init; }
 
-    /// <summary>The <c>description</c> field.</summary>
     [JsonPropertyName("description")]
     public string? Description { get; init; }
 
@@ -50,7 +56,6 @@ public sealed record BetaFunctionTool : SdkModel, IBetaTool, IBetaToolSearchOutp
     [JsonPropertyName("output_schema")]
     public IReadOnlyDictionary<string, JsonNode?>? OutputSchema { get; init; }
 
-    /// <summary>The <c>strict</c> field.</summary>
     [JsonPropertyName("strict")]
     [JsonIgnore(Condition = JsonIgnoreCondition.Never)]
     public required bool? Strict { get; init; }

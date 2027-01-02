@@ -12,10 +12,8 @@ namespace OctridevOpenai;
 [JsonConverter(typeof(ListChatCompletionsOrderJsonConverter))]
 public readonly record struct ListChatCompletionsOrder(string Value)
 {
-    /// <summary>The value <c>asc</c>.</summary>
     public static ListChatCompletionsOrder Asc { get; } = new("asc");
 
-    /// <summary>The value <c>desc</c>.</summary>
     public static ListChatCompletionsOrder Desc { get; } = new("desc");
 
     /// <summary>Converts a string to a <see cref="ListChatCompletionsOrder"/>.</summary>

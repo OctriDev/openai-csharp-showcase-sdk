@@ -8,25 +8,22 @@ namespace OctridevOpenai;
 /// but with lower variance.
 /// </summary>
 /// <remarks>
-/// Read <see cref="SdkUnion.Value"/> with a type pattern: it is
-/// <see cref="FineTuneDpoHyperparametersBatchSizeAuto"/> or <c>long</c>, or a <see cref="JsonElement"/> when the
-/// API sends something else.
+/// Read <see cref="SdkUnion.Value"/> with a type pattern: it is <c>string</c> or <c>long</c>, or a
+/// <see cref="JsonElement"/> when the API sends something else.
 /// </remarks>
 [JsonConverter(typeof(FineTuneDpoHyperparametersBatchSizeJsonConverter))]
 public sealed class FineTuneDpoHyperparametersBatchSize : SdkUnion
 {
-    /// <summary>Holds a <c>FineTuneDpoHyperparametersBatchSizeAuto</c>.</summary>
-    public FineTuneDpoHyperparametersBatchSize(FineTuneDpoHyperparametersBatchSizeAuto value) => Value = value;
+    /// <summary>Holds a <c>string</c>.</summary>
+    public FineTuneDpoHyperparametersBatchSize(string value) => Value = value;
 
     /// <summary>Holds a <c>long</c>.</summary>
     public FineTuneDpoHyperparametersBatchSize(long value) => Value = value;
 
     internal FineTuneDpoHyperparametersBatchSize(JsonElement value) => Value = value;
 
-    /// <summary>Converts a <c>FineTuneDpoHyperparametersBatchSizeAuto</c>.</summary>
-    public static implicit operator FineTuneDpoHyperparametersBatchSize(
-        FineTuneDpoHyperparametersBatchSizeAuto value) =>
-        new(value);
+    /// <summary>Converts a <c>string</c>.</summary>
+    public static implicit operator FineTuneDpoHyperparametersBatchSize(string value) => new(value);
 
     /// <summary>Converts a <c>long</c>.</summary>
     public static implicit operator FineTuneDpoHyperparametersBatchSize(long value) => new(value);
@@ -38,7 +35,7 @@ internal sealed class FineTuneDpoHyperparametersBatchSizeJsonConverter
     protected override FineTuneDpoHyperparametersBatchSize? Read(JsonElement json) =>
         Match(json) switch
         {
-            FineTuneDpoHyperparametersBatchSizeAuto item1 => new(item1),
+            string item1 => new(item1),
             long item2 => new(item2),
             _ => new(UnionReader.Unknown(json)),
         };
@@ -50,8 +47,8 @@ internal sealed class FineTuneDpoHyperparametersBatchSizeJsonConverter
     {
         switch (value.Value)
         {
-            case FineTuneDpoHyperparametersBatchSizeAuto item1:
-                JsonSerializer.Serialize(writer, item1, SdkJsonContext.Default.FineTuneDpoHyperparametersBatchSizeAuto);
+            case string item1:
+                JsonSerializer.Serialize(writer, item1, SdkJsonContext.Default.String);
                 break;
             case long item2:
                 JsonSerializer.Serialize(writer, item2, SdkJsonContext.Default.Int64);
@@ -65,9 +62,7 @@ internal sealed class FineTuneDpoHyperparametersBatchSizeJsonConverter
     private static object? Match(JsonElement json) =>
         json.ValueKind switch
         {
-            JsonValueKind.String => UnionReader.FirstMatch(
-                json,
-                SdkJsonContext.Default.FineTuneDpoHyperparametersBatchSizeAuto),
+            JsonValueKind.String => UnionReader.FirstMatch(json, SdkJsonContext.Default.String),
             JsonValueKind.Number => UnionReader.FirstMatch(json, SdkJsonContext.Default.Int64),
             _ => null,
         };

@@ -3,7 +3,6 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The <c>FineTuningIntegration</c> object.</summary>
 public sealed record FineTuningIntegration : SdkModel
 {
     /// <summary>The type of the integration being enabled for the fine-tuning job</summary>

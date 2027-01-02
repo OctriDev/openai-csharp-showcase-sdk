@@ -3,7 +3,6 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The <c>SynthIdProvenanceResult</c> object.</summary>
 public sealed record SynthIdProvenanceResult : SdkModel, IProvenanceResourceResultsItem
 {
     /// <summary>Creates the object from the fields its initializer sets.</summary>
@@ -35,12 +34,10 @@ public sealed record SynthIdProvenanceResult : SdkModel, IProvenanceResourceResu
     [JsonRequired]
     public required ProvenanceDetectionResultApi Outcome { get; init; }
 
-    /// <summary>The <c>model</c> field.</summary>
     [JsonPropertyName("model")]
     [JsonIgnore(Condition = JsonIgnoreCondition.Never)]
     public required string? Model { get; init; }
 
-    /// <summary>The <c>generated_at</c> field.</summary>
     [JsonPropertyName("generated_at")]
     [JsonIgnore(Condition = JsonIgnoreCondition.Never)]
     public required string? GeneratedAt { get; init; }

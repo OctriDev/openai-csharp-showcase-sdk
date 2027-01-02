@@ -3,7 +3,6 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The <c>ListAuditLogsEffectiveAt</c> object.</summary>
 public sealed record ListAuditLogsEffectiveAt : SdkModel
 {
     /// <summary>Return only events whose <c>effective_at</c> (Unix seconds) is greater than this value.</summary>

@@ -6,11 +6,14 @@ namespace OctridevOpenai;
 /// <summary>Configuration for input and output audio.</summary>
 public sealed record RealtimeSessionCreateRequestGaAudio : SdkModel
 {
-    /// <summary>The <c>input</c> field.</summary>
+    /// <summary>
+    /// Leave turn detection at its default for automatic replies. The example uses manual turns for live
+    /// transcription. Send <c>input_audio_buffer.commit</c> after each turn, then <c>response.create</c> to trigger a
+    /// reply.
+    /// </summary>
     [JsonPropertyName("input")]
     public RealtimeSessionCreateRequestGaAudioInput? Input { get; init; }
 
-    /// <summary>The <c>output</c> field.</summary>
     [JsonPropertyName("output")]
     public RealtimeSessionCreateRequestGaAudioOutput? Output { get; init; }
 }

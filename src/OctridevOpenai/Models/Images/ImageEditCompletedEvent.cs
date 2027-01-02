@@ -7,6 +7,13 @@ namespace OctridevOpenai;
 public sealed record ImageEditCompletedEvent : SdkModel, IImageEditStreamEvent
 {
     /// <summary>
+    /// The model used to generate the image. The API may return a dated snapshot in place of the requested alias or
+    /// the endpoint’s default model ID.
+    /// </summary>
+    [JsonPropertyName("model")]
+    public string? Model { get; init; }
+
+    /// <summary>
     /// The effective safety identifier used for safety monitoring and abuse detection. This is the non-empty
     /// <c>safety_identifier</c> from the request, or the deprecated <c>user</c> value when <c>safety_identifier</c>
     /// is omitted, null, or empty.

@@ -21,7 +21,6 @@ public sealed record ApplyPatchToolCallOutput : SdkModel, IConversationItem, IOu
     [JsonPropertyName("call_id")]
     public required string CallId { get; init; }
 
-    /// <summary>The <c>caller</c> field.</summary>
     [JsonPropertyName("caller")]
     public IToolCallCaller? Caller { get; init; }
 
@@ -29,7 +28,6 @@ public sealed record ApplyPatchToolCallOutput : SdkModel, IConversationItem, IOu
     [JsonPropertyName("status")]
     public required ApplyPatchCallOutputStatus Status { get; init; }
 
-    /// <summary>The <c>output</c> field.</summary>
     [JsonPropertyName("output")]
     public string? Output { get; init; }
 

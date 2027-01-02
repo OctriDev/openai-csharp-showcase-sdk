@@ -10,7 +10,6 @@ public sealed record AssistantsNamedToolChoice : SdkModel
     [JsonPropertyName("type")]
     public required AssistantsNamedToolChoiceType Type { get; init; }
 
-    /// <summary>The <c>function</c> field.</summary>
     [JsonPropertyName("function")]
     public AssistantsNamedToolChoiceFunction? Function { get; init; }
 }

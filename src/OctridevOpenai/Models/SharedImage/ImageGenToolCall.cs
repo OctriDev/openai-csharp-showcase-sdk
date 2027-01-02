@@ -6,10 +6,12 @@ namespace OctridevOpenai;
 /// <summary>An image generation request made by the model.</summary>
 public sealed record ImageGenToolCall
     : SdkModel,
-        IItem,
+        IConversationInputItem,
         IConversationItem,
+        IItem,
         IOutputItem,
         IItemResource,
+        IItemRequest,
         IItemField,
         IClearable
 {
@@ -41,7 +43,6 @@ public sealed record ImageGenToolCall
     [JsonRequired]
     public required ImageGenToolCallStatus Status { get; init; }
 
-    /// <summary>The <c>result</c> field.</summary>
     [JsonPropertyName("result")]
     [JsonIgnore(Condition = JsonIgnoreCondition.Never)]
     public required string? Result { get; init; }
@@ -50,27 +51,24 @@ public sealed record ImageGenToolCall
     [JsonPropertyName("error")]
     public ImageGenToolCallError? Error { get; init; }
 
-    /// <summary>The <c>size</c> field.</summary>
     [JsonPropertyName("size")]
     public string? Size { get; init; }
 
-    /// <summary>The <c>quality</c> field.</summary>
     [JsonPropertyName("quality")]
     public ImageGenToolCallQuality? Quality { get; init; }
 
-    /// <summary>The <c>action</c> field.</summary>
     [JsonPropertyName("action")]
     public ImageGenActionEnum? Action { get; init; }
 
-    /// <summary>The <c>background</c> field.</summary>
     [JsonPropertyName("background")]
     public ImageBackground? Background { get; init; }
 
-    /// <summary>The <c>output_format</c> field.</summary>
     [JsonPropertyName("output_format")]
     public ImageOutputFormat? OutputFormat { get; init; }
 
-    /// <summary>The <c>revised_prompt</c> field.</summary>
+    [JsonPropertyName("svg_usage")]
+    public SvgUsage? SvgUsage { get; init; }
+
     [JsonPropertyName("revised_prompt")]
     public string? RevisedPrompt { get; init; }
 

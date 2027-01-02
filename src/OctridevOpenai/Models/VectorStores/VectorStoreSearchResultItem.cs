@@ -3,7 +3,6 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The <c>VectorStoreSearchResultItem</c> object.</summary>
 public sealed record VectorStoreSearchResultItem : SdkModel
 {
     /// <summary>Creates the object from the fields its initializer sets.</summary>

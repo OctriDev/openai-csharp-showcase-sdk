@@ -40,7 +40,6 @@ public sealed record OrganizationProjectCertificate : SdkModel
     [JsonRequired]
     public required long CreatedAt { get; init; }
 
-    /// <summary>The <c>certificate_details</c> field.</summary>
     [JsonPropertyName("certificate_details")]
     [JsonRequired]
     public required OrganizationProjectCertificateCertificateDetails CertificateDetails { get; init; }

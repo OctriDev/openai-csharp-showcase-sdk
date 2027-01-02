@@ -3,7 +3,7 @@
 
 namespace OctridevOpenai;
 
-/// <summary>A reusable agent scoped to the caller's project.</summary>
+/// <summary>A reusable agent saved in your project or published by OpenAI.</summary>
 public sealed record AgentResource : SdkModel
 {
     /// <summary>Creates the object from the fields its initializer sets.</summary>
@@ -56,6 +56,10 @@ public sealed record AgentResource : SdkModel
     [JsonRequired]
     public required IReadOnlyDictionary<string, string> Metadata { get; init; }
 
+    /// <summary>The agent's default environment, or null if no default is saved.</summary>
+    [JsonPropertyName("default_environment")]
+    public IAgentEnvironmentResource? DefaultEnvironment { get; init; }
+
     /// <summary>The requested model name used for inference.</summary>
     [JsonPropertyName("model")]
     [JsonRequired]
@@ -90,4 +94,12 @@ public sealed record AgentResource : SdkModel
     [JsonPropertyName("multi_agent")]
     [JsonRequired]
     public required MultiAgentConfigResource MultiAgent { get; init; }
+
+    /// <summary>The effective context compaction settings.</summary>
+    [JsonPropertyName("compaction")]
+    public CompactionResource? Compaction { get; init; }
+
+    /// <summary>The effective experimental settings for the agent.</summary>
+    [JsonPropertyName("experimental")]
+    public ExperimentalConfigResource? Experimental { get; init; }
 }

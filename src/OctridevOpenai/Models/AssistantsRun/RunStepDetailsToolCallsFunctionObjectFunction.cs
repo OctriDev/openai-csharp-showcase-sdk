@@ -30,7 +30,6 @@ public sealed record RunStepDetailsToolCallsFunctionObjectFunction : SdkModel
     [JsonRequired]
     public required string Arguments { get; init; }
 
-    /// <summary>The <c>output</c> field.</summary>
     [JsonPropertyName("output")]
     [JsonIgnore(Condition = JsonIgnoreCondition.Never)]
     public required string? Output { get; init; }

@@ -3,10 +3,8 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The <c>ChatCompletionMessageToolCallChunk</c> object.</summary>
 public sealed record ChatCompletionMessageToolCallChunk : SdkModel
 {
-    /// <summary>The <c>index</c> field.</summary>
     [JsonPropertyName("index")]
     public required long Index { get; init; }
 
@@ -16,9 +14,8 @@ public sealed record ChatCompletionMessageToolCallChunk : SdkModel
 
     /// <summary>The type of the tool. Currently, only <c>function</c> is supported.</summary>
     [JsonPropertyName("type")]
-    public ChatCompletionMessageToolCallChunkType? Type { get; init; }
+    public string? Type { get; init; }
 
-    /// <summary>The <c>function</c> field.</summary>
     [JsonPropertyName("function")]
     public ChatCompletionMessageToolCallChunkFunction? Function { get; init; }
 }

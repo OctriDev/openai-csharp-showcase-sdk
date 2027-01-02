@@ -6,6 +6,5 @@ namespace OctridevOpenai;
 /// <summary>The sample rate of the audio. Always <c>24000</c>.</summary>
 public enum RealtimeAudioFormatsPcmAudioFormatRate
 {
-    /// <summary>The value <c>24000</c>.</summary>
     Value24000 = 24000,
 }

@@ -42,12 +42,12 @@ public sealed record RealtimeResponseCreateParams : SdkModel
 
     /// <summary>
     /// Whether the model may call multiple tools in parallel. Only supported by reasoning Realtime models such as
-    /// <c>gpt-realtime-2</c>.
+    /// <c>gpt-realtime-2.1</c>.
     /// </summary>
     [JsonPropertyName("parallel_tool_calls")]
     public bool? ParallelToolCalls { get; init; }
 
-    /// <summary>Configuration for reasoning-capable Realtime models such as <c>gpt-realtime-2</c>.</summary>
+    /// <summary>Configuration for reasoning-capable Realtime models such as <c>gpt-realtime-2.1</c>.</summary>
     [JsonPropertyName("reasoning")]
     public RealtimeReasoning? Reasoning { get; init; }
 
@@ -71,7 +71,7 @@ public sealed record RealtimeResponseCreateParams : SdkModel
     /// <summary>
     /// <para>
     /// Set of 16 key-value pairs that can be attached to an object. This can be useful for storing additional
-    /// information about the object in a structured format, and querying for objects via API or the dashboard.
+    /// information about the object in a structured format.
     /// </para>
     /// <para>
     /// Keys are strings with a maximum length of 64 characters. Values are strings with a maximum length of 512
@@ -82,10 +82,14 @@ public sealed record RealtimeResponseCreateParams : SdkModel
     public IReadOnlyDictionary<string, string>? Metadata { get; init; }
 
     /// <summary>
-    /// Reference to a prompt template and its variables.
-    /// <see href="https://developers.openai.com/api/docs/guides/text?api-mode=responses#version-prompts-in-code">Learn
-    /// more</see>.
+    /// <para>Reference to a prompt template and its variables.</para>
+    /// <para>
+    /// This field is deprecated in favor of
+    /// <see href="https://developers.openai.com/api/docs/guides/prompting/migrate-from-prompt-object">prompts in
+    /// application code</see>. OpenAI scheduled the shutdown of saved prompts for November 30, 2026.
+    /// </para>
     /// </summary>
+    [Obsolete("The API has deprecated this.")]
     [JsonPropertyName("prompt")]
     public Prompt? Prompt { get; init; }
 
@@ -95,5 +99,5 @@ public sealed record RealtimeResponseCreateParams : SdkModel
     /// Note that this can include references to items that previously appeared in the session using their id.
     /// </summary>
     [JsonPropertyName("input")]
-    public IReadOnlyList<IRealtimeConversationItem>? Input { get; init; }
+    public IReadOnlyList<IRealtimeResponseInputItem>? Input { get; init; }
 }

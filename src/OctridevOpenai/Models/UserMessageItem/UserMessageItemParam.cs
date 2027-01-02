@@ -3,10 +3,8 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The <c>UserMessageItemParam</c> object.</summary>
 public sealed record UserMessageItemParam : SdkModel, IResponseSteerInputItem
 {
-    /// <summary>The <c>id</c> field.</summary>
     [JsonPropertyName("id")]
     public string? Id { get; init; }
 
@@ -24,7 +22,6 @@ public sealed record UserMessageItemParam : SdkModel, IResponseSteerInputItem
     [JsonPropertyName("content")]
     public required UserMessageItemParamContent Content { get; init; }
 
-    /// <summary>The <c>status</c> field.</summary>
     [JsonPropertyName("status")]
     public string? Status { get; init; }
 }

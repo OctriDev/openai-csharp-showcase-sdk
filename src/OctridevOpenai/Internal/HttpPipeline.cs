@@ -25,11 +25,16 @@ internal sealed class HttpPipeline
     private readonly ErrorReporter _reporter;
     private readonly Authenticator _authenticator;
 
+    // They are in the environment, so a credential of the call itself takes their place.
+    private readonly bool _hasFoundCredentials;
+
     public HttpPipeline(OpenAiClientOptions options, HttpClient? httpClient)
     {
         Require.NotNull(options, nameof(options));
         _options = options;
-        _authenticator = new Authenticator(options);
+        var found = EnvironmentCredentials.Read(options);
+        _hasFoundCredentials = found is not null;
+        _authenticator = new Authenticator(found ?? options);
         _httpClient = httpClient ?? SharedHttpClient;
         _reporter = new ErrorReporter(options.Logging, SharedHttpClient);
     }
@@ -66,6 +71,13 @@ internal sealed class HttpPipeline
             {
                 using var response = exchange.Response;
                 var body = await ResponseReader.BodyAsync(response, cancellationToken).ConfigureAwait(false);
+                if (request.RepliesWithText && ResponseReader.IsText(response))
+                {
+                    body = JsonSerializer.SerializeToUtf8Bytes(
+                        ResponseReader.Text(body, response),
+                        SdkJsonContext.Default.String);
+                }
+
                 var message = Describe(exchange);
                 return new SdkResponse<T>
                 {
@@ -223,12 +235,15 @@ internal sealed class HttpPipeline
         var retry = options?.Retry ?? _options.Retry;
         var timeout = options?.Timeout ?? _options.Timeout;
         var idempotencyKey = IdempotencyKey(request, options);
-        var credentials = _authenticator.Resolve(request.Security);
+        var credentials = _hasFoundCredentials
+            && (Redirects.CarriesCredential(options?.Headers) || Redirects.CarriesCredential(request.Headers))
+            ? new RequestCredentials()
+            : _authenticator.Resolve(request.Security);
         var send = CreateHandler(request, completion);
         var stopwatch = Stopwatch.StartNew();
         for (var attempt = 1; ; attempt++)
         {
-            TimeSpan? asked;
+            TimeSpan? wait;
             using var message = CreateMessage(request, options, credentials, idempotencyKey);
             try
             {
@@ -240,23 +255,29 @@ internal sealed class HttpPipeline
 
                 using (response)
                 {
-                    if (attempt >= retry.MaxAttempts || !CanRepeat(request, (int)response.StatusCode, retry))
+                    wait = attempt < retry.MaxAttempts
+                        && CanRepeat(request, idempotencyKey, (int)response.StatusCode, retry)
+                        ? Retries.Wait(retry, attempt, ResponseReader.RetryAfter(response))
+                        : null;
+                    if (wait is null)
                     {
                         var body = await ResponseReader.BodyAsync(response, cancellationToken).ConfigureAwait(false);
-                        throw ResponseReader.Error(response, body, request.ErrorTypes);
+                        throw ResponseReader.Error(
+                            response,
+                            body,
+                            request.ErrorTypes,
+                            Redirects.Advice(response.StatusCode, message, BaseUri(request)));
                     }
-
-                    asked = ResponseReader.RetryAfter(response);
                 }
             }
             catch (SdkException exception) when (exception is SdkNetworkException or SdkTimeoutException
                 && attempt < retry.MaxAttempts
                 && CanRepeat(request, idempotencyKey))
             {
-                asked = null;
+                wait = Retries.Wait(retry, attempt, asked: null);
             }
 
-            await Task.Delay(Retries.Wait(retry, attempt, asked), cancellationToken).ConfigureAwait(false);
+            await Task.Delay(wait.GetValueOrDefault(), cancellationToken).ConfigureAwait(false);
         }
     }
 
@@ -393,10 +414,9 @@ internal sealed class HttpPipeline
     }
 
     /// <summary>Whether a request the server refused can be sent again.</summary>
-    private static bool CanRepeat(SdkRequest request, int status, RetryOptions retry) =>
-        request.Body?.CanRepeat != false
-            && retry.StatusCodes.Contains(status)
-            && (IdempotentMethods.Contains(request.Method.Method) || status is 429 or 503);
+    private static bool CanRepeat(SdkRequest request, string? idempotencyKey, int status, RetryOptions retry) =>
+        retry.StatusCodes.Contains(status)
+            && (CanRepeat(request, idempotencyKey) || (status is 429 or 503 && request.Body?.CanRepeat != false));
 
     /// <summary>Whether a request can be sent again when the server may already have applied it.</summary>
     private static bool CanRepeat(SdkRequest request, string? idempotencyKey) =>

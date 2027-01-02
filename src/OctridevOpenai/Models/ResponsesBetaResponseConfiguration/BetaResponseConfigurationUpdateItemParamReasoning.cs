@@ -3,9 +3,12 @@
 
 namespace OctridevOpenai;
 
-/// <summary>Updates to reasoning configuration. Only effort is supported.</summary>
+/// <summary>Update the reasoning settings.</summary>
 public sealed record BetaResponseConfigurationUpdateItemParamReasoning : SdkModel, IClearable
 {
+    [JsonPropertyName("experimental")]
+    public BetaExperimentalReasoningParam? Experimental { get; init; }
+
     /// <summary>
     /// The reasoning effort to use for subsequent responses until another configuration update replaces it.
     /// </summary>

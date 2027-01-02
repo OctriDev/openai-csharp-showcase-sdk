@@ -18,19 +18,14 @@ namespace OctridevOpenai;
 [JsonConverter(typeof(CreateChatCompletionStreamResponseChoiceFinishReasonJsonConverter))]
 public readonly record struct CreateChatCompletionStreamResponseChoiceFinishReason(string Value)
 {
-    /// <summary>The value <c>stop</c>.</summary>
     public static CreateChatCompletionStreamResponseChoiceFinishReason Stop { get; } = new("stop");
 
-    /// <summary>The value <c>length</c>.</summary>
     public static CreateChatCompletionStreamResponseChoiceFinishReason Length { get; } = new("length");
 
-    /// <summary>The value <c>tool_calls</c>.</summary>
     public static CreateChatCompletionStreamResponseChoiceFinishReason ToolCalls { get; } = new("tool_calls");
 
-    /// <summary>The value <c>content_filter</c>.</summary>
     public static CreateChatCompletionStreamResponseChoiceFinishReason ContentFilter { get; } = new("content_filter");
 
-    /// <summary>The value <c>function_call</c>.</summary>
     public static CreateChatCompletionStreamResponseChoiceFinishReason FunctionCall { get; } = new("function_call");
 
     /// <summary>Converts a string to a <see cref="CreateChatCompletionStreamResponseChoiceFinishReason"/>.</summary>

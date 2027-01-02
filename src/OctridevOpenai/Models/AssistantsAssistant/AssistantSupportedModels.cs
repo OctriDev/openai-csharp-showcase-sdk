@@ -12,130 +12,88 @@ namespace OctridevOpenai;
 [JsonConverter(typeof(AssistantSupportedModelsJsonConverter))]
 public readonly record struct AssistantSupportedModels(string Value)
 {
-    /// <summary>The value <c>gpt-5</c>.</summary>
     public static AssistantSupportedModels Gpt5 { get; } = new("gpt-5");
 
-    /// <summary>The value <c>gpt-5-mini</c>.</summary>
     public static AssistantSupportedModels Gpt5Mini { get; } = new("gpt-5-mini");
 
-    /// <summary>The value <c>gpt-5-nano</c>.</summary>
     public static AssistantSupportedModels Gpt5Nano { get; } = new("gpt-5-nano");
 
-    /// <summary>The value <c>gpt-5-2025-08-07</c>.</summary>
     public static AssistantSupportedModels Gpt520250807 { get; } = new("gpt-5-2025-08-07");
 
-    /// <summary>The value <c>gpt-5-mini-2025-08-07</c>.</summary>
     public static AssistantSupportedModels Gpt5Mini20250807 { get; } = new("gpt-5-mini-2025-08-07");
 
-    /// <summary>The value <c>gpt-5-nano-2025-08-07</c>.</summary>
     public static AssistantSupportedModels Gpt5Nano20250807 { get; } = new("gpt-5-nano-2025-08-07");
 
-    /// <summary>The value <c>gpt-4.1</c>.</summary>
     public static AssistantSupportedModels Gpt41 { get; } = new("gpt-4.1");
 
-    /// <summary>The value <c>gpt-4.1-mini</c>.</summary>
     public static AssistantSupportedModels Gpt41Mini { get; } = new("gpt-4.1-mini");
 
-    /// <summary>The value <c>gpt-4.1-nano</c>.</summary>
     public static AssistantSupportedModels Gpt41Nano { get; } = new("gpt-4.1-nano");
 
-    /// <summary>The value <c>gpt-4.1-2025-04-14</c>.</summary>
     public static AssistantSupportedModels Gpt4120250414 { get; } = new("gpt-4.1-2025-04-14");
 
-    /// <summary>The value <c>gpt-4.1-mini-2025-04-14</c>.</summary>
     public static AssistantSupportedModels Gpt41Mini20250414 { get; } = new("gpt-4.1-mini-2025-04-14");
 
-    /// <summary>The value <c>gpt-4.1-nano-2025-04-14</c>.</summary>
     public static AssistantSupportedModels Gpt41Nano20250414 { get; } = new("gpt-4.1-nano-2025-04-14");
 
-    /// <summary>The value <c>o3-mini</c>.</summary>
     public static AssistantSupportedModels O3Mini { get; } = new("o3-mini");
 
-    /// <summary>The value <c>o3-mini-2025-01-31</c>.</summary>
     public static AssistantSupportedModels O3Mini20250131 { get; } = new("o3-mini-2025-01-31");
 
-    /// <summary>The value <c>o1</c>.</summary>
     public static AssistantSupportedModels O1 { get; } = new("o1");
 
-    /// <summary>The value <c>o1-2024-12-17</c>.</summary>
     public static AssistantSupportedModels O120241217 { get; } = new("o1-2024-12-17");
 
-    /// <summary>The value <c>gpt-4o</c>.</summary>
     public static AssistantSupportedModels Gpt4o { get; } = new("gpt-4o");
 
-    /// <summary>The value <c>gpt-4o-2024-11-20</c>.</summary>
     public static AssistantSupportedModels Gpt4o20241120 { get; } = new("gpt-4o-2024-11-20");
 
-    /// <summary>The value <c>gpt-4o-2024-08-06</c>.</summary>
     public static AssistantSupportedModels Gpt4o20240806 { get; } = new("gpt-4o-2024-08-06");
 
-    /// <summary>The value <c>gpt-4o-2024-05-13</c>.</summary>
     public static AssistantSupportedModels Gpt4o20240513 { get; } = new("gpt-4o-2024-05-13");
 
-    /// <summary>The value <c>gpt-4o-mini</c>.</summary>
     public static AssistantSupportedModels Gpt4oMini { get; } = new("gpt-4o-mini");
 
-    /// <summary>The value <c>gpt-4o-mini-2024-07-18</c>.</summary>
     public static AssistantSupportedModels Gpt4oMini20240718 { get; } = new("gpt-4o-mini-2024-07-18");
 
-    /// <summary>The value <c>gpt-4.5-preview</c>.</summary>
     public static AssistantSupportedModels Gpt45Preview { get; } = new("gpt-4.5-preview");
 
-    /// <summary>The value <c>gpt-4.5-preview-2025-02-27</c>.</summary>
     public static AssistantSupportedModels Gpt45Preview20250227 { get; } = new("gpt-4.5-preview-2025-02-27");
 
-    /// <summary>The value <c>gpt-4-turbo</c>.</summary>
     public static AssistantSupportedModels Gpt4Turbo { get; } = new("gpt-4-turbo");
 
-    /// <summary>The value <c>gpt-4-turbo-2024-04-09</c>.</summary>
     public static AssistantSupportedModels Gpt4Turbo20240409 { get; } = new("gpt-4-turbo-2024-04-09");
 
-    /// <summary>The value <c>gpt-4-0125-preview</c>.</summary>
     public static AssistantSupportedModels Gpt40125Preview { get; } = new("gpt-4-0125-preview");
 
-    /// <summary>The value <c>gpt-4-turbo-preview</c>.</summary>
     public static AssistantSupportedModels Gpt4TurboPreview { get; } = new("gpt-4-turbo-preview");
 
-    /// <summary>The value <c>gpt-4-1106-preview</c>.</summary>
     public static AssistantSupportedModels Gpt41106Preview { get; } = new("gpt-4-1106-preview");
 
-    /// <summary>The value <c>gpt-4-vision-preview</c>.</summary>
     public static AssistantSupportedModels Gpt4VisionPreview { get; } = new("gpt-4-vision-preview");
 
-    /// <summary>The value <c>gpt-4</c>.</summary>
     public static AssistantSupportedModels Gpt4 { get; } = new("gpt-4");
 
-    /// <summary>The value <c>gpt-4-0314</c>.</summary>
     public static AssistantSupportedModels Gpt40314 { get; } = new("gpt-4-0314");
 
-    /// <summary>The value <c>gpt-4-0613</c>.</summary>
     public static AssistantSupportedModels Gpt40613 { get; } = new("gpt-4-0613");
 
-    /// <summary>The value <c>gpt-4-32k</c>.</summary>
     public static AssistantSupportedModels Gpt432k { get; } = new("gpt-4-32k");
 
-    /// <summary>The value <c>gpt-4-32k-0314</c>.</summary>
     public static AssistantSupportedModels Gpt432k0314 { get; } = new("gpt-4-32k-0314");
 
-    /// <summary>The value <c>gpt-4-32k-0613</c>.</summary>
     public static AssistantSupportedModels Gpt432k0613 { get; } = new("gpt-4-32k-0613");
 
-    /// <summary>The value <c>gpt-3.5-turbo</c>.</summary>
     public static AssistantSupportedModels Gpt35Turbo { get; } = new("gpt-3.5-turbo");
 
-    /// <summary>The value <c>gpt-3.5-turbo-16k</c>.</summary>
     public static AssistantSupportedModels Gpt35Turbo16k { get; } = new("gpt-3.5-turbo-16k");
 
-    /// <summary>The value <c>gpt-3.5-turbo-0613</c>.</summary>
     public static AssistantSupportedModels Gpt35Turbo0613 { get; } = new("gpt-3.5-turbo-0613");
 
-    /// <summary>The value <c>gpt-3.5-turbo-1106</c>.</summary>
     public static AssistantSupportedModels Gpt35Turbo1106 { get; } = new("gpt-3.5-turbo-1106");
 
-    /// <summary>The value <c>gpt-3.5-turbo-0125</c>.</summary>
     public static AssistantSupportedModels Gpt35Turbo0125 { get; } = new("gpt-3.5-turbo-0125");
 
-    /// <summary>The value <c>gpt-3.5-turbo-16k-0613</c>.</summary>
     public static AssistantSupportedModels Gpt35Turbo16k0613 { get; } = new("gpt-3.5-turbo-16k-0613");
 
     /// <summary>Converts a string to a <see cref="AssistantSupportedModels"/>.</summary>

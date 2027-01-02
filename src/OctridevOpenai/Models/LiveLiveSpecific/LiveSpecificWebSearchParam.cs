@@ -3,7 +3,6 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The <c>LiveSpecificWebSearchParam</c> object.</summary>
 public sealed record LiveSpecificWebSearchParam : SdkModel, ILiveAllowedToolsChoiceParamToolsItem
 {
     /// <summary>The tool to call. Always <c>web_search</c>.</summary>

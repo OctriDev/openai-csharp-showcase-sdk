@@ -61,8 +61,9 @@ namespace OctridevOpenai;
 /// <see cref="ResponsesServerEventResponseWsQueued"/>,
 /// <see cref="ResponsesServerEventResponseCustomToolCallInputWsDelta"/>,
 /// <see cref="ResponsesServerEventResponseCustomToolCallInputWsDone"/>, <see cref="ResponseWsError"/>,
-/// <see cref="ResponseSteerAcceptedEvent"/>, <see cref="ResponseSteerPendingEvent"/>, or
-/// <see cref="ResponseSteerFailedEvent"/>.
+/// <see cref="ResponseSteerAcceptedEvent"/>, <see cref="ResponseSteerPendingEvent"/>,
+/// <see cref="ResponseSteerFailedEvent"/>, <see cref="ResponseContentPartBufferCreatedEvent"/>,
+/// <see cref="ResponseContentPartBufferAppendedEvent"/>, or <see cref="ResponseContentPartBufferDeletedEvent"/>.
 /// </remarks>
 [JsonConverter(typeof(ResponsesServerEventJsonConverter))]
 #pragma warning disable CA1040 // The interface groups the types the API may send here; they share no member.
@@ -82,6 +83,12 @@ internal sealed class ResponsesServerEventJsonConverter : UnionJsonConverter<IRe
             "response.steer.accepted" => json.Deserialize(SdkJsonContext.Default.ResponseSteerAcceptedEvent),
             "response.steer.pending" => json.Deserialize(SdkJsonContext.Default.ResponseSteerPendingEvent),
             "response.steer.failed" => json.Deserialize(SdkJsonContext.Default.ResponseSteerFailedEvent),
+            "content_part_buffer.created" => json.Deserialize(
+                SdkJsonContext.Default.ResponseContentPartBufferCreatedEvent),
+            "content_part_buffer.appended" => json.Deserialize(
+                SdkJsonContext.Default.ResponseContentPartBufferAppendedEvent),
+            "content_part_buffer.deleted" => json.Deserialize(
+                SdkJsonContext.Default.ResponseContentPartBufferDeletedEvent),
             "response.audio.delta" => json.Deserialize(SdkJsonContext.Default.ResponsesServerEventResponseAudioWsDelta),
             "response.audio.done" => json.Deserialize(SdkJsonContext.Default.ResponsesServerEventResponseAudioWsDone),
             "response.audio.transcript.delta" => json.Deserialize(

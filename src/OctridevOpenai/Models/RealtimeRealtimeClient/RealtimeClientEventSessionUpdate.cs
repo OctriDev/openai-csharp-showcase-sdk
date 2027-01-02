@@ -11,9 +11,10 @@ namespace OctridevOpenai;
 /// </para>
 /// <para>
 /// When the server receives a <c>session.update</c>, it will respond with a <c>session.updated</c> event showing
-/// the full, effective configuration. Only the fields that are present in the <c>session.update</c> are updated.
-/// To clear a field like <c>instructions</c>, pass an empty string. To clear a field like <c>tools</c>, pass an
-/// empty array. To clear a field like <c>turn_detection</c>, pass <c>null</c>.
+/// the full, effective configuration. Omitted fields generally keep their current values. Switching a
+/// transcription session to <c>gpt-live-transcribe</c> disables voice activity detection even if you omit
+/// <c>audio.input.turn_detection</c>. To clear a field like <c>instructions</c>, pass an empty string. To clear a
+/// field like <c>tools</c>, pass an empty array. To clear a field like <c>turn_detection</c>, pass <c>null</c>.
 /// </para>
 /// <para>To turn off input audio noise reduction, send this Realtime event:</para>
 /// <code>
@@ -23,6 +24,23 @@ namespace OctridevOpenai;
 /// For a transcription session, use <c>"type":"transcription"</c> inside <c>session</c>. Omitting
 /// <c>audio.input.noise_reduction</c> from an update leaves its current setting unchanged.
 /// </para>
+/// <para>
+/// This event sets an English language hint for live transcription and disables voice activity detection.
+/// </para>
+/// <code>
+/// {
+///   "type": "session.update",
+///   "session": {
+///     "type": "transcription",
+///     "audio": {
+///       "input": {
+///         "transcription": {"model": "gpt-live-transcribe", "languages": ["en"]},
+///         "turn_detection": null
+///       }
+///     }
+///   }
+/// }
+/// </code>
 /// </summary>
 public sealed record RealtimeClientEventSessionUpdate : SdkModel, IRealtimeClientEvent
 {

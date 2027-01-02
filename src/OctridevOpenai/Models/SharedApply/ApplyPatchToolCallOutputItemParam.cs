@@ -4,14 +4,18 @@
 namespace OctridevOpenai;
 
 /// <summary>The streamed output emitted by an apply patch tool call.</summary>
-public sealed record ApplyPatchToolCallOutputItemParam : SdkModel, IItem, IClearable
+public sealed record ApplyPatchToolCallOutputItemParam
+    : SdkModel,
+        IConversationInputItem,
+        IItem,
+        IItemRequest,
+        IClearable
 {
     /// <summary>The type of the item. Always <c>apply_patch_call_output</c>.</summary>
     [JsonPropertyName("type")]
     [JsonRequired]
     public string Type { get; init; } = "apply_patch_call_output";
 
-    /// <summary>The <c>id</c> field.</summary>
     [JsonPropertyName("id")]
     public string? Id { get; init; }
 
@@ -19,7 +23,6 @@ public sealed record ApplyPatchToolCallOutputItemParam : SdkModel, IItem, IClear
     [JsonPropertyName("call_id")]
     public required string CallId { get; init; }
 
-    /// <summary>The <c>caller</c> field.</summary>
     [JsonPropertyName("caller")]
     public IToolCallCallerParam? Caller { get; init; }
 
@@ -27,7 +30,6 @@ public sealed record ApplyPatchToolCallOutputItemParam : SdkModel, IItem, IClear
     [JsonPropertyName("status")]
     public required ApplyPatchCallOutputStatusParam Status { get; init; }
 
-    /// <summary>The <c>output</c> field.</summary>
     [JsonPropertyName("output")]
     public string? Output { get; init; }
 

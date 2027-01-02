@@ -3,7 +3,6 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The <c>SafetyCaseResource</c> object.</summary>
 public sealed record SafetyCaseResource : SdkModel
 {
     /// <summary>Creates the object from the fields its initializer sets.</summary>
@@ -21,7 +20,6 @@ public sealed record SafetyCaseResource : SdkModel
         Notice = null!;
     }
 
-    /// <summary>The <c>id</c> field.</summary>
     [JsonPropertyName("id")]
     [JsonRequired]
     public required string Id { get; init; }
@@ -31,22 +29,18 @@ public sealed record SafetyCaseResource : SdkModel
     [JsonRequired]
     public string Object { get; init; } = "safety.case";
 
-    /// <summary>The <c>created_at</c> field.</summary>
     [JsonPropertyName("created_at")]
     [JsonRequired]
     public required long CreatedAt { get; init; }
 
-    /// <summary>The <c>entity_identifier</c> field.</summary>
     [JsonPropertyName("entity_identifier")]
     [JsonRequired]
     public required string EntityIdentifier { get; init; }
 
-    /// <summary>The <c>reason</c> field.</summary>
     [JsonPropertyName("reason")]
     [JsonIgnore(Condition = JsonIgnoreCondition.Never)]
     public required string? Reason { get; init; }
 
-    /// <summary>The <c>notice</c> field.</summary>
     [JsonPropertyName("notice")]
     [JsonRequired]
     public required SafetyCaseNotice Notice { get; init; }

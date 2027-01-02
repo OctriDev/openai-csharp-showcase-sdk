@@ -3,11 +3,6 @@
 
 namespace OctridevOpenai;
 
-/// <summary>
-/// The
-/// <c>CreateThreadRequestToolResourcesFileSearchVectorStoresItemChunkingStrategyStaticChunkingStrategyStatic</c>
-/// object.
-/// </summary>
 public sealed record CreateThreadRequestToolResourcesFileSearchVectorStoresItemChunkingStrategyStaticChunkingStrategyStatic
     : SdkModel
 {

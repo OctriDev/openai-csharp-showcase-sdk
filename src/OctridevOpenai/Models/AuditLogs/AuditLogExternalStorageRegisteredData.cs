@@ -8,7 +8,7 @@ public sealed record AuditLogExternalStorageRegisteredData : SdkModel
 {
     /// <summary>The external storage provider configuration.</summary>
     [JsonPropertyName("provider")]
-    public IProvider? Provider { get; init; }
+    public IAuditLogExternalStorageRegisteredDataProvider? Provider { get; init; }
 
     /// <summary>The OpenAI geography derived from the storage region.</summary>
     [JsonPropertyName("geography")]

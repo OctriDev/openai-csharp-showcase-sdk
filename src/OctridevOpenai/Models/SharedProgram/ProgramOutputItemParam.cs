@@ -3,8 +3,7 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The <c>ProgramOutputItemParam</c> object.</summary>
-public sealed record ProgramOutputItemParam : SdkModel
+public sealed record ProgramOutputItemParam : SdkModel, IConversationInputItem
 {
     /// <summary>The unique ID of this program output item.</summary>
     [JsonPropertyName("id")]

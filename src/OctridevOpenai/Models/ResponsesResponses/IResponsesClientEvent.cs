@@ -5,7 +5,9 @@ namespace OctridevOpenai;
 
 /// <summary>Client events accepted by the Responses WebSocket server.</summary>
 /// <remarks>
-/// Implemented by <see cref="ResponsesClientEventResponseCreate"/> or <see cref="ResponseSteerEvent"/>.
+/// Implemented by <see cref="ResponsesClientEventResponseCreate"/>, <see cref="ResponseSteerEvent"/>,
+/// <see cref="ResponseContentPartBufferCreateEvent"/>, <see cref="ResponseContentPartBufferAppendEvent"/>, or
+/// <see cref="ResponseContentPartBufferDeleteEvent"/>.
 /// </remarks>
 [JsonConverter(typeof(ResponsesClientEventJsonConverter))]
 #pragma warning disable CA1040 // The interface groups the types the API may send here; they share no member.
@@ -23,6 +25,12 @@ internal sealed class ResponsesClientEventJsonConverter : UnionJsonConverter<IRe
         {
             "response.create" => json.Deserialize(SdkJsonContext.Default.ResponsesClientEventResponseCreate),
             "response.steer" => json.Deserialize(SdkJsonContext.Default.ResponseSteerEvent),
+            "content_part_buffer.create" => json.Deserialize(
+                SdkJsonContext.Default.ResponseContentPartBufferCreateEvent),
+            "content_part_buffer.append" => json.Deserialize(
+                SdkJsonContext.Default.ResponseContentPartBufferAppendEvent),
+            "content_part_buffer.delete" => json.Deserialize(
+                SdkJsonContext.Default.ResponseContentPartBufferDeleteEvent),
             _ => new UnknownResponsesClientEvent(UnionReader.Unknown(json)),
         };
 }

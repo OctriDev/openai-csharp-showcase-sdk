@@ -3,7 +3,6 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The <c>ProjectServiceAccountCreateResponse</c> object.</summary>
 public sealed record ProjectServiceAccountCreateResponse : SdkModel
 {
     /// <summary>Creates the object from the fields its initializer sets.</summary>
@@ -25,12 +24,10 @@ public sealed record ProjectServiceAccountCreateResponse : SdkModel
     [JsonRequired]
     public string Object { get; init; } = "organization.project.service_account";
 
-    /// <summary>The <c>id</c> field.</summary>
     [JsonPropertyName("id")]
     [JsonRequired]
     public required string Id { get; init; }
 
-    /// <summary>The <c>name</c> field.</summary>
     [JsonPropertyName("name")]
     [JsonRequired]
     public required string Name { get; init; }
@@ -43,12 +40,10 @@ public sealed record ProjectServiceAccountCreateResponse : SdkModel
     [JsonRequired]
     public required ProjectServiceAccountCreateResponseRole Role { get; init; }
 
-    /// <summary>The <c>created_at</c> field.</summary>
     [JsonPropertyName("created_at")]
     [JsonRequired]
     public required long CreatedAt { get; init; }
 
-    /// <summary>The <c>api_key</c> field.</summary>
     [JsonPropertyName("api_key")]
     [JsonIgnore(Condition = JsonIgnoreCondition.Never)]
     public required ProjectServiceAccountApiKey? ApiKey { get; init; }

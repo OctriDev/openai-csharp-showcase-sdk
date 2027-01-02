@@ -10,15 +10,9 @@ public sealed record CreateFileRequestModel
     public required FileUpload File { get; init; }
 
     /// <summary>
-    /// <para>The intended purpose of the uploaded file. One of:</para>
-    /// <list type="bullet">
-    /// <item><description><c>assistants</c>: Used in the Assistants API</description></item>
-    /// <item><description><c>batch</c>: Used in the Batch API</description></item>
-    /// <item><description><c>fine-tune</c>: Used for fine-tuning</description></item>
-    /// <item><description><c>vision</c>: Images used for vision fine-tuning</description></item>
-    /// <item><description><c>user_data</c>: Flexible file type for any purpose</description></item>
-    /// <item><description><c>evals</c>: Used for eval data sets</description></item>
-    /// </list>
+    /// The intended purpose of the uploaded file. Use <c>user_data</c> for
+    /// <see href="https://developers.openai.com/api/docs/guides/file-inputs">file inputs</see> and <c>batch</c> for
+    /// <see href="https://developers.openai.com/api/docs/guides/batch">Batch API</see> input files.
     /// </summary>
     public required CreateFileRequestPurpose Purpose { get; init; }
 

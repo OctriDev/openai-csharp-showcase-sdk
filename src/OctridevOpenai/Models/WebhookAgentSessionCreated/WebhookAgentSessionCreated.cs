@@ -24,7 +24,6 @@ public sealed record WebhookAgentSessionCreated : SdkModel
     [JsonRequired]
     public string Type { get; init; } = "agent.session.created";
 
-    /// <summary>The <c>data</c> field.</summary>
     [JsonPropertyName("data")]
     public required AgentSessionCreatedPayloadResource Data { get; init; }
 }

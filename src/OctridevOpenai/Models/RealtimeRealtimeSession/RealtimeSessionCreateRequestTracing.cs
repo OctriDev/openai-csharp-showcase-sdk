@@ -14,16 +14,15 @@ namespace OctridevOpenai;
 /// </para>
 /// </summary>
 /// <remarks>
-/// Read <see cref="SdkUnion.Value"/> with a type pattern: it is
-/// <see cref="RealtimeSessionCreateRequestTracingAuto"/> or
+/// Read <see cref="SdkUnion.Value"/> with a type pattern: it is <c>string</c> or
 /// <see cref="RealtimeSessionCreateRequestTracingTracingConfiguration"/>, or a <see cref="JsonElement"/> when the
 /// API sends something else.
 /// </remarks>
 [JsonConverter(typeof(RealtimeSessionCreateRequestTracingJsonConverter))]
 public sealed class RealtimeSessionCreateRequestTracing : SdkUnion
 {
-    /// <summary>Holds a <c>RealtimeSessionCreateRequestTracingAuto</c>.</summary>
-    public RealtimeSessionCreateRequestTracing(RealtimeSessionCreateRequestTracingAuto value) => Value = value;
+    /// <summary>Holds a <c>string</c>.</summary>
+    public RealtimeSessionCreateRequestTracing(string value) => Value = value;
 
     /// <summary>Holds a <c>RealtimeSessionCreateRequestTracingTracingConfiguration</c>.</summary>
     public RealtimeSessionCreateRequestTracing(RealtimeSessionCreateRequestTracingTracingConfiguration value) =>
@@ -31,10 +30,8 @@ public sealed class RealtimeSessionCreateRequestTracing : SdkUnion
 
     internal RealtimeSessionCreateRequestTracing(JsonElement value) => Value = value;
 
-    /// <summary>Converts a <c>RealtimeSessionCreateRequestTracingAuto</c>.</summary>
-    public static implicit operator RealtimeSessionCreateRequestTracing(
-        RealtimeSessionCreateRequestTracingAuto value) =>
-        new(value);
+    /// <summary>Converts a <c>string</c>.</summary>
+    public static implicit operator RealtimeSessionCreateRequestTracing(string value) => new(value);
 
     /// <summary>Converts a <c>RealtimeSessionCreateRequestTracingTracingConfiguration</c>.</summary>
     public static implicit operator RealtimeSessionCreateRequestTracing(
@@ -48,7 +45,7 @@ internal sealed class RealtimeSessionCreateRequestTracingJsonConverter
     protected override RealtimeSessionCreateRequestTracing? Read(JsonElement json) =>
         Match(json) switch
         {
-            RealtimeSessionCreateRequestTracingAuto item1 => new(item1),
+            string item1 => new(item1),
             RealtimeSessionCreateRequestTracingTracingConfiguration item2 => new(item2),
             _ => new(UnionReader.Unknown(json)),
         };
@@ -60,8 +57,8 @@ internal sealed class RealtimeSessionCreateRequestTracingJsonConverter
     {
         switch (value.Value)
         {
-            case RealtimeSessionCreateRequestTracingAuto item1:
-                JsonSerializer.Serialize(writer, item1, SdkJsonContext.Default.RealtimeSessionCreateRequestTracingAuto);
+            case string item1:
+                JsonSerializer.Serialize(writer, item1, SdkJsonContext.Default.String);
                 break;
             case RealtimeSessionCreateRequestTracingTracingConfiguration item2:
                 JsonSerializer.Serialize(
@@ -78,9 +75,7 @@ internal sealed class RealtimeSessionCreateRequestTracingJsonConverter
     private static object? Match(JsonElement json) =>
         json.ValueKind switch
         {
-            JsonValueKind.String => UnionReader.FirstMatch(
-                json,
-                SdkJsonContext.Default.RealtimeSessionCreateRequestTracingAuto),
+            JsonValueKind.String => UnionReader.FirstMatch(json, SdkJsonContext.Default.String),
             JsonValueKind.Object => UnionReader.BestMatch<object>(
                 json,
                 SdkJsonContext.Default.RealtimeSessionCreateRequestTracingTracingConfiguration),

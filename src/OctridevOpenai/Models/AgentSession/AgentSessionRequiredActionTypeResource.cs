@@ -12,13 +12,12 @@ namespace OctridevOpenai;
 [JsonConverter(typeof(AgentSessionRequiredActionTypeResourceJsonConverter))]
 public readonly record struct AgentSessionRequiredActionTypeResource(string Value)
 {
-    /// <summary>The value <c>computer_use_approval_request</c>.</summary>
     public static AgentSessionRequiredActionTypeResource ComputerUseApprovalRequest { get; } = new("computer_use_approval_request");
 
-    /// <summary>The value <c>function_call</c>.</summary>
+    public static AgentSessionRequiredActionTypeResource McpApprovalRequest { get; } = new("mcp_approval_request");
+
     public static AgentSessionRequiredActionTypeResource FunctionCall { get; } = new("function_call");
 
-    /// <summary>The value <c>environment_connection</c>.</summary>
     public static AgentSessionRequiredActionTypeResource EnvironmentConnection { get; } = new("environment_connection");
 
     /// <summary>Converts a string to a <see cref="AgentSessionRequiredActionTypeResource"/>.</summary>

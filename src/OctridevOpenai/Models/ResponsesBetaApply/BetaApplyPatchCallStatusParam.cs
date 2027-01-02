@@ -12,10 +12,8 @@ namespace OctridevOpenai;
 [JsonConverter(typeof(BetaApplyPatchCallStatusParamJsonConverter))]
 public readonly record struct BetaApplyPatchCallStatusParam(string Value)
 {
-    /// <summary>The value <c>in_progress</c>.</summary>
     public static BetaApplyPatchCallStatusParam InProgress { get; } = new("in_progress");
 
-    /// <summary>The value <c>completed</c>.</summary>
     public static BetaApplyPatchCallStatusParam Completed { get; } = new("completed");
 
     /// <summary>Converts a string to a <see cref="BetaApplyPatchCallStatusParam"/>.</summary>

@@ -12,10 +12,8 @@ namespace OctridevOpenai;
 [JsonConverter(typeof(InviteRequestRoleJsonConverter))]
 public readonly record struct InviteRequestRole(string Value)
 {
-    /// <summary>The value <c>reader</c>.</summary>
     public static InviteRequestRole Reader { get; } = new("reader");
 
-    /// <summary>The value <c>owner</c>.</summary>
     public static InviteRequestRole Owner { get; } = new("owner");
 
     /// <summary>Converts a string to a <see cref="InviteRequestRole"/>.</summary>

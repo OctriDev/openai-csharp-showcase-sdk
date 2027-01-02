@@ -3,7 +3,6 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The <c>ModifyCertificateRequest</c> object.</summary>
 public sealed record ModifyCertificateRequest : SdkModel
 {
     /// <summary>The updated name for the certificate</summary>

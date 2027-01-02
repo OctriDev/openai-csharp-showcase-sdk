@@ -3,7 +3,6 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The <c>LiveMcpToolChoiceParam</c> object.</summary>
 public sealed record LiveMcpToolChoiceParam : SdkModel, ILiveAllowedToolsChoiceParamToolsItem, IClearable
 {
     /// <summary>The tool to call. Always <c>mcp</c>.</summary>
@@ -14,7 +13,6 @@ public sealed record LiveMcpToolChoiceParam : SdkModel, ILiveAllowedToolsChoiceP
     [JsonPropertyName("server_label")]
     public required string ServerLabel { get; init; }
 
-    /// <summary>The <c>name</c> field.</summary>
     [JsonPropertyName("name")]
     public string? Name { get; init; }
 

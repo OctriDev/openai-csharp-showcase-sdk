@@ -3,7 +3,6 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The <c>ToolSearchCall</c> object.</summary>
 public sealed record ToolSearchCall : SdkModel, IConversationItem, IOutputItem, IItemResource, IItemField
 {
     /// <summary>Creates the object from the fields its initializer sets.</summary>
@@ -30,7 +29,6 @@ public sealed record ToolSearchCall : SdkModel, IConversationItem, IOutputItem, 
     [JsonRequired]
     public required string Id { get; init; }
 
-    /// <summary>The <c>call_id</c> field.</summary>
     [JsonPropertyName("call_id")]
     [JsonIgnore(Condition = JsonIgnoreCondition.Never)]
     public required string? CallId { get; init; }

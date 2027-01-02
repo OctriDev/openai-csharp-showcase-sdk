@@ -12,28 +12,20 @@ namespace OctridevOpenai;
 [JsonConverter(typeof(BatchStatusJsonConverter))]
 public readonly record struct BatchStatus(string Value)
 {
-    /// <summary>The value <c>validating</c>.</summary>
     public static BatchStatus Validating { get; } = new("validating");
 
-    /// <summary>The value <c>failed</c>.</summary>
     public static BatchStatus Failed { get; } = new("failed");
 
-    /// <summary>The value <c>in_progress</c>.</summary>
     public static BatchStatus InProgress { get; } = new("in_progress");
 
-    /// <summary>The value <c>finalizing</c>.</summary>
     public static BatchStatus Finalizing { get; } = new("finalizing");
 
-    /// <summary>The value <c>completed</c>.</summary>
     public static BatchStatus Completed { get; } = new("completed");
 
-    /// <summary>The value <c>expired</c>.</summary>
     public static BatchStatus Expired { get; } = new("expired");
 
-    /// <summary>The value <c>cancelling</c>.</summary>
     public static BatchStatus Cancelling { get; } = new("cancelling");
 
-    /// <summary>The value <c>cancelled</c>.</summary>
     public static BatchStatus Cancelled { get; } = new("cancelled");
 
     /// <summary>Converts a string to a <see cref="BatchStatus"/>.</summary>

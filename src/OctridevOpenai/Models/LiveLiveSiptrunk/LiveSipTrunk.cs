@@ -25,4 +25,28 @@ public sealed record LiveSipTrunk : SdkModel
     /// <summary>Caller phone number in E.164 format to use in the SIP From header.</summary>
     [JsonPropertyName("caller_number")]
     public required string CallerNumber { get; init; }
+
+    /// <summary>
+    /// <para>
+    /// Audio codec profiles to offer to the SIP provider, most preferred first. Names are case-insensitive and each
+    /// profile may appear only once. Omit this field to offer all profiles in the order shown.
+    /// </para>
+    /// <list type="bullet">
+    /// <item><description>
+    /// <c>opus</c> offers Opus as <c>opus/48000/2</c> (48 kHz RTP clock, 2 channels).
+    /// </description></item>
+    /// <item><description>
+    /// <c>PCMU</c> offers G.711 μ-law as <c>PCMU/8000</c> (8 kHz RTP clock, 1 channel).
+    /// </description></item>
+    /// <item><description>
+    /// <c>PCMA</c> offers G.711 A-law as <c>PCMA/8000</c> (8 kHz RTP clock, 1 channel).
+    /// </description></item>
+    /// <item><description>
+    /// <c>AMR-WB</c> offers octet-aligned AMR-WB, mode 2 at 12.65 kbit/s as <c>AMR-WB/16000</c> (16 kHz RTP clock, 1
+    /// channel). SDP format parameters are <c>max-red=0;mode-change-capability=2;mode-set=2;octet-align=1</c>.
+    /// </description></item>
+    /// </list>
+    /// </summary>
+    [JsonPropertyName("audio_codec_preferences")]
+    public IReadOnlyList<string>? AudioCodecPreferences { get; init; }
 }

@@ -3,7 +3,6 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The <c>RunStepDetailsToolCallsFunctionObject</c> object.</summary>
 public sealed record RunStepDetailsToolCallsFunctionObject : SdkModel, IRunStepDetailsToolCallsObjectToolCallsItem
 {
     /// <summary>The ID of the tool call object.</summary>

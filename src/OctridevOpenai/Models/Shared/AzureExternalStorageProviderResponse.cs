@@ -3,35 +3,32 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The <c>AzureExternalStorageProviderResponse</c> object.</summary>
-public sealed record AzureExternalStorageProviderResponse : SdkModel, IProvider, IExternalStorageResponseProvider
+public sealed record AzureExternalStorageProviderResponse
+    : SdkModel,
+        IAuditLogExternalStorageRegisteredDataProvider,
+        IExternalStorageResponseProvider,
+        IExternalStorageCreateResourceProvider
 {
     /// <summary>Always <c>azure</c>.</summary>
     [JsonPropertyName("type")]
     [JsonRequired]
     public string Type { get; init; } = "azure";
 
-    /// <summary>The <c>tenant_id</c> field.</summary>
     [JsonPropertyName("tenant_id")]
     public required string TenantId { get; init; }
 
-    /// <summary>The <c>subscription_id</c> field.</summary>
     [JsonPropertyName("subscription_id")]
     public required string SubscriptionId { get; init; }
 
-    /// <summary>The <c>resource_group</c> field.</summary>
     [JsonPropertyName("resource_group")]
     public required string ResourceGroup { get; init; }
 
-    /// <summary>The <c>account_name</c> field.</summary>
     [JsonPropertyName("account_name")]
     public required string AccountName { get; init; }
 
-    /// <summary>The <c>container</c> field.</summary>
     [JsonPropertyName("container")]
     public required string Container { get; init; }
 
-    /// <summary>The <c>region</c> field.</summary>
     [JsonPropertyName("region")]
     public required string Region { get; init; }
 }

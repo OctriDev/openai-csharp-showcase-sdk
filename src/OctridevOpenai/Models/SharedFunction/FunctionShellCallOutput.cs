@@ -36,7 +36,6 @@ public sealed record FunctionShellCallOutput : SdkModel, IConversationItem, IOut
     [JsonRequired]
     public required string CallId { get; init; }
 
-    /// <summary>The <c>caller</c> field.</summary>
     [JsonPropertyName("caller")]
     public IToolCallCaller? Caller { get; init; }
 
@@ -52,7 +51,6 @@ public sealed record FunctionShellCallOutput : SdkModel, IConversationItem, IOut
     [JsonRequired]
     public required IReadOnlyList<FunctionShellCallOutputContent> Output { get; init; }
 
-    /// <summary>The <c>max_output_length</c> field.</summary>
     [JsonPropertyName("max_output_length")]
     [JsonIgnore(Condition = JsonIgnoreCondition.Never)]
     public required long? MaxOutputLength { get; init; }

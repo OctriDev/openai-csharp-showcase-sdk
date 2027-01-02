@@ -3,7 +3,6 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The <c>VadConfig</c> object.</summary>
 public sealed record VadConfig : SdkModel
 {
     /// <summary>Must be set to <c>server_vad</c> to enable manual chunking using server side VAD.</summary>

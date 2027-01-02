@@ -4,9 +4,13 @@
 namespace OctridevOpenai;
 
 /// <summary>The streamed output items emitted by a shell tool call.</summary>
-public sealed record FunctionShellCallOutputItemParam : SdkModel, IItem, IClearable
+public sealed record FunctionShellCallOutputItemParam
+    : SdkModel,
+        IConversationInputItem,
+        IItem,
+        IItemRequest,
+        IClearable
 {
-    /// <summary>The <c>id</c> field.</summary>
     [JsonPropertyName("id")]
     public string? Id { get; init; }
 
@@ -14,7 +18,6 @@ public sealed record FunctionShellCallOutputItemParam : SdkModel, IItem, ICleara
     [JsonPropertyName("call_id")]
     public required string CallId { get; init; }
 
-    /// <summary>The <c>caller</c> field.</summary>
     [JsonPropertyName("caller")]
     public IToolCallCallerParam? Caller { get; init; }
 
@@ -27,11 +30,9 @@ public sealed record FunctionShellCallOutputItemParam : SdkModel, IItem, ICleara
     [JsonPropertyName("output")]
     public required IReadOnlyList<FunctionShellCallOutputContentParam> Output { get; init; }
 
-    /// <summary>The <c>status</c> field.</summary>
     [JsonPropertyName("status")]
     public FunctionShellCallItemStatus? Status { get; init; }
 
-    /// <summary>The <c>max_output_length</c> field.</summary>
     [JsonPropertyName("max_output_length")]
     public long? MaxOutputLength { get; init; }
 

@@ -3,7 +3,6 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The <c>FileCitationParam</c> object.</summary>
 public sealed record FileCitationParam : SdkModel
 {
     /// <summary>The citation type. Always <c>file_citation</c>.</summary>

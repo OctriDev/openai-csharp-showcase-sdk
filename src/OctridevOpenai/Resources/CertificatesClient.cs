@@ -3,7 +3,6 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The <c>certificates</c> operations of the API.</summary>
 /// <remarks>Reached through <see cref="OpenAiClient"/>, and safe to share between threads.</remarks>
 public class CertificatesClient
 {
@@ -21,9 +20,9 @@ public class CertificatesClient
     }
 
     /// <summary>
-    /// Lists certificates uploaded for the organization. Use <c>after</c> to continue from a certificate ID, and set
-    /// <c>order</c> to sort by creation time. The response includes pagination metadata and whether more certificates
-    /// are available.
+    /// Lists certificates uploaded for your organization. Use <c>limit</c> to control the page size, <c>after</c> to
+    /// continue from a certificate ID, and <c>order</c> to sort by creation time; the response includes pagination
+    /// cursors and a <c>has_more</c> indicator.
     /// </summary>
     /// <remarks>List uploaded certificates for this organization.</remarks>
     /// <param name="request">The parameters of the call.</param>
@@ -59,9 +58,9 @@ public class CertificatesClient
     }
 
     /// <summary>
-    /// Lists certificates uploaded for the organization. Use <c>after</c> to continue from a certificate ID, and set
-    /// <c>order</c> to sort by creation time. The response includes pagination metadata and whether more certificates
-    /// are available.
+    /// Lists certificates uploaded for your organization. Use <c>limit</c> to control the page size, <c>after</c> to
+    /// continue from a certificate ID, and <c>order</c> to sort by creation time; the response includes pagination
+    /// cursors and a <c>has_more</c> indicator.
     /// </summary>
     /// <remarks>
     /// Follows every page, asking for the next one only when the items before it were read. Stop reading to stop
@@ -79,9 +78,9 @@ public class CertificatesClient
         Paginator.ItemsAsync(ListForOrganizationPagesAsync(request, options, cancellationToken), cancellationToken);
 
     /// <summary>
-    /// Lists certificates uploaded for the organization. Use <c>after</c> to continue from a certificate ID, and set
-    /// <c>order</c> to sort by creation time. The response includes pagination metadata and whether more certificates
-    /// are available.
+    /// Lists certificates uploaded for your organization. Use <c>limit</c> to control the page size, <c>after</c> to
+    /// continue from a certificate ID, and <c>order</c> to sort by creation time; the response includes pagination
+    /// cursors and a <c>has_more</c> indicator.
     /// </summary>
     /// <remarks>
     /// Follows every page, asking for the next one only when the one before it was read. Stop reading to stop asking.
@@ -144,9 +143,9 @@ public class CertificatesClient
     }
 
     /// <summary>
-    /// Activates certificates at the organization level. Provide the certificate IDs in <c>certificate_ids</c>; the
-    /// operation activates them atomically and idempotently. You can activate up to 10 certificates in a single
-    /// request.
+    /// Activates certificates configured at the organization level. Supply <c>certificate_ids</c> to activate between
+    /// 1 and 10 certificates in a single atomic, idempotent operation. The response includes the activation result
+    /// and the affected certificate records.
     /// </summary>
     /// <remarks>
     /// <para>Activate certificates at the organization level.</para>
@@ -182,8 +181,9 @@ public class CertificatesClient
     }
 
     /// <summary>
-    /// Deactivates organization-level certificates in a single request. Supply between 1 and 10 certificate IDs; the
-    /// operation is atomic and idempotent.
+    /// Deactivates certificates configured at the organization level. Supply <c>certificate_ids</c> to deactivate
+    /// between 1 and 10 certificates in a single atomic, idempotent operation. The response includes the deactivation
+    /// result and the affected certificate records.
     /// </summary>
     /// <remarks>
     /// <para>Deactivate certificates at the organization level.</para>
@@ -320,8 +320,9 @@ public class CertificatesClient
     }
 
     /// <summary>
-    /// Lists certificates configured for a project. Use <c>after</c> to continue from a certificate ID in a previous
-    /// response, and set <c>limit</c> and <c>order</c> to control the page size and sort direction.
+    /// Lists certificates configured for a project. Use <c>limit</c> to control the number of certificates returned
+    /// and <c>after</c> to continue from a certificate ID; set <c>order</c> to sort by creation time. The response
+    /// includes pagination cursors and indicates whether more results are available.
     /// </summary>
     /// <remarks>List certificates for this project.</remarks>
     /// <param name="projectId">The ID of the project.</param>
@@ -362,8 +363,9 @@ public class CertificatesClient
     }
 
     /// <summary>
-    /// Lists certificates configured for a project. Use <c>after</c> to continue from a certificate ID in a previous
-    /// response, and set <c>limit</c> and <c>order</c> to control the page size and sort direction.
+    /// Lists certificates configured for a project. Use <c>limit</c> to control the number of certificates returned
+    /// and <c>after</c> to continue from a certificate ID; set <c>order</c> to sort by creation time. The response
+    /// includes pagination cursors and indicates whether more results are available.
     /// </summary>
     /// <remarks>
     /// Follows every page, asking for the next one only when the items before it were read. Stop reading to stop
@@ -385,8 +387,9 @@ public class CertificatesClient
             cancellationToken);
 
     /// <summary>
-    /// Lists certificates configured for a project. Use <c>after</c> to continue from a certificate ID in a previous
-    /// response, and set <c>limit</c> and <c>order</c> to control the page size and sort direction.
+    /// Lists certificates configured for a project. Use <c>limit</c> to control the number of certificates returned
+    /// and <c>after</c> to continue from a certificate ID; set <c>order</c> to sort by creation time. The response
+    /// includes pagination cursors and indicates whether more results are available.
     /// </summary>
     /// <remarks>
     /// Follows every page, asking for the next one only when the one before it was read. Stop reading to stop asking.
@@ -416,8 +419,9 @@ public class CertificatesClient
     }
 
     /// <summary>
-    /// Activates certificates for a project. Supply between 1 and 10 certificate IDs; the operation is atomic and
-    /// idempotent. The response contains the certificates with their updated activation state.
+    /// Activates certificates for a project. Provide the certificate IDs in <c>certificate_ids</c>; you can activate
+    /// up to 10 certificates atomically and idempotently in one request. The response contains the activation result
+    /// and the certificates processed.
     /// </summary>
     /// <remarks>
     /// <para>Activate certificates at the project level.</para>
@@ -458,8 +462,9 @@ public class CertificatesClient
     }
 
     /// <summary>
-    /// Deactivates certificates for a project. Supply between 1 and 10 certificate IDs; the operation is atomic and
-    /// idempotent. The response contains the certificates with their updated activation state.
+    /// Deactivates certificates for a project. Provide the certificate IDs in <c>certificate_ids</c>; you can
+    /// deactivate up to 10 certificates atomically and idempotently in one request. The response contains the
+    /// deactivation result and the certificates processed.
     /// </summary>
     /// <remarks>
     /// Deactivate certificates at the project level. You can atomically and idempotently deactivate up to 10

@@ -6,11 +6,13 @@ namespace OctridevOpenai;
 /// <summary>The parameters of <see cref="ProjectsClient.CreateServiceAccountAsync"/>.</summary>
 public sealed record CreateProjectServiceAccountRequest : IClearable
 {
+    [JsonPropertyName("spend_limit")]
+    public CreateSpendLimitParams? SpendLimit { get; init; }
+
     /// <summary>The name of the service account being created.</summary>
     [JsonPropertyName("name")]
     public required string Name { get; init; }
 
-    /// <summary>The <c>create_service_account_only</c> field.</summary>
     [JsonPropertyName("create_service_account_only")]
     public bool? CreateServiceAccountOnly { get; init; }
 
@@ -24,14 +26,15 @@ public sealed record CreateProjectServiceAccountRequest : IClearable
     public long? ExpiresInSeconds { get; init; }
 
     /// <summary>
-    /// The fields to send as <c>null</c>, which clears them, such as <c>nameof(CreateServiceAccountOnly)</c>. Any
-    /// other field without a value is left out.
+    /// The fields to send as <c>null</c>, which clears them, such as <c>nameof(SpendLimit)</c>. Any other field
+    /// without a value is left out.
     /// </summary>
     [JsonIgnore]
     public IReadOnlyCollection<string> Clear { get; init; } = [];
 
     IReadOnlyList<ClearableField> IClearable.ClearableFields =>
     [
+        new(nameof(SpendLimit), "spend_limit", SpendLimit),
         new(nameof(CreateServiceAccountOnly), "create_service_account_only", CreateServiceAccountOnly),
         new(nameof(ExpiresInSeconds), "expires_in_seconds", ExpiresInSeconds),
     ];

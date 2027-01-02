@@ -15,13 +15,10 @@ namespace OctridevOpenai;
 [JsonConverter(typeof(BetaComputerToolCallStatusJsonConverter))]
 public readonly record struct BetaComputerToolCallStatus(string Value)
 {
-    /// <summary>The value <c>in_progress</c>.</summary>
     public static BetaComputerToolCallStatus InProgress { get; } = new("in_progress");
 
-    /// <summary>The value <c>completed</c>.</summary>
     public static BetaComputerToolCallStatus Completed { get; } = new("completed");
 
-    /// <summary>The value <c>incomplete</c>.</summary>
     public static BetaComputerToolCallStatus Incomplete { get; } = new("incomplete");
 
     /// <summary>Converts a string to a <see cref="BetaComputerToolCallStatus"/>.</summary>

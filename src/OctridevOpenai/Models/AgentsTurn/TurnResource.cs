@@ -30,6 +30,13 @@ public sealed record TurnResource : SdkModel
         AgentId = null!;
     }
 
+    /// <summary>
+    /// Prompt cache lifetime selected when this turn started, including an inherited session TTL. Null when the turn
+    /// used the model default or no TTL was recorded.
+    /// </summary>
+    [JsonPropertyName("prompt_cache_options")]
+    public PromptCacheOptionsResource? PromptCacheOptions { get; init; }
+
     /// <summary>The ID of the turn.</summary>
     [JsonPropertyName("id")]
     [JsonRequired]
@@ -83,7 +90,10 @@ public sealed record TurnResource : SdkModel
     [JsonIgnore(Condition = JsonIgnoreCondition.Never)]
     public required SessionTurnErrorResource? Error { get; init; }
 
-    /// <summary>Best-effort token usage for the turn, or null if unknown. Recorded usage may change.</summary>
+    /// <summary>
+    /// Best-effort token usage for the turn, or null if unknown. A root turn includes usage from subagent turns
+    /// attributed to it. A subagent turn reports its own usage. Recorded usage may change.
+    /// </summary>
     [JsonPropertyName("usage")]
     [JsonIgnore(Condition = JsonIgnoreCondition.Never)]
     public required TokenUsageResource? Usage { get; init; }

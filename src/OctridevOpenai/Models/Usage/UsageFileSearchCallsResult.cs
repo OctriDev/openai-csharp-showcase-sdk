@@ -15,19 +15,15 @@ public sealed record UsageFileSearchCallsResult : SdkModel, IUsageTimeBucketResu
     [JsonPropertyName("num_requests")]
     public required long NumRequests { get; init; }
 
-    /// <summary>The <c>project_id</c> field.</summary>
     [JsonPropertyName("project_id")]
     public string? ProjectId { get; init; }
 
-    /// <summary>The <c>user_id</c> field.</summary>
     [JsonPropertyName("user_id")]
     public string? UserId { get; init; }
 
-    /// <summary>The <c>api_key_id</c> field.</summary>
     [JsonPropertyName("api_key_id")]
     public string? ApiKeyId { get; init; }
 
-    /// <summary>The <c>vector_store_id</c> field.</summary>
     [JsonPropertyName("vector_store_id")]
     public string? VectorStoreId { get; init; }
 }

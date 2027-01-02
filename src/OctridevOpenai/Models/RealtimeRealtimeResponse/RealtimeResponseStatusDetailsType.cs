@@ -15,16 +15,12 @@ namespace OctridevOpenai;
 [JsonConverter(typeof(RealtimeResponseStatusDetailsTypeJsonConverter))]
 public readonly record struct RealtimeResponseStatusDetailsType(string Value)
 {
-    /// <summary>The value <c>completed</c>.</summary>
     public static RealtimeResponseStatusDetailsType Completed { get; } = new("completed");
 
-    /// <summary>The value <c>cancelled</c>.</summary>
     public static RealtimeResponseStatusDetailsType Cancelled { get; } = new("cancelled");
 
-    /// <summary>The value <c>failed</c>.</summary>
     public static RealtimeResponseStatusDetailsType Failed { get; } = new("failed");
 
-    /// <summary>The value <c>incomplete</c>.</summary>
     public static RealtimeResponseStatusDetailsType Incomplete { get; } = new("incomplete");
 
     /// <summary>Converts a string to a <see cref="RealtimeResponseStatusDetailsType"/>.</summary>

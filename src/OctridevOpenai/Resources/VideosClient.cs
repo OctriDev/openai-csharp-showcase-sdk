@@ -3,7 +3,6 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The <c>videos</c> operations of the API.</summary>
 /// <remarks>Reached through <see cref="OpenAiClient"/>, and safe to share between threads.</remarks>
 public class VideosClient
 {
@@ -158,9 +157,8 @@ public class VideosClient
     }
 
     /// <summary>
-    /// Creates a character from an uploaded video. Send the video in <c>video</c> and provide a <c>name</c> of 1 to
-    /// 80 characters. This operation is closing down and will be removed on a date not specified in the API
-    /// definition.
+    /// Creates a character from an uploaded video. Send the video and a <c>name</c> in a multipart form request;
+    /// <c>name</c> must be 1 to 80 characters. This operation is deprecated.
     /// </summary>
     /// <remarks>Create a character from an uploaded video.</remarks>
     /// <param name="request">The parameters of the call.</param>
@@ -191,8 +189,8 @@ public class VideosClient
     }
 
     /// <summary>
-    /// Retrieves metadata for a video character. Use <c>character_id</c> to identify the character whose details you
-    /// need. This operation is closing down and will be removed on a date not specified in the API definition.
+    /// Retrieves the metadata for a video character. Use <c>character_id</c> to identify the character; the response
+    /// includes its identifier, name, and creation time. This operation is deprecated.
     /// </summary>
     /// <remarks>Fetch a character.</remarks>
     /// <param name="characterId">The identifier of the character to retrieve.</param>
@@ -281,9 +279,9 @@ public class VideosClient
     }
 
     /// <summary>
-    /// Creates an extension of a completed video and returns a video generation job. Provide the source video, an
-    /// updated <c>prompt</c>, and <c>seconds</c> set to an accepted duration. This operation is closing down and will
-    /// be removed on a date not specified in the API definition.
+    /// Creates an extension of a completed video. Supply the source <c>video</c>, a <c>prompt</c> of 1 to 32,000
+    /// characters, and <c>seconds</c> set to an accepted duration. The response includes a video job; use GET
+    /// /videos/{video_id} to retrieve its latest metadata.
     /// </summary>
     /// <remarks>Create an extension of a completed video.</remarks>
     /// <param name="request">The parameters of the call.</param>
@@ -316,9 +314,9 @@ public class VideosClient
     }
 
     /// <summary>
-    /// Creates an extension of a completed video and returns a video generation job. Provide the source video, an
-    /// updated <c>prompt</c>, and <c>seconds</c> set to an accepted duration. This operation is closing down and will
-    /// be removed on a date not specified in the API definition.
+    /// Creates an extension of a completed video. Supply the source <c>video</c>, a <c>prompt</c> of 1 to 32,000
+    /// characters, and <c>seconds</c> set to an accepted duration. The response includes a video job; use GET
+    /// /videos/{video_id} to retrieve its latest metadata.
     /// </summary>
     /// <remarks>Create an extension of a completed video.</remarks>
     /// <param name="request">The parameters of the call.</param>
@@ -354,8 +352,8 @@ public class VideosClient
     }
 
     /// <summary>
-    /// Retrieves the latest metadata for a generated video. Use <c>video_id</c> to identify the video job and check
-    /// its current status, progress, and other job details.
+    /// Retrieves the latest metadata for a generated video. Use <c>video_id</c> to identify the video and inspect its
+    /// current status, progress, and other job details. This operation is deprecated.
     /// </summary>
     /// <remarks>Fetch the latest metadata for a generated video.</remarks>
     /// <param name="videoId">The identifier of the video to retrieve.</param>

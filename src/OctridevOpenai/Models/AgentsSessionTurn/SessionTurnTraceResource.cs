@@ -3,7 +3,6 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The <c>SessionTurnTraceResource</c> object.</summary>
 public sealed record SessionTurnTraceResource : SdkModel
 {
     /// <summary>The root turn ID. Use this ID as the pagination anchor.</summary>

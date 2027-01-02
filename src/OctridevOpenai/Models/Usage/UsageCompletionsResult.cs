@@ -6,6 +6,9 @@ namespace OctridevOpenai;
 /// <summary>The aggregated completions usage details of the specific time bucket.</summary>
 public sealed record UsageCompletionsResult : SdkModel, IUsageTimeBucketResultsItem
 {
+    [JsonPropertyName("completion_window")]
+    public ReportedCompletionWindow? CompletionWindow { get; init; }
+
     /// <summary>
     /// When grouped by <c>api_source</c>, <c>agents_api</c> identifies attributed Agents API activity and
     /// <c>unlabeled</c> includes all records without published source attribution, including historical and unknown
@@ -34,10 +37,13 @@ public sealed record UsageCompletionsResult : SdkModel, IUsageTimeBucketResultsI
     public long? InputCachedTokens { get; init; }
 
     /// <summary>
-    /// The aggregated number of input tokens written to the cache with a 30-minute retention period.
+    /// The aggregated number of input tokens written to the cache across 30-minute and 12-hour retention periods.
     /// </summary>
     [JsonPropertyName("input_cache_write_tokens")]
     public long? InputCacheWriteTokens { get; init; }
+
+    [JsonPropertyName("input_cache_write_30m_tokens")]
+    public long? InputCacheWrite30mTokens { get; init; }
 
     /// <summary>The aggregated number of input tokens written to the cache with a 12-hour retention period.</summary>
     [JsonPropertyName("input_cache_write_12h_tokens")]
@@ -97,27 +103,21 @@ public sealed record UsageCompletionsResult : SdkModel, IUsageTimeBucketResultsI
     [JsonPropertyName("num_model_requests")]
     public required long NumModelRequests { get; init; }
 
-    /// <summary>The <c>project_id</c> field.</summary>
     [JsonPropertyName("project_id")]
     public string? ProjectId { get; init; }
 
-    /// <summary>The <c>user_id</c> field.</summary>
     [JsonPropertyName("user_id")]
     public string? UserId { get; init; }
 
-    /// <summary>The <c>api_key_id</c> field.</summary>
     [JsonPropertyName("api_key_id")]
     public string? ApiKeyId { get; init; }
 
-    /// <summary>The <c>model</c> field.</summary>
     [JsonPropertyName("model")]
     public string? Model { get; init; }
 
-    /// <summary>The <c>batch</c> field.</summary>
     [JsonPropertyName("batch")]
     public bool? Batch { get; init; }
 
-    /// <summary>The <c>service_tier</c> field.</summary>
     [JsonPropertyName("service_tier")]
     public string? ServiceTier { get; init; }
 }

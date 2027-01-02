@@ -3,14 +3,11 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The <c>AssignedRoleDetailsAssignmentSource</c> object.</summary>
 public sealed record AssignedRoleDetailsAssignmentSource : SdkModel
 {
-    /// <summary>The <c>principal_id</c> field.</summary>
     [JsonPropertyName("principal_id")]
     public required string PrincipalId { get; init; }
 
-    /// <summary>The <c>principal_type</c> field.</summary>
     [JsonPropertyName("principal_type")]
     public required string PrincipalType { get; init; }
 }

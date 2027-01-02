@@ -28,7 +28,6 @@ public sealed record ChatkitWorkflow : SdkModel
     [JsonRequired]
     public required string Id { get; init; }
 
-    /// <summary>The <c>version</c> field.</summary>
     [JsonPropertyName("version")]
     [JsonIgnore(Condition = JsonIgnoreCondition.Never)]
     public required string? Version { get; init; }

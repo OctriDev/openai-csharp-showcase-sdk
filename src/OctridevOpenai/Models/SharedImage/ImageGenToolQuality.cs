@@ -4,9 +4,8 @@
 namespace OctridevOpenai;
 
 /// <summary>
-/// The quality of the generated image. The GPT image models support <c>low</c>, <c>medium</c>, and <c>high</c>.
-/// <c>gpt-image-2.5-sunburst</c> and <c>gpt-image-2.5-flare</c>, including their <c>2026-09-08</c> snapshots,
-/// also support <c>xhigh</c> and <c>max</c>. Default: <c>auto</c>.
+/// Output quality defaults to <c>auto</c>. Choose <c>low</c>, <c>medium</c>, or <c>high</c>. GPT Image 2.6 and
+/// 2.5 Sunburst and Flare also support <c>xhigh</c> and <c>max</c>.
 /// </summary>
 /// <remarks>
 /// The API may add values, so any string converts to this type and a value this version does not name is kept as
@@ -16,22 +15,16 @@ namespace OctridevOpenai;
 [JsonConverter(typeof(ImageGenToolQualityJsonConverter))]
 public readonly record struct ImageGenToolQuality(string Value)
 {
-    /// <summary>The value <c>low</c>.</summary>
     public static ImageGenToolQuality Low { get; } = new("low");
 
-    /// <summary>The value <c>medium</c>.</summary>
     public static ImageGenToolQuality Medium { get; } = new("medium");
 
-    /// <summary>The value <c>high</c>.</summary>
     public static ImageGenToolQuality High { get; } = new("high");
 
-    /// <summary>The value <c>xhigh</c>.</summary>
     public static ImageGenToolQuality Xhigh { get; } = new("xhigh");
 
-    /// <summary>The value <c>max</c>.</summary>
     public static ImageGenToolQuality Max { get; } = new("max");
 
-    /// <summary>The value <c>auto</c>.</summary>
     public static ImageGenToolQuality Auto { get; } = new("auto");
 
     /// <summary>Converts a string to a <see cref="ImageGenToolQuality"/>.</summary>

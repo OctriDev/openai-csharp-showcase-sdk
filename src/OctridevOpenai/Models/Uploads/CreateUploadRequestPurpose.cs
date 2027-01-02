@@ -19,16 +19,12 @@ namespace OctridevOpenai;
 [JsonConverter(typeof(CreateUploadRequestPurposeJsonConverter))]
 public readonly record struct CreateUploadRequestPurpose(string Value)
 {
-    /// <summary>The value <c>assistants</c>.</summary>
     public static CreateUploadRequestPurpose Assistants { get; } = new("assistants");
 
-    /// <summary>The value <c>batch</c>.</summary>
     public static CreateUploadRequestPurpose Batch { get; } = new("batch");
 
-    /// <summary>The value <c>fine-tune</c>.</summary>
     public static CreateUploadRequestPurpose FineTune { get; } = new("fine-tune");
 
-    /// <summary>The value <c>vision</c>.</summary>
     public static CreateUploadRequestPurpose Vision { get; } = new("vision");
 
     /// <summary>Converts a string to a <see cref="CreateUploadRequestPurpose"/>.</summary>

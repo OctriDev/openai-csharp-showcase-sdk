@@ -12,16 +12,12 @@ namespace OctridevOpenai;
 [JsonConverter(typeof(ContainerResourceMemoryLimitJsonConverter))]
 public readonly record struct ContainerResourceMemoryLimit(string Value)
 {
-    /// <summary>The value <c>1g</c>.</summary>
     public static ContainerResourceMemoryLimit Value1g { get; } = new("1g");
 
-    /// <summary>The value <c>4g</c>.</summary>
     public static ContainerResourceMemoryLimit Value4g { get; } = new("4g");
 
-    /// <summary>The value <c>16g</c>.</summary>
     public static ContainerResourceMemoryLimit Value16g { get; } = new("16g");
 
-    /// <summary>The value <c>64g</c>.</summary>
     public static ContainerResourceMemoryLimit Value64g { get; } = new("64g");
 
     /// <summary>Converts a string to a <see cref="ContainerResourceMemoryLimit"/>.</summary>

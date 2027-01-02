@@ -9,15 +9,16 @@ namespace OctridevOpenai;
 /// </summary>
 /// <remarks>
 /// Implemented by <see cref="LiveTransportRinging"/>, <see cref="LiveTransportAnswered"/>,
-/// <see cref="LiveTransportFailed"/>, <see cref="LiveSessionStarted"/>, <see cref="LiveSessionUpdated"/>,
-/// <see cref="LiveInputAudioMuted"/>, <see cref="LiveInputAudioUnmuted"/>,
-/// <see cref="LiveOutputAudioFixturePlaying"/>, <see cref="LiveOutputAudioFixturePlayed"/>,
-/// <see cref="LiveInstructionsAppended"/>, <see cref="LiveThinkingAppended"/>,
-/// <see cref="LiveCommentaryAppended"/>, <see cref="LiveInputTranscriptDelta"/>,
-/// <see cref="LiveOutputTranscriptDelta"/>, <see cref="LiveDelegationCreated"/>, <see cref="LiveDecisionEvent"/>,
-/// <see cref="LiveDecisionItemCreated"/>, <see cref="LiveDecisionItemDeleted"/>, <see cref="LiveResponseEvent"/>,
-/// <see cref="LiveSessionUsageUpdated"/>, <see cref="LiveSessionClosed"/>, <see cref="LiveErrorEvent"/>, or
-/// <see cref="LiveInfoEvent"/>.
+/// <see cref="LiveTransportFailed"/>, <see cref="LiveTransportDtmfReceived"/>,
+/// <see cref="LiveTransportDtmfSent"/>, <see cref="LiveSessionStarted"/>, <see cref="LiveSessionUpdated"/>,
+/// <see cref="LiveSessionResumed"/>, <see cref="LiveSessionPaused"/>, <see cref="LiveInputAudioMuted"/>,
+/// <see cref="LiveInputAudioUnmuted"/>, <see cref="LiveOutputAudioFixturePlaying"/>,
+/// <see cref="LiveOutputAudioFixturePlayed"/>, <see cref="LiveInstructionsAppended"/>,
+/// <see cref="LiveThinkingAppended"/>, <see cref="LiveCommentaryAppended"/>,
+/// <see cref="LiveInputTranscriptDelta"/>, <see cref="LiveOutputTranscriptDelta"/>,
+/// <see cref="LiveDelegationCreated"/>, <see cref="LiveDecisionEvent"/>, <see cref="LiveDecisionItemCreated"/>,
+/// <see cref="LiveDecisionItemDeleted"/>, <see cref="LiveResponseEvent"/>, <see cref="LiveSessionUsageUpdated"/>,
+/// <see cref="LiveSessionClosed"/>, <see cref="LiveErrorEvent"/>, or <see cref="LiveInfoEvent"/>.
 /// </remarks>
 [JsonConverter(typeof(LiveSidebandServerEventJsonConverter))]
 #pragma warning disable CA1040 // The interface groups the types the API may send here; they share no member.
@@ -36,8 +37,12 @@ internal sealed class LiveSidebandServerEventJsonConverter : UnionJsonConverter<
             "transport.ringing" => json.Deserialize(SdkJsonContext.Default.LiveTransportRinging),
             "transport.answered" => json.Deserialize(SdkJsonContext.Default.LiveTransportAnswered),
             "transport.failed" => json.Deserialize(SdkJsonContext.Default.LiveTransportFailed),
+            "transport.dtmf.received" => json.Deserialize(SdkJsonContext.Default.LiveTransportDtmfReceived),
+            "transport.dtmf.sent" => json.Deserialize(SdkJsonContext.Default.LiveTransportDtmfSent),
             "session.started" => json.Deserialize(SdkJsonContext.Default.LiveSessionStarted),
             "session.updated" => json.Deserialize(SdkJsonContext.Default.LiveSessionUpdated),
+            "session.resumed" => json.Deserialize(SdkJsonContext.Default.LiveSessionResumed),
+            "session.paused" => json.Deserialize(SdkJsonContext.Default.LiveSessionPaused),
             "session.input_audio.muted" => json.Deserialize(SdkJsonContext.Default.LiveInputAudioMuted),
             "session.input_audio.unmuted" => json.Deserialize(SdkJsonContext.Default.LiveInputAudioUnmuted),
             "session.output_audio.fixture.playing" => json.Deserialize(

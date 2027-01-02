@@ -4,8 +4,8 @@
 namespace OctridevOpenai;
 
 /// <summary>
-/// Place an outbound SIP call using your provider's trunk. Outbound SIP calling must be enabled for your
-/// organization. The trunk must support TLS signaling, Opus audio, and SDES-SRTP media. See
+/// Place an outbound SIP call using your provider's trunk. The trunk must support TLS signaling, Opus audio, and
+/// SDES-SRTP media. See
 /// <see href="https://developers.openai.com/api/docs/guides/voice-sip?api=live#place-an-outbound-call">Telephony
 /// and SIP</see>.
 /// </summary>

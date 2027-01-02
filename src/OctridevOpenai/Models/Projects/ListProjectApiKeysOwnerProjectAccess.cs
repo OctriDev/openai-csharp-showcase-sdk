@@ -12,13 +12,10 @@ namespace OctridevOpenai;
 [JsonConverter(typeof(ListProjectApiKeysOwnerProjectAccessJsonConverter))]
 public readonly record struct ListProjectApiKeysOwnerProjectAccess(string Value)
 {
-    /// <summary>The value <c>active</c>.</summary>
     public static ListProjectApiKeysOwnerProjectAccess Active { get; } = new("active");
 
-    /// <summary>The value <c>inactive</c>.</summary>
     public static ListProjectApiKeysOwnerProjectAccess Inactive { get; } = new("inactive");
 
-    /// <summary>The value <c>any</c>.</summary>
     public static ListProjectApiKeysOwnerProjectAccess Any { get; } = new("any");
 
     /// <summary>Converts a string to a <see cref="ListProjectApiKeysOwnerProjectAccess"/>.</summary>

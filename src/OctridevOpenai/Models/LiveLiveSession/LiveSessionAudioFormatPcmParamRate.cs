@@ -6,9 +6,7 @@ namespace OctridevOpenai;
 /// <summary>Audio sample rate in hertz. Live WebSocket PCM audio supports 16000 or 24000 Hz.</summary>
 public enum LiveSessionAudioFormatPcmParamRate
 {
-    /// <summary>The value <c>16000</c>.</summary>
     Value16000 = 16000,
 
-    /// <summary>The value <c>24000</c>.</summary>
     Value24000 = 24000,
 }

@@ -3,7 +3,7 @@
 
 namespace OctridevOpenai;
 
-/// <summary>A live file in an execution environment.</summary>
+/// <summary>A file accepted for or present in an execution environment.</summary>
 public sealed record EnvironmentFileResource : SdkModel
 {
     /// <summary>The object type. Always <c>agent.environment.file</c>.</summary>

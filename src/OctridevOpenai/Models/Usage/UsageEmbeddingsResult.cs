@@ -19,19 +19,15 @@ public sealed record UsageEmbeddingsResult : SdkModel, IUsageTimeBucketResultsIt
     [JsonPropertyName("num_model_requests")]
     public required long NumModelRequests { get; init; }
 
-    /// <summary>The <c>project_id</c> field.</summary>
     [JsonPropertyName("project_id")]
     public string? ProjectId { get; init; }
 
-    /// <summary>The <c>user_id</c> field.</summary>
     [JsonPropertyName("user_id")]
     public string? UserId { get; init; }
 
-    /// <summary>The <c>api_key_id</c> field.</summary>
     [JsonPropertyName("api_key_id")]
     public string? ApiKeyId { get; init; }
 
-    /// <summary>The <c>model</c> field.</summary>
     [JsonPropertyName("model")]
     public string? Model { get; init; }
 }

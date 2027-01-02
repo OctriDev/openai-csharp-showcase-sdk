@@ -12,10 +12,8 @@ namespace OctridevOpenai;
 [JsonConverter(typeof(AuditLogActorTypeJsonConverter))]
 public readonly record struct AuditLogActorType(string Value)
 {
-    /// <summary>The value <c>session</c>.</summary>
     public static AuditLogActorType Session { get; } = new("session");
 
-    /// <summary>The value <c>api_key</c>.</summary>
     public static AuditLogActorType ApiKey { get; } = new("api_key");
 
     /// <summary>Converts a string to a <see cref="AuditLogActorType"/>.</summary>

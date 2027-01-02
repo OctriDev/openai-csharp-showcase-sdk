@@ -17,7 +17,6 @@ public sealed record TruncationObject : SdkModel, IClearable
     [JsonPropertyName("type")]
     public required TruncationObjectType Type { get; init; }
 
-    /// <summary>The <c>last_messages</c> field.</summary>
     [JsonPropertyName("last_messages")]
     public long? LastMessages { get; init; }
 

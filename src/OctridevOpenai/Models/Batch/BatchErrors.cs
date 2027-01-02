@@ -3,14 +3,12 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The <c>BatchErrors</c> object.</summary>
 public sealed record BatchErrors : SdkModel
 {
     /// <summary>The object type, which is always <c>list</c>.</summary>
     [JsonPropertyName("object")]
     public string? Object { get; init; }
 
-    /// <summary>The <c>data</c> field.</summary>
     [JsonPropertyName("data")]
     public IReadOnlyList<BatchError>? Data { get; init; }
 }

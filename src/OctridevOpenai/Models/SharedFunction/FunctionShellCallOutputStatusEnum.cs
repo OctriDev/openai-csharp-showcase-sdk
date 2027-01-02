@@ -12,13 +12,10 @@ namespace OctridevOpenai;
 [JsonConverter(typeof(FunctionShellCallOutputStatusEnumJsonConverter))]
 public readonly record struct FunctionShellCallOutputStatusEnum(string Value)
 {
-    /// <summary>The value <c>in_progress</c>.</summary>
     public static FunctionShellCallOutputStatusEnum InProgress { get; } = new("in_progress");
 
-    /// <summary>The value <c>completed</c>.</summary>
     public static FunctionShellCallOutputStatusEnum Completed { get; } = new("completed");
 
-    /// <summary>The value <c>incomplete</c>.</summary>
     public static FunctionShellCallOutputStatusEnum Incomplete { get; } = new("incomplete");
 
     /// <summary>Converts a string to a <see cref="FunctionShellCallOutputStatusEnum"/>.</summary>

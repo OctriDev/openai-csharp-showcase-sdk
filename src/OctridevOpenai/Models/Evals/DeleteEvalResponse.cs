@@ -3,18 +3,14 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The <c>DeleteEvalResponse</c> object.</summary>
 public sealed record DeleteEvalResponse : SdkModel
 {
-    /// <summary>The <c>object</c> field.</summary>
     [JsonPropertyName("object")]
     public required string Object { get; init; }
 
-    /// <summary>The <c>deleted</c> field.</summary>
     [JsonPropertyName("deleted")]
     public required bool Deleted { get; init; }
 
-    /// <summary>The <c>eval_id</c> field.</summary>
     [JsonPropertyName("eval_id")]
     public required string EvalId { get; init; }
 }

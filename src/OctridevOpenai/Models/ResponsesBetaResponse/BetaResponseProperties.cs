@@ -3,27 +3,29 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The <c>BetaResponseProperties</c> object.</summary>
 public sealed record BetaResponseProperties : SdkModel
 {
-    /// <summary>The <c>previous_response_id</c> field.</summary>
     [JsonPropertyName("previous_response_id")]
     public string? PreviousResponseId { get; init; }
 
     /// <summary>
-    /// Model ID used to generate the response, like <c>gpt-6-astra</c>. OpenAI offers a wide range of models with
+    /// <para>
+    /// Model ID used to generate the response, like <c>gpt-6.3-astra</c>. OpenAI offers a wide range of models with
     /// different capabilities, performance characteristics, and price points. Refer to the
     /// <see href="https://developers.openai.com/api/docs/models">model guide</see> to browse and compare available
     /// models.
+    /// </para>
+    /// <para>
+    /// For <see href="https://developers.openai.com/api/docs/guides/daybreak">Daybreak</see>, use an explicit model
+    /// ID approved for your project. Set <c>access_programs.cyber</c> to match your approved access.
+    /// </para>
     /// </summary>
     [JsonPropertyName("model")]
     public BetaModelIdsResponses? Model { get; init; }
 
-    /// <summary>The <c>background</c> field.</summary>
     [JsonPropertyName("background")]
     public bool? Background { get; init; }
 
-    /// <summary>The <c>max_tool_calls</c> field.</summary>
     [JsonPropertyName("max_tool_calls")]
     public long? MaxToolCalls { get; init; }
 
@@ -81,10 +83,13 @@ public sealed record BetaResponseProperties : SdkModel
     public BetaToolChoiceParam? ToolChoice { get; init; }
 
     /// <summary>
-    /// Reference to a prompt template and its variables.
-    /// <see href="https://developers.openai.com/api/docs/guides/text?api-mode=responses#version-prompts-in-code">Learn
-    /// more</see>.
+    /// You can no longer use a saved prompt to create a response. If the API returns HTTP 400 with <c>error.code</c>
+    /// set to <c>saved_prompts_deprecated</c> and <c>error.param</c> set to <c>prompt</c>,
+    /// <see href="https://developers.openai.com/api/docs/guides/prompting/migrate-from-prompt-object">move the prompt
+    /// into your application</see>. Remove <c>prompt</c>, fill in the template variables, and send <c>model</c> and
+    /// <c>input</c> explicitly. Preserve the message roles, instructions, tools, and other settings.
     /// </summary>
+    [Obsolete("The API has deprecated this.")]
     [JsonPropertyName("prompt")]
     public BetaPrompt? Prompt { get; init; }
 }

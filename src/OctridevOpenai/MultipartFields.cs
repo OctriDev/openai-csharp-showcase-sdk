@@ -28,6 +28,20 @@ public sealed class MultipartFields : IEnumerable<string>
         }
     }
 
+    /// <summary>
+    /// Adds a field with a media type, or one field per item of a list. A <see langword="null"/> value adds nothing.
+    /// </summary>
+    /// <param name="name">The name of the field.</param>
+    /// <param name="value">The value, or a list of values.</param>
+    /// <param name="mediaType">The media type to send it as.</param>
+    public void Add(string name, object? value, string mediaType)
+    {
+        foreach (var item in value is null ? [] : ParameterFormatter.Items(value))
+        {
+            _parts.Add((name, null, () => RequestBody.CreateBytes(Encoding.UTF8.GetBytes(item), mediaType)));
+        }
+    }
+
     /// <summary>Adds a file. A <see langword="null"/> file adds nothing.</summary>
     /// <param name="name">The name of the field.</param>
     /// <param name="file">The file.</param>
@@ -57,19 +71,33 @@ public sealed class MultipartFields : IEnumerable<string>
     /// <param name="name">The name of the field.</param>
     /// <param name="value">The value.</param>
     /// <param name="typeInfo">The serializer metadata of the value.</param>
-    /// <param name="mediaType">The media type to send it as.</param>
+    /// <param name="mediaType">
+    /// The media type to send it as. Without one, a union that holds a text or a number is sent as plain text.
+    /// </param>
     /// <typeparam name="T">The type of the value.</typeparam>
-    public void Add<T>(string name, T? value, JsonTypeInfo<T> typeInfo, string mediaType = "application/json")
+    public void Add<T>(string name, T? value, JsonTypeInfo<T> typeInfo, string? mediaType = null)
     {
-        if (value is not null)
+        if (value is SdkUnion { Value: FileUpload file })
+        {
+            Add(name, file);
+            return;
+        }
+
+        if (mediaType is null
+            && value is SdkUnion or JsonNode
+            && JsonSerializer.SerializeToNode(value, typeInfo) is JsonValue plain)
+        {
+            Add(name, (object)plain);
+        }
+        else if (value is not null)
         {
             var json = JsonSerializer.SerializeToUtf8Bytes(value, typeInfo);
-            _parts.Add((name, null, () => RequestBody.CreateBytes(json, mediaType)));
+            _parts.Add((name, null, () => RequestBody.CreateBytes(json, mediaType ?? "application/json")));
         }
     }
 
     /// <inheritdoc cref="Add{T}(string, T, JsonTypeInfo{T}, string)"/>
-    public void Add<T>(string name, T? value, JsonTypeInfo<T> typeInfo, string mediaType = "application/json")
+    public void Add<T>(string name, T? value, JsonTypeInfo<T> typeInfo, string? mediaType = null)
         where T : struct
     {
         if (value is { } present)
@@ -84,11 +112,7 @@ public sealed class MultipartFields : IEnumerable<string>
     /// <param name="typeInfo">The serializer metadata of a value.</param>
     /// <param name="mediaType">The media type to send them as.</param>
     /// <typeparam name="T">The type of a value.</typeparam>
-    public void Add<T>(
-        string name,
-        IEnumerable<T>? values,
-        JsonTypeInfo<T> typeInfo,
-        string mediaType = "application/json")
+    public void Add<T>(string name, IEnumerable<T>? values, JsonTypeInfo<T> typeInfo, string? mediaType = null)
     {
         foreach (var value in values ?? [])
         {

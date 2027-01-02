@@ -12,10 +12,8 @@ namespace OctridevOpenai;
 [JsonConverter(typeof(ProvenanceDetectionResultApiJsonConverter))]
 public readonly record struct ProvenanceDetectionResultApi(string Value)
 {
-    /// <summary>The value <c>detected</c>.</summary>
     public static ProvenanceDetectionResultApi Detected { get; } = new("detected");
 
-    /// <summary>The value <c>not_detected</c>.</summary>
     public static ProvenanceDetectionResultApi NotDetected { get; } = new("not_detected");
 
     /// <summary>Converts a string to a <see cref="ProvenanceDetectionResultApi"/>.</summary>

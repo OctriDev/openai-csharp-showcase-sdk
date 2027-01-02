@@ -4,16 +4,14 @@
 namespace OctridevOpenai;
 
 /// <summary>
-/// An update to the conversation's response configuration. The configuration remains in effect for subsequent
-/// responses until it is replaced by another configuration update.
+/// An update to the conversation's response configuration. Supply one or more of <c>reasoning</c>, <c>text</c>,
+/// and <c>tools</c>. Each setting stays in effect until a later update changes it.
 /// </summary>
-public sealed record BetaResponseConfigurationUpdateItemParam : SdkModel, IBetaItem, IClearable
+public sealed record BetaResponseConfigurationUpdateItemParam : SdkModel, IBetaItem, IBetaItemRequest, IClearable
 {
-    /// <summary>The <c>agent</c> field.</summary>
     [JsonPropertyName("agent")]
     public BetaAgentTagParam? Agent { get; init; }
 
-    /// <summary>The <c>id</c> field.</summary>
     [JsonPropertyName("id")]
     public string? Id { get; init; }
 
@@ -22,9 +20,23 @@ public sealed record BetaResponseConfigurationUpdateItemParam : SdkModel, IBetaI
     [JsonRequired]
     public string Type { get; init; } = "configuration_update";
 
-    /// <summary>Updates to reasoning configuration. Only effort is supported.</summary>
+    /// <summary>Update the reasoning settings.</summary>
     [JsonPropertyName("reasoning")]
     public BetaResponseConfigurationUpdateItemParamReasoning? Reasoning { get; init; }
+
+    /// <summary>The text output configuration for subsequent responses.</summary>
+    [JsonPropertyName("text")]
+    public BetaResponseConfigurationUpdateItemParamText? Text { get; init; }
+
+    /// <summary>
+    /// On supported models, change which tools are available from this point in the conversation. Use <c>add</c> or
+    /// <c>remove</c>, or both for different tools. Use <c>replace</c> on its own. For an existing MCP server, use
+    /// references to enable or disable methods. To change the server configuration, declare a new
+    /// <c>server_label</c>. Keep the top-level <c>tools</c> and earlier input items unchanged so the API can reuse
+    /// the cached prompt prefix.
+    /// </summary>
+    [JsonPropertyName("tools")]
+    public IBetaConfigurationToolUpdate? Tools { get; init; }
 
     /// <summary>
     /// The fields to send as <c>null</c>, which clears them, such as <c>nameof(Agent)</c>. Any other field without a

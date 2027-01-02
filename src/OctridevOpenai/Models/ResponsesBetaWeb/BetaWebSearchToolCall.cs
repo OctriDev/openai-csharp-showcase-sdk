@@ -12,6 +12,7 @@ public sealed record BetaWebSearchToolCall
     : SdkModel,
         IBetaItem,
         IBetaOutputItem,
+        IBetaItemRequest,
         IBetaItemField,
         IBetaItemResource,
         IClearable
@@ -40,6 +41,9 @@ public sealed record BetaWebSearchToolCall
     [JsonPropertyName("action")]
     public IBetaWebSearchToolCallAction? Action { get; init; }
 
+    [JsonPropertyName("results")]
+    public IReadOnlyList<IBetaWebSearchResult>? Results { get; init; }
+
     /// <summary>
     /// The fields to send as <c>null</c>, which clears them, such as <c>nameof(Agent)</c>. Any other field without a
     /// value is left out.
@@ -50,5 +54,6 @@ public sealed record BetaWebSearchToolCall
     IReadOnlyList<ClearableField> IClearable.ClearableFields =>
     [
         new(nameof(Agent), "agent", Agent),
+        new(nameof(Results), "results", Results),
     ];
 }

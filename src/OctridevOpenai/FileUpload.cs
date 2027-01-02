@@ -10,12 +10,14 @@ namespace OctridevOpenai;
 /// A file made from a stream reads it when the request is sent and leaves it open. A stream that cannot seek is sent once,
 /// so its request is not retried.
 /// </remarks>
+[JsonConverter(typeof(FileUploadJsonConverter))]
 public sealed class FileUpload
 {
     private const string DefaultName = "file";
 
     private readonly Stream _source;
     private readonly long _start;
+    private byte[]? _bytes;
 
     private FileUpload(Stream source, string? fileName, string? contentType)
     {
@@ -55,6 +57,26 @@ public sealed class FileUpload
     {
         Require.NotNull(bytes, nameof(bytes));
         return new FileUpload(new MemoryStream(bytes, false), fileName, contentType);
+    }
+
+    /// <summary>Reads the whole file, and keeps what cannot be read again.</summary>
+    internal byte[] ReadBytes()
+    {
+        if (_bytes is not null)
+        {
+            return _bytes;
+        }
+
+        if (_source.CanSeek)
+        {
+            _source.Position = _start;
+        }
+
+        using var copy = new MemoryStream();
+        _source.CopyTo(copy);
+        var bytes = copy.ToArray();
+        _bytes = _source.CanSeek ? null : bytes;
+        return bytes;
     }
 
     internal HttpContent CreateContent(string mediaType)

@@ -15,13 +15,10 @@ namespace OctridevOpenai;
 [JsonConverter(typeof(ReasoningItemStatusJsonConverter))]
 public readonly record struct ReasoningItemStatus(string Value)
 {
-    /// <summary>The value <c>in_progress</c>.</summary>
     public static ReasoningItemStatus InProgress { get; } = new("in_progress");
 
-    /// <summary>The value <c>completed</c>.</summary>
     public static ReasoningItemStatus Completed { get; } = new("completed");
 
-    /// <summary>The value <c>incomplete</c>.</summary>
     public static ReasoningItemStatus Incomplete { get; } = new("incomplete");
 
     /// <summary>Converts a string to a <see cref="ReasoningItemStatus"/>.</summary>

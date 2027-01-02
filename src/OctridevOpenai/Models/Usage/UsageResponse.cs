@@ -3,7 +3,6 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The <c>UsageResponse</c> object.</summary>
 public sealed record UsageResponse : SdkModel
 {
     /// <summary>Creates the object from the fields its initializer sets.</summary>
@@ -24,17 +23,14 @@ public sealed record UsageResponse : SdkModel
     [JsonRequired]
     public string Object { get; init; } = "page";
 
-    /// <summary>The <c>data</c> field.</summary>
     [JsonPropertyName("data")]
     [JsonRequired]
     public required IReadOnlyList<UsageTimeBucket> Data { get; init; }
 
-    /// <summary>The <c>has_more</c> field.</summary>
     [JsonPropertyName("has_more")]
     [JsonRequired]
     public required bool HasMore { get; init; }
 
-    /// <summary>The <c>next_page</c> field.</summary>
     [JsonPropertyName("next_page")]
     [JsonIgnore(Condition = JsonIgnoreCondition.Never)]
     public required string? NextPage { get; init; }

@@ -26,7 +26,6 @@ public sealed record ResponseFormatJsonSchemaJsonSchema : SdkModel, IClearable
     [JsonPropertyName("schema")]
     public IReadOnlyDictionary<string, JsonNode?>? Schema { get; init; }
 
-    /// <summary>The <c>strict</c> field.</summary>
     [JsonPropertyName("strict")]
     public bool? Strict { get; init; }
 

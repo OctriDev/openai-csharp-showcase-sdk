@@ -3,7 +3,6 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The <c>InviteProject</c> object.</summary>
 public sealed record InviteProject : SdkModel
 {
     /// <summary>Project's public ID</summary>

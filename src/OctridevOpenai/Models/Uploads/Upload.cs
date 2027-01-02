@@ -40,7 +40,7 @@ public sealed record Upload : SdkModel
 
     /// <summary>The object type, which is always "upload".</summary>
     [JsonPropertyName("object")]
-    public UploadObject? Object { get; init; }
+    public string? Object { get; init; }
 
     /// <summary>The ready File object after the Upload is completed.</summary>
     [JsonPropertyName("file")]

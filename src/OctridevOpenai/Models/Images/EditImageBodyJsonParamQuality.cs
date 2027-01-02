@@ -12,22 +12,16 @@ namespace OctridevOpenai;
 [JsonConverter(typeof(EditImageBodyJsonParamQualityJsonConverter))]
 public readonly record struct EditImageBodyJsonParamQuality(string Value)
 {
-    /// <summary>The value <c>low</c>.</summary>
     public static EditImageBodyJsonParamQuality Low { get; } = new("low");
 
-    /// <summary>The value <c>medium</c>.</summary>
     public static EditImageBodyJsonParamQuality Medium { get; } = new("medium");
 
-    /// <summary>The value <c>high</c>.</summary>
     public static EditImageBodyJsonParamQuality High { get; } = new("high");
 
-    /// <summary>The value <c>xhigh</c>.</summary>
     public static EditImageBodyJsonParamQuality Xhigh { get; } = new("xhigh");
 
-    /// <summary>The value <c>max</c>.</summary>
     public static EditImageBodyJsonParamQuality Max { get; } = new("max");
 
-    /// <summary>The value <c>auto</c>.</summary>
     public static EditImageBodyJsonParamQuality Auto { get; } = new("auto");
 
     /// <summary>Converts a string to a <see cref="EditImageBodyJsonParamQuality"/>.</summary>

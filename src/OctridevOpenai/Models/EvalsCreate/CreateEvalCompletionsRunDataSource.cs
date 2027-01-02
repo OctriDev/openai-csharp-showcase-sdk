@@ -19,11 +19,10 @@ public sealed record CreateEvalCompletionsRunDataSource : SdkModel, IEvalRunData
     [JsonPropertyName("input_messages")]
     public ICreateEvalCompletionsRunDataSourceInputMessages? InputMessages { get; init; }
 
-    /// <summary>The <c>sampling_params</c> field.</summary>
     [JsonPropertyName("sampling_params")]
     public CreateEvalCompletionsRunDataSourceSamplingParams? SamplingParams { get; init; }
 
-    /// <summary>The name of the model to use for generating completions (e.g. "o3-mini").</summary>
+    /// <summary>The model to use to sample outputs with the Chat Completions API.</summary>
     [JsonPropertyName("model")]
     public string? Model { get; init; }
 

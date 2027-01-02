@@ -3,7 +3,6 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The <c>AssistantToolsCode</c> object.</summary>
 public sealed record AssistantToolsCode
     : SdkModel,
         IAssistantObjectToolsItem,

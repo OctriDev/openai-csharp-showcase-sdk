@@ -3,10 +3,8 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The <c>CreateEvalCompletionsRunDataSourceSamplingParams</c> object.</summary>
 public sealed record CreateEvalCompletionsRunDataSourceSamplingParams : SdkModel, IClearable
 {
-    /// <summary>The <c>reasoning_effort</c> field.</summary>
     [JsonPropertyName("reasoning_effort")]
     public ReasoningEffort? ReasoningEffort { get; init; }
 

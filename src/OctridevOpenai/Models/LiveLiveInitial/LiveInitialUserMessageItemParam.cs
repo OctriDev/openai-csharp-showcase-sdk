@@ -6,15 +6,13 @@ namespace OctridevOpenai;
 /// <summary>A user message included in the initial text history of a Live session.</summary>
 public sealed record LiveInitialUserMessageItemParam : SdkModel, ILiveInitialItem, IClearable
 {
-    /// <summary>The <c>id</c> field.</summary>
     [JsonPropertyName("id")]
     public string? Id { get; init; }
 
     /// <summary>The history item type. Always <c>message</c>.</summary>
     [JsonPropertyName("type")]
-    public LiveInitialUserMessageItemParamType? Type { get; init; }
+    public string? Type { get; init; }
 
-    /// <summary>The <c>status</c> field.</summary>
     [JsonPropertyName("status")]
     public LiveInitialMessageStatus? Status { get; init; }
 

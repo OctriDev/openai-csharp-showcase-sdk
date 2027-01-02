@@ -12,19 +12,14 @@ namespace OctridevOpenai;
 [JsonConverter(typeof(BetaComputerEnvironmentJsonConverter))]
 public readonly record struct BetaComputerEnvironment(string Value)
 {
-    /// <summary>The value <c>windows</c>.</summary>
     public static BetaComputerEnvironment Windows { get; } = new("windows");
 
-    /// <summary>The value <c>mac</c>.</summary>
     public static BetaComputerEnvironment Mac { get; } = new("mac");
 
-    /// <summary>The value <c>linux</c>.</summary>
     public static BetaComputerEnvironment Linux { get; } = new("linux");
 
-    /// <summary>The value <c>ubuntu</c>.</summary>
     public static BetaComputerEnvironment Ubuntu { get; } = new("ubuntu");
 
-    /// <summary>The value <c>browser</c>.</summary>
     public static BetaComputerEnvironment Browser { get; } = new("browser");
 
     /// <summary>Converts a string to a <see cref="BetaComputerEnvironment"/>.</summary>

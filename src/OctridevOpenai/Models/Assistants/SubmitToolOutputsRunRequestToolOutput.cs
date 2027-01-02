@@ -3,7 +3,6 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The <c>SubmitToolOutputsRunRequestToolOutput</c> object.</summary>
 public sealed record SubmitToolOutputsRunRequestToolOutput : SdkModel
 {
     /// <summary>

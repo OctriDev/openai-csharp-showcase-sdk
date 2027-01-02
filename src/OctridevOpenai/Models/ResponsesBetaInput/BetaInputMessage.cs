@@ -7,7 +7,7 @@ namespace OctridevOpenai;
 /// A message input to the model with a role indicating instruction following hierarchy. Instructions given with
 /// the <c>developer</c> or <c>system</c> role take precedence over instructions given with the <c>user</c> role.
 /// </summary>
-public sealed record BetaInputMessage : SdkModel, IBetaItem, IClearable
+public sealed record BetaInputMessage : SdkModel, IBetaItem, IBetaItemRequest, IClearable
 {
     /// <summary>The agent that produced this item.</summary>
     [JsonPropertyName("agent")]
@@ -15,7 +15,7 @@ public sealed record BetaInputMessage : SdkModel, IBetaItem, IClearable
 
     /// <summary>The type of the message input. Always set to <c>message</c>.</summary>
     [JsonPropertyName("type")]
-    public BetaInputMessageType? Type { get; init; }
+    public string? Type { get; init; }
 
     /// <summary>The role of the message input. One of <c>user</c>, <c>system</c>, or <c>developer</c>.</summary>
     [JsonPropertyName("role")]

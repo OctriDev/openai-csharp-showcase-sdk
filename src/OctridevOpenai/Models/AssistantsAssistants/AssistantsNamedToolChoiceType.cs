@@ -12,13 +12,10 @@ namespace OctridevOpenai;
 [JsonConverter(typeof(AssistantsNamedToolChoiceTypeJsonConverter))]
 public readonly record struct AssistantsNamedToolChoiceType(string Value)
 {
-    /// <summary>The value <c>function</c>.</summary>
     public static AssistantsNamedToolChoiceType Function { get; } = new("function");
 
-    /// <summary>The value <c>code_interpreter</c>.</summary>
     public static AssistantsNamedToolChoiceType CodeInterpreter { get; } = new("code_interpreter");
 
-    /// <summary>The value <c>file_search</c>.</summary>
     public static AssistantsNamedToolChoiceType FileSearch { get; } = new("file_search");
 
     /// <summary>Converts a string to a <see cref="AssistantsNamedToolChoiceType"/>.</summary>

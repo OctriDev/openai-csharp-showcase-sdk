@@ -6,11 +6,9 @@ namespace OctridevOpenai;
 /// <summary>Reasoning options for Responses requests made on behalf of the Live session.</summary>
 public sealed record LiveDelegationReasoningInputParam : SdkModel, IClearable
 {
-    /// <summary>The <c>effort</c> field.</summary>
     [JsonPropertyName("effort")]
     public LiveReasoningEffort? Effort { get; init; }
 
-    /// <summary>The <c>summary</c> field.</summary>
     [JsonPropertyName("summary")]
     public LiveReasoningSummary? Summary { get; init; }
 

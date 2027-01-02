@@ -4,8 +4,7 @@
 namespace OctridevOpenai;
 
 /// <summary>
-/// One of <see cref="DecisionInputText"/>, <see cref="DecisionInputImage"/>,
-/// <see cref="DecisionInputOutputText"/>, or <see cref="DecisionInputRefusal"/>.
+/// One of <see cref="DecisionInputText"/>, <see cref="DecisionInputImage"/>, or <see cref="DecisionInputJson"/>.
 /// </summary>
 [JsonConverter(typeof(DecisionInputContentPartsItemJsonConverter))]
 #pragma warning disable CA1040 // The interface groups the types the API may send here; they share no member.
@@ -27,8 +26,7 @@ internal sealed class DecisionInputContentPartsItemJsonConverter : UnionJsonConv
         {
             "input_text" => json.Deserialize(SdkJsonContext.Default.DecisionInputText),
             "input_image" => json.Deserialize(SdkJsonContext.Default.DecisionInputImage),
-            "output_text" => json.Deserialize(SdkJsonContext.Default.DecisionInputOutputText),
-            "refusal" => json.Deserialize(SdkJsonContext.Default.DecisionInputRefusal),
+            "input_json" => json.Deserialize(SdkJsonContext.Default.DecisionInputJson),
             _ => new UnknownDecisionInputContentPartsItem(UnionReader.Unknown(json)),
         };
 }

@@ -3,7 +3,6 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The <c>BetaContainerReferenceParam</c> object.</summary>
 public sealed record BetaContainerReferenceParam
     : SdkModel,
         IBetaFunctionShellToolParamEnvironment,

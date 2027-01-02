@@ -8,7 +8,7 @@ public sealed record InputMessageParam : SdkModel
 {
     /// <summary>The type of the input item. Always <c>message</c>.</summary>
     [JsonPropertyName("type")]
-    public InputMessageParamType? Type { get; init; }
+    public string? Type { get; init; }
 
     /// <summary>The role of the message author. Always <c>user</c>.</summary>
     [JsonPropertyName("role")]

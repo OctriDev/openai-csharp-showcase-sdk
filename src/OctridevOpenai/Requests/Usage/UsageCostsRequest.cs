@@ -25,19 +25,42 @@ public sealed record UsageCostsRequest
 
     /// <summary>
     /// Return only costs for these exact line item names. Each value must match the complete <c>line_item</c> value,
-    /// for example <c>gpt-6-astra, input_tokens</c>.
+    /// for example <c>gpt-6.3-astra, input_tokens</c>.
     /// </summary>
     public IReadOnlyList<string>? LineItems { get; init; }
 
     /// <summary>
     /// Group the costs by the specified fields. Supported fields include <c>project_id</c>, <c>user_id</c>,
-    /// <c>line_item</c>, <c>api_key_id</c>, and <c>api_source</c>. Support for combining <c>user_id</c> with
-    /// <c>project_id</c> grouping or the <c>project_ids</c> filter depends on the organization and requested time
-    /// range. Unsupported combinations return HTTP 400. When grouped by <c>api_source</c>, results use
-    /// <c>agents_api</c> for attributed Agents API activity and <c>unlabeled</c> for all other activity. Without
-    /// source grouping, <c>api_source</c> is null.
+    /// <c>line_item</c>, <c>api_key_id</c>, <c>model_family</c>, <c>api_source</c>, and <c>completion_window</c>.
+    /// Support for combining <c>user_id</c> with <c>project_id</c> grouping or the <c>project_ids</c> filter depends
+    /// on the organization and requested time range. Unsupported combinations return HTTP 400. When grouped by
+    /// <c>api_source</c>, results use <c>agents_api</c> for attributed Agents API activity and <c>unlabeled</c> for
+    /// all other activity. Without source grouping, <c>api_source</c> is null. When grouped by <c>model_family</c>,
+    /// results include the billing reporting-family label. Charges without a mapping remain in the null family group
+    /// so totals still reconcile. Without family grouping, <c>model_family</c> is null, including when a family
+    /// filter is used. Family names may be added over time; clients should accept names they do not recognize. When
+    /// grouped by <c>completion_window</c>, results use <c>2h</c>, <c>8h</c>, or <c>unlabeled</c> when no known or
+    /// applicable window is available. Without window grouping, <c>completion_window</c> is null. Unlabeled does not
+    /// imply Standard traffic. The field may be omitted when completion-window reporting is unavailable. Batch's 24h
+    /// window and legacy Flex scheduling are not included. Existing line item names and exact-name filters are
+    /// unchanged. Keep the same grouping and filters when following <c>next_page</c>.
     /// </summary>
     public IReadOnlyList<UsageCostsGroupBy>? GroupBy { get; init; }
+
+    /// <summary>
+    /// Filter by exact billing reporting-family names. Pass one name or repeat model_families[] for multiple names;
+    /// any listed name may match, and other filters still apply. Unknown nonempty names match no records. Omit for
+    /// all families. Empty strings, empty arrays, and empty array entries are invalid. Wildcards, aliases, and a
+    /// selector for the null family are not supported.
+    /// </summary>
+    public UsageCostsModelFamilies? ModelFamilies { get; init; }
+
+    /// <summary>
+    /// Filter by product attribution. agents_api selects activity attributed to Agents; unlabeled selects all other
+    /// activity this endpoint reports, including missing or unknown attribution. Unlabeled does not necessarily mean
+    /// Direct API usage. Omit to include all eligible sources.
+    /// </summary>
+    public PublicUsageApiSource? ApiSource { get; init; }
 
     /// <summary>
     /// A limit on the number of buckets to be returned. Limit can range between 1 and 180, and the default is 7.

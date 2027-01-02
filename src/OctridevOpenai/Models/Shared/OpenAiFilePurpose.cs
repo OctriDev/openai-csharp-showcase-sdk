@@ -16,28 +16,20 @@ namespace OctridevOpenai;
 [JsonConverter(typeof(OpenAiFilePurposeJsonConverter))]
 public readonly record struct OpenAiFilePurpose(string Value)
 {
-    /// <summary>The value <c>assistants</c>.</summary>
     public static OpenAiFilePurpose Assistants { get; } = new("assistants");
 
-    /// <summary>The value <c>assistants_output</c>.</summary>
     public static OpenAiFilePurpose AssistantsOutput { get; } = new("assistants_output");
 
-    /// <summary>The value <c>batch</c>.</summary>
     public static OpenAiFilePurpose Batch { get; } = new("batch");
 
-    /// <summary>The value <c>batch_output</c>.</summary>
     public static OpenAiFilePurpose BatchOutput { get; } = new("batch_output");
 
-    /// <summary>The value <c>fine-tune</c>.</summary>
     public static OpenAiFilePurpose FineTune { get; } = new("fine-tune");
 
-    /// <summary>The value <c>fine-tune-results</c>.</summary>
     public static OpenAiFilePurpose FineTuneResults { get; } = new("fine-tune-results");
 
-    /// <summary>The value <c>vision</c>.</summary>
     public static OpenAiFilePurpose Vision { get; } = new("vision");
 
-    /// <summary>The value <c>user_data</c>.</summary>
     public static OpenAiFilePurpose UserData { get; } = new("user_data");
 
     /// <summary>Converts a string to a <see cref="OpenAiFilePurpose"/>.</summary>

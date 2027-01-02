@@ -9,17 +9,15 @@ namespace OctridevOpenai;
 /// type 'response.event' and a response_event selector.
 /// </summary>
 /// <remarks>
-/// Read <see cref="SdkUnion.Value"/> with a type pattern: it is
-/// <see cref="LiveDataChannelConfigParamAllowedServerEventsAll"/> or
+/// Read <see cref="SdkUnion.Value"/> with a type pattern: it is <c>string</c> or
 /// <c>IReadOnlyList&lt;LiveAllowedServerEventParam&gt;</c>, or a <see cref="JsonElement"/> when the API sends
 /// something else.
 /// </remarks>
 [JsonConverter(typeof(LiveDataChannelConfigParamAllowedServerEventsJsonConverter))]
 public sealed class LiveDataChannelConfigParamAllowedServerEvents : SdkUnion
 {
-    /// <summary>Holds a <c>LiveDataChannelConfigParamAllowedServerEventsAll</c>.</summary>
-    public LiveDataChannelConfigParamAllowedServerEvents(LiveDataChannelConfigParamAllowedServerEventsAll value) =>
-        Value = value;
+    /// <summary>Holds a <c>string</c>.</summary>
+    public LiveDataChannelConfigParamAllowedServerEvents(string value) => Value = value;
 
     /// <summary>Holds a <c>IReadOnlyList&lt;LiveAllowedServerEventParam&gt;</c>.</summary>
     public LiveDataChannelConfigParamAllowedServerEvents(IReadOnlyList<LiveAllowedServerEventParam> value) =>
@@ -27,10 +25,8 @@ public sealed class LiveDataChannelConfigParamAllowedServerEvents : SdkUnion
 
     internal LiveDataChannelConfigParamAllowedServerEvents(JsonElement value) => Value = value;
 
-    /// <summary>Converts a <c>LiveDataChannelConfigParamAllowedServerEventsAll</c>.</summary>
-    public static implicit operator LiveDataChannelConfigParamAllowedServerEvents(
-        LiveDataChannelConfigParamAllowedServerEventsAll value) =>
-        new(value);
+    /// <summary>Converts a <c>string</c>.</summary>
+    public static implicit operator LiveDataChannelConfigParamAllowedServerEvents(string value) => new(value);
 
     /// <summary>Converts a <c>LiveAllowedServerEventParam[]</c>.</summary>
     public static implicit operator LiveDataChannelConfigParamAllowedServerEvents(LiveAllowedServerEventParam[] value) =>
@@ -47,7 +43,7 @@ internal sealed class LiveDataChannelConfigParamAllowedServerEventsJsonConverter
     protected override LiveDataChannelConfigParamAllowedServerEvents? Read(JsonElement json) =>
         Match(json) switch
         {
-            LiveDataChannelConfigParamAllowedServerEventsAll item1 => new(item1),
+            string item1 => new(item1),
             IReadOnlyList<LiveAllowedServerEventParam> item2 => new(item2),
             _ => new(UnionReader.Unknown(json)),
         };
@@ -59,11 +55,8 @@ internal sealed class LiveDataChannelConfigParamAllowedServerEventsJsonConverter
     {
         switch (value.Value)
         {
-            case LiveDataChannelConfigParamAllowedServerEventsAll item1:
-                JsonSerializer.Serialize(
-                    writer,
-                    item1,
-                    SdkJsonContext.Default.LiveDataChannelConfigParamAllowedServerEventsAll);
+            case string item1:
+                JsonSerializer.Serialize(writer, item1, SdkJsonContext.Default.String);
                 break;
             case IReadOnlyList<LiveAllowedServerEventParam> item2:
                 JsonSerializer.Serialize(
@@ -80,9 +73,7 @@ internal sealed class LiveDataChannelConfigParamAllowedServerEventsJsonConverter
     private static object? Match(JsonElement json) =>
         json.ValueKind switch
         {
-            JsonValueKind.String => UnionReader.FirstMatch(
-                json,
-                SdkJsonContext.Default.LiveDataChannelConfigParamAllowedServerEventsAll),
+            JsonValueKind.String => UnionReader.FirstMatch(json, SdkJsonContext.Default.String),
             JsonValueKind.Array => UnionReader.FirstMatch(
                 json,
                 SdkJsonContext.Default.IReadOnlyListLiveAllowedServerEventParam),

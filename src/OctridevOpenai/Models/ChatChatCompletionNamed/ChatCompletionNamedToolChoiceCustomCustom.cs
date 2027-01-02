@@ -3,7 +3,6 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The <c>ChatCompletionNamedToolChoiceCustomCustom</c> object.</summary>
 public sealed record ChatCompletionNamedToolChoiceCustomCustom : SdkModel
 {
     /// <summary>The name of the custom tool to call.</summary>

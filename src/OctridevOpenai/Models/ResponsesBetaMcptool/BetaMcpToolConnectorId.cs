@@ -33,28 +33,20 @@ namespace OctridevOpenai;
 [JsonConverter(typeof(BetaMcpToolConnectorIdJsonConverter))]
 public readonly record struct BetaMcpToolConnectorId(string Value)
 {
-    /// <summary>The value <c>connector_dropbox</c>.</summary>
     public static BetaMcpToolConnectorId ConnectorDropbox { get; } = new("connector_dropbox");
 
-    /// <summary>The value <c>connector_gmail</c>.</summary>
     public static BetaMcpToolConnectorId ConnectorGmail { get; } = new("connector_gmail");
 
-    /// <summary>The value <c>connector_googlecalendar</c>.</summary>
     public static BetaMcpToolConnectorId ConnectorGooglecalendar { get; } = new("connector_googlecalendar");
 
-    /// <summary>The value <c>connector_googledrive</c>.</summary>
     public static BetaMcpToolConnectorId ConnectorGoogledrive { get; } = new("connector_googledrive");
 
-    /// <summary>The value <c>connector_microsoftteams</c>.</summary>
     public static BetaMcpToolConnectorId ConnectorMicrosoftteams { get; } = new("connector_microsoftteams");
 
-    /// <summary>The value <c>connector_outlookcalendar</c>.</summary>
     public static BetaMcpToolConnectorId ConnectorOutlookcalendar { get; } = new("connector_outlookcalendar");
 
-    /// <summary>The value <c>connector_outlookemail</c>.</summary>
     public static BetaMcpToolConnectorId ConnectorOutlookemail { get; } = new("connector_outlookemail");
 
-    /// <summary>The value <c>connector_sharepoint</c>.</summary>
     public static BetaMcpToolConnectorId ConnectorSharepoint { get; } = new("connector_sharepoint");
 
     /// <summary>Converts a string to a <see cref="BetaMcpToolConnectorId"/>.</summary>

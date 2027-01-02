@@ -3,7 +3,6 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The <c>LiveLocalSkillParam</c> object.</summary>
 public sealed record LiveLocalSkillParam : SdkModel
 {
     /// <summary>The name of the skill.</summary>

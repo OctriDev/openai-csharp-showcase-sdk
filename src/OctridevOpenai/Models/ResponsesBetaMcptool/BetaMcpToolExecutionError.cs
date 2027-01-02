@@ -3,7 +3,6 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The <c>BetaMcpToolExecutionError</c> object.</summary>
 public sealed record BetaMcpToolExecutionError : SdkModel, IBetaMcpToolCallError
 {
     /// <summary>Creates the object from the fields its initializer sets.</summary>
@@ -23,7 +22,6 @@ public sealed record BetaMcpToolExecutionError : SdkModel, IBetaMcpToolCallError
     [JsonRequired]
     public string Type { get; init; } = "mcp_tool_execution_error";
 
-    /// <summary>The <c>content</c> field.</summary>
     [JsonPropertyName("content")]
     [JsonIgnore(Condition = JsonIgnoreCondition.Never)]
     public required JsonNode? Content { get; init; }

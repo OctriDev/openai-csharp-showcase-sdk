@@ -33,10 +33,8 @@ namespace OctridevOpenai;
 [JsonConverter(typeof(ModelResponsePropertiesPromptCacheRetentionJsonConverter))]
 public readonly record struct ModelResponsePropertiesPromptCacheRetention(string Value)
 {
-    /// <summary>The value <c>in_memory</c>.</summary>
     public static ModelResponsePropertiesPromptCacheRetention InMemory { get; } = new("in_memory");
 
-    /// <summary>The value <c>24h</c>.</summary>
     public static ModelResponsePropertiesPromptCacheRetention Value24h { get; } = new("24h");
 
     /// <summary>Converts a string to a <see cref="ModelResponsePropertiesPromptCacheRetention"/>.</summary>

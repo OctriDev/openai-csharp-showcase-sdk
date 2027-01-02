@@ -7,7 +7,12 @@ namespace OctridevOpenai;
 /// JSON Schema response format. Used to generate structured JSON responses. Learn more about
 /// <see href="https://developers.openai.com/api/docs/guides/structured-outputs">Structured Outputs</see>.
 /// </summary>
-public sealed record BetaTextResponseFormatJsonSchema : SdkModel, IBetaTextResponseFormatConfiguration, IClearable
+public sealed record BetaTextResponseFormatJsonSchema
+    : SdkModel,
+        IBetaTextResponseFormatConfiguration,
+        IBetaResponseConfigurationUpdateItemParamTextFormat,
+        IBetaResponseConfigurationUpdateTextFormat,
+        IClearable
 {
     /// <summary>The type of response format being defined. Always <c>json_schema</c>.</summary>
     [JsonPropertyName("type")]
@@ -34,7 +39,6 @@ public sealed record BetaTextResponseFormatJsonSchema : SdkModel, IBetaTextRespo
     [JsonPropertyName("schema")]
     public required IReadOnlyDictionary<string, JsonNode?> Schema { get; init; }
 
-    /// <summary>The <c>strict</c> field.</summary>
     [JsonPropertyName("strict")]
     public bool? Strict { get; init; }
 

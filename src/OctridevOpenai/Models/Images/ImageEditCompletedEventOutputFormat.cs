@@ -12,13 +12,10 @@ namespace OctridevOpenai;
 [JsonConverter(typeof(ImageEditCompletedEventOutputFormatJsonConverter))]
 public readonly record struct ImageEditCompletedEventOutputFormat(string Value)
 {
-    /// <summary>The value <c>png</c>.</summary>
     public static ImageEditCompletedEventOutputFormat Png { get; } = new("png");
 
-    /// <summary>The value <c>webp</c>.</summary>
     public static ImageEditCompletedEventOutputFormat Webp { get; } = new("webp");
 
-    /// <summary>The value <c>jpeg</c>.</summary>
     public static ImageEditCompletedEventOutputFormat Jpeg { get; } = new("jpeg");
 
     /// <summary>Converts a string to a <see cref="ImageEditCompletedEventOutputFormat"/>.</summary>

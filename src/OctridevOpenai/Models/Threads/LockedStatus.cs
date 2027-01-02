@@ -23,7 +23,6 @@ public sealed record LockedStatus : SdkModel, IThreadResourceStatus
     [JsonRequired]
     public string Type { get; init; } = "locked";
 
-    /// <summary>The <c>reason</c> field.</summary>
     [JsonPropertyName("reason")]
     [JsonIgnore(Condition = JsonIgnoreCondition.Never)]
     public required string? Reason { get; init; }

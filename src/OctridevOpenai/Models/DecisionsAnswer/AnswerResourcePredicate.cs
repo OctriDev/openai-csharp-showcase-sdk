@@ -3,7 +3,6 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The <c>AnswerResourcePredicate</c> object.</summary>
 public sealed record AnswerResourcePredicate : SdkModel, IAnswerResource
 {
     /// <summary>Creates the object from the fields its initializer sets.</summary>
@@ -23,12 +22,10 @@ public sealed record AnswerResourcePredicate : SdkModel, IAnswerResource
     [JsonRequired]
     public string Type { get; init; } = "predicate";
 
-    /// <summary>The <c>name</c> field.</summary>
     [JsonPropertyName("name")]
     [JsonIgnore(Condition = JsonIgnoreCondition.Never)]
     public required string? Name { get; init; }
 
-    /// <summary>The <c>probability</c> field.</summary>
     [JsonPropertyName("probability")]
     [JsonRequired]
     public required double Probability { get; init; }

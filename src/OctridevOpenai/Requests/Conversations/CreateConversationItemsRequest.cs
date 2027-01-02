@@ -14,9 +14,13 @@ public sealed record CreateConversationItemsRequest
     [JsonIgnore]
     public IReadOnlyList<IncludeEnum>? Include { get; init; }
 
-    /// <summary>The items to add to the conversation. You may add up to 20 items at a time.</summary>
+    /// <summary>
+    /// The items to add to the conversation. You may add up to 20 items at a time. Function and custom tool outputs
+    /// cannot include audio here. To save a tool result with audio, pass the conversation ID to <c>POST
+    /// /v1/responses</c>.
+    /// </summary>
     [JsonPropertyName("items")]
-    public required IReadOnlyList<InputItem> Items { get; init; }
+    public required IReadOnlyList<IConversationInputItem> Items { get; init; }
 
     internal void Validate()
     {

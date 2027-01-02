@@ -23,7 +23,6 @@ public sealed record Project : SdkModel
     [JsonPropertyName("created_at")]
     public required long CreatedAt { get; init; }
 
-    /// <summary>The <c>archived_at</c> field.</summary>
     [JsonPropertyName("archived_at")]
     public long? ArchivedAt { get; init; }
 
@@ -38,4 +37,11 @@ public sealed record Project : SdkModel
     /// <summary>The residency configuration for the project.</summary>
     [JsonPropertyName("residency")]
     public PublicProjectResidency? Residency { get; init; }
+
+    /// <summary>
+    /// The project's saved access settings. For the default project and projects where the organization manages
+    /// Daybreak access, <c>cyber</c> is read-only and returns <c>organization_managed</c>.
+    /// </summary>
+    [JsonPropertyName("access_programs")]
+    public PublicProjectAccessPrograms? AccessPrograms { get; init; }
 }

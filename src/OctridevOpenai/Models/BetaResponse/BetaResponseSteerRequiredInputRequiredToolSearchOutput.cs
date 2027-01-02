@@ -13,7 +13,6 @@ public sealed record BetaResponseSteerRequiredInputRequiredToolSearchOutput : Sd
     [JsonRequired]
     public string Type { get; init; } = "tool_search_output";
 
-    /// <summary>The <c>call_id</c> field.</summary>
     [JsonPropertyName("call_id")]
     public required string CallId { get; init; }
 

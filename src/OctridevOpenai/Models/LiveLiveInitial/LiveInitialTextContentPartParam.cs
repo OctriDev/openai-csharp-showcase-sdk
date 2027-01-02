@@ -8,7 +8,7 @@ public sealed record LiveInitialTextContentPartParam : SdkModel, ILiveInitialAss
 {
     /// <summary>The text content type. Always <c>text</c>.</summary>
     [JsonPropertyName("type")]
-    public LiveInitialTextContentPartParamType? Type { get; init; }
+    public string? Type { get; init; }
 
     /// <summary>The message text to include in the Live session’s initial conversation history.</summary>
     [JsonPropertyName("text")]

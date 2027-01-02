@@ -39,22 +39,16 @@ namespace OctridevOpenai;
 [JsonConverter(typeof(ServiceTierJsonConverter))]
 public readonly record struct ServiceTier(string Value)
 {
-    /// <summary>The value <c>auto</c>.</summary>
     public static ServiceTier Auto { get; } = new("auto");
 
-    /// <summary>The value <c>default</c>.</summary>
     public static ServiceTier Default { get; } = new("default");
 
-    /// <summary>The value <c>flex</c>.</summary>
     public static ServiceTier Flex { get; } = new("flex");
 
-    /// <summary>The value <c>scale</c>.</summary>
     public static ServiceTier Scale { get; } = new("scale");
 
-    /// <summary>The value <c>priority</c>.</summary>
     public static ServiceTier Priority { get; } = new("priority");
 
-    /// <summary>The value <c>fast</c>.</summary>
     public static ServiceTier Fast { get; } = new("fast");
 
     /// <summary>Converts a string to a <see cref="ServiceTier"/>.</summary>

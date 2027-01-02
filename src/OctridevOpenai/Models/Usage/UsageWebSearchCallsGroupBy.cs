@@ -12,22 +12,16 @@ namespace OctridevOpenai;
 [JsonConverter(typeof(UsageWebSearchCallsGroupByJsonConverter))]
 public readonly record struct UsageWebSearchCallsGroupBy(string Value)
 {
-    /// <summary>The value <c>project_id</c>.</summary>
     public static UsageWebSearchCallsGroupBy ProjectId { get; } = new("project_id");
 
-    /// <summary>The value <c>user_id</c>.</summary>
     public static UsageWebSearchCallsGroupBy UserId { get; } = new("user_id");
 
-    /// <summary>The value <c>api_key_id</c>.</summary>
     public static UsageWebSearchCallsGroupBy ApiKeyId { get; } = new("api_key_id");
 
-    /// <summary>The value <c>model</c>.</summary>
     public static UsageWebSearchCallsGroupBy Model { get; } = new("model");
 
-    /// <summary>The value <c>context_level</c>.</summary>
     public static UsageWebSearchCallsGroupBy ContextLevel { get; } = new("context_level");
 
-    /// <summary>The value <c>api_source</c>.</summary>
     public static UsageWebSearchCallsGroupBy ApiSource { get; } = new("api_source");
 
     /// <summary>Converts a string to a <see cref="UsageWebSearchCallsGroupBy"/>.</summary>

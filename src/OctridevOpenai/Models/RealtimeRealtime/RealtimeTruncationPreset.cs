@@ -15,10 +15,8 @@ namespace OctridevOpenai;
 [JsonConverter(typeof(RealtimeTruncationPresetJsonConverter))]
 public readonly record struct RealtimeTruncationPreset(string Value)
 {
-    /// <summary>The value <c>auto</c>.</summary>
     public static RealtimeTruncationPreset Auto { get; } = new("auto");
 
-    /// <summary>The value <c>disabled</c>.</summary>
     public static RealtimeTruncationPreset Disabled { get; } = new("disabled");
 
     /// <summary>Converts a string to a <see cref="RealtimeTruncationPreset"/>.</summary>

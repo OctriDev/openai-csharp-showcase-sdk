@@ -3,7 +3,6 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The <c>DirectToolCallCaller</c> object.</summary>
 public sealed record DirectToolCallCaller : SdkModel, IToolCallCaller
 {
     /// <summary>Always <c>direct</c>.</summary>

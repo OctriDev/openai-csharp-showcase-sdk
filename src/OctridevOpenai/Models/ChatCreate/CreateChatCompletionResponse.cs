@@ -25,7 +25,7 @@ public sealed record CreateChatCompletionResponse : SdkModel
     /// <summary>
     /// <para>
     /// Set of 16 key-value pairs that can be attached to an object. This can be useful for storing additional
-    /// information about the object in a structured format, and querying for objects via API or the dashboard.
+    /// information about the object in a structured format.
     /// </para>
     /// <para>
     /// Keys are strings with a maximum length of 64 characters. Values are strings with a maximum length of 512
@@ -35,7 +35,6 @@ public sealed record CreateChatCompletionResponse : SdkModel
     [JsonPropertyName("metadata")]
     public IReadOnlyDictionary<string, string>? Metadata { get; init; }
 
-    /// <summary>The <c>service_tier</c> field.</summary>
     [JsonPropertyName("service_tier")]
     public ServiceTier? ServiceTier { get; init; }
 
@@ -59,7 +58,6 @@ public sealed record CreateChatCompletionResponse : SdkModel
     [JsonPropertyName("usage")]
     public CompletionUsage? Usage { get; init; }
 
-    /// <summary>The <c>moderation</c> field.</summary>
     [JsonPropertyName("moderation")]
     public ChatCompletionModeration? Moderation { get; init; }
 }

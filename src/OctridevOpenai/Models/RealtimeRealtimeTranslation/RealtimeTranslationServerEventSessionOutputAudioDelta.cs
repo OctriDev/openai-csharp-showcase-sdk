@@ -32,9 +32,8 @@ public sealed record RealtimeTranslationServerEventSessionOutputAudioDelta : Sdk
 
     /// <summary>Audio encoding for <c>delta</c>.</summary>
     [JsonPropertyName("format")]
-    public RealtimeTranslationServerEventSessionOutputAudioDeltaFormat? Format { get; init; }
+    public string? Format { get; init; }
 
-    /// <summary>The <c>elapsed_ms</c> field.</summary>
     [JsonPropertyName("elapsed_ms")]
     public long? ElapsedMs { get; init; }
 }

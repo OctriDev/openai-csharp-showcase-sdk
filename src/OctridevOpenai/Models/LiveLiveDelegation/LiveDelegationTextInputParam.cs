@@ -6,7 +6,6 @@ namespace OctridevOpenai;
 /// <summary>Text generation options for the Live session’s Responses backend.</summary>
 public sealed record LiveDelegationTextInputParam : SdkModel, IClearable
 {
-    /// <summary>The <c>verbosity</c> field.</summary>
     [JsonPropertyName("verbosity")]
     public LiveTextVerbosity? Verbosity { get; init; }
 

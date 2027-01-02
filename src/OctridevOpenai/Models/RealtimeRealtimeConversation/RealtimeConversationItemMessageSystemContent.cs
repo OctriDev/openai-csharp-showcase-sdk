@@ -3,12 +3,11 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The <c>RealtimeConversationItemMessageSystemContent</c> object.</summary>
 public sealed record RealtimeConversationItemMessageSystemContent : SdkModel
 {
     /// <summary>The content type. Always <c>input_text</c> for system messages.</summary>
     [JsonPropertyName("type")]
-    public RealtimeConversationItemMessageSystemContentType? Type { get; init; }
+    public string? Type { get; init; }
 
     /// <summary>The text content.</summary>
     [JsonPropertyName("text")]

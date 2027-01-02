@@ -16,13 +16,10 @@ namespace OctridevOpenai;
 [JsonConverter(typeof(ChatCompletionToolChoiceOptionToolChoiceModeJsonConverter))]
 public readonly record struct ChatCompletionToolChoiceOptionToolChoiceMode(string Value)
 {
-    /// <summary>The value <c>none</c>.</summary>
     public static ChatCompletionToolChoiceOptionToolChoiceMode None { get; } = new("none");
 
-    /// <summary>The value <c>auto</c>.</summary>
     public static ChatCompletionToolChoiceOptionToolChoiceMode Auto { get; } = new("auto");
 
-    /// <summary>The value <c>required</c>.</summary>
     public static ChatCompletionToolChoiceOptionToolChoiceMode Required { get; } = new("required");
 
     /// <summary>Converts a string to a <see cref="ChatCompletionToolChoiceOptionToolChoiceMode"/>.</summary>

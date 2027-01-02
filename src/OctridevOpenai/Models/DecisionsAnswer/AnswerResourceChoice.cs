@@ -3,7 +3,6 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The <c>AnswerResourceChoice</c> object.</summary>
 public sealed record AnswerResourceChoice : SdkModel, IAnswerResource
 {
     /// <summary>Creates the object from the fields its initializer sets.</summary>
@@ -25,7 +24,6 @@ public sealed record AnswerResourceChoice : SdkModel, IAnswerResource
     [JsonRequired]
     public string Type { get; init; } = "choice";
 
-    /// <summary>The <c>name</c> field.</summary>
     [JsonPropertyName("name")]
     [JsonIgnore(Condition = JsonIgnoreCondition.Never)]
     public required string? Name { get; init; }
@@ -35,12 +33,10 @@ public sealed record AnswerResourceChoice : SdkModel, IAnswerResource
     [JsonRequired]
     public required ChoiceValueResource Choice { get; init; }
 
-    /// <summary>The <c>probabilities</c> field.</summary>
     [JsonPropertyName("probabilities")]
     [JsonRequired]
     public required IReadOnlyList<ChoiceProbabilityResource> Probabilities { get; init; }
 
-    /// <summary>The <c>confidence</c> field.</summary>
     [JsonPropertyName("confidence")]
     [JsonRequired]
     public required double Confidence { get; init; }

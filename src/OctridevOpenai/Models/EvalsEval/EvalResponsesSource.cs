@@ -11,35 +11,27 @@ public sealed record EvalResponsesSource : SdkModel, ICreateEvalResponsesRunData
     [JsonRequired]
     public string Type { get; init; } = "responses";
 
-    /// <summary>The <c>metadata</c> field.</summary>
     [JsonPropertyName("metadata")]
     public IReadOnlyDictionary<string, JsonNode?>? Metadata { get; init; }
 
-    /// <summary>The <c>model</c> field.</summary>
     [JsonPropertyName("model")]
     public string? Model { get; init; }
 
-    /// <summary>The <c>instructions_search</c> field.</summary>
     [JsonPropertyName("instructions_search")]
     public string? InstructionsSearch { get; init; }
 
-    /// <summary>The <c>created_after</c> field.</summary>
     [JsonPropertyName("created_after")]
     public long? CreatedAfter { get; init; }
 
-    /// <summary>The <c>created_before</c> field.</summary>
     [JsonPropertyName("created_before")]
     public long? CreatedBefore { get; init; }
 
-    /// <summary>The <c>reasoning_effort</c> field.</summary>
     [JsonPropertyName("reasoning_effort")]
     public ReasoningEffort? ReasoningEffort { get; init; }
 
-    /// <summary>The <c>temperature</c> field.</summary>
     [JsonPropertyName("temperature")]
     public double? Temperature { get; init; }
 
-    /// <summary>The <c>top_p</c> field.</summary>
     [JsonPropertyName("top_p")]
     public double? TopP { get; init; }
 

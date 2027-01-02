@@ -3,7 +3,6 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The <c>TranscriptTextDoneEventLogprob</c> object.</summary>
 public sealed record TranscriptTextDoneEventLogprob : SdkModel
 {
     /// <summary>The token that was used to generate the log probability.</summary>

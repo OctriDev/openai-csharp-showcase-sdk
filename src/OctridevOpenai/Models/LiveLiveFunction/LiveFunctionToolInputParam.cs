@@ -6,6 +6,8 @@ namespace OctridevOpenai;
 /// <summary>A function tool available to the Responses backend when the Live model delegates a task.</summary>
 public sealed record LiveFunctionToolInputParam
     : SdkModel,
+        ILiveResponsesDelegationSettingsInputParamToolsItemRequest,
+        ILiveResponsesDelegationSettingsUpdateInputParamToolsItemRequest,
         ILiveResponsesDelegationSettingsInputParamToolsItem,
         ILiveResponsesDelegationSettingsUpdateInputParamToolsItem,
         IClearable
@@ -18,7 +20,6 @@ public sealed record LiveFunctionToolInputParam
     [JsonPropertyName("name")]
     public required string Name { get; init; }
 
-    /// <summary>The <c>description</c> field.</summary>
     [JsonPropertyName("description")]
     public string? Description { get; init; }
 
@@ -26,7 +27,6 @@ public sealed record LiveFunctionToolInputParam
     [JsonPropertyName("parameters")]
     public IReadOnlyDictionary<string, JsonNode?>? Parameters { get; init; }
 
-    /// <summary>The <c>strict</c> field.</summary>
     [JsonPropertyName("strict")]
     public bool? Strict { get; init; }
 

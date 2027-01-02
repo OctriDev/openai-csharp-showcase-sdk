@@ -3,7 +3,6 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The <c>externalStorage</c> operations of the API.</summary>
 /// <remarks>Reached through <see cref="OpenAiClient"/>, and safe to share between threads.</remarks>
 public class ExternalStorageClient
 {
@@ -21,9 +20,9 @@ public class ExternalStorageClient
     }
 
     /// <summary>
-    /// Lists the organization's customer-managed external storage configurations. Use <c>project_id</c> to scope the
-    /// results to a project, and <c>after</c> and <c>limit</c> to navigate the list. Set <c>order</c> to control the
-    /// sort direction.
+    /// Lists the organization's customer-managed external storage configurations. Use <c>project_id</c> to filter by
+    /// project, <c>after</c> to continue from a configuration ID, and <c>order</c> and <c>limit</c> to control the
+    /// results.
     /// </summary>
     /// <remarks>List the organization's customer-managed external storage configurations.</remarks>
     /// <param name="request">The parameters of the call.</param>
@@ -57,9 +56,9 @@ public class ExternalStorageClient
     }
 
     /// <summary>
-    /// Lists the organization's customer-managed external storage configurations. Use <c>project_id</c> to scope the
-    /// results to a project, and <c>after</c> and <c>limit</c> to navigate the list. Set <c>order</c> to control the
-    /// sort direction.
+    /// Lists the organization's customer-managed external storage configurations. Use <c>project_id</c> to filter by
+    /// project, <c>after</c> to continue from a configuration ID, and <c>order</c> and <c>limit</c> to control the
+    /// results.
     /// </summary>
     /// <remarks>
     /// Follows every page, asking for the next one only when the items before it were read. Stop reading to stop
@@ -77,9 +76,9 @@ public class ExternalStorageClient
         Paginator.ItemsAsync(ListPagesAsync(request, options, cancellationToken), cancellationToken);
 
     /// <summary>
-    /// Lists the organization's customer-managed external storage configurations. Use <c>project_id</c> to scope the
-    /// results to a project, and <c>after</c> and <c>limit</c> to navigate the list. Set <c>order</c> to control the
-    /// sort direction.
+    /// Lists the organization's customer-managed external storage configurations. Use <c>project_id</c> to filter by
+    /// project, <c>after</c> to continue from a configuration ID, and <c>order</c> and <c>limit</c> to control the
+    /// results.
     /// </summary>
     /// <remarks>
     /// Follows every page, asking for the next one only when the one before it was read. Stop reading to stop asking.
@@ -107,17 +106,17 @@ public class ExternalStorageClient
     }
 
     /// <summary>
-    /// Creates a customer-managed external storage configuration for a project. Supply <c>project_id</c> and a
-    /// <c>provider</c> object containing the configuration fields required by the selected storage provider. The
-    /// response includes the configuration's identifier, geography, and status.
+    /// Creates a customer-managed external storage configuration for an organization. Supply <c>project_id</c> and a
+    /// <c>provider</c> configuration containing the required provider-specific settings. The configuration response
+    /// includes its ID, provider details, geography, and status.
     /// </summary>
     /// <remarks>Register one customer-managed external storage configuration.</remarks>
     /// <param name="request">The parameters of the call.</param>
     /// <param name="options">Settings for this call.</param>
     /// <param name="cancellationToken">Cancels the call.</param>
-    /// <returns>The <see cref="ExternalStorageResponse"/>.</returns>
+    /// <returns>The <see cref="ExternalStorageCreateResource"/>.</returns>
     /// <exception cref="SdkException">The call failed.</exception>
-    public virtual Task<ExternalStorageResponse> CreateAsync(
+    public virtual Task<ExternalStorageCreateResource> CreateAsync(
         CreateExternalStorageRequest request,
         RequestOptions? options = null,
         CancellationToken cancellationToken = default)
@@ -131,7 +130,7 @@ public class ExternalStorageClient
                 Security = [[SecurityScheme.AdminApiKeyAuth]],
                 ErrorTypes = new ErrorTypes { { SdkJsonContext.Default.ErrorResponse, "400", "403", "404", "503" } },
             },
-            SdkJsonContext.Default.ExternalStorageResponse,
+            SdkJsonContext.Default.ExternalStorageCreateResource,
             options,
             cancellationToken);
     }
@@ -141,7 +140,6 @@ public class ExternalStorageClient
     /// configuration you want to inspect.
     /// </summary>
     /// <remarks>Get one customer-managed external storage configuration.</remarks>
-    /// <param name="externalStorageId">The <c>external_storage_id</c> in the path.</param>
     /// <param name="options">Settings for this call.</param>
     /// <param name="cancellationToken">Cancels the call.</param>
     /// <returns>The <see cref="ExternalStorageResponse"/>.</returns>
@@ -168,15 +166,15 @@ public class ExternalStorageClient
 
     /// <summary>
     /// Deletes a customer-managed external storage configuration. Use <c>external_storage_id</c> to identify the
-    /// configuration to disconnect. Deleting a project's last configuration restores organization-default retention
-    /// if customer-managed retention was active; cloud storage is unchanged.
+    /// configuration to disconnect. Removing a project's last configuration restores organization-default retention
+    /// when customer-managed retention was active; repeating the deletion completes any interrupted retention update,
+    /// and cloud storage is unchanged.
     /// </summary>
     /// <remarks>
     /// Disconnect a customer-managed external storage configuration. Removing the project's last configuration
     /// restores organization-default retention if customer-managed retention was active. Repeating a deletion also
     /// completes any interrupted retention update. Cloud storage is unchanged.
     /// </remarks>
-    /// <param name="externalStorageId">The <c>external_storage_id</c> in the path.</param>
     /// <param name="options">Settings for this call.</param>
     /// <param name="cancellationToken">Cancels the call.</param>
     /// <returns>The <see cref="ExternalStorageDeletedResource"/>.</returns>
@@ -203,11 +201,10 @@ public class ExternalStorageClient
 
     /// <summary>
     /// Validates a customer-managed external storage configuration. Use <c>external_storage_id</c> to select the
-    /// configuration whose provider setup you want to validate. The response returns the configuration and its
-    /// status.
+    /// configuration to validate. The response returns the configuration with its current status so you can inspect
+    /// the validation result.
     /// </summary>
     /// <remarks>Validate one customer-managed external storage configuration.</remarks>
-    /// <param name="externalStorageId">The <c>external_storage_id</c> in the path.</param>
     /// <param name="options">Settings for this call.</param>
     /// <param name="cancellationToken">Cancels the call.</param>
     /// <returns>The <see cref="ExternalStorageResponse"/>.</returns>

@@ -8,7 +8,13 @@ namespace OctridevOpenai;
 /// <see href="https://developers.openai.com/api/docs/guides/function-calling">function calling guide</see> for
 /// more information.
 /// </summary>
-public sealed record BetaFunctionToolCall : SdkModel, IBetaItem, IBetaOutputItem, IBetaItemField, IClearable
+public sealed record BetaFunctionToolCall
+    : SdkModel,
+        IBetaItem,
+        IBetaOutputItem,
+        IBetaItemRequest,
+        IBetaItemField,
+        IClearable
 {
     /// <summary>The agent that produced this item.</summary>
     [JsonPropertyName("agent")]
@@ -27,7 +33,6 @@ public sealed record BetaFunctionToolCall : SdkModel, IBetaItem, IBetaOutputItem
     [JsonPropertyName("call_id")]
     public required string CallId { get; init; }
 
-    /// <summary>The <c>caller</c> field.</summary>
     [JsonPropertyName("caller")]
     public IBetaToolCallCaller? Caller { get; init; }
 

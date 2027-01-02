@@ -12,16 +12,12 @@ namespace OctridevOpenai;
 [JsonConverter(typeof(VideoSizeJsonConverter))]
 public readonly record struct VideoSize(string Value)
 {
-    /// <summary>The value <c>720x1280</c>.</summary>
     public static VideoSize Value720x1280 { get; } = new("720x1280");
 
-    /// <summary>The value <c>1280x720</c>.</summary>
     public static VideoSize Value1280x720 { get; } = new("1280x720");
 
-    /// <summary>The value <c>1024x1792</c>.</summary>
     public static VideoSize Value1024x1792 { get; } = new("1024x1792");
 
-    /// <summary>The value <c>1792x1024</c>.</summary>
     public static VideoSize Value1792x1024 { get; } = new("1792x1024");
 
     /// <summary>Converts a string to a <see cref="VideoSize"/>.</summary>

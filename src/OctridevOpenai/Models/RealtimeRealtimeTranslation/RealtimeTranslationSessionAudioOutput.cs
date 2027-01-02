@@ -3,7 +3,6 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The <c>RealtimeTranslationSessionAudioOutput</c> object.</summary>
 public sealed record RealtimeTranslationSessionAudioOutput : SdkModel
 {
     /// <summary>Target language for translated output audio and transcript deltas.</summary>

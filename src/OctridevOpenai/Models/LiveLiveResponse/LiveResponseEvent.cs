@@ -22,7 +22,6 @@ public sealed record LiveResponseEvent : SdkModel, ILiveServerEvent2, ILiveSideb
     [JsonRequired]
     public string Type { get; init; } = "response.event";
 
-    /// <summary>The <c>delegation_id</c> field.</summary>
     [JsonPropertyName("delegation_id")]
     public string? DelegationId { get; init; }
 

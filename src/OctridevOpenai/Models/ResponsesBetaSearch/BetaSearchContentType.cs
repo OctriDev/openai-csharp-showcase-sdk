@@ -12,10 +12,8 @@ namespace OctridevOpenai;
 [JsonConverter(typeof(BetaSearchContentTypeJsonConverter))]
 public readonly record struct BetaSearchContentType(string Value)
 {
-    /// <summary>The value <c>text</c>.</summary>
     public static BetaSearchContentType Text { get; } = new("text");
 
-    /// <summary>The value <c>image</c>.</summary>
     public static BetaSearchContentType Image { get; } = new("image");
 
     /// <summary>Converts a string to a <see cref="BetaSearchContentType"/>.</summary>

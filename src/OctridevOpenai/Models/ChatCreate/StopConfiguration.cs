@@ -4,7 +4,10 @@
 namespace OctridevOpenai;
 
 /// <summary>
-/// <para>Not supported with latest reasoning models <c>o3</c> and <c>o4-mini</c>.</para>
+/// <para>
+/// Omit <c>stop</c> for models that do not support stop sequences, including <c>gpt-6.3-astra</c> and
+/// <c>gpt-6-luna</c>.
+/// </para>
 /// <para>
 /// Up to 4 sequences where the API will stop generating further tokens. The returned text will not contain the
 /// stop sequence.

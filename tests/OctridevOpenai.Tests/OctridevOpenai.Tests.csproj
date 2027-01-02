@@ -18,6 +18,7 @@
 
   <ItemGroup>
     <ProjectReference Include="../../src/OctridevOpenai/OctridevOpenai.csproj" />
+    <ProjectReference Include="../../src/OctridevOpenai.Cli/OctridevOpenai.Cli.csproj" />
   </ItemGroup>
 
   <ItemGroup>

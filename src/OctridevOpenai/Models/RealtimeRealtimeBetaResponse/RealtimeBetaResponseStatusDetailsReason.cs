@@ -17,16 +17,12 @@ namespace OctridevOpenai;
 [JsonConverter(typeof(RealtimeBetaResponseStatusDetailsReasonJsonConverter))]
 public readonly record struct RealtimeBetaResponseStatusDetailsReason(string Value)
 {
-    /// <summary>The value <c>turn_detected</c>.</summary>
     public static RealtimeBetaResponseStatusDetailsReason TurnDetected { get; } = new("turn_detected");
 
-    /// <summary>The value <c>client_cancelled</c>.</summary>
     public static RealtimeBetaResponseStatusDetailsReason ClientCancelled { get; } = new("client_cancelled");
 
-    /// <summary>The value <c>max_output_tokens</c>.</summary>
     public static RealtimeBetaResponseStatusDetailsReason MaxOutputTokens { get; } = new("max_output_tokens");
 
-    /// <summary>The value <c>content_filter</c>.</summary>
     public static RealtimeBetaResponseStatusDetailsReason ContentFilter { get; } = new("content_filter");
 
     /// <summary>Converts a string to a <see cref="RealtimeBetaResponseStatusDetailsReason"/>.</summary>

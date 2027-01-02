@@ -12,16 +12,12 @@ namespace OctridevOpenai;
 [JsonConverter(typeof(ImageDetailParamJsonConverter))]
 public readonly record struct ImageDetailParam(string Value)
 {
-    /// <summary>The value <c>low</c>.</summary>
     public static ImageDetailParam Low { get; } = new("low");
 
-    /// <summary>The value <c>high</c>.</summary>
     public static ImageDetailParam High { get; } = new("high");
 
-    /// <summary>The value <c>auto</c>.</summary>
     public static ImageDetailParam Auto { get; } = new("auto");
 
-    /// <summary>The value <c>original</c>.</summary>
     public static ImageDetailParam Original { get; } = new("original");
 
     /// <summary>Converts a string to a <see cref="ImageDetailParam"/>.</summary>

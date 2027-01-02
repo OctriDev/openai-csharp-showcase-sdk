@@ -10,7 +10,6 @@ public sealed record ModerationParam : SdkModel, IClearable
     [JsonPropertyName("model")]
     public required string Model { get; init; }
 
-    /// <summary>The <c>policy</c> field.</summary>
     [JsonPropertyName("policy")]
     public ModerationPolicyParam? Policy { get; init; }
 

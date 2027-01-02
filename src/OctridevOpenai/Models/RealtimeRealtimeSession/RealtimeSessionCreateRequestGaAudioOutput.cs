@@ -3,7 +3,6 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The <c>RealtimeSessionCreateRequestGaAudioOutput</c> object.</summary>
 public sealed record RealtimeSessionCreateRequestGaAudioOutput : SdkModel
 {
     /// <summary>The format of the output audio.</summary>
@@ -15,7 +14,8 @@ public sealed record RealtimeSessionCreateRequestGaAudioOutput : SdkModel
     /// <c>coral</c>, <c>echo</c>, <c>sage</c>, <c>shimmer</c>, <c>verse</c>, <c>marin</c>, and <c>cedar</c>. You may
     /// also provide a custom voice object with an <c>id</c>, for example <c>{ "id": "voice_1234" }</c>. Voice cannot
     /// be changed during the session once the model has responded with audio at least once. Custom voices must be
-    /// created from audio samples. We recommend <c>marin</c> and <c>cedar</c> for best quality.
+    /// created from audio samples. Voices created from text prompts are supported only in Live. We recommend
+    /// <c>marin</c> and <c>cedar</c> for best quality.
     /// </summary>
     [JsonPropertyName("voice")]
     public VoiceIdsOrCustomVoice? Voice { get; init; }

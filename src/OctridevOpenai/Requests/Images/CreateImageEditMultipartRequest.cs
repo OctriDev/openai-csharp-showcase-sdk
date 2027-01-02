@@ -7,22 +7,38 @@ namespace OctridevOpenai;
 public sealed record CreateImageEditMultipartRequest
 {
     /// <summary>
-    /// <para>The image(s) to edit. Must be a supported image file or an array of images.</para>
-    /// <para>
-    /// For the GPT image models (<c>gpt-image-1</c>, <c>gpt-image-1-mini</c>, <c>gpt-image-1.5</c>,
-    /// <c>gpt-image-2</c>, <c>gpt-image-2-2026-04-21</c>, <c>gpt-image-2.5-sunburst</c>,
-    /// <c>gpt-image-2.5-sunburst-2026-09-08</c>, <c>gpt-image-2.5-flare</c>, and
-    /// <c>gpt-image-2.5-flare-2026-09-08</c>), each image should be a <c>png</c>, <c>webp</c>, or <c>jpg</c> file
-    /// less than 50MB. You can provide up to 16 images. <c>chatgpt-image-latest</c> follows the same input
-    /// constraints as GPT image models.
-    /// </para>
+    /// Number of frames for GIF output. Accepts integers from 2 through 16. Defaults to 9 when omitted. Only
+    /// supported with output_format=gif. The requested size must satisfy the selected model's GIF size limits. GIF
+    /// output does not support streaming, partial images, masks, or custom output compression. Requires access to the
+    /// GIF preview for the selected model.
     /// </summary>
+    public long? FrameCount { get; init; }
+
+    /// <summary>
+    /// Requested delay per GIF frame, in milliseconds. Defaults to 200 when omitted. GIF output rounds to the nearest
+    /// 10 ms and caps the encoded delay at 655,350 ms per frame. Only supported with output_format=gif.
+    /// </summary>
+    public long? FrameDurationMs { get; init; }
+
+    /// <summary>
+    /// Computation spent planning the image, independently of rendering quality. Uses the image model's configured
+    /// default when omitted. For SVG output, controls the reference image, independently of the SVG author's
+    /// reasoning.
+    /// </summary>
+    public Complexity? Complexity { get; init; }
+
+    /// <summary>Supply up to 16 input images. Each must be a PNG, WebP, or JPEG file smaller than 50 MB.</summary>
     public required IReadOnlyList<FileUpload> Image { get; init; }
 
     /// <summary>
     /// A text description of the desired image(s). The maximum length is 32000 characters for the GPT image models.
     /// </summary>
     public required string Prompt { get; init; }
+
+    /// <summary>
+    /// To help preserve details, send the latest image and its edit state unchanged. Put that image first.
+    /// </summary>
+    public string? EncryptedEditState { get; init; }
 
     /// <summary>
     /// An additional image whose fully transparent areas (e.g. where alpha is zero) indicate where <c>image</c>
@@ -32,25 +48,28 @@ public sealed record CreateImageEditMultipartRequest
     public FileUpload? Mask { get; init; }
 
     /// <summary>
-    /// <para>
-    /// Set the background of the generated image(s). This parameter is only supported for the GPT image models. Must
-    /// be one of <c>transparent</c>, <c>opaque</c>, or <c>auto</c> (default value). When <c>auto</c> is used, the
-    /// model will automatically determine the best background for the image.
-    /// </para>
-    /// <para>
-    /// <c>gpt-image-2.5-sunburst</c> and <c>gpt-image-2.5-flare</c>, including their <c>2026-09-08</c> snapshots,
-    /// support <c>opaque</c> and <c>transparent</c> backgrounds. Transparent backgrounds are available for supported
-    /// GPT Image models. For <c>gpt-image-2</c> and <c>gpt-image-2-2026-04-21</c>, this support is in preview. When
-    /// using <c>transparent</c>, set the output format to <c>png</c> or <c>webp</c>.
-    /// </para>
+    /// A transparent PNG overlaid on the first image to guide the edit. Must match that image's dimensions after
+    /// orientation and contain transparent pixels. Supported by GPT Image 2.5 and 2.6. Cannot be combined with
+    /// <c>mask</c>.
+    /// </summary>
+    public FileUpload? Markup { get; init; }
+
+    /// <summary>
+    /// Controls content filtering for GPT Image edits. Use <c>auto</c> for standard filtering or <c>low</c> for less
+    /// restrictive filtering.
+    /// </summary>
+    public ImageModeration? Moderation { get; init; }
+
+    /// <summary>
+    /// Choose <c>auto</c> (default), <c>opaque</c> or <c>transparent</c>. For transparent backgrounds, use a
+    /// supported model such as GPT Image 2.6 Sunburst or Flare and set <c>output_format</c> to <c>png</c> or
+    /// <c>webp</c>.
     /// </summary>
     public CreateImageEditRequestBackground? Background { get; init; }
 
     /// <summary>
-    /// The GPT image model to use for image editing (<c>gpt-image-1</c>, <c>gpt-image-1-mini</c>,
-    /// <c>gpt-image-1.5</c>, <c>gpt-image-2</c>, <c>gpt-image-2-2026-04-21</c>, <c>gpt-image-2.5-sunburst</c>,
-    /// <c>gpt-image-2.5-sunburst-2026-09-08</c>, <c>gpt-image-2.5-flare</c>, <c>gpt-image-2.5-flare-2026-09-08</c>,
-    /// or <c>chatgpt-image-latest</c>).
+    /// Use <c>gpt-image-2.6-flare</c> for quick iterations or <c>gpt-image-2.6-sunburst</c> for fine detail. Specify
+    /// the model explicitly.
     /// </summary>
     public required string Model { get; init; }
 
@@ -58,14 +77,12 @@ public sealed record CreateImageEditMultipartRequest
     public long? N { get; init; }
 
     /// <summary>
-    /// The size of the generated images. Defaults to <c>auto</c>. For <c>gpt-image-2</c>,
-    /// <c>gpt-image-2-2026-04-21</c>, <c>gpt-image-2.5-sunburst</c>, <c>gpt-image-2.5-sunburst-2026-09-08</c>,
-    /// <c>gpt-image-2.5-flare</c>, and <c>gpt-image-2.5-flare-2026-09-08</c>, arbitrary resolutions are supported as
-    /// <c>WIDTHxHEIGHT</c> strings, for example <c>1536x864</c>. Width and height must both be divisible by 16 and
-    /// the requested aspect ratio must be between 1:3 and 3:1. Resolutions above <c>2560x1440</c> are experimental,
-    /// and the maximum supported resolution is <c>3840x2160</c>. The requested size must also satisfy the model's
-    /// current pixel and edge limits. The standard sizes <c>1024x1024</c>, <c>1536x1024</c>, and <c>1024x1536</c> are
-    /// supported by the GPT image models; <c>auto</c> is supported for models that allow automatic sizing.
+    /// Use <c>auto</c> (default) or a standard size such as <c>1024x1024</c>, <c>1536x1024</c> or <c>1024x1536</c>.
+    /// Sunburst and Flare also support custom <c>WIDTHxHEIGHT</c> sizes such as <c>1536x864</c>. The deprecated
+    /// <c>gpt-image-2</c> and <c>gpt-image-2-2026-04-21</c> models support custom sizes until their scheduled
+    /// shutdown on February 10, 2027. Both edges must be multiples of 16 and at most 3840 pixels. The aspect ratio
+    /// must be between 1:3 and 3:1, with 655,360 to 8,294,400 pixels in total. For GPT Image 2.5, resolutions above
+    /// <c>2560x1440</c> are experimental.
     /// </summary>
     public string? Size { get; init; }
 
@@ -78,9 +95,16 @@ public sealed record CreateImageEditMultipartRequest
 
     /// <summary>
     /// The format in which the generated images are returned. This parameter is only supported for the GPT image
-    /// models. Must be one of <c>png</c>, <c>jpeg</c>, or <c>webp</c>. The default value is <c>png</c>.
+    /// models. The default value is <c>png</c>. SVG output requires a supported image model and project access.
     /// </summary>
-    public CreateImageEditRequestOutputFormat? OutputFormat { get; init; }
+    public ImagesApiOutputFormat? OutputFormat { get; init; }
+
+    /// <summary>
+    /// Selects the author model and reasoning effort for <c>output_format=svg</c>. Supply <c>svg.model</c> when SVG
+    /// model selection is enabled. Otherwise, omit this object. SVG output requires <c>n=1</c> and cannot use
+    /// streaming, partial images, or output compression. Use multipart fields such as <c>svg[model]</c>.
+    /// </summary>
+    public SvgParam? Svg { get; init; }
 
     /// <summary>
     /// The compression level (0-100%) for the generated images. This parameter is only supported for the GPT image
@@ -106,7 +130,6 @@ public sealed record CreateImageEditMultipartRequest
     [Obsolete("The API has deprecated this.")]
     public string? User { get; init; }
 
-    /// <summary>The <c>input_fidelity</c> field.</summary>
     public InputFidelity? InputFidelity { get; init; }
 
     /// <summary>
@@ -116,18 +139,19 @@ public sealed record CreateImageEditMultipartRequest
     /// </summary>
     public bool? Stream { get; init; }
 
-    /// <summary>The <c>partial_images</c> field.</summary>
     public long? PartialImages { get; init; }
 
     /// <summary>
-    /// The quality of the image that will be generated for GPT image models. The GPT image models support <c>low</c>,
-    /// <c>medium</c>, and <c>high</c>. <c>gpt-image-2.5-sunburst</c> and <c>gpt-image-2.5-flare</c>, including their
-    /// <c>2026-09-08</c> snapshots, also support <c>xhigh</c> and <c>max</c>. Defaults to <c>auto</c>.
+    /// Output quality defaults to <c>auto</c>. Choose <c>low</c>, <c>medium</c>, or <c>high</c>. GPT Image 2.6 and
+    /// 2.5 Sunburst and Flare also support <c>xhigh</c> and <c>max</c>.
     /// </summary>
     public CreateImageEditRequestQuality? Quality { get; init; }
 
     internal void Validate()
     {
+        Require.Range("frame_count", FrameCount, minimum: 2, maximum: 16);
+        Require.Range("frame_duration_ms", FrameDurationMs, minimum: 20);
+        Require.Length("encrypted_edit_state", EncryptedEditState, maximum: 33555456);
         Require.Range("n", N, minimum: 1, maximum: 10);
         Require.Length("safety_identifier", SafetyIdentifier, maximum: 128);
     }

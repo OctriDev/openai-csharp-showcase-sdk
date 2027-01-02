@@ -6,15 +6,17 @@ namespace OctridevOpenai;
 /// <summary>
 /// One of <see cref="OutputMessage"/>, <see cref="FileSearchToolCall"/>, <see cref="FunctionToolCall"/>,
 /// <see cref="FunctionToolCallOutputResource"/>, <see cref="WebSearchToolCall"/>, <see cref="ComputerToolCall"/>,
-/// <see cref="ComputerToolCallOutputResource"/>, <see cref="ReasoningItem"/>, <see cref="Program"/>,
-/// <see cref="ProgramOutput"/>, <see cref="ToolSearchCall"/>, <see cref="ToolSearchOutput"/>,
-/// <see cref="AdditionalTools"/>, <see cref="CompactionBody"/>, <see cref="ImageGenToolCall"/>,
-/// <see cref="CodeInterpreterToolCall"/>, <see cref="LocalShellToolCall"/>,
-/// <see cref="LocalShellToolCallOutput"/>, <see cref="FunctionShellCall"/>,
+/// <see cref="ComputerToolCallOutputResource"/>, <see cref="ReasoningItem"/>, <see cref="ReasoningDeadline"/>,
+/// <see cref="CurrentTimeReminder"/>, <see cref="ClockCall"/>, <see cref="ClockCallOutput"/>,
+/// <see cref="Program"/>, <see cref="ProgramOutput"/>, <see cref="ToolSearchCall"/>,
+/// <see cref="ToolSearchOutput"/>, <see cref="AdditionalTools"/>, <see cref="CompactionBody"/>,
+/// <see cref="ImageGenToolCall"/>, <see cref="CodeInterpreterToolCall"/>, <see cref="FunctionShellCall"/>,
 /// <see cref="FunctionShellCallOutput"/>, <see cref="ApplyPatchToolCall"/>,
 /// <see cref="ApplyPatchToolCallOutput"/>, <see cref="McpToolCall"/>, <see cref="McpListTools"/>,
-/// <see cref="McpApprovalRequest"/>, <see cref="McpApprovalResponseResource"/>, <see cref="CustomToolCall"/>, or
-/// <see cref="CustomToolCallOutputResource"/>.
+/// <see cref="McpApprovalRequest"/>, <see cref="McpApprovalResponseResource"/>, <see cref="CustomToolCall"/>,
+/// <see cref="CustomToolCallOutputResource"/>, <see cref="VideoMetadataCall"/>,
+/// <see cref="VideoMetadataCallOutput"/>, <see cref="VideoReadCall"/>, <see cref="VideoReadCallOutput"/>, or
+/// <see cref="ResponseConfigurationUpdate"/>.
 /// </summary>
 [JsonConverter(typeof(OutputItemJsonConverter))]
 #pragma warning disable CA1040 // The interface groups the types the API may send here; they share no member.
@@ -38,6 +40,10 @@ internal sealed class OutputItemJsonConverter : UnionJsonConverter<IOutputItem>
             "computer_call" => json.Deserialize(SdkJsonContext.Default.ComputerToolCall),
             "computer_call_output" => json.Deserialize(SdkJsonContext.Default.ComputerToolCallOutputResource),
             "reasoning" => json.Deserialize(SdkJsonContext.Default.ReasoningItem),
+            "reasoning_deadline" => json.Deserialize(SdkJsonContext.Default.ReasoningDeadline),
+            "current_time_reminder" => json.Deserialize(SdkJsonContext.Default.CurrentTimeReminder),
+            "clock_call" => json.Deserialize(SdkJsonContext.Default.ClockCall),
+            "clock_call_output" => json.Deserialize(SdkJsonContext.Default.ClockCallOutput),
             "program" => json.Deserialize(SdkJsonContext.Default.Program),
             "program_output" => json.Deserialize(SdkJsonContext.Default.ProgramOutput),
             "tool_search_call" => json.Deserialize(SdkJsonContext.Default.ToolSearchCall),
@@ -46,8 +52,6 @@ internal sealed class OutputItemJsonConverter : UnionJsonConverter<IOutputItem>
             "compaction" => json.Deserialize(SdkJsonContext.Default.CompactionBody),
             "image_generation_call" => json.Deserialize(SdkJsonContext.Default.ImageGenToolCall),
             "code_interpreter_call" => json.Deserialize(SdkJsonContext.Default.CodeInterpreterToolCall),
-            "local_shell_call" => json.Deserialize(SdkJsonContext.Default.LocalShellToolCall),
-            "local_shell_call_output" => json.Deserialize(SdkJsonContext.Default.LocalShellToolCallOutput),
             "shell_call" => json.Deserialize(SdkJsonContext.Default.FunctionShellCall),
             "shell_call_output" => json.Deserialize(SdkJsonContext.Default.FunctionShellCallOutput),
             "apply_patch_call" => json.Deserialize(SdkJsonContext.Default.ApplyPatchToolCall),
@@ -58,6 +62,11 @@ internal sealed class OutputItemJsonConverter : UnionJsonConverter<IOutputItem>
             "mcp_approval_response" => json.Deserialize(SdkJsonContext.Default.McpApprovalResponseResource),
             "custom_tool_call" => json.Deserialize(SdkJsonContext.Default.CustomToolCall),
             "custom_tool_call_output" => json.Deserialize(SdkJsonContext.Default.CustomToolCallOutputResource),
+            "video_metadata_call" => json.Deserialize(SdkJsonContext.Default.VideoMetadataCall),
+            "video_metadata_call_output" => json.Deserialize(SdkJsonContext.Default.VideoMetadataCallOutput),
+            "video_read_call" => json.Deserialize(SdkJsonContext.Default.VideoReadCall),
+            "video_read_call_output" => json.Deserialize(SdkJsonContext.Default.VideoReadCallOutput),
+            "configuration_update" => json.Deserialize(SdkJsonContext.Default.ResponseConfigurationUpdate),
             _ => new UnknownOutputItem(UnionReader.Unknown(json)),
         };
 }

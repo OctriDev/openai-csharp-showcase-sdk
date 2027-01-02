@@ -4,10 +4,9 @@
 namespace OctridevOpenai;
 
 /// <summary>
-/// A configuration update that applies to subsequent responses until it is replaced by another configuration
-/// update.
+/// A configuration update for subsequent responses. Each setting stays in effect until a later update changes it.
 /// </summary>
-public sealed record ResponseConfigurationUpdate : SdkModel, IConversationItem, IItemResource
+public sealed record ResponseConfigurationUpdate : SdkModel, IConversationItem, IOutputItem, IItemResource, IItemField
 {
     /// <summary>The unique ID of the configuration update item.</summary>
     [JsonPropertyName("id")]
@@ -21,4 +20,12 @@ public sealed record ResponseConfigurationUpdate : SdkModel, IConversationItem, 
     /// <summary>The reasoning configuration applied by this update.</summary>
     [JsonPropertyName("reasoning")]
     public ResponseConfigurationUpdateReasoning? Reasoning { get; init; }
+
+    /// <summary>The text output configuration for subsequent responses.</summary>
+    [JsonPropertyName("text")]
+    public ResponseConfigurationUpdateText? Text { get; init; }
+
+    /// <summary>The tool changes made by this update.</summary>
+    [JsonPropertyName("tools")]
+    public IConfigurationToolUpdate? Tools { get; init; }
 }

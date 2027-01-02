@@ -12,22 +12,16 @@ namespace OctridevOpenai;
 [JsonConverter(typeof(LiveReasoningEffortJsonConverter))]
 public readonly record struct LiveReasoningEffort(string Value)
 {
-    /// <summary>The value <c>none</c>.</summary>
     public static LiveReasoningEffort None { get; } = new("none");
 
-    /// <summary>The value <c>minimal</c>.</summary>
     public static LiveReasoningEffort Minimal { get; } = new("minimal");
 
-    /// <summary>The value <c>low</c>.</summary>
     public static LiveReasoningEffort Low { get; } = new("low");
 
-    /// <summary>The value <c>medium</c>.</summary>
     public static LiveReasoningEffort Medium { get; } = new("medium");
 
-    /// <summary>The value <c>high</c>.</summary>
     public static LiveReasoningEffort High { get; } = new("high");
 
-    /// <summary>The value <c>xhigh</c>.</summary>
     public static LiveReasoningEffort Xhigh { get; } = new("xhigh");
 
     /// <summary>Converts a string to a <see cref="LiveReasoningEffort"/>.</summary>

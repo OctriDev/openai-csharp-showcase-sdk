@@ -16,10 +16,8 @@ namespace OctridevOpenai;
 [JsonConverter(typeof(ChatCompletionAllowedToolsModeJsonConverter))]
 public readonly record struct ChatCompletionAllowedToolsMode(string Value)
 {
-    /// <summary>The value <c>auto</c>.</summary>
     public static ChatCompletionAllowedToolsMode Auto { get; } = new("auto");
 
-    /// <summary>The value <c>required</c>.</summary>
     public static ChatCompletionAllowedToolsMode Required { get; } = new("required");
 
     /// <summary>Converts a string to a <see cref="ChatCompletionAllowedToolsMode"/>.</summary>

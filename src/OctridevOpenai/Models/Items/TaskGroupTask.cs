@@ -24,12 +24,10 @@ public sealed record TaskGroupTask : SdkModel
     [JsonRequired]
     public required TaskType Type { get; init; }
 
-    /// <summary>The <c>heading</c> field.</summary>
     [JsonPropertyName("heading")]
     [JsonIgnore(Condition = JsonIgnoreCondition.Never)]
     public required string? Heading { get; init; }
 
-    /// <summary>The <c>summary</c> field.</summary>
     [JsonPropertyName("summary")]
     [JsonIgnore(Condition = JsonIgnoreCondition.Never)]
     public required string? Summary { get; init; }

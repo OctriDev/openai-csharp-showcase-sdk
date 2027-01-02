@@ -3,7 +3,6 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The <c>LiveContainerReferenceParam</c> object.</summary>
 public sealed record LiveContainerReferenceParam : SdkModel, ILiveHostedShellToolInputParamEnvironment
 {
     /// <summary>References a container created with the /v1/containers endpoint</summary>

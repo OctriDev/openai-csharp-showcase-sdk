@@ -21,9 +21,10 @@ public class ImagesClient
     }
 
     /// <summary>
-    /// Creates an edited image from one or more source images and a text prompt. Send multipart form data with
-    /// uploaded image files, or JSON with image references; use <c>mask</c> to limit edits to designated areas. You
-    /// can choose the output format, size, and quality, and optionally stream partial image results.
+    /// Creates an edited or extended image from source images and a prompt using a GPT Image model. Supply
+    /// <c>prompt</c> and provide <c>images</c>, or continue a stored edit with <c>previous_request_id</c>; you can
+    /// send the request as JSON or multipart form data. Use <c>output_format</c>, <c>mask</c>, or <c>markup</c> to
+    /// control the result and the edit area.
     /// </summary>
     /// <remarks>
     /// Creates an edited or extended image given one or more source images and a prompt. This endpoint supports GPT
@@ -57,9 +58,10 @@ public class ImagesClient
     }
 
     /// <summary>
-    /// Creates an edited image from one or more source images and a text prompt. Send multipart form data with
-    /// uploaded image files, or JSON with image references; use <c>mask</c> to limit edits to designated areas. You
-    /// can choose the output format, size, and quality, and optionally stream partial image results.
+    /// Creates an edited or extended image from source images and a prompt using a GPT Image model. Supply
+    /// <c>prompt</c> and provide <c>images</c>, or continue a stored edit with <c>previous_request_id</c>; you can
+    /// send the request as JSON or multipart form data. Use <c>output_format</c>, <c>mask</c>, or <c>markup</c> to
+    /// control the result and the edit area.
     /// </summary>
     /// <remarks>
     /// Creates an edited or extended image given one or more source images and a prompt. This endpoint supports GPT
@@ -83,22 +85,29 @@ public class ImagesClient
                 OperationId = "createImageEdit",
                 Body = RequestBody.Multipart(new MultipartFields
                 {
+                    { "frame_count", request.FrameCount },
+                    { "frame_duration_ms", request.FrameDurationMs },
+                    { "complexity", request.Complexity },
                     { "image", request.Image },
                     { "prompt", request.Prompt },
+                    { "encrypted_edit_state", request.EncryptedEditState },
                     { "mask", request.Mask },
-                    { "background", request.Background, SdkJsonContext.Default.CreateImageEditRequestBackground },
+                    { "markup", request.Markup },
+                    { "moderation", request.Moderation },
+                    { "background", request.Background },
                     { "model", request.Model },
                     { "n", request.N },
                     { "size", request.Size },
                     { "response_format", request.ResponseFormat },
-                    { "output_format", request.OutputFormat, SdkJsonContext.Default.CreateImageEditRequestOutputFormat },
+                    { "output_format", request.OutputFormat },
+                    { "svg", request.Svg, SdkJsonContext.Default.SvgParam },
                     { "output_compression", request.OutputCompression },
                     { "safety_identifier", request.SafetyIdentifier },
                     { "user", request.User },
-                    { "input_fidelity", request.InputFidelity, SdkJsonContext.Default.InputFidelity },
+                    { "input_fidelity", request.InputFidelity },
                     { "stream", request.Stream },
-                    { "partial_images", request.PartialImages, SdkJsonContext.Default.Int64 },
-                    { "quality", request.Quality, SdkJsonContext.Default.CreateImageEditRequestQuality },
+                    { "partial_images", request.PartialImages },
+                    { "quality", request.Quality },
                 }),
                 ErrorTypes = new ErrorTypes
                 {
@@ -111,9 +120,10 @@ public class ImagesClient
     }
 
     /// <summary>
-    /// Creates an edited image from one or more source images and a text prompt. Send multipart form data with
-    /// uploaded image files, or JSON with image references; use <c>mask</c> to limit edits to designated areas. You
-    /// can choose the output format, size, and quality, and optionally stream partial image results.
+    /// Creates an edited or extended image from source images and a prompt using a GPT Image model. Supply
+    /// <c>prompt</c> and provide <c>images</c>, or continue a stored edit with <c>previous_request_id</c>; you can
+    /// send the request as JSON or multipart form data. Use <c>output_format</c>, <c>mask</c>, or <c>markup</c> to
+    /// control the result and the edit area.
     /// </summary>
     /// <remarks>
     /// <para>
@@ -146,15 +156,15 @@ public class ImagesClient
                     { SdkJsonContext.Default.ErrorResponse, "400", "403", "410", "429", "500", "503" },
                 },
             },
-            EventStream.Events(SdkJsonContext.Default.IImageEditStreamEvent),
+            EventStream.EventsOrError(SdkJsonContext.Default.IImageEditStreamEvent),
             options,
             cancellationToken);
     }
 
     /// <summary>
-    /// Creates one or more images from a text prompt using the specified image model. Provide <c>model</c> and
-    /// <c>prompt</c>; <c>n</c> defaults to 1, and you can enable streaming with <c>stream</c>. Use <c>size</c>,
-    /// <c>quality</c>, and <c>output_format</c> to control the generated images.
+    /// Creates an image from a text prompt using a GPT Image model. Supply <c>model</c> and <c>prompt</c>, then use
+    /// options such as <c>size</c>, <c>quality</c>, and <c>output_format</c> to shape the generated image. Set
+    /// <c>partial_images</c> to receive partial results in a streaming response.
     /// </summary>
     /// <remarks>
     /// Creates an image given a prompt using a GPT Image model.
@@ -187,9 +197,9 @@ public class ImagesClient
     }
 
     /// <summary>
-    /// Creates one or more images from a text prompt using the specified image model. Provide <c>model</c> and
-    /// <c>prompt</c>; <c>n</c> defaults to 1, and you can enable streaming with <c>stream</c>. Use <c>size</c>,
-    /// <c>quality</c>, and <c>output_format</c> to control the generated images.
+    /// Creates an image from a text prompt using a GPT Image model. Supply <c>model</c> and <c>prompt</c>, then use
+    /// options such as <c>size</c>, <c>quality</c>, and <c>output_format</c> to shape the generated image. Set
+    /// <c>partial_images</c> to receive partial results in a streaming response.
     /// </summary>
     /// <remarks>
     /// <para>
@@ -221,19 +231,21 @@ public class ImagesClient
                     { SdkJsonContext.Default.ErrorResponse, "400", "403", "410", "429", "500", "503" },
                 },
             },
-            EventStream.Events(SdkJsonContext.Default.IImageGenStreamEvent),
+            EventStream.EventsOrError(SdkJsonContext.Default.IImageGenStreamEvent),
             options,
             cancellationToken);
     }
 
     /// <summary>
-    /// Creates image variations based on an uploaded image using the legacy image variations contract. This operation
-    /// is retired and no longer available; use the image edits endpoint with a GPT Image model and a prompt to create
-    /// a variation. The legacy request schema requires a square PNG image smaller than 4 MB.
+    /// Creates image variations from an uploaded source image using the legacy image-variations operation. This
+    /// operation is closing down and will be removed on May 12, 2026. Use POST /images/edits with
+    /// <c>gpt-image-2.6-flare</c>, a source image, and a prompt to create a variation instead.
     /// </summary>
     /// <remarks>
-    /// This endpoint is retired and no longer available. Use the image edits endpoint with a GPT Image model and a
-    /// prompt to create a variation of an image. The request and response schemas below describe the legacy contract.
+    /// Image variations retired on May 12, 2026. Requests return HTTP 410. Use
+    /// <see href="https://developers.openai.com/api/reference/resources/images/methods/edit">image edits</see> with
+    /// <c>gpt-image-2.6-flare</c>, a source image and a prompt describing the variation. Decode
+    /// <c>data[0].b64_json</c> to save the image. The schemas below describe the historical contract.
     /// </remarks>
     /// <param name="request">The parameters of the call.</param>
     /// <param name="options">Settings for this call.</param>

@@ -3,7 +3,6 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The <c>BetaPromptCacheComparisonResponseNotFoundDiagnosticsBody</c> object.</summary>
 public sealed record BetaPromptCacheComparisonResponseNotFoundDiagnosticsBody : SdkModel, IBetaPromptCacheDiagnostics
 {
     /// <summary>Always <c>comparison_response_not_found</c>.</summary>

@@ -6,11 +6,9 @@ namespace OctridevOpenai;
 /// <summary>Configuration for input and output audio for the session.</summary>
 public sealed record RealtimeSessionCreateResponseAudio : SdkModel
 {
-    /// <summary>The <c>input</c> field.</summary>
     [JsonPropertyName("input")]
     public RealtimeSessionCreateResponseAudioInput? Input { get; init; }
 
-    /// <summary>The <c>output</c> field.</summary>
     [JsonPropertyName("output")]
     public RealtimeSessionCreateResponseAudioOutput? Output { get; init; }
 }

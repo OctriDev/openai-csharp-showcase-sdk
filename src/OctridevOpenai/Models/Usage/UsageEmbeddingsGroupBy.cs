@@ -12,16 +12,12 @@ namespace OctridevOpenai;
 [JsonConverter(typeof(UsageEmbeddingsGroupByJsonConverter))]
 public readonly record struct UsageEmbeddingsGroupBy(string Value)
 {
-    /// <summary>The value <c>project_id</c>.</summary>
     public static UsageEmbeddingsGroupBy ProjectId { get; } = new("project_id");
 
-    /// <summary>The value <c>user_id</c>.</summary>
     public static UsageEmbeddingsGroupBy UserId { get; } = new("user_id");
 
-    /// <summary>The value <c>api_key_id</c>.</summary>
     public static UsageEmbeddingsGroupBy ApiKeyId { get; } = new("api_key_id");
 
-    /// <summary>The value <c>model</c>.</summary>
     public static UsageEmbeddingsGroupBy Model { get; } = new("model");
 
     /// <summary>Converts a string to a <see cref="UsageEmbeddingsGroupBy"/>.</summary>

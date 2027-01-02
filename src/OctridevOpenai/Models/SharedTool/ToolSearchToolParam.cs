@@ -4,7 +4,16 @@
 namespace OctridevOpenai;
 
 /// <summary>Hosted or BYOT tool search configuration for deferred tools.</summary>
-public sealed record ToolSearchToolParam : SdkModel, IToolSearchOutputTool, ITool, IClearable
+public sealed record ToolSearchToolParam
+    : SdkModel,
+        IToolSearchOutputToolRequest,
+        IReplayTool,
+        IConfigurationToolDefinition,
+        ITool,
+        IToolRequest,
+        IToolSearchOutputTool,
+        IResponseContextTool,
+        IClearable
 {
     /// <summary>The type of the tool. Always <c>tool_search</c>.</summary>
     [JsonPropertyName("type")]
@@ -15,11 +24,9 @@ public sealed record ToolSearchToolParam : SdkModel, IToolSearchOutputTool, IToo
     [JsonPropertyName("execution")]
     public ToolSearchExecutionType? Execution { get; init; }
 
-    /// <summary>The <c>description</c> field.</summary>
     [JsonPropertyName("description")]
     public string? Description { get; init; }
 
-    /// <summary>The <c>parameters</c> field.</summary>
     [JsonPropertyName("parameters")]
     public IReadOnlyDictionary<string, JsonNode?>? Parameters { get; init; }
 

@@ -9,9 +9,8 @@ namespace OctridevOpenai;
 /// Defaults to <c>inf</c>.
 /// </summary>
 /// <remarks>
-/// Read <see cref="SdkUnion.Value"/> with a type pattern: it is <c>long</c> or
-/// <see cref="RealtimeSessionCreateRequestGaMaxOutputTokensInf"/>, or a <see cref="JsonElement"/> when the API
-/// sends something else.
+/// Read <see cref="SdkUnion.Value"/> with a type pattern: it is <c>long</c> or <c>string</c>, or a
+/// <see cref="JsonElement"/> when the API sends something else.
 /// </remarks>
 [JsonConverter(typeof(RealtimeSessionCreateRequestGaMaxOutputTokensJsonConverter))]
 public sealed class RealtimeSessionCreateRequestGaMaxOutputTokens : SdkUnion
@@ -19,19 +18,16 @@ public sealed class RealtimeSessionCreateRequestGaMaxOutputTokens : SdkUnion
     /// <summary>Holds a <c>long</c>.</summary>
     public RealtimeSessionCreateRequestGaMaxOutputTokens(long value) => Value = value;
 
-    /// <summary>Holds a <c>RealtimeSessionCreateRequestGaMaxOutputTokensInf</c>.</summary>
-    public RealtimeSessionCreateRequestGaMaxOutputTokens(RealtimeSessionCreateRequestGaMaxOutputTokensInf value) =>
-        Value = value;
+    /// <summary>Holds a <c>string</c>.</summary>
+    public RealtimeSessionCreateRequestGaMaxOutputTokens(string value) => Value = value;
 
     internal RealtimeSessionCreateRequestGaMaxOutputTokens(JsonElement value) => Value = value;
 
     /// <summary>Converts a <c>long</c>.</summary>
     public static implicit operator RealtimeSessionCreateRequestGaMaxOutputTokens(long value) => new(value);
 
-    /// <summary>Converts a <c>RealtimeSessionCreateRequestGaMaxOutputTokensInf</c>.</summary>
-    public static implicit operator RealtimeSessionCreateRequestGaMaxOutputTokens(
-        RealtimeSessionCreateRequestGaMaxOutputTokensInf value) =>
-        new(value);
+    /// <summary>Converts a <c>string</c>.</summary>
+    public static implicit operator RealtimeSessionCreateRequestGaMaxOutputTokens(string value) => new(value);
 }
 
 internal sealed class RealtimeSessionCreateRequestGaMaxOutputTokensJsonConverter
@@ -41,7 +37,7 @@ internal sealed class RealtimeSessionCreateRequestGaMaxOutputTokensJsonConverter
         Match(json) switch
         {
             long item1 => new(item1),
-            RealtimeSessionCreateRequestGaMaxOutputTokensInf item2 => new(item2),
+            string item2 => new(item2),
             _ => new(UnionReader.Unknown(json)),
         };
 
@@ -55,11 +51,8 @@ internal sealed class RealtimeSessionCreateRequestGaMaxOutputTokensJsonConverter
             case long item1:
                 JsonSerializer.Serialize(writer, item1, SdkJsonContext.Default.Int64);
                 break;
-            case RealtimeSessionCreateRequestGaMaxOutputTokensInf item2:
-                JsonSerializer.Serialize(
-                    writer,
-                    item2,
-                    SdkJsonContext.Default.RealtimeSessionCreateRequestGaMaxOutputTokensInf);
+            case string item2:
+                JsonSerializer.Serialize(writer, item2, SdkJsonContext.Default.String);
                 break;
             case JsonElement unknown:
                 unknown.WriteTo(writer);
@@ -71,9 +64,7 @@ internal sealed class RealtimeSessionCreateRequestGaMaxOutputTokensJsonConverter
         json.ValueKind switch
         {
             JsonValueKind.Number => UnionReader.FirstMatch(json, SdkJsonContext.Default.Int64),
-            JsonValueKind.String => UnionReader.FirstMatch(
-                json,
-                SdkJsonContext.Default.RealtimeSessionCreateRequestGaMaxOutputTokensInf),
+            JsonValueKind.String => UnionReader.FirstMatch(json, SdkJsonContext.Default.String),
             _ => null,
         };
 }

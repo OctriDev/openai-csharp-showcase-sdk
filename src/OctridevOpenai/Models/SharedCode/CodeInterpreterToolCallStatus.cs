@@ -15,19 +15,14 @@ namespace OctridevOpenai;
 [JsonConverter(typeof(CodeInterpreterToolCallStatusJsonConverter))]
 public readonly record struct CodeInterpreterToolCallStatus(string Value)
 {
-    /// <summary>The value <c>in_progress</c>.</summary>
     public static CodeInterpreterToolCallStatus InProgress { get; } = new("in_progress");
 
-    /// <summary>The value <c>completed</c>.</summary>
     public static CodeInterpreterToolCallStatus Completed { get; } = new("completed");
 
-    /// <summary>The value <c>incomplete</c>.</summary>
     public static CodeInterpreterToolCallStatus Incomplete { get; } = new("incomplete");
 
-    /// <summary>The value <c>interpreting</c>.</summary>
     public static CodeInterpreterToolCallStatus Interpreting { get; } = new("interpreting");
 
-    /// <summary>The value <c>failed</c>.</summary>
     public static CodeInterpreterToolCallStatus Failed { get; } = new("failed");
 
     /// <summary>Converts a string to a <see cref="CodeInterpreterToolCallStatus"/>.</summary>

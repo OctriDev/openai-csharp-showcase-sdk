@@ -3,14 +3,12 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The <c>ChoiceProbabilityResource</c> object.</summary>
 public sealed record ChoiceProbabilityResource : SdkModel
 {
     /// <summary>Choice values are typed: a string and a boolean with the same text are distinct.</summary>
     [JsonPropertyName("value")]
     public required ChoiceValueResource Value { get; init; }
 
-    /// <summary>The <c>probability</c> field.</summary>
     [JsonPropertyName("probability")]
     public required double Probability { get; init; }
 }

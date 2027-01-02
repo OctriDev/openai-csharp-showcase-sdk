@@ -23,23 +23,18 @@ public sealed record CostsResult : SdkModel, IUsageTimeBucketResultsItem
     [JsonPropertyName("amount")]
     public CostsResultAmount? Amount { get; init; }
 
-    /// <summary>The <c>line_item</c> field.</summary>
     [JsonPropertyName("line_item")]
     public string? LineItem { get; init; }
 
-    /// <summary>The <c>project_id</c> field.</summary>
     [JsonPropertyName("project_id")]
     public string? ProjectId { get; init; }
 
-    /// <summary>The <c>user_id</c> field.</summary>
     [JsonPropertyName("user_id")]
     public string? UserId { get; init; }
 
-    /// <summary>The <c>api_key_id</c> field.</summary>
     [JsonPropertyName("api_key_id")]
     public string? ApiKeyId { get; init; }
 
-    /// <summary>The <c>quantity</c> field.</summary>
     [JsonPropertyName("quantity")]
     public double? Quantity { get; init; }
 

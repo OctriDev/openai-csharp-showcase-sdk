@@ -10,11 +10,9 @@ public sealed record Error2 : SdkModel
     [JsonPropertyName("code")]
     public required string Code { get; init; }
 
-    /// <summary>The <c>type</c> field.</summary>
     [JsonPropertyName("type")]
     public string? Type { get; init; }
 
-    /// <summary>The <c>param</c> field.</summary>
     [JsonPropertyName("param")]
     public string? Param { get; init; }
 
@@ -22,11 +20,13 @@ public sealed record Error2 : SdkModel
     [JsonPropertyName("message")]
     public required string Message { get; init; }
 
-    /// <summary>The Retry-After and Retry-After-Ms headers returned with the original error, if any.</summary>
+    /// <summary>
+    /// Headers returned with the original error. These can include Retry-After, Retry-After-Ms, and, on opted-in
+    /// deployments, x-openai-inference-capacity-reason.
+    /// </summary>
     [JsonPropertyName("headers")]
     public IReadOnlyDictionary<string, string>? Headers { get; init; }
 
-    /// <summary>The <c>misalignment</c> field.</summary>
     [JsonPropertyName("misalignment")]
     public MisalignmentErrorDetailsResource? Misalignment { get; init; }
 }

@@ -27,4 +27,10 @@ public sealed record AgentToolConfigParamFunction : SdkModel, IAgentToolConfigPa
     /// </summary>
     [JsonPropertyName("defer_loading")]
     public bool? DeferLoading { get; init; }
+
+    /// <summary>
+    /// Whether the agent continues without waiting for the function result. Defaults to <c>false</c>.
+    /// </summary>
+    [JsonPropertyName("async")]
+    public bool? Async { get; init; }
 }

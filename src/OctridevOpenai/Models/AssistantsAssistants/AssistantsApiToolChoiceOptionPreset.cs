@@ -16,13 +16,10 @@ namespace OctridevOpenai;
 [JsonConverter(typeof(AssistantsApiToolChoiceOptionPresetJsonConverter))]
 public readonly record struct AssistantsApiToolChoiceOptionPreset(string Value)
 {
-    /// <summary>The value <c>none</c>.</summary>
     public static AssistantsApiToolChoiceOptionPreset None { get; } = new("none");
 
-    /// <summary>The value <c>auto</c>.</summary>
     public static AssistantsApiToolChoiceOptionPreset Auto { get; } = new("auto");
 
-    /// <summary>The value <c>required</c>.</summary>
     public static AssistantsApiToolChoiceOptionPreset Required { get; } = new("required");
 
     /// <summary>Converts a string to a <see cref="AssistantsApiToolChoiceOptionPreset"/>.</summary>

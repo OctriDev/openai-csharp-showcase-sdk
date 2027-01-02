@@ -15,22 +15,16 @@ namespace OctridevOpenai;
 [JsonConverter(typeof(BetaResponseStatusJsonConverter))]
 public readonly record struct BetaResponseStatus(string Value)
 {
-    /// <summary>The value <c>completed</c>.</summary>
     public static BetaResponseStatus Completed { get; } = new("completed");
 
-    /// <summary>The value <c>failed</c>.</summary>
     public static BetaResponseStatus Failed { get; } = new("failed");
 
-    /// <summary>The value <c>in_progress</c>.</summary>
     public static BetaResponseStatus InProgress { get; } = new("in_progress");
 
-    /// <summary>The value <c>cancelled</c>.</summary>
     public static BetaResponseStatus Cancelled { get; } = new("cancelled");
 
-    /// <summary>The value <c>queued</c>.</summary>
     public static BetaResponseStatus Queued { get; } = new("queued");
 
-    /// <summary>The value <c>incomplete</c>.</summary>
     public static BetaResponseStatus Incomplete { get; } = new("incomplete");
 
     /// <summary>Converts a string to a <see cref="BetaResponseStatus"/>.</summary>

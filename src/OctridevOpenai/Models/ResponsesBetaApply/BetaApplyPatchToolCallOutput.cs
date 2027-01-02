@@ -25,7 +25,6 @@ public sealed record BetaApplyPatchToolCallOutput : SdkModel, IBetaOutputItem, I
     [JsonPropertyName("call_id")]
     public required string CallId { get; init; }
 
-    /// <summary>The <c>caller</c> field.</summary>
     [JsonPropertyName("caller")]
     public IBetaToolCallCaller? Caller { get; init; }
 
@@ -33,7 +32,6 @@ public sealed record BetaApplyPatchToolCallOutput : SdkModel, IBetaOutputItem, I
     [JsonPropertyName("status")]
     public required BetaApplyPatchCallOutputStatus Status { get; init; }
 
-    /// <summary>The <c>output</c> field.</summary>
     [JsonPropertyName("output")]
     public string? Output { get; init; }
 

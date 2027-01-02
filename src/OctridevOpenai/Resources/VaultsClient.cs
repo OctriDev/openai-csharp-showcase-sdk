@@ -3,7 +3,6 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The <c>vaults</c> operations of the API.</summary>
 /// <remarks>Reached through <see cref="OpenAiClient"/>, and safe to share between threads.</remarks>
 public class VaultsClient
 {
@@ -49,7 +48,7 @@ public class VaultsClient
                 },
                 ErrorTypes = new ErrorTypes
                 {
-                    { SdkJsonContext.Default.ErrorResponse2, "400", "401", "403", "404", "409", "500", "503" },
+                    { SdkJsonContext.Default.ErrorResponse2, "400", "401", "403", "404", "409", "429", "500", "503" },
                 },
             },
             SdkJsonContext.Default.VaultListResource,
@@ -127,7 +126,7 @@ public class VaultsClient
                 Body = request is null ? null : RequestBody.Json(request, SdkJsonContext.Default.CreateVaultRequest),
                 ErrorTypes = new ErrorTypes
                 {
-                    { SdkJsonContext.Default.ErrorResponse2, "400", "401", "403", "404", "409", "500", "503" },
+                    { SdkJsonContext.Default.ErrorResponse2, "400", "401", "403", "404", "409", "429", "500", "503" },
                 },
             },
             SdkJsonContext.Default.VaultResource,
@@ -157,7 +156,7 @@ public class VaultsClient
                 OperationId = "retrieveVault",
                 ErrorTypes = new ErrorTypes
                 {
-                    { SdkJsonContext.Default.ErrorResponse2, "400", "401", "403", "404", "409", "500", "503" },
+                    { SdkJsonContext.Default.ErrorResponse2, "400", "401", "403", "404", "409", "429", "500", "503" },
                 },
             },
             SdkJsonContext.Default.VaultResource,
@@ -192,7 +191,7 @@ public class VaultsClient
                 Body = RequestBody.Json(request, SdkJsonContext.Default.UpdateVaultRequest),
                 ErrorTypes = new ErrorTypes
                 {
-                    { SdkJsonContext.Default.ErrorResponse2, "400", "401", "403", "404", "409", "500", "503" },
+                    { SdkJsonContext.Default.ErrorResponse2, "400", "401", "403", "404", "409", "429", "500", "503" },
                 },
             },
             SdkJsonContext.Default.VaultResource,
@@ -222,7 +221,7 @@ public class VaultsClient
                 OperationId = "deleteVault",
                 ErrorTypes = new ErrorTypes
                 {
-                    { SdkJsonContext.Default.ErrorResponse2, "400", "401", "403", "404", "409", "500", "503" },
+                    { SdkJsonContext.Default.ErrorResponse2, "400", "401", "403", "404", "409", "429", "500", "503" },
                 },
             },
             SdkJsonContext.Default.DeletedVaultResource,
@@ -263,7 +262,7 @@ public class VaultsClient
                 },
                 ErrorTypes = new ErrorTypes
                 {
-                    { SdkJsonContext.Default.ErrorResponse2, "400", "401", "403", "404", "409", "500", "503" },
+                    { SdkJsonContext.Default.ErrorResponse2, "400", "401", "403", "404", "409", "429", "500", "503" },
                 },
             },
             SdkJsonContext.Default.VaultCredentialListResource,
@@ -355,7 +354,7 @@ public class VaultsClient
                     : RequestBody.Json(request, SdkJsonContext.Default.CreateVaultCredentialRequest),
                 ErrorTypes = new ErrorTypes
                 {
-                    { SdkJsonContext.Default.ErrorResponse2, "400", "401", "403", "404", "409", "500", "503" },
+                    { SdkJsonContext.Default.ErrorResponse2, "400", "401", "403", "404", "409", "429", "500", "503" },
                 },
             },
             SdkJsonContext.Default.VaultCredentialResource,
@@ -392,7 +391,7 @@ public class VaultsClient
                 OperationId = "retrieveVaultCredential",
                 ErrorTypes = new ErrorTypes
                 {
-                    { SdkJsonContext.Default.ErrorResponse2, "400", "401", "403", "404", "409", "500", "503" },
+                    { SdkJsonContext.Default.ErrorResponse2, "400", "401", "403", "404", "409", "429", "500", "503" },
                 },
             },
             SdkJsonContext.Default.VaultCredentialResource,
@@ -433,7 +432,7 @@ public class VaultsClient
                 Body = RequestBody.Json(request, SdkJsonContext.Default.RotateVaultCredentialRequest),
                 ErrorTypes = new ErrorTypes
                 {
-                    { SdkJsonContext.Default.ErrorResponse2, "400", "401", "403", "404", "409", "500", "503" },
+                    { SdkJsonContext.Default.ErrorResponse2, "400", "401", "403", "404", "409", "429", "500", "503" },
                 },
             },
             SdkJsonContext.Default.VaultCredentialResource,
@@ -470,7 +469,7 @@ public class VaultsClient
                 OperationId = "deleteVaultCredential",
                 ErrorTypes = new ErrorTypes
                 {
-                    { SdkJsonContext.Default.ErrorResponse2, "400", "401", "403", "404", "409", "500", "503" },
+                    { SdkJsonContext.Default.ErrorResponse2, "400", "401", "403", "404", "409", "429", "500", "503" },
                 },
             },
             SdkJsonContext.Default.DeletedVaultCredentialResource,

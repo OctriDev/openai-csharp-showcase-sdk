@@ -3,7 +3,6 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The <c>SkillResource</c> object.</summary>
 public sealed record SkillResource : SdkModel
 {
     /// <summary>Unique identifier for the skill.</summary>

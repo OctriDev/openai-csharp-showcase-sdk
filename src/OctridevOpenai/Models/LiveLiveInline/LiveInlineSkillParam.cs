@@ -3,7 +3,6 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The <c>LiveInlineSkillParam</c> object.</summary>
 public sealed record LiveInlineSkillParam : SdkModel, ILiveHostedShellContainerAutoParamSkillsItem
 {
     /// <summary>Defines an inline skill for this request.</summary>

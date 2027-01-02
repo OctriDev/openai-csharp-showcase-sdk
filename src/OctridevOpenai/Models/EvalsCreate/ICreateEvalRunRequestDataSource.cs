@@ -6,7 +6,7 @@ namespace OctridevOpenai;
 /// <summary>Details about the run's data source.</summary>
 /// <remarks>
 /// Implemented by <see cref="CreateEvalJsonlRunDataSource"/>, <see cref="CreateEvalCompletionsRunDataSource"/>,
-/// or <see cref="CreateEvalResponsesRunDataSource"/>.
+/// or <see cref="CreateEvalResponsesRunDataSourceRequest"/>.
 /// </remarks>
 [JsonConverter(typeof(CreateEvalRunRequestDataSourceJsonConverter))]
 #pragma warning disable CA1040 // The interface groups the types the API may send here; they share no member.
@@ -28,7 +28,7 @@ internal sealed class CreateEvalRunRequestDataSourceJsonConverter : UnionJsonCon
         {
             "jsonl" => json.Deserialize(SdkJsonContext.Default.CreateEvalJsonlRunDataSource),
             "completions" => json.Deserialize(SdkJsonContext.Default.CreateEvalCompletionsRunDataSource),
-            "responses" => json.Deserialize(SdkJsonContext.Default.CreateEvalResponsesRunDataSource),
+            "responses" => json.Deserialize(SdkJsonContext.Default.CreateEvalResponsesRunDataSourceRequest),
             _ => new UnknownCreateEvalRunRequestDataSource(UnionReader.Unknown(json)),
         };
 }

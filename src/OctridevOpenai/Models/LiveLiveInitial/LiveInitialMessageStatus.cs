@@ -12,10 +12,8 @@ namespace OctridevOpenai;
 [JsonConverter(typeof(LiveInitialMessageStatusJsonConverter))]
 public readonly record struct LiveInitialMessageStatus(string Value)
 {
-    /// <summary>The value <c>incomplete</c>.</summary>
     public static LiveInitialMessageStatus Incomplete { get; } = new("incomplete");
 
-    /// <summary>The value <c>completed</c>.</summary>
     public static LiveInitialMessageStatus Completed { get; } = new("completed");
 
     /// <summary>Converts a string to a <see cref="LiveInitialMessageStatus"/>.</summary>

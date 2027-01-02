@@ -22,35 +22,27 @@ namespace OctridevOpenai;
 [JsonConverter(typeof(JsonStringEnumConverter<ToolChoiceTypesType>))]
 public enum ToolChoiceTypesType
 {
-    /// <summary>The value <c>file_search</c>.</summary>
     [JsonStringEnumMemberName("file_search")]
     FileSearch,
 
-    /// <summary>The value <c>web_search_preview</c>.</summary>
     [JsonStringEnumMemberName("web_search_preview")]
     WebSearchPreview,
 
-    /// <summary>The value <c>computer</c>.</summary>
     [JsonStringEnumMemberName("computer")]
     Computer,
 
-    /// <summary>The value <c>computer_use_preview</c>.</summary>
     [JsonStringEnumMemberName("computer_use_preview")]
     ComputerUsePreview,
 
-    /// <summary>The value <c>computer_use</c>.</summary>
     [JsonStringEnumMemberName("computer_use")]
     ComputerUse,
 
-    /// <summary>The value <c>web_search_preview_2025_03_11</c>.</summary>
     [JsonStringEnumMemberName("web_search_preview_2025_03_11")]
     WebSearchPreview20250311,
 
-    /// <summary>The value <c>image_generation</c>.</summary>
     [JsonStringEnumMemberName("image_generation")]
     ImageGeneration,
 
-    /// <summary>The value <c>code_interpreter</c>.</summary>
     [JsonStringEnumMemberName("code_interpreter")]
     CodeInterpreter,
 }

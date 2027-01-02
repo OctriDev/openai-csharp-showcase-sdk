@@ -20,7 +20,7 @@ public sealed record DecisionRequestPromptCacheOptions : SdkModel, IClearable
     /// to <c>30m</c>, which is currently the only supported value. The backend may retain cache entries for longer.
     /// </summary>
     [JsonPropertyName("ttl")]
-    public DecisionRequestPromptCacheOptionsTtl? Ttl { get; init; }
+    public string? Ttl { get; init; }
 
     /// <summary>
     /// Controls whether OpenAI automatically creates an implicit cache breakpoint. Defaults to <c>implicit</c>. With

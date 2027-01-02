@@ -3,7 +3,6 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The <c>WebhookEventTypeListResource</c> object.</summary>
 public sealed record WebhookEventTypeListResource : SdkModel
 {
     /// <summary>The object type, which is always list.</summary>

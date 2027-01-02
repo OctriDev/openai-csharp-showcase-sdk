@@ -15,19 +15,14 @@ namespace OctridevOpenai;
 [JsonConverter(typeof(RunStepObjectStatusJsonConverter))]
 public readonly record struct RunStepObjectStatus(string Value)
 {
-    /// <summary>The value <c>in_progress</c>.</summary>
     public static RunStepObjectStatus InProgress { get; } = new("in_progress");
 
-    /// <summary>The value <c>cancelled</c>.</summary>
     public static RunStepObjectStatus Cancelled { get; } = new("cancelled");
 
-    /// <summary>The value <c>failed</c>.</summary>
     public static RunStepObjectStatus Failed { get; } = new("failed");
 
-    /// <summary>The value <c>completed</c>.</summary>
     public static RunStepObjectStatus Completed { get; } = new("completed");
 
-    /// <summary>The value <c>expired</c>.</summary>
     public static RunStepObjectStatus Expired { get; } = new("expired");
 
     /// <summary>Converts a string to a <see cref="RunStepObjectStatus"/>.</summary>

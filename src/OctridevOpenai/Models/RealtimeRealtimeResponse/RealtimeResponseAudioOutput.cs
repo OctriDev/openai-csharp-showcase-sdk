@@ -3,7 +3,6 @@
 
 namespace OctridevOpenai;
 
-/// <summary>The <c>RealtimeResponseAudioOutput</c> object.</summary>
 public sealed record RealtimeResponseAudioOutput : SdkModel
 {
     /// <summary>The format of the output audio.</summary>

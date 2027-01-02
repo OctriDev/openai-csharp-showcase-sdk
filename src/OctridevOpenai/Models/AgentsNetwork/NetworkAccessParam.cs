@@ -12,13 +12,10 @@ namespace OctridevOpenai;
 [JsonConverter(typeof(NetworkAccessParamJsonConverter))]
 public readonly record struct NetworkAccessParam(string Value)
 {
-    /// <summary>The value <c>enabled</c>.</summary>
     public static NetworkAccessParam Enabled { get; } = new("enabled");
 
-    /// <summary>The value <c>disabled</c>.</summary>
     public static NetworkAccessParam Disabled { get; } = new("disabled");
 
-    /// <summary>The value <c>restricted</c>.</summary>
     public static NetworkAccessParam Restricted { get; } = new("restricted");
 
     /// <summary>Converts a string to a <see cref="NetworkAccessParam"/>.</summary>

@@ -12,16 +12,12 @@ namespace OctridevOpenai;
 [JsonConverter(typeof(UsageModerationsGroupByJsonConverter))]
 public readonly record struct UsageModerationsGroupBy(string Value)
 {
-    /// <summary>The value <c>project_id</c>.</summary>
     public static UsageModerationsGroupBy ProjectId { get; } = new("project_id");
 
-    /// <summary>The value <c>user_id</c>.</summary>
     public static UsageModerationsGroupBy UserId { get; } = new("user_id");
 
-    /// <summary>The value <c>api_key_id</c>.</summary>
     public static UsageModerationsGroupBy ApiKeyId { get; } = new("api_key_id");
 
-    /// <summary>The value <c>model</c>.</summary>
     public static UsageModerationsGroupBy Model { get; } = new("model");
 
     /// <summary>Converts a string to a <see cref="UsageModerationsGroupBy"/>.</summary>

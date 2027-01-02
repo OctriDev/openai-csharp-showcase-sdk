@@ -8,7 +8,6 @@ namespace OctridevOpenai;
 /// </summary>
 public sealed record LiveTransportRinging : SdkModel, ILiveServerEvent2, ILiveSidebandServerEvent
 {
-    /// <summary>The <c>event_id</c> field.</summary>
     [JsonPropertyName("event_id")]
     public required string EventId { get; init; }
 

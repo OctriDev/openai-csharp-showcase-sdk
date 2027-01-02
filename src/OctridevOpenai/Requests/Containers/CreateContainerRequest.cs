@@ -14,7 +14,7 @@ public sealed record CreateContainerRequest
     [JsonPropertyName("file_ids")]
     public IReadOnlyList<string>? FileIds { get; init; }
 
-    /// <summary>Container expiration time in seconds relative to the 'anchor' time.</summary>
+    /// <summary>The container expires after the specified number of minutes of inactivity.</summary>
     [JsonPropertyName("expires_after")]
     public CreateContainerBodyExpiresAfter? ExpiresAfter { get; init; }
 
